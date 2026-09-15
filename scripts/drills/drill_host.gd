@@ -135,7 +135,7 @@ func _build_ui() -> void:
 func _build_queue() -> void:
 	_queue.clear()
 	var kinds := ["translate_en_to_pali", "translate_pali_to_en", "find_base",
-			"conjugate", "decline", "identify_case", "table_cell"]
+			"conjugate", "decline", "identify_case", "table_cell", "answer_in_pali"]
 	var usable := []
 	for e in ContentDB.get_exercise_pool(lesson_number):
 		var k := String(e.get("kind", ""))
@@ -195,6 +195,7 @@ func _prompt_for(e: Dictionary) -> String:
 		"translate_en_to_pali": return "Dịch sang tiếng Pali"
 		"find_base": return "Tìm căn (base)"
 		"table_cell": return "Điền vào ô trống của bảng"
+		"answer_in_pali": return "Trả lời bằng tiếng Pali"
 	return "Trả lời"
 
 
@@ -223,29 +224,85 @@ func _on_check() -> void:
 	if _answered or _index >= _queue.size():
 		return
 	_answered = true
-	_check_button.disabled = false
 	var e: Dictionary = _queue[_index]
-	var r := Grading.grade(e, _input.text)
+	var input_text := _input.text
+	var r := Grading.grade(e, input_text)
 	_attempted += 1
 
-	if Grading.is_correct(String(r["verdict"])):
+	if String(r.get("verdict", "")) != Grading.VERDICT_WRONG or not Grading.is_llm_eligible(e) or not CloudSync.is_authenticated():
+		_apply_grading_result(r)
+		return
+
+	# Fallback to backend LLM grading
+	_input.editable = false
+	_check_button.disabled = true
+	_next_button.disabled = true
+	_feedback.text = "Đang kiểm tra…"
+	_feedback.modulate = Color(0.8, 0.8, 0.8)
+
+	var http := HTTPRequest.new()
+	http.timeout = 25.0
+	add_child(http)
+
+	http.request_completed.connect(
+		func(result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
+			http.queue_free()
+			if not is_inside_tree():
+				return
+			var final_res := r
+			if result == HTTPRequest.RESULT_SUCCESS and response_code == 200:
+				var parsed: Variant = JSON.parse_string(body.get_string_from_utf8())
+				if typeof(parsed) == TYPE_DICTIONARY:
+					final_res = Grading.merge_llm_result(r, parsed as Dictionary)
+			_apply_grading_result(final_res)
+	)
+
+	var payload := Grading.build_grade_payload(e, input_text, r)
+	var body_json := JSON.stringify(payload)
+	var token: String = CloudSync._current_id_token
+	var headers := PackedStringArray([
+		"Content-Type: application/json",
+		"Accept: application/json",
+		"Authorization: Bearer " + token
+	])
+	var err := http.request(CloudSync.api_base() + "/grade", headers, HTTPClient.METHOD_POST, body_json)
+	if err != OK:
+		http.queue_free()
+		_apply_grading_result(r)
+
+
+func _apply_grading_result(r: Dictionary) -> void:
+	var verdict := String(r.get("verdict", Grading.VERDICT_WRONG))
+	var fb := String(r.get("feedback", "")).strip_edges()
+
+	if Grading.is_correct(verdict):
 		_correct += 1
 		_streak += 1
-		_feedback.text = Strings.t(Strings.FB_CORRECT)
+		if fb != "":
+			_feedback.text = fb
+		else:
+			_feedback.text = Strings.t(Strings.FB_CORRECT)
 		_feedback.modulate = Color(0.5, 1.0, 0.6)
-	elif String(r["verdict"]) == Grading.VERDICT_ALMOST:
+	elif verdict == Grading.VERDICT_ALMOST:
 		_streak += 1
-		var marks: PackedStringArray = r["missing_marks"]
-		var which := " ".join(marks) if marks.size() > 0 else String(r["expected"])
-		_feedback.text = Strings.tf(Strings.FB_ALMOST, [which])
+		if fb != "":
+			_feedback.text = fb
+		else:
+			var marks: PackedStringArray = r.get("missing_marks", PackedStringArray())
+			var which := " ".join(marks) if marks.size() > 0 else String(r.get("expected", ""))
+			_feedback.text = Strings.tf(Strings.FB_ALMOST, [which])
 		_feedback.modulate = Color(1.0, 0.85, 0.4)
 	else:
 		_streak = 0
-		_feedback.text = Strings.tf(Strings.FB_WRONG, [String(r["expected"])])
+		if fb != "":
+			_feedback.text = fb
+		else:
+			_feedback.text = Strings.tf(Strings.FB_WRONG, [String(r.get("expected", ""))])
 		_feedback.modulate = Color(1.0, 0.55, 0.55)
 
 	GameState.note_answer(_streak > 0)
 	_input.editable = false
+	_check_button.disabled = false
 	_next_button.disabled = false
 	_next_button.grab_focus()
 	_progress.text = "%d/%d  ·  %s: %d  ·  %s: %d" % [

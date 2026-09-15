@@ -54,6 +54,10 @@ const PUNCTUATION := [
 const SHORT_KINDS := ["find_base", "conjugate", "decline", "identify_case",
 		"table_cell"]
 
+## Translation / free-answer kinds eligible for LLM fallback.
+const LLM_KINDS := ["translate_pali_to_en", "translate_en_to_pali", "answer_in_pali"]
+
+
 
 ## Lowercase, strip punctuation, collapse whitespace. Hyphens are kept: they are
 ## meaningful inside endings such as "-mi" and "-(a)nti".
@@ -163,6 +167,14 @@ static func grade(exercise: Dictionary, input: String) -> Dictionary:
 		# Neither language carries diacritics, so a marks-only verdict cannot arise.
 		return _verdict_for(input, accepted, primary)
 
+	if kind == "answer_in_pali":
+		var accepted: Array = exercise.get("accepted_pali", [])
+		if accepted.is_empty() and exercise.has("answer"):
+			accepted = [exercise["answer"]]
+		if accepted.is_empty():
+			return _no_key()
+		return _verdict_for(input, accepted)
+
 	if SHORT_KINDS.has(kind):
 		var answer := String(exercise.get("answer", ""))
 		if answer == "":
@@ -252,3 +264,104 @@ static func _result(verdict: String, marks: PackedStringArray, accepted: Array,
 		"expected": exp,
 		"accepted": accepted,
 	}
+
+
+## Returns true if the exercise kind is suitable for LLM fallback grading.
+static func is_llm_eligible(exercise: Dictionary) -> bool:
+	return LLM_KINDS.has(String(exercise.get("kind", "")))
+
+
+## Prepares the JSON payload for backend POST /grade.
+static func build_grade_payload(exercise: Dictionary, input: String, local_result: Dictionary = {}) -> Dictionary:
+	var kind := String(exercise.get("kind", ""))
+	var prompt_str := ""
+	var pvi := String(exercise.get("prompt_vi", ""))
+	if kind == "translate_pali_to_en":
+		var g := String(exercise.get("given", ""))
+		prompt_str = "%s: %s" % [pvi if pvi != "" else "Dịch sang tiếng Việt hoặc Anh", g]
+	elif kind == "translate_en_to_pali":
+		var gvi := String(exercise.get("given_vi", ""))
+		var g := gvi if gvi != "" else String(exercise.get("given_en", ""))
+		prompt_str = "%s: %s" % [pvi if pvi != "" else "Dịch sang tiếng Pali", g]
+	elif kind == "answer_in_pali":
+		var g := String(exercise.get("given", ""))
+		prompt_str = "%s: %s" % [pvi if pvi != "" else "Trả lời bằng tiếng Pali", g]
+	else:
+		var g := String(exercise.get("given", ""))
+		prompt_str = g if g != "" else "Trả lời"
+
+	var expected: Array = []
+	if local_result.has("accepted") and typeof(local_result["accepted"]) == TYPE_ARRAY and not (local_result["accepted"] as Array).is_empty():
+		expected = (local_result["accepted"] as Array).duplicate()
+	else:
+		if kind == "translate_en_to_pali":
+			expected = (exercise.get("accepted_pali", []) as Array).duplicate()
+		elif kind == "translate_pali_to_en":
+			var primary := String(exercise.get("answer_vi", "")).strip_edges()
+			if primary != "":
+				expected.append(primary)
+			for key in ["accepted_vi", "accepted_en"]:
+				for a in exercise.get(key, []):
+					var s := String(a).strip_edges()
+					if s != "" and not expected.has(s):
+						expected.append(s)
+			var en := String(exercise.get("answer_en", "")).strip_edges()
+			if en != "" and not expected.has(en):
+				expected.append(en)
+		elif kind == "answer_in_pali":
+			expected = (exercise.get("accepted_pali", []) as Array).duplicate()
+			if expected.is_empty() and exercise.has("answer"):
+				expected.append(String(exercise["answer"]))
+		elif exercise.has("answer"):
+			expected.append(String(exercise["answer"]))
+
+	if expected.size() > 20:
+		expected = expected.slice(0, 20)
+
+	var str_expected: Array[String] = []
+	for item in expected:
+		str_expected.append(String(item))
+
+	return {
+		"prompt": prompt_str,
+		"expected": str_expected,
+		"given": input.strip_edges()
+	}
+
+
+## Merges LLM response into local grading result.
+## Local correct or almost is authoritative and is never overwritten.
+## If LLM failed, returned fallback or invalid shape, local result is preserved.
+static func merge_llm_result(local_result: Dictionary, llm_response: Dictionary) -> Dictionary:
+	if local_result.get("verdict", "") != VERDICT_WRONG:
+		return local_result
+
+	if llm_response.is_empty() or bool(llm_response.get("fallback", false)):
+		return local_result
+
+	var v := String(llm_response.get("verdict", "")).strip_edges().to_lower()
+	if v != VERDICT_CORRECT and v != VERDICT_ALMOST and v != VERDICT_WRONG:
+		return local_result
+
+	var merged := local_result.duplicate()
+	merged["verdict"] = v
+
+	var acc: float = 0.0
+	if llm_response.has("accuracy"):
+		acc = clampf(float(llm_response["accuracy"]), 0.0, 1.0)
+	else:
+		if v == VERDICT_CORRECT:
+			acc = 1.0
+		elif v == VERDICT_ALMOST:
+			acc = 0.7
+		else:
+			acc = 0.0
+	merged["accuracy"] = acc
+
+	var fb := String(llm_response.get("feedback", "")).strip_edges()
+	if fb.length() > 200:
+		fb = fb.left(200)
+	merged["feedback"] = fb
+	merged["llm_used"] = true
+
+	return merged

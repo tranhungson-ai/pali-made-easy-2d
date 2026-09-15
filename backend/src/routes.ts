@@ -1,6 +1,7 @@
-import { Router, Request, Response } from 'express';
+import { Router, Request, Response, NextFunction } from 'express';
 import { requireAuth, AuthRequest, verifyGoogleIdToken } from './auth.js';
 import { upsertSave, getSave, getLeaderboard } from './store.js';
+import { gradeWithLLM } from './grade.js';
 
 export const router = Router();
 
@@ -75,3 +76,46 @@ router.get('/leaderboard', async (req: Request, res: Response): Promise<void> =>
     res.status(500).json({ error: 'Failed to retrieve leaderboard' });
   }
 });
+
+router.post(
+  '/grade',
+  (req: Request, res: Response, next: NextFunction) => {
+    if (!process.env.GRADE_LLM_API_KEY) {
+      res.status(503).json({ fallback: true });
+      return;
+    }
+    next();
+  },
+  requireAuth,
+  async (req: AuthRequest, res: Response): Promise<void> => {
+    try {
+      const rawBody = req.body;
+      if (!rawBody || typeof rawBody !== 'object') {
+        res.status(400).json({ error: 'Invalid payload' });
+        return;
+      }
+      if (JSON.stringify(rawBody).length > 4096) {
+        res.status(400).json({ error: 'Payload exceeds 4 KiB limit' });
+        return;
+      }
+      const { prompt, expected, given } = rawBody as Record<string, unknown>;
+      if (typeof prompt !== 'string' || typeof given !== 'string' || !Array.isArray(expected)) {
+        res.status(400).json({ error: 'Missing or invalid fields (prompt, expected, given required)' });
+        return;
+      }
+      if (expected.length > 20 || expected.some((e: unknown) => typeof e !== 'string')) {
+        res.status(400).json({ error: 'expected must be an array of strings with at most 20 elements' });
+        return;
+      }
+      const result = await gradeWithLLM({ prompt, expected: expected as string[], given });
+      if (!result) {
+        res.status(503).json({ fallback: true });
+        return;
+      }
+      res.json(result);
+    } catch {
+      res.status(503).json({ fallback: true });
+    }
+  }
+);
+
