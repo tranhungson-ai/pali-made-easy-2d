@@ -1,0 +1,1011 @@
+{
+  "schema_version": 1,
+  "id": "lesson_05",
+  "number": 5,
+  "title_en": "Future Tense",
+  "title_vi": "Thì tương lai",
+  "status": "ready",
+  "source": {
+    "pdf_pages": [
+      18,
+      19,
+      20
+    ]
+  },
+  "content_notes": [
+    "Lesson 5 contains no numbered (§) paragraphs - §18 begins in Lesson 6 - so the grammar refs in this file are local refs (L5.1, L5.2, L5.3).",
+    "The Future Tense table of terminations is printed on PDF page 18; the five conjugations on pages 19-20.",
+    "For the root han this lesson gives only the root (Root: han); its base hana was supplied in Lesson 3 (§16).",
+    "The book prints no answer keys. Every key in this file is authored (key_status = \"authored\")."
+  ],
+  "grammar": [
+    {
+      "ref": "L5.1",
+      "text_en": "The Future Tense is formed by adding the future terminations to the verbal base. The terminations are: 1st person -(i)ssāmi (singular) / -(i)ssāma (plural); 2nd person -(i)ssasi / -(i)ssatha; 3rd person -(i)ssati / -(i)ssanti. The bracketed (i) appears with a base ending in a consonant (han -> hanissāmi); after a base ending in a vowel the termination is added directly (dhāva -> dhāvissāmi, karo -> karissāmi).",
+      "text_vi": "Thì tương lai được thành lập bằng cách thêm các đuôi tương lai vào căn động từ (verbal base). Các đuôi là: ngôi 1 -(i)ssāmi (số ít) / -(i)ssāma (số nhiều); ngôi 2 -(i)ssasi / -(i)ssatha; ngôi 3 -(i)ssati / -(i)ssanti. Nguyên âm (i) trong ngoặc xuất hiện khi căn tận cùng bằng phụ âm (han -> hanissāmi); sau căn tận cùng bằng nguyên âm thì thêm đuôi trực tiếp (dhāva -> dhāvissāmi, karo -> karissāmi).",
+      "examples": [
+        {
+          "pali": "Ahaṃ dhāvissāmi",
+          "en": "I shall run",
+          "vi": "Tôi sẽ chạy"
+        },
+        {
+          "pali": "Te dhāvissanti",
+          "en": "They will run",
+          "vi": "Họ sẽ chạy"
+        },
+        {
+          "pali": "Ahaṃ hanissāmi",
+          "en": "I shall kill",
+          "vi": "Tôi sẽ giết"
+        },
+        {
+          "pali": "So karissati",
+          "en": "He will make",
+          "vi": "Ông ấy sẽ làm"
+        }
+      ]
+    },
+    {
+      "ref": "L5.2",
+      "text_en": "The book conjugates five roots in the Future Tense: dhāv (to run), base dhāva; kī (to purchase), base kiṇā; dis (to expound), base dese; kar (to do, make, work), base karo; and han (to kill, to hurt), whose base hana was given in Lesson 3. Bases ending in ā, e or o lose that final vowel before the termination -issati/-issāmi (kiṇā -> kiṇissāmi, dese -> desessāmi, karo -> karissāmi) but keep their -e- in the 2nd and 3rd persons (desessasi, desessati).",
+      "text_vi": "Sách chia năm căn động từ ở thì tương lai: dhāv (chạy), căn dhāva; kī (mua), căn kiṇā; dis (giảng giải), căn dese; kar (làm, chế tác), căn karo; và han (giết, làm hại), căn hana đã học ở Bài 3. Căn tận cùng bằng ā, e hay o mất nguyên âm cuối trước đuôi -issati/-issāmi (kiṇā -> kiṇissāmi, dese -> desessāmi, karo -> karissāmi) nhưng giữ nguyên -e- ở ngôi 2 và ngôi 3 (desessasi, desessati).",
+      "examples": [
+        {
+          "pali": "Ahaṃ kiṇissāmi",
+          "en": "I shall purchase",
+          "vi": "Tôi sẽ mua"
+        },
+        {
+          "pali": "Ahaṃ desessāmi",
+          "en": "I shall expound",
+          "vi": "Tôi sẽ giảng giải"
+        },
+        {
+          "pali": "Ahaṃ karissāmi",
+          "en": "I shall make",
+          "vi": "Tôi sẽ làm"
+        },
+        {
+          "pali": "Ahaṃ hanissāmi",
+          "en": "I shall kill",
+          "vi": "Tôi sẽ giết"
+        }
+      ]
+    },
+    {
+      "ref": "L5.3",
+      "text_en": "Note: the verb atthi (he is) has not got its own Future. The Future forms of bhavati, that is, bhavissati, etc., play the part of its future forms.",
+      "text_vi": "Ghi chú: động từ atthi (nó là, có) không có thì tương lai riêng. Các hình thức tương lai của bhavati, tức bhavissati, v.v., đóng vai trò tương lai của atthi.",
+      "examples": [
+        {
+          "pali": "bhavissati",
+          "en": "(he) will be",
+          "vi": "sẽ là, sẽ có"
+        },
+        {
+          "pali": "atthi",
+          "en": "(he) is (there)",
+          "vi": "là, có"
+        }
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "fut_terminations",
+      "caption_vi": "Đuôi động từ thì tương lai",
+      "columns": [
+        "Ngôi",
+        "Số ít",
+        "Số nhiều"
+      ],
+      "rows": [
+        [
+          "1",
+          "-(i)ssāmi",
+          "-(i)ssāma"
+        ],
+        [
+          "2",
+          "-(i)ssasi",
+          "-(i)ssatha"
+        ],
+        [
+          "3",
+          "-(i)ssati",
+          "-(i)ssanti"
+        ]
+      ]
+    },
+    {
+      "id": "fut_dhav",
+      "caption_vi": "Căn dhāv (chạy), căn động từ dhāva - thì tương lai",
+      "columns": [
+        "Ngôi",
+        "Số ít",
+        "Số nhiều"
+      ],
+      "rows": [
+        [
+          "1",
+          "Ahaṃ dhāvissāmi (I shall run)",
+          "Mayaṃ dhāvissāma (We shall run)"
+        ],
+        [
+          "2",
+          "Tvaṃ dhāvissasi (You will run)",
+          "Tumhe dhāvissatha (You will run)"
+        ],
+        [
+          "3",
+          "So dhāvissati (He will run)",
+          "Te dhāvissanti (They will run)"
+        ]
+      ]
+    },
+    {
+      "id": "fut_ki",
+      "caption_vi": "Căn kī (mua), căn động từ kiṇā - thì tương lai",
+      "columns": [
+        "Ngôi",
+        "Số ít",
+        "Số nhiều"
+      ],
+      "rows": [
+        [
+          "1",
+          "Ahaṃ kiṇissāmi (I shall purchase)",
+          "Mayaṃ kiṇissāma (We shall purchase)"
+        ],
+        [
+          "2",
+          "Tvaṃ kiṇissasi (You will purchase)",
+          "Tumhe kiṇissatha (You will purchase)"
+        ],
+        [
+          "3",
+          "So kiṇissati (He will purchase)",
+          "Te kiṇissanti (They will purchase)"
+        ]
+      ]
+    },
+    {
+      "id": "fut_dis",
+      "caption_vi": "Căn dis (giảng giải), căn động từ dese - thì tương lai",
+      "columns": [
+        "Ngôi",
+        "Số ít",
+        "Số nhiều"
+      ],
+      "rows": [
+        [
+          "1",
+          "Ahaṃ desessāmi (I shall expound)",
+          "Mayaṃ desessāma (We shall expound)"
+        ],
+        [
+          "2",
+          "Tvaṃ desessasi (You will expound)",
+          "Tumhe desessatha (You will expound)"
+        ],
+        [
+          "3",
+          "So desessati (He will expound)",
+          "Te desessanti (They will expound)"
+        ]
+      ]
+    },
+    {
+      "id": "fut_kar",
+      "caption_vi": "Căn kar (làm), căn động từ karo - thì tương lai",
+      "columns": [
+        "Ngôi",
+        "Số ít",
+        "Số nhiều"
+      ],
+      "rows": [
+        [
+          "1",
+          "Ahaṃ karissāmi (I shall make)",
+          "Mayaṃ karissāma (We shall make)"
+        ],
+        [
+          "2",
+          "Tvaṃ karissasi (You will make)",
+          "Tumhe karissatha (You will make)"
+        ],
+        [
+          "3",
+          "So karissati (He will make)",
+          "Te karissanti (They will make)"
+        ]
+      ]
+    },
+    {
+      "id": "fut_han",
+      "caption_vi": "Căn han (giết, làm hại) - thì tương lai",
+      "columns": [
+        "Ngôi",
+        "Số ít",
+        "Số nhiều"
+      ],
+      "rows": [
+        [
+          "1",
+          "Ahaṃ hanissāmi (I shall kill)",
+          "Mayaṃ hanissāma (We shall kill)"
+        ],
+        [
+          "2",
+          "Tvaṃ hanissasi (You will kill)",
+          "Tumhe hanissatha (You will kill)"
+        ],
+        [
+          "3",
+          "So hanissati (He will kill)",
+          "Te hanissanti (They will kill)"
+        ]
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "v_dhavati",
+      "pali": "dhāvati",
+      "en": "(he) runs",
+      "vi": "chạy",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_dhavissati",
+      "pali": "dhāvissati",
+      "en": "(he) will run",
+      "vi": "sẽ chạy",
+      "pos": "verb",
+      "tags": [
+        "future",
+        "3sg"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_kinati",
+      "pali": "kiṇāti",
+      "en": "(he) purchases",
+      "vi": "mua",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_kinissati",
+      "pali": "kiṇissati",
+      "en": "(he) will purchase",
+      "vi": "sẽ mua",
+      "pos": "verb",
+      "tags": [
+        "future",
+        "3sg"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_deseti",
+      "pali": "deseti",
+      "en": "(he) expounds",
+      "vi": "giảng giải, thuyết giảng",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_desessati",
+      "pali": "desessati",
+      "en": "(he) will expound",
+      "vi": "sẽ giảng giải",
+      "pos": "verb",
+      "tags": [
+        "future",
+        "3sg"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_karoti",
+      "pali": "karoti",
+      "en": "(he) makes",
+      "vi": "làm, chế tác",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_karissati",
+      "pali": "karissati",
+      "en": "(he) will make",
+      "vi": "sẽ làm",
+      "pos": "verb",
+      "tags": [
+        "future",
+        "3sg"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_hanati",
+      "pali": "hanati",
+      "en": "(he) kills",
+      "vi": "giết, làm hại",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_hanissati",
+      "pali": "hanissati",
+      "en": "(he) will kill",
+      "vi": "sẽ giết",
+      "pos": "verb",
+      "tags": [
+        "future",
+        "3sg"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_atthi",
+      "pali": "atthi",
+      "en": "(he) is (there)",
+      "vi": "là, có",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_bhavati",
+      "pali": "bhavati",
+      "en": "(he) is, becomes",
+      "vi": "là, trở thành",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_bhavissati",
+      "pali": "bhavissati",
+      "en": "(he) will be",
+      "vi": "sẽ là, sẽ có",
+      "pos": "verb",
+      "tags": [
+        "future",
+        "3sg"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_vasati",
+      "pali": "vasati",
+      "en": "(he) dwells, lives",
+      "vi": "trú ngụ, sống",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_gacchati",
+      "pali": "gacchati",
+      "en": "(he) goes",
+      "vi": "đi",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_agacchati",
+      "pali": "āgacchati",
+      "en": "(he) comes",
+      "vi": "đến",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_nisidati",
+      "pali": "nisīdati",
+      "en": "(he) sits",
+      "vi": "ngồi",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_sayati",
+      "pali": "sayati",
+      "en": "(he) lies down",
+      "vi": "nằm",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_utthahati",
+      "pali": "uṭṭhahati",
+      "en": "(he) gets up",
+      "vi": "đứng dậy, trỗi dậy",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_apagacchati",
+      "pali": "apagacchati",
+      "en": "(he) goes away",
+      "vi": "đi khỏi, rời đi",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_janati",
+      "pali": "jānāti",
+      "en": "(he) knows",
+      "vi": "biết",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_jinati",
+      "pali": "jināti",
+      "en": "(he) conquers, wins",
+      "vi": "chinh phục, thắng",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_chadeti",
+      "pali": "chādeti",
+      "en": "(he) covers up",
+      "vi": "che đậy, che phủ",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_bhaveti",
+      "pali": "bhāveti",
+      "en": "(he) develops",
+      "vi": "phát triển, tu tập",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_coreti",
+      "pali": "coreti",
+      "en": "(he) steals",
+      "vi": "trộm, ăn cắp",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_tanoti",
+      "pali": "tanoti",
+      "en": "(he) spreads",
+      "vi": "trải rộng, kéo dài",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_cinati",
+      "pali": "cināti",
+      "en": "(he) collects, heaps up",
+      "vi": "gom lại, chất đống",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_papunati",
+      "pali": "pāpuṇāti",
+      "en": "(he) approaches, attains",
+      "vi": "đạt được, đến",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_sunati",
+      "pali": "suṇāti",
+      "en": "(he) hears, listens",
+      "vi": "nghe, lắng nghe",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_chadessati",
+      "pali": "chādessati",
+      "en": "(he) will cover up",
+      "vi": "sẽ che đậy",
+      "pos": "verb",
+      "tags": [
+        "future",
+        "3sg",
+        "derived"
+      ],
+      "source_verbatim": false
+    },
+    {
+      "id": "v_bhavessati",
+      "pali": "bhāvessati",
+      "en": "(he) will develop",
+      "vi": "sẽ phát triển",
+      "pos": "verb",
+      "tags": [
+        "future",
+        "3sg",
+        "derived"
+      ],
+      "source_verbatim": false
+    },
+    {
+      "id": "v_coressati",
+      "pali": "coressati",
+      "en": "(he) will steal",
+      "vi": "sẽ trộm",
+      "pos": "verb",
+      "tags": [
+        "future",
+        "3sg",
+        "derived"
+      ],
+      "source_verbatim": false
+    },
+    {
+      "id": "v_tanissati",
+      "pali": "tanissati",
+      "en": "(he) will spread",
+      "vi": "sẽ trải rộng",
+      "pos": "verb",
+      "tags": [
+        "future",
+        "3sg",
+        "derived"
+      ],
+      "source_verbatim": false
+    },
+    {
+      "id": "v_cinissati",
+      "pali": "cinissati",
+      "en": "(he) will heap up",
+      "vi": "sẽ chất đống",
+      "pos": "verb",
+      "tags": [
+        "future",
+        "3sg",
+        "derived"
+      ],
+      "source_verbatim": false
+    },
+    {
+      "id": "v_papunissati",
+      "pali": "pāpuṇissati",
+      "en": "(he) will attain",
+      "vi": "sẽ đạt được",
+      "pos": "verb",
+      "tags": [
+        "future",
+        "3sg",
+        "derived"
+      ],
+      "source_verbatim": false
+    }
+  ],
+  "exercises": [
+    {
+      "id": "e_l5_a_1",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Ahaṃ vasissāmi.",
+      "answer_en": "I shall dwell.",
+      "answer_vi": "Tôi sẽ sống.",
+      "accepted_en": [
+        "I shall dwell.",
+        "I will dwell.",
+        "I shall live.",
+        "I will live.",
+        "I shall stay."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l5_a_2",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Tumhe gacchissatha.",
+      "answer_en": "You will go.",
+      "answer_vi": "Các bạn sẽ đi.",
+      "accepted_en": [
+        "You will go.",
+        "You shall go."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l5_a_3",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Te āgacchissanti.",
+      "answer_en": "They will come.",
+      "answer_vi": "Họ sẽ đến.",
+      "accepted_en": [
+        "They will come.",
+        "They shall come."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l5_a_4",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Mayaṃ nisīdissāma.",
+      "answer_en": "We shall sit down.",
+      "answer_vi": "Chúng ta sẽ ngồi xuống.",
+      "accepted_en": [
+        "We shall sit down.",
+        "We will sit down.",
+        "We shall sit.",
+        "We will sit."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l5_a_5",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Tvaṃ sayissasi.",
+      "answer_en": "You will lie down.",
+      "answer_vi": "Bạn sẽ nằm xuống.",
+      "accepted_en": [
+        "You will lie down.",
+        "You shall lie down.",
+        "You will lie."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l5_a_6",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Ahaṃ uṭṭhahissāmi.",
+      "answer_en": "I shall get up.",
+      "answer_vi": "Tôi sẽ đứng dậy.",
+      "accepted_en": [
+        "I shall get up.",
+        "I will get up.",
+        "I shall stand up.",
+        "I will stand up."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l5_a_7",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Te apagacchissanti.",
+      "answer_en": "They will go away.",
+      "answer_vi": "Họ sẽ đi khỏi.",
+      "accepted_en": [
+        "They will go away.",
+        "They shall go away.",
+        "They will leave."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l5_a_8",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Ahaṃ jānissāmi.",
+      "answer_en": "I shall know.",
+      "answer_vi": "Tôi sẽ biết.",
+      "accepted_en": [
+        "I shall know.",
+        "I will know."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l5_a_9",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Te jinissanti.",
+      "answer_en": "They will conquer.",
+      "answer_vi": "Họ sẽ chinh phục.",
+      "accepted_en": [
+        "They will conquer.",
+        "They shall conquer.",
+        "They will win."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l5_a_10",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Tumhe suṇissatha.",
+      "answer_en": "You will hear.",
+      "answer_vi": "Các bạn sẽ nghe.",
+      "accepted_en": [
+        "You will hear.",
+        "You shall hear.",
+        "You will listen."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l5_b_1",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_en": "I shall know.",
+      "given_vi": "Tôi sẽ biết.",
+      "accepted_pali": [
+        "Ahaṃ jānissāmi.",
+        "Jānissāmi."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l5_b_2",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_en": "They will conquer.",
+      "given_vi": "Họ sẽ chinh phục.",
+      "accepted_pali": [
+        "Te jinissanti.",
+        "Jinissanti."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l5_b_3",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_en": "He will cover up.",
+      "given_vi": "Ông ấy sẽ che đậy.",
+      "accepted_pali": [
+        "So chādessati.",
+        "Chādessati."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l5_b_4",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_en": "I shall develop.",
+      "given_vi": "Tôi sẽ phát triển.",
+      "accepted_pali": [
+        "Ahaṃ bhāvessāmi.",
+        "Bhāvessāmi."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l5_b_5",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_en": "They will steal.",
+      "given_vi": "Họ sẽ trộm.",
+      "accepted_pali": [
+        "Te coressanti.",
+        "Coressanti."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l5_b_6",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_en": "He will spread.",
+      "given_vi": "Ông ấy sẽ trải rộng.",
+      "accepted_pali": [
+        "So tanissati.",
+        "Tanissati."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l5_b_7",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_en": "We shall heap up.",
+      "given_vi": "Chúng ta sẽ chất đống.",
+      "accepted_pali": [
+        "Mayaṃ cinissāma.",
+        "Cinissāma."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l5_b_8",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_en": "We shall attain.",
+      "given_vi": "Chúng ta sẽ đạt được.",
+      "accepted_pali": [
+        "Mayaṃ pāpuṇissāma.",
+        "Pāpuṇissāma."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l5_b_9",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_en": "He will steal.",
+      "given_vi": "Ông ấy sẽ trộm.",
+      "accepted_pali": [
+        "So coressati.",
+        "Coressati."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l5_b_10",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_en": "They will come.",
+      "given_vi": "Họ sẽ đến.",
+      "accepted_pali": [
+        "Te āgacchissanti.",
+        "Āgacchissanti."
+      ],
+      "key_status": "authored"
+    }
+  ],
+  "drills": [
+    {
+      "id": "d_l5_terms",
+      "kind": "table_fill",
+      "source": "table:fut_terminations"
+    },
+    {
+      "id": "d_l5_dhav",
+      "kind": "table_fill",
+      "source": "table:fut_dhav"
+    },
+    {
+      "id": "d_l5_ki",
+      "kind": "table_fill",
+      "source": "table:fut_ki"
+    },
+    {
+      "id": "d_l5_dis",
+      "kind": "table_fill",
+      "source": "table:fut_dis"
+    },
+    {
+      "id": "d_l5_kar",
+      "kind": "table_fill",
+      "source": "table:fut_kar"
+    },
+    {
+      "id": "d_l5_han",
+      "kind": "table_fill",
+      "source": "table:fut_han"
+    },
+    {
+      "id": "d_l5_match",
+      "kind": "vocab_match",
+      "pairs": 8
+    },
+    {
+      "id": "d_l5_recall_en",
+      "kind": "vocab_recall",
+      "direction": "en_to_pali"
+    },
+    {
+      "id": "d_l5_recall_pali",
+      "kind": "vocab_recall",
+      "direction": "pali_to_en"
+    },
+    {
+      "id": "d_l5_memory",
+      "kind": "memory_hide",
+      "text": "Ahaṃ dhāvissāmi Mayaṃ dhāvissāma"
+    },
+    {
+      "id": "d_l5_translate_a",
+      "kind": "translate",
+      "part": "a",
+      "direction": "pali_to_en",
+      "source": "exercises:a",
+      "count": 10
+    },
+    {
+      "id": "d_l5_translate_b",
+      "kind": "translate",
+      "part": "b",
+      "direction": "en_to_pali",
+      "source": "exercises:b",
+      "count": 10
+    }
+  ]
+}

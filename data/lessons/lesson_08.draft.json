@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "lesson_08",
+  "number": 8,
+  "title_en": "Past Tense (Aorist) / Terminations",
+  "title_vi": "",
+  "status": "draft",
+  "source": {
+    "pdf_pages": [
+      25,
+      26
+    ]
+  },
+  "content_notes": [],
+  "grammar": [],
+  "tables": [],
+  "vocabulary": [],
+  "vocabulary_raw": [],
+  "exercises": [
+    {
+      "part": "a",
+      "header": "Translate into English:",
+      "items": [
+        "Ahaṃ tatra vasiṃ.",
+        "Te kadā tatra gacchiṃsu?",
+        "Yadā tvaṃ tato āgacchi, tadā mayaṃ atra āsimhā.",
+        "Tumhe kadā jinittha?",
+        "Mayaṃ idāni kiṇimhā.",
+        "Yato ahaṃ ajāniṃ tato avadiṃ.",
+        "Te tahiṃ desesuṃ.",
+        "Ahaṃ tadā idha āsiṃ.",
+        "Yadi evaṃ siyā, ahaṃ idha āgaccheyyāmi.",
+        "Kadā te tatra haniṃsu?",
+        "Tumhe mā idha vasittha.",
+        "Mā te evaṃ kariṃsu."
+      ],
+      "items_raw": [
+        "1. Ahaṃ tatra vasiṃ. 2. Te kadā tatra gacchiṃsu? 3. Yadā tvaṃ tato āgacchi, tadā mayaṃ atra āsimhā. 4. Tumhe kadā jinittha? 5. Mayaṃ idāni kiṇimhā. 6. Yato ahaṃ ajāniṃ tato avadiṃ. 7. Te tahiṃ desesuṃ. 8. Ahaṃ tadā idha āsiṃ. 9. Yadi evaṃ siyā, ahaṃ idha āgaccheyyāmi. 10. Kadā te tatra haniṃsu? 11. Tumhe mā idha vasittha. 12. Mā te evaṃ kariṃsu."
+      ],
+      "needs_review": false
+    },
+    {
+      "part": "b",
+      "header": "Translate into Pali:",
+      "items": [
+        "They went there.",
+        "We dwelt here.",
+        "When did you come from there?",
+        "Then you were there.",
+        "We went there when you were here.",
+        "How did you know?",
+        "Where did you purchase?",
+        "When did you plough? 9 When I touched, (then) I knew.",
+        "We thought when we heard (when we heard, then we thought.)"
+      ],
+      "items_raw": [
+        "1. They went there. 2. We dwelt here. 3. When did you come from there? 4. Then you were there. 5. We went there when you were here.",
+        "6. How did you know? 7. Where did you purchase? 8. When did you plough? 9 When I touched, (then) I knew. 10. We thought when we heard (when we heard, then we thought.)"
+      ],
+      "needs_review": false
+    }
+  ],
+  "drills": []
+}

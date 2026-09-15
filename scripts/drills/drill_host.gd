@@ -1,0 +1,284 @@
+extends Control
+
+## Runs a study session over one lesson's exercises and pays out merit.
+##
+## The UI is built in code rather than in a .tscn on purpose: the drill layout is
+## repetitive (prompt / answer / feedback / progress) and building it here keeps
+## the whole drill in one reviewable file, with no scene/script drift.
+##
+## Feedback is the point of this screen. Because Grading separates "wrong" from
+## "right word, wrong diacritics", a learner who types "uttitthami" is told
+## exactly which marks are missing instead of being told they are wrong.
+##
+## Used by scenes/drills/DrillHost.tscn.
+
+const Grading := preload("res://scripts/systems/grading.gd")
+const Punna := preload("res://scripts/systems/punna.gd")
+const Strings := preload("res://scripts/l10n/strings_vi.gd")
+
+## Which lesson to drill. Defaults to the first unlocked lesson.
+@export var lesson_number: int = 0
+## Restrict to one exercise kind; empty means "all translatable items".
+@export var kind_filter: String = ""
+## Longest session to serve; 0 means "everything in the pool". The pool now runs to
+## hundreds of questions, so a session is capped to keep it a sitting rather than a
+## marathon, while the no-repeat window keeps successive sittings varied.
+@export var max_items: int = 20
+
+var _queue: Array = []
+var _index := 0
+var _correct := 0
+var _attempted := 0
+var _streak := 0
+var _answered := false
+var _session_done := false
+
+var _title: Label
+var _prompt: Label
+var _given: Label
+var _input: LineEdit
+var _feedback: Label
+var _progress: Label
+var _check_button: Button
+var _next_button: Button
+
+
+func _ready() -> void:
+	if lesson_number <= 0:
+		lesson_number = GameState.pending_lesson if GameState.pending_lesson > 0 else GameState.max_unlocked_lesson()
+	_build_ui()
+	_build_queue()
+	_show_current()
+
+
+# ------------------------------------------------------------------- layout
+
+func _build_ui() -> void:
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+
+	var bg := ColorRect.new()
+	bg.color = Color(0.10, 0.10, 0.13)
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(bg)
+
+	var margin := MarginContainer.new()
+	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
+	margin.add_theme_constant_override("margin_left", 64)
+	margin.add_theme_constant_override("margin_right", 64)
+	margin.add_theme_constant_override("margin_top", 48)
+	margin.add_theme_constant_override("margin_bottom", 48)
+	add_child(margin)
+
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 16)
+	margin.add_child(col)
+
+	_title = Label.new()
+	_title.add_theme_font_size_override("font_size", 26)
+	col.add_child(_title)
+
+	_progress = Label.new()
+	_progress.add_theme_font_size_override("font_size", 15)
+	col.add_child(_progress)
+
+	_prompt = Label.new()
+	_prompt.add_theme_font_size_override("font_size", 17)
+	_prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	col.add_child(_prompt)
+
+	_given = Label.new()
+	_given.add_theme_font_size_override("font_size", 30)
+	_given.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	col.add_child(_given)
+
+	_input = LineEdit.new()
+	_input.add_theme_font_size_override("font_size", 22)
+	_input.placeholder_text = Strings.t(Strings.TYPING_HINT)
+	_input.text_submitted.connect(func(_t): _on_check())
+	col.add_child(_input)
+
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	col.add_child(row)
+
+	_check_button = Button.new()
+	_check_button.text = Strings.t(Strings.CHECK)
+	_check_button.pressed.connect(_on_check)
+	row.add_child(_check_button)
+
+	_next_button = Button.new()
+	_next_button.text = Strings.t(Strings.NEXT)
+	_next_button.pressed.connect(_on_next)
+	_next_button.disabled = true
+	row.add_child(_next_button)
+
+	var back := Button.new()
+	back.text = Strings.t(Strings.BACK)
+	back.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/ui/MainMenu.tscn"))
+	row.add_child(back)
+
+	_feedback = Label.new()
+	_feedback.add_theme_font_size_override("font_size", 18)
+	_feedback.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	col.add_child(_feedback)
+
+
+# -------------------------------------------------------------------- queue
+
+## Build the session from the FULL exercise pool - the book's own drills plus the
+## ones generated from vocabulary and tables - so there are enough questions that a
+## sitting does not repeat itself.
+##
+## Questions asked within the recent window are held back and only used if the fresh
+## ones run out, which is what makes "answer wrong, and it does not come straight
+## back" work even in a small lesson.
+func _build_queue() -> void:
+	_queue.clear()
+	var kinds := ["translate_en_to_pali", "translate_pali_to_en", "find_base",
+			"conjugate", "decline", "identify_case", "table_cell"]
+	var usable := []
+	for e in ContentDB.get_exercise_pool(lesson_number):
+		var k := String(e.get("kind", ""))
+		if not kinds.has(k):
+			continue
+		if kind_filter != "" and k != kind_filter:
+			continue
+		# Items whose key we have not written yet cannot be graded, so they are
+		# left out of a scored session rather than silently counted wrong.
+		if String(e.get("key_status", "pending")) != "authored":
+			continue
+		usable.append(e)
+
+	var split := GameState.split_by_recency(usable)
+	var fresh: Array = split["fresh"]
+	var recent: Array = split["recent"]
+	fresh.shuffle()
+	recent.shuffle()
+
+	# Prefer questions the learner has not just seen, but never refuse to run a
+	# session: if the lesson is small, the recently-seen ones fill in behind.
+	_queue = fresh + recent
+	if max_items > 0 and _queue.size() > max_items:
+		_queue = _queue.slice(0, max_items)
+	_title.text = Strings.tf(Strings.LESSON_LABEL, [lesson_number])
+
+
+func _show_current() -> void:
+	_answered = false
+	_next_button.disabled = true
+	_feedback.text = ""
+	if _index >= _queue.size():
+		_finish()
+		return
+	var e: Dictionary = _queue[_index]
+	# Record that this question is on screen now, so the next session skips it.
+	GameState.mark_asked(String(e.get("id", "")))
+	_prompt.text = _prompt_for(e)
+	_given.text = _stimulus_for(e)
+	_input.text = ""
+	_input.editable = true
+	_input.grab_focus()
+	_check_button.disabled = false
+	_progress.text = "%d/%d  ·  %s: %d  ·  %s: %d" % [
+		_index + 1, _queue.size(),
+		Strings.t(Strings.PUNNA_LABEL), GameState.punna_total(),
+		Strings.t(Strings.CORRECT), _correct,
+	]
+
+
+func _prompt_for(e: Dictionary) -> String:
+	var vi := String(e.get("prompt_vi", ""))
+	if vi != "":
+		return vi
+	match String(e.get("kind", "")):
+		"translate_pali_to_en": return "Dịch sang tiếng Anh"
+		"translate_en_to_pali": return "Dịch sang tiếng Pali"
+		"find_base": return "Tìm căn (base)"
+		"table_cell": return "Điền vào ô trống của bảng"
+	return "Trả lời"
+
+
+## What the learner is shown. For the trilingual vocabulary questions both the
+## Vietnamese and the English meaning are shown, so the Pali has to be recalled
+## from either language rather than from one fixed prompt.
+func _stimulus_for(e: Dictionary) -> String:
+	match String(e.get("kind", "")):
+		"translate_pali_to_en":
+			return String(e.get("given", ""))
+		"translate_en_to_pali":
+			var en := String(e.get("given_en", ""))
+			var vi := String(e.get("given_vi", ""))
+			if vi != "" and en != "":
+				return "%s  ·  %s" % [en, vi]
+			return vi if vi != "" else en
+		"table_cell":
+			return String(e.get("given", ""))
+	return String(e.get("given", ""))
+	return String(e.get("given", ""))
+
+
+# ------------------------------------------------------------------ grading
+
+func _on_check() -> void:
+	if _answered or _index >= _queue.size():
+		return
+	_answered = true
+	_check_button.disabled = false
+	var e: Dictionary = _queue[_index]
+	var r := Grading.grade(e, _input.text)
+	_attempted += 1
+
+	if Grading.is_correct(String(r["verdict"])):
+		_correct += 1
+		_streak += 1
+		_feedback.text = Strings.t(Strings.FB_CORRECT)
+		_feedback.modulate = Color(0.5, 1.0, 0.6)
+	elif String(r["verdict"]) == Grading.VERDICT_ALMOST:
+		_streak += 1
+		var marks: PackedStringArray = r["missing_marks"]
+		var which := " ".join(marks) if marks.size() > 0 else String(r["expected"])
+		_feedback.text = Strings.tf(Strings.FB_ALMOST, [which])
+		_feedback.modulate = Color(1.0, 0.85, 0.4)
+	else:
+		_streak = 0
+		_feedback.text = Strings.tf(Strings.FB_WRONG, [String(r["expected"])])
+		_feedback.modulate = Color(1.0, 0.55, 0.55)
+
+	GameState.note_answer(_streak > 0)
+	_input.editable = false
+	_next_button.disabled = false
+	_next_button.grab_focus()
+	_progress.text = "%d/%d  ·  %s: %d  ·  %s: %d" % [
+		_index + 1, _queue.size(),
+		Strings.t(Strings.PUNNA_LABEL), GameState.punna_total(),
+		Strings.t(Strings.CORRECT), _correct,
+	]
+
+
+func _on_next() -> void:
+	_index += 1
+	_show_current()
+
+
+## Award merit once, then show the summary. Called when the queue is exhausted.
+func _finish() -> void:
+	if _session_done:
+		return
+	_session_done = true
+	_input.editable = false
+	_check_button.disabled = true
+	_next_button.disabled = true
+	_prompt.text = ""
+	_given.text = ""
+	var reward := GameState.register_drill_result(
+			"drill_l%02d" % lesson_number, _correct, _attempted,
+			Punna.SOURCE_BHAVANA)
+	GameState.complete_lesson(lesson_number)
+	GameState.save_progress()
+	_feedback.modulate = Color(0.5, 1.0, 0.6)
+	_feedback.text = "%s  (%d/%d)\n%s" % [
+		Strings.tf(Strings.MERIT_EARNED, [int(reward["award"])]),
+		_correct, _attempted,
+		Strings.t(Strings.BACK),
+	]
+	_progress.text = "%s: %d" % [Strings.t(Strings.PUNNA_LABEL), GameState.punna_total()]

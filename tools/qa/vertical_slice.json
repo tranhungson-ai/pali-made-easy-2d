@@ -1,0 +1,123 @@
+{
+  "requirements": [
+    "content: the five curated lessons load with every exercise key authored",
+    "font: the theme font renders every non-ASCII character the content uses",
+    "grading: exact passes, a dropped diacritic is 'almost' and names the mark, a wrong answer fails, an unauthored key is not graded",
+    "merit: Punna accumulates, never goes negative, and overspending is refused",
+    "save: merit, lesson progress and the review queue survive a save/load round trip",
+    "drills: all five drill types gather their content (translate queue, memory phrases, vocabulary recall and match items, table rows)",
+    "world: the Savatthi region builds a player and every interactable kind (lesson NPCs, shrine, gate, memory, vocab recall, vocab match, table)"
+  ],
+  "steps": [
+    {
+      "tool": "run",
+      "scene": "res://scenes/tests/QaProbe.tscn",
+      "wait": true
+    },
+    {
+      "tool": "game.node.call",
+      "path": "/root/QaProbe",
+      "method": "qa_run_content"
+    },
+    {
+      "tool": "game.assert",
+      "path": "/root/QaProbe",
+      "prop": "qa_ok_content",
+      "op": "eq",
+      "value": true,
+      "covers": ["content: the five curated lessons load with every exercise key authored"]
+    },
+    {
+      "tool": "game.node.call",
+      "path": "/root/QaProbe",
+      "method": "qa_run_font"
+    },
+    {
+      "tool": "game.assert",
+      "path": "/root/QaProbe",
+      "prop": "qa_ok_font",
+      "op": "eq",
+      "value": true,
+      "covers": ["font: the theme font renders every non-ASCII character the content uses"]
+    },
+    {
+      "tool": "game.node.call",
+      "path": "/root/QaProbe",
+      "method": "qa_run_grading"
+    },
+    {
+      "tool": "game.assert",
+      "path": "/root/QaProbe",
+      "prop": "qa_ok_grading",
+      "op": "eq",
+      "value": true,
+      "covers": ["grading: exact passes, a dropped diacritic is 'almost' and names the mark, a wrong answer fails, an unauthored key is not graded"]
+    },
+    {
+      "tool": "game.node.call",
+      "path": "/root/QaProbe",
+      "method": "qa_run_punna"
+    },
+    {
+      "tool": "game.assert",
+      "path": "/root/QaProbe",
+      "prop": "qa_ok_punna",
+      "op": "eq",
+      "value": true,
+      "covers": ["merit: Punna accumulates, never goes negative, and overspending is refused"]
+    },
+    {
+      "tool": "game.node.call",
+      "path": "/root/QaProbe",
+      "method": "qa_run_save"
+    },
+    {
+      "tool": "game.assert",
+      "path": "/root/QaProbe",
+      "prop": "qa_ok_save",
+      "op": "eq",
+      "value": true,
+      "covers": ["save: merit, lesson progress and the review queue survive a save/load round trip"]
+    },
+    {
+      "tool": "game.node.call",
+      "path": "/root/QaProbe",
+      "method": "qa_run_drills"
+    },
+    {
+      "tool": "game.assert",
+      "path": "/root/QaProbe",
+      "prop": "qa_ok_drills",
+      "op": "eq",
+      "value": true,
+      "covers": ["drills: all five drill types gather their content (translate queue, memory phrases, vocabulary recall and match items, table rows)"]
+    },
+    {
+      "tool": "game.node.call",
+      "path": "/root/QaProbe",
+      "method": "qa_run_world"
+    },
+    {
+      "tool": "game.assert",
+      "path": "/root/QaProbe",
+      "prop": "qa_ok_world",
+      "op": "eq",
+      "value": true,
+      "covers": ["world: the Savatthi region builds a player and every interactable kind (lesson NPCs, shrine, gate, memory, vocab recall, vocab match, table)"]
+    },
+    {
+      "tool": "screenshot.runtime",
+      "path": "user://qa_vertical_slice.png",
+      "analyze": true
+    },
+    {
+      "tool": "diagnostics",
+      "max_errors": 0
+    },
+    {
+      "tool": "stop",
+      "action": "stop",
+      "wait": true
+    }
+  ]
+}

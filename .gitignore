@@ -1,0 +1,14 @@
+# Godot 4 cache / import
+.godot/
+# Hera setup scratch
+.setup-tmp-addon/
+.tmp_pdf/
+root_probe3.txt
+# Deploy artifacts (regenerate: deploy/README.md)
+build/
+backend/node_modules/
+backend/dist/
+# Local agent workspace state
+.zcode/
+# Copyrighted source material - never upload
+tools/pali_extract/source/*.pdf

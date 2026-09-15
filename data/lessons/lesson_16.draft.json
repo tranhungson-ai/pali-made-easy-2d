@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "id": "lesson_16",
+  "number": 16,
+  "title_en": "Dative and Genitive Cases",
+  "title_vi": "",
+  "status": "draft",
+  "source": {
+    "pdf_pages": [
+      47,
+      48,
+      49
+    ]
+  },
+  "content_notes": [],
+  "grammar": [
+    {
+      "ref": "§59",
+      "text": "In Dative singular the final a of the noun-stem is changed into āya and assa as well, thus building two forms: Buddhāya, Buddhassa (to or for the Buddha). To stems ending in i, ī, u and ū, -no as well as -ssa are added. Stem Dative singular muni munino, munissa (to or for the sage) senānī senānino, senānissa (to or for the general) garu garuno, garussa (to or for the preceptor) vidū viduno, vidussa (to or for the wise man) go gavassa, gāvassa (to or for the ox) In Genitive singular only -ssa is added to the final a. The Genitive singular forms of other nouns are as the same as the Dative singulars. Buddha Buddhassa (of the Buddha, the Buddha‟s) muni munino, munissa (of the sage, the sage‟s) senānī senānino, senānissa (of the general, the general‟s) garu garuno, garussa (of the preceptor, the preceptor‟s) vidū viduno, vidussa (of the wise man, the wise man‟s) The anomalous noun go has two forms as gavassa, gāvassa. Dative and Genitive plurals To form the Dative and Genitive plurals -naṃ is added to all these noun-stems and before this ending the final vowel of all the noons becomes long. Noun-stem Dative and Genitive plurals Buddha Buddhānaṃ (to or for the Buddhas, of the Buddhas) muni munīnaṃ (to or for the sages, of the sages) senānī senānīnaṃ (to or for the generals, of the generals) garu garūnaṃ (to or for the preceptors, of the preceptors) vidū vidūnaṃ (to or for the wise men, of the wise men) go gavaṃ, gunnaṃ, gonaṃ (to or for the oxen, of the oxen) Note: The special dative singular form of nouns ending in „a‟ like Buddha is „Buddhāya‟"
+    },
+    {
+      "ref": "§60",
+      "text": "The use of dative and genitive cases. Dative answers to the questions „to whom?‟, „to what?‟, „for whom?‟, „for what?‟ as Buddhāya, Buddhassa (to the Buddha, for the Buddha). Genitive answers the questions „whose?‟, „of whom?‟ or „of what?‟. Thus Buddhassa (the Buddha‟s, of the Buddha). This case especially expresses the owner or possessor. Dative answers to the questions „to whom?‟, „to which?‟ or „for which (something is given or done)?‟. So yācakassa āhāraṃ deti (he gives food to the beggar). Te yācakānaṃ āhāraṃ denti (they give food to the beggars). Generally Dative is used as indirect object in English. „He gives the man food or he gives food to the man‟. In this sentence „food‟ is the direct object of the verb „gives‟ and „the man‟ or „to the man‟ is indirect object. In Pali, direct object is expressed by Accusative Case and the indirect object by Dative Case. Let us translate this sentence into Pali and it should come thus: so purisassa āhāraṃ deti. Here „purisassa‟ is Dative or indirect object and „āhāraṃ‟ is Accusative or direct object. Genitive is similar to possessive in English grammar. It expresses possession or relationship. Buddhassa sāvako (the Buddha‟s disciple), bhūpassa pāsādo (the king‟s palace), rukkhassa khandho (the trunk of the tree). Vocabulary Nouns Verbs aggi (fire) andhakāra (darkness) abhiruhati (climbs up) assama (hermitage) bhūpa (king) pp. abhirūḷha tāpasa (ascetic) kāru (carpenter) oruhati (climbs down) pāsāda (palace) ari (enemy) pp. orūḷha pabbata (mountain) rājapurisa (policeman) khādati (eats) āloka (light) piṇḍa (alms) pp. khādita yācaka (beggar) amacca (minister, companion) tattha eva (there itself), ind. Adjectives bahu (many); abhinava (quite new); nava (new)"
+    }
+  ],
+  "tables": [],
+  "vocabulary": [],
+  "vocabulary_raw": [
+    "Nouns Verbs",
+    "aggi (fire) andhakāra (darkness) abhiruhati (climbs up)",
+    "assama (hermitage) bhūpa (king) pp. abhirūḷha",
+    "tāpasa (ascetic) kāru (carpenter) oruhati (climbs down)",
+    "pāsāda (palace) ari (enemy) pp. orūḷha",
+    "pabbata (mountain) rājapurisa (policeman) khādati (eats)",
+    "āloka (light) piṇḍa (alms) pp. khādita",
+    "yācaka (beggar) amacca (minister, companion)",
+    "tattha eva (there itself), ind.",
+    "bahu (many); abhinava (quite new); nava (new)"
+  ],
+  "exercises": [
+    {
+      "part": "a",
+      "header": "Translate into English:",
+      "items": [
+        "Aggi uṭṭhāya kuṭumbikassa gehaṃ ḍahi.",
+        "Mayaṃ ajja isino assamaṃ daṭṭhuṃ pabbataṃ abhiruhissāma.",
+        "Navo setu kārunā kato hoti.",
+        "Gahapatino gāvo corehi hatā.",
+        "Gahapatino ucchavo dhanikena vāṇijena kītā.",
+        "Sabbaññunā desito dhammo vihāraṃ gatehi senānino puttehi suto.",
+        "Alagaddena daṭṭho migo tatth’eva patitvā mato.",
+        "Sūdehi gahapatino sevakānaṃ odano pacito.",
+        "Suriyassa ālokena andhakāro apagato.",
+        "Bhūpassa ca kumārānaṃ ca amaccānaṃ ca bahavo abhinavā pāsādā kārūhi katā."
+      ],
+      "items_raw": [
+        "1. Aggi uṭṭhāya kuṭumbikassa gehaṃ ḍahi. 2. Mayaṃ ajja isino assamaṃ daṭṭhuṃ pabbataṃ abhiruhissāma. 3. Navo setu kārunā kato hoti. 4. Gahapatino gāvo corehi hatā. 5. Gahapatino ucchavo dhanikena vāṇijena kītā. 6.",
+        "Sabbaññunā desito dhammo vihāraṃ gatehi senānino puttehi suto. 7. Alagaddena daṭṭho migo tatth’eva patitvā mato. 8. Sūdehi gahapatino sevakānaṃ odano pacito. 9. Suriyassa ālokena andhakāro apagato. 10. Bhūpassa ca kumārānaṃ ca amaccānaṃ ca bahavo abhinavā pāsādā kārūhi katā."
+      ],
+      "needs_review": false
+    },
+    {
+      "part": "b",
+      "header": "Translate into Pali: (words in italics should be translated using past",
+      "items": [
+        "The ox beaten with a bamboo by the householder‟s servant ran away.",
+        "The ascetic climbed dawn (from) the mountain and entered the village for alms.",
+        "The man having seen the thief that entered the house, went and brought the policemen.",
+        "The householder saw (his) son, fallen from the tree and died, and wept.",
+        "The house bought by the merchant was burnt by his enemies.",
+        "Men go to heaven by means of Dhamma.",
+        "Even the heroes were attacked by death.",
+        "Alas, the world will perish! 9 Rice cooked by the cook was eaten by the beggar‟s dog.",
+        "The man‟s oxen were lost (vanished)."
+      ],
+      "items_raw": [
+        "participles.)",
+        "1. The ox beaten with a bamboo by the householder‟s servant ran away. 2. The ascetic climbed dawn (from) the mountain and entered the village for alms. 3. The man having seen the thief that entered the house, went and brought the policemen. 4. The householder saw (his) son, fallen from the tree and died, and wept. 5. The house bought by the merchant was burnt by his enemies. 6. Men go to heaven by means of Dhamma. 7. Even the heroes were attacked by death. 8. Alas, the world will perish! 9 Rice cooked by the cook was eaten by the beggar‟s dog. 10. The man‟s oxen were lost (vanished)."
+      ],
+      "needs_review": false
+    }
+  ],
+  "drills": []
+}

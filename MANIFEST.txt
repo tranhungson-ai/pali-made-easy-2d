@@ -1,0 +1,45 @@
+==================================================
+  HERA AGENT GODOT - SETUP MANIFEST
+==================================================
+
+Timestamp:      2026-09-14_1123
+User:           VAN_BEAN
+Hostname:       DESKTOP-U78QPAF
+Destination:    D:\Project
+Project:        D:\Project\Godot-Game
+Godot binary:   D:\Project\tools\godot\Godot_v4.7.2-stable_win64.exe
+hera binary:    D:\Project\tools\hera\hera.exe
+
+--- PHIEN BAN ---
+  Godot:              4.7.2.stable.official.ed1daf0bf
+  hera CLI:           v1.1.0
+  hera addon:         v1.1.0 (tu hera-agent-godot-addon.zip)
+  self-contained:     OK (marker '._sc_')
+  node:               v24.19.0
+  PowerShell:         7.6.6
+
+--- ARTIFACT (sha256 da verify truoc khi cai) ---
+  Godot_v4.7.2-stable_win64.exe.zip  731980f9608d61333e5baf54a2ef17210acc7a538446c0cb9969f002aca1e953
+  hera-windows-amd64.zip  df9fb82409ce421ec5b283bd549036fe456d2581124f2c79e1c07dc19c18988c
+  hera-agent-godot-addon.zip  55d937a0c57b2b11e09ea73bbc67ec46d8c07774b9c8de2965b9a1bdcb6d132a
+
+--- KET QUA ---
+  Thanh cong: 4 muc
+  Loi:        0 muc
+
+--- CANH BAO ---
+  (none)
+
+--- BUOC TIEP THEO ---
+  1. Mo DSH session MOI voi workspace = D:\Project\Godot-Game
+  2. Mo Godot: D:\Project\tools\godot\Open-Project.cmd
+  3. Trong phien moi: & "D:\Project\tools\hera\hera.exe" status
+
+--- GHI CHU ---
+  - Script KHONG bat HERA_AGENT_GODOT_TOKEN. Neu ban bat token, file
+    %USERPROFILE%\.hera-agent-godot\token chua token PLAINTEXT - dung backup tuy tien.
+  - Self-contained mode (marker ._sc_) chi chuyen EDITOR DATA - settings, export
+    templates, cache - sang <tools>\godot\editor_data\. Du lieu runtime user:// cua
+    game VAN nam o %APPDATA%\Godot\app_userdata\<ten project>\.
+  - restore: xem RESTORE.md
+==================================================

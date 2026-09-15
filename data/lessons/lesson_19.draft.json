@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "id": "lesson_19",
+  "number": 19,
+  "title_en": "Feminine Nouns",
+  "title_vi": "",
+  "status": "draft",
+  "source": {
+    "pdf_pages": [
+      57,
+      58,
+      59
+    ]
+  },
+  "content_notes": [],
+  "grammar": [
+    {
+      "ref": "§67",
+      "text": "Feminine noun-stems end in ā, i, ī, u, and ū. Examples: kaññā (girl), ratti (night), nadī (river), yāgu (gruel), vadhū (woman). Nominative Case: In Nominative Singular all these nouns remain unchanged. In Vocative Singular the final „ā‟ of the stem is changed into „e‟ as kaññe. But there are exceptions as: „amma‟ (Vocative Singular of „ammā‟, mother). The final long vowels become short in Vocative Singular, e.g. nadi, vadhu. In Accusative Singular „ṃ‟ is added to all stems and before it the long vowel becomes short: kaññaṃ, rattiṃ, nadiṃ, yāguṃ, vadhuṃ."
+    },
+    {
+      "ref": "§68",
+      "text": "Nominative, Vocative and Accusative plurals. There are two plural forms, in one the final vowel becomes long, and in the other „-yo‟ is added to the stem. Before the ending -yo long ī and ū become short: rattī, rattiyo, nadī, nadiyo, yāgū, yāguyo, vadhū, vadhuyo, kaññā, kaññāyo. Stem nominative vocative accusative nom., voc., acc., Singulars Plurals kaññā (girl) kaññā kaññe kaññaṃ kaññā, kaññāyo ratti (night) ratti ratti rattiṃ rattī, rattiyo nadī (river) nadī nadi nadiṃ nadī, nadiyo yāgu (gruel) yāgu yāgu yāguṃ yāgū, yāguyo vadhū (woman) vadhū vadhu vadhuṃ vadhū, vadhuyo"
+    },
+    {
+      "ref": "§69",
+      "text": "Formation of Feminine Gender In feminine gender the final „a‟ of some nouns and adjectives becomes „ā‟, and some of others it becomes „ī‟. In a very few nouns the final „a‟ or „i‟ of the stem becomes „-ānī‟ as: mātula (uncle); mātulānī (aunt); gahapati (householder); gahapatāni (housewife). The final „-aka‟ of a noun becomes „ikā‟ in feminine. Masculine Feminine mānusa (human) mānusī mūsikā (mouse) mūsikā kokila (cuckoo) kokilā sobhana (beautiful) sobhanā dīgha (long) dīghā kukkura (dog) kukkurī kukkuṭa (cock) kukkuṭī mānava (young man) mānavī (young woman) mātula (uncle) mātulānī (aunt) gahapati (master of a house) gahapatānī (mistress of a house) Note: In addressing a woman the word „bhoti‟ is used in Singular and „bhotiyo‟ in the plural, e.g. bhoti kaññe (O dear girl), bhotī (bhotiyo) kaññāyo (O dear girls). Vocabulary Masculine Nouns Neuter Nouns Feminine Nouns chaṇa (festival) yotta (rope) ammā (mother) āloka (light) bhaya (fear) kaññā (girl) vaja (cow pen, cattlefold) uyyāna (park) latā (creeper) ñāti (relative) vacana (word) rattī (night) alamkāra (ornament) mukha (mouth) nadī (river) gaja (elephant) vetta (cane) dārikā (girl) kāya (body) ābharaṇa (ornament) yāgu (gruel) Aṅgala-visaya (England) vattha (cloth) dhenu (cow) samādhi (concentration) paduma (lotus) vācā (word) pāpaṇika (merchant) gīta (song) pokkharaṇī (pond) āpaṇika (merchant) raṭṭha (country) vāpi (lake) vāṇija (merchant) jivhā (tongue) desanā (sermon, preaching) Adjectives migī (doe) kāruṇika (kind, compassionate) itthī (woman) piya (dear, pleasing, agreeable) taṇhā (craving) gambhīra (deep) kadalī (plantain) puthula (broad, wide) rājinī (queen) jeṭṭha (elder) pajā (subjects) kaniṭṭha (younger) vīṇā (lute, violin) Verbs veṭheti (coils) sajjeti (prepairs, decorates, equips) vibhāti (shines) pp. sajjita nahāyati (bathes) vādeti (plays a musical instrument) khanati (digs) pp. khata pp. vādita niccharati (comes out, emits) rodati (cries, weeps) pp. niccharita vikasati (blooms) pp. vikasita otarati (goes down into, descends, sandati (flows) pp. sandita climbs down) pp. otiṇṇa pāleti (governs, protects) gāyati (sings) pp. gayita, gīta sannipatati (assembles)"
+    }
+  ],
+  "tables": [],
+  "vocabulary": [],
+  "vocabulary_raw": [
+    "Masculine Nouns Neuter Nouns Feminine Nouns",
+    "chaṇa (festival) yotta (rope) ammā (mother)",
+    "āloka (light) bhaya (fear) kaññā (girl)",
+    "vaja (cow pen, cattlefold) uyyāna (park) latā (creeper)",
+    "ñāti (relative) vacana (word) rattī (night)",
+    "alamkāra (ornament) mukha (mouth) nadī (river)",
+    "gaja (elephant) vetta (cane) dārikā (girl)",
+    "kāya (body) ābharaṇa (ornament) yāgu (gruel)",
+    "Aṅgala-visaya (England) vattha (cloth) dhenu (cow)",
+    "samādhi (concentration) paduma (lotus) vācā (word)",
+    "pāpaṇika (merchant) gīta (song) pokkharaṇī (pond)",
+    "āpaṇika (merchant) raṭṭha (country) vāpi (lake)",
+    "vāṇija (merchant) jivhā (tongue)",
+    "desanā (sermon, preaching)",
+    "Adjectives migī (doe)",
+    "kāruṇika (kind, compassionate) itthī (woman)",
+    "piya (dear, pleasing, agreeable) taṇhā (craving)",
+    "gambhīra (deep) kadalī (plantain)",
+    "puthula (broad, wide) rājinī (queen)",
+    "jeṭṭha (elder) pajā (subjects)",
+    "kaniṭṭha (younger) vīṇā (lute, violin)",
+    "veṭheti (coils) sajjeti (prepairs, decorates, equips)",
+    "vibhāti (shines) pp. sajjita",
+    "nahāyati (bathes) vādeti (plays a musical instrument)",
+    "khanati (digs) pp. khata pp. vādita",
+    "niccharati (comes out, emits) rodati (cries, weeps)",
+    "pp. niccharita vikasati (blooms) pp. vikasita",
+    "otarati (goes down into, descends, sandati (flows) pp. sandita",
+    "climbs down) pp. otiṇṇa pāleti (governs, protects)",
+    "gāyati (sings) pp. gayita, gīta sannipatati (assembles)"
+  ],
+  "exercises": [
+    {
+      "part": "a",
+      "header": "Translate into English:",
+      "items": [
+        "Amma, mayaṃ idāni kuhiṃ gacchāma?",
+        "Kaññāyo bhātikehi saddhiṃ chaṇaṃ passituṃ nagaraṃ gacchantu.",
+        "Latāyo rukkhe veṭhenti.",
+        "Ratti candassa ālokena vibhāti.",
+        "Mayaṃ nahāyituṃ nadiṃ otarāma.",
+        "Bhoti kaññe, kiṃ tvaṃ ajja vijjālayaṃ na gacchasi?",
+        "Gahapatānī yottaṃ gahetvā vajaṃ gantvā dhenuṃ bandhitvā gehassa samīpaṃ āneti.",
+        "Mayaṃ pāto uṭṭhāya yāguṃ pivitvā gehamhā nikkhamma khettaṃ gacchāma.",
+        "Dārikāyo vijjālayassa avidūre uyyāne sannipatitvā kīḷanti.",
+        "Kāruṇikā vācā dārakānaṃ dārikānaṃ ca piyā hoti.",
+        "Sevakehi khatā pokkharaṇī gambhīrā ca puthulā ca hoti.",
+        "Yakkhassa mukhato jivhā niccharati.",
+        "Therena katā desanā bahūhi sutā hoti.",
+        "Kaññā ñātino gehaṃ āgatā.",
+        "Duggatā itthī dvāre ṭhatvā gītāni gāyati vīṇaṃ ca vādeti."
+      ],
+      "items_raw": [
+        "1. Amma, mayaṃ idāni kuhiṃ gacchāma? 2. Kaññāyo bhātikehi saddhiṃ chaṇaṃ passituṃ nagaraṃ gacchantu. 3. Latāyo rukkhe veṭhenti. 4. Ratti candassa ālokena vibhāti. 5. Mayaṃ nahāyituṃ nadiṃ otarāma. 6. Bhoti kaññe, kiṃ tvaṃ ajja vijjālayaṃ na gacchasi? 7. Gahapatānī yottaṃ gahetvā vajaṃ gantvā dhenuṃ bandhitvā gehassa samīpaṃ āneti. 8. Mayaṃ pāto uṭṭhāya yāguṃ pivitvā gehamhā nikkhamma khettaṃ gacchāma. 9.",
+        "Dārikāyo vijjālayassa avidūre uyyāne sannipatitvā kīḷanti. 10. Kāruṇikā vācā dārakānaṃ dārikānaṃ ca piyā hoti. 11. Sevakehi khatā pokkharaṇī gambhīrā ca puthulā ca hoti. 12. Yakkhassa mukhato jivhā niccharati. 13.",
+        "Therena katā desanā bahūhi sutā hoti. 14. Kaññā ñātino gehaṃ āgatā. 15.",
+        "Duggatā itthī dvāre ṭhatvā gītāni gāyati vīṇaṃ ca vādeti."
+      ],
+      "needs_review": false
+    },
+    {
+      "part": "b",
+      "header": "Translate into Pali:",
+      "items": [
+        "Let us go to the river to take a bath.",
+        "The girl gone to the city with (her) elder brother saw an elephant and cried with fear.",
+        "Many rivers flow from the mountain.",
+        "The hunter takes a doe from the forest, goes to the town and sells (it) to a merchant.",
+        "The girl beaten by the elder brother with a cane, runs home, sits down in the bed and cries.",
+        "You may develop concentration and Vipassanā and dispel craving",
+        "We saw the pond dug out by the servants.",
+        "The lake looks beautiful with blooming lotuses.",
+        "Plantains do not grow in England.",
+        "The queen governs the subjects (of the country) in righteousness."
+      ],
+      "items_raw": [
+        "1. Let us go to the river to take a bath. 2. The girl gone to the city with",
+        "(her) elder brother saw an elephant and cried with fear. 3. Many rivers flow from the mountain. 4. The hunter takes a doe from the forest, goes to the town and sells (it) to a merchant. 5. The girl beaten by the elder brother with a cane, runs home, sits down in the bed and cries. 6. You may develop concentration and Vipassanā and dispel craving 7. We saw the pond dug out by the servants. 8. The lake looks beautiful with blooming lotuses. 9. Plantains do not grow in",
+        "England. 10. The queen governs the subjects (of the country) in righteousness."
+      ],
+      "needs_review": false
+    }
+  ],
+  "drills": []
+}

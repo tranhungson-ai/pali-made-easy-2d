@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "id": "lesson_01",
+  "number": 1,
+  "title_en": "Verbs / Present Tense (Indicative Mood)",
+  "title_vi": "",
+  "status": "draft",
+  "source": {
+    "pdf_pages": [
+      14,
+      15
+    ]
+  },
+  "content_notes": [],
+  "grammar": [
+    {
+      "ref": "§11",
+      "text": "The person and the number are determined by the verbal terminations. Hence they are understood even though they are not given in the sentence."
+    },
+    {
+      "ref": "§12",
+      "text": "The present tense generally states a happening or action that occurs at the present moment. This same tense is used as the Present Emphatic and also as the Present continuous. So, “dhāvāmi” may mean „I run‟, „I do run‟, or „I am running‟."
+    },
+    {
+      "ref": "§13",
+      "text": "This tense is also used to express a happening common to all times as: Jātā mīyanti (those that have been born die)."
+    },
+    {
+      "ref": "§14",
+      "text": "If the personal termination („-ti‟) of the third person singular of the Present Tense is removed we would get the verbal base. Dhāvati is the verb. When it is removed we get dhāva, which is the base of the same verb."
+    }
+  ],
+  "tables": [],
+  "vocabulary": [],
+  "vocabulary_raw": [
+    "Present Tense (Indicative Mood)",
+    "Verbal terminations",
+    "Singular Plural",
+    "First Person -mi -ma",
+    "Second Person -si -tha",
+    "Third Person -ti -(a)nti",
+    "Root: dhāv (to run), verbal base: dhāva.",
+    "First Person dhāvāmi (I) run dhāvāma (We) run",
+    "Second Person dhāvasi (You) run dhāvatha (You) run",
+    "Third Person dhāvati (He) runs dhāvanti (They) run",
+    "N. B. The final „a‟ of the base is lengthened before „m‟ of the verbal ter-",
+    "minations: dhāvāmi, dhāvāma."
+  ],
+  "exercises": [
+    {
+      "part": "a",
+      "header": "Find out the bases of the following verbs.",
+      "items": [],
+      "items_raw": [
+        "vasati (He) dwells nisīdati (He) sits gacchati (He) goes āgacchati (He) comes tiṭṭhati (He) stands sayati (He) lies down uṭṭhahati (He) gets up apagacchati (He) goes away uttiṭṭhati (He) stands up, gets up"
+      ],
+      "needs_review": true
+    },
+    {
+      "part": "b",
+      "header": "Translate into English:",
+      "items": [
+        "Uttiṭṭhāmi.",
+        "Vasasi.",
+        "Tiṭṭhanti.",
+        "Gacchāma.",
+        "Sayatha",
+        "Apagacchāmi.",
+        "Nisīdatha.",
+        "Āgacchanti.",
+        "Vasati.",
+        "Sayanti."
+      ],
+      "items_raw": [
+        "1. Uttiṭṭhāmi. 2. Vasasi. 3. Tiṭṭhanti. 4. Gacchāma. 5. Sayatha 6. Apagacchāmi. 7. Nisīdatha. 8. Āgacchanti. 9. Vasati. 10. Sayanti."
+      ],
+      "needs_review": false
+    },
+    {
+      "part": "c",
+      "header": "Translate into Pali:",
+      "items": [
+        "I stand.",
+        "We get up.",
+        "They are lying down.",
+        "You sit.",
+        "We do dwell.",
+        "They are going.",
+        "We go away.",
+        "You are running.",
+        "He is coming.",
+        "I do go."
+      ],
+      "items_raw": [
+        "1. I stand. 2. We get up. 3. They are lying down. 4. You sit.",
+        "5. We do dwell. 6. They are going. 7. We go away. 8. You are running. 9. He is coming. 10. I do go."
+      ],
+      "needs_review": false
+    }
+  ],
+  "drills": []
+}

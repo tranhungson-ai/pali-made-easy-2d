@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "id": "lesson_20",
+  "number": 20,
+  "title_en": "Feminine Nouns",
+  "title_vi": "",
+  "status": "draft",
+  "source": {
+    "pdf_pages": [
+      60,
+      61,
+      62
+    ]
+  },
+  "content_notes": [],
+  "grammar": [
+    {
+      "ref": "§70",
+      "text": "Instrumental and other Cases In the Singular form of the Instrumental, Ablative, Dative and Genitive cases, „-ya’ is added to the feminine noun-stems ending in „ā‟, e.g. kaññāya."
+    },
+    {
+      "ref": "§71",
+      "text": "In all the same cases „-yā’ is added to feminine stems ending in i, ī, u and ū, and the long ī and ū become short before „yā‟ as: rattiyā, nadiyā, yāguyā, vadhuyā."
+    },
+    {
+      "ref": "§72",
+      "text": "In Locative Singular, „-yā’ or „yaṃ‟ is added to noun-stems ending in ā as: kaññāya, kaññāyaṃ."
+    },
+    {
+      "ref": "§73",
+      "text": "In the same way, in the Locative Singular, „yā‟ or „yaṃ‟ is added to the noun-stems ending in i, ī, u and ū. ī and ū become short before „yā‟ and „yaṃ‟, e.g. rattiyā, rattiyaṃ, nadiyā, nadiyaṃ, yāguyā, yāguyaṃ, vadhuyā, vadhuyaṃ."
+    },
+    {
+      "ref": "§74",
+      "text": "To form Instrumental and Ablative Plurals „-bhi‟ or „-hi‟ is added to all feminine nouns. Before them the short vowel becomes long: kaññābhi, kaññāhi, rattībhi, rattīhi, nadībhi, nadīhi, yāgūbhi, yūgūhi, vadhūbhi, vadhūhi. To form Dative and Genitive plurals „naṃ‟ is added to all feminine noun-stems. The short vowel becomes long before „naṃ‟: kaññānaṃ, rattīnaṃ, nadīnaṃ, yāgūnaṃ, vadhūnaṃ. To form Locative Plural „-su‟ is added to all feminine noun-stems. Before „su‟ short vowels may become long optionally: kaññāsu, rattisu, rattīsu, nadīsu, yāgusu, yāgūsu, vadhūsu. Instr., Abl., Dat., Instr. & Abl. Dat. & Gen. Loc. Stem Gen. Singular Plural Plural Plural kaññā kaññāya kaññābhi, kaññāhi kaññānaṃ kaññāsu ratti rattiyā rattībhi, rattīhi rattīnaṃ rattisu, rattīsu nadī nadiyā nadībhi, nadīhi nadīnaṃ nadīsu yāgu yāguyā yāgūbhi, yāgūhi yāgūnaṃ yāgusu, yāgūsu vadhā vadhuyā vadhūbhi, vadhūhi vadhūnaṃ vadhūsu N.B. Rattiyā and rattiyaṃ have their contracted forms as „ratyā, ratyaṃ‟. Similarly nadiyā and nadiyaṃ have the contracted forms as „najjā‟ and „najjaṃ‟; jātiyā also becomes „jaccā‟."
+    },
+    {
+      "ref": "§75",
+      "text": "„eva‟ is an enclitic particle which is used to emphasise the sense of the preceding word: so eva (he himself) „ce‟ (if). This particle never begins a sentence and always follows a word: so ce (if he ) Kho, kho pana (enclitics) = as for ... so kho pana (as for him, he on his part). Sometimes „kho‟ or „kho pana‟ are used to give the sense „indeed, certainly‟. At times it is used to express something important, or a thing that happens anew or strangely. Vocabulary Feminine Nouns Masculine Nouns Neuter Nouns Tāmasā (river so named) janapada (district) tīra (bank, shore) Nerañjarā (river so named) bheda (break) duccarita (misconSāvatthi (city so named) ācariya (teacher) duct, wrong deed) vācā (word) ogha (flood) maraṇa (death) saddhā (confidence) Bhadanta (Venerable āgata (approach, paññā (wisdom) One) coming) niraya (doom, unhappy citta (mind, consbhariyā (wife) or miserable state) ciousness) mettā (loving kindness) jaṭila (ascetic wearing pajā (people, beings) matted hair) Adjectives khudhā (hunger) vasala (outcast, low pipāsā (thirst) person) puratthima (Eastern) vatthi (bladder) paṇṇākāra (present) gilāna (ill, sick) Gaṅgā (Ganges) nidhi (buried treasure) sussūsa (obedient) kuṭikā, kuṭi (hut) āvāṭa (pit) seṭṭha (greatest, best) pāṭha-sālā (school) soka (grief) sīta (cold) hiṃsā (violence) kāsu (pit) hemantika (of winter) karuṇā (compassion) sambahula (many) gīvā (neck) cheka, dakkha (clever) vaḍḍhi (growth) mānusa (human) Verbs carati (he walks, does, practises) adāsi (gave) upapajjati (goes to after death) nidheti (buries) parisujjhati (is purified) vaḍḍhati (grows) paṭihanti (wards off, strikes against, ummujjati (emerges, rises out) removes, destroys) nimujjati (plunges, sinks, dives) vinodeti (dispels, quenches) apaneti (removes) sodheti (cleanses, purifies) dhāreti (bears, holds, wears) deti (gives) pilandhati (wears) Adverbs paraṃ (after) this governs ablative case. maraṇā paraṃ (after death) ito paraṃ (after this) tato paraṃ (after that)"
+    }
+  ],
+  "tables": [],
+  "vocabulary": [],
+  "vocabulary_raw": [
+    "Feminine Nouns Masculine Nouns Neuter Nouns",
+    "Tāmasā (river so named) janapada (district) tīra (bank, shore)",
+    "Nerañjarā (river so named) bheda (break) duccarita (miscon-",
+    "Sāvatthi (city so named) ācariya (teacher) duct, wrong deed)",
+    "vācā (word) ogha (flood) maraṇa (death)",
+    "saddhā (confidence) Bhadanta (Venerable āgata (approach,",
+    "paññā (wisdom) One) coming)",
+    "niraya (doom, unhappy citta (mind, cons-",
+    "bhariyā (wife)",
+    "or miserable state) ciousness)",
+    "mettā (loving kindness) jaṭila (ascetic wearing",
+    "pajā (people, beings) matted hair) Adjectives",
+    "khudhā (hunger) vasala (outcast, low",
+    "pipāsā (thirst) person) puratthima (Eastern)",
+    "vatthi (bladder) paṇṇākāra (present) gilāna (ill, sick)",
+    "Gaṅgā (Ganges) nidhi (buried treasure) sussūsa (obedient)",
+    "kuṭikā, kuṭi (hut) āvāṭa (pit) seṭṭha (greatest, best)",
+    "pāṭha-sālā (school) soka (grief) sīta (cold)",
+    "hiṃsā (violence) kāsu (pit) hemantika (of winter)",
+    "karuṇā (compassion) sambahula (many)",
+    "gīvā (neck) cheka, dakkha (clever)",
+    "vaḍḍhi (growth) mānusa (human)",
+    "carati (he walks, does, practises) adāsi (gave)",
+    "upapajjati (goes to after death) nidheti (buries)",
+    "parisujjhati (is purified) vaḍḍhati (grows)",
+    "paṭihanti (wards off, strikes against, ummujjati (emerges, rises out)",
+    "removes, destroys) nimujjati (plunges, sinks, dives)",
+    "vinodeti (dispels, quenches) apaneti (removes)",
+    "sodheti (cleanses, purifies) dhāreti (bears, holds, wears)",
+    "deti (gives) pilandhati (wears)",
+    "paraṃ (after) this governs ablative case.",
+    "maraṇā paraṃ (after death)",
+    "ito paraṃ (after this)",
+    "tato paraṃ (after that)"
+  ],
+  "exercises": [
+    {
+      "part": "a",
+      "header": "Translate into English:",
+      "items": [
+        "Buddho Nerañjarāya najjā tīre viharati.",
+        "Atthi, brāhmaṇa, puratthimesu janapadesu Sāvatthi nāma nagaraṃ.",
+        "Ahaṃ ce kho pana kāyena duccaritaṃ careyyaṃ kāyassa bhedā paraṃ maraṇā nirayaṃ upapajjeyyaṃ.",
+        "Ahaṃ senāya gilāno, icchāmi bhadantassa āgamanaṃ.",
+        "Saddhāya tarati oghaṃ, paññāya parisujjhati.",
+        "Sussūsā seṭṭhā bhariyānaṃ.",
+        "Mettaṃ karotha mānusiyā pajāya.",
+        "Yāgu khudhaṃ paṭihanti, pipāsaṃ vinodeti, vatthiṃ sodheti.",
+        "Sītāsu hemantikāsu rattīsu sambahulā jaṭilā Gaṅgāyaṃ ummujjanti pi nimujjanti pi.",
+        "Na jaccā vasalo hoti."
+      ],
+      "items_raw": [
+        "1. Buddho Nerañjarāya najjā tīre viharati. 2. Atthi, brāhmaṇa, puratthimesu janapadesu Sāvatthi nāma nagaraṃ. 3. Ahaṃ ce kho pana kāyena duccaritaṃ careyyaṃ kāyassa bhedā paraṃ maraṇā nirayaṃ upapajjeyyaṃ. 4.",
+        "Ahaṃ senāya gilāno, icchāmi bhadantassa āgamanaṃ. 5. Saddhāya tarati oghaṃ, paññāya parisujjhati. 6. Sussūsā seṭṭhā bhariyānaṃ. 7. Mettaṃ karotha mānusiyā pajāya. 8. Yāgu khudhaṃ paṭihanti, pipāsaṃ vinodeti, vatthiṃ sodheti. 9. Sītāsu hemantikāsu rattīsu sambahulā jaṭilā Gaṅgāyaṃ ummujjanti pi nimujjanti pi. 10. Na jaccā vasalo hoti."
+      ],
+      "needs_review": false
+    },
+    {
+      "part": "b",
+      "header": "Translate into Pali:",
+      "items": [
+        "A seer dwelt in a hut in the forest.",
+        "They developed lovingkindness.",
+        "The teacher gave presents to the clever girls in the school.",
+        "They were taking bath in the river Tamasā.",
+        "He buried a treasure in a pit.",
+        "We shall grow by the growth of wisdom.",
+        "The Prince Siddhattha was the son of the queen Māyā.",
+        "Remove violence from your heart by development of compassion.",
+        "The girl wears a garland on (her) neck.",
+        "From craving is produced grief. (",
+        "Ud.",
+        "A.I.",
+        "A.I.",
+        "Vin.II.",
+        "S.I.2",
+        "S.I.",
+        "Kh.",
+        "I A.II.",
+        "Ud.",
+        "SN.)"
+      ],
+      "items_raw": [
+        "1. A seer dwelt in a hut in the forest. 2. They developed lovingkindness. 3. The teacher gave presents to the clever girls in the school. 4. They were taking bath in the river Tamasā. 5. He buried a treasure in a pit. 6. We shall grow by the growth of wisdom. 7. The",
+        "Prince Siddhattha was the son of the queen Māyā. 8. Remove violence from your heart by development of compassion. 9. The girl wears a garland on (her) neck. 10. From craving is produced grief.",
+        "(1. Ud.1. 2. A.I.65. 3. A.I.48. 4. Vin.II. 5. S.I.214. 6. S.I. 7. Kh.3. 8. I A.II. 9.",
+        "Ud.6. 10. SN.)"
+      ],
+      "needs_review": false
+    }
+  ],
+  "drills": []
+}

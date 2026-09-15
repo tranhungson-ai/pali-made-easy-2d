@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "id": "lesson_04",
+  "number": 4,
+  "title_en": "Personal Pronouns (their nominative forms) / Singular Plural",
+  "title_vi": "",
+  "status": "draft",
+  "source": {
+    "pdf_pages": [
+      17,
+      18
+    ]
+  },
+  "content_notes": [],
+  "grammar": [
+    {
+      "ref": "§17",
+      "text": "Personal Pronouns with verbs 1st pers. ahaṃ asmi I am mayaṃ asma (amha) We are 2nd pers. tvaṃ asi You are tumhe attha You are 3rd pers. so atthi He is (there) te santi They are (there) Personal Pronouns with verbs Singular Plural 1st pers. ahaṃ dhāvāmi I run mayaṃ dhāvāma We run 2nd pers. tvaṃ dhāvasi You run tumhe dhāvatha You run 3rd pers. so dhāvati He runs te dhāvanti They run Vocabulary vasati (He) dwells, lives ghāyati (He) smells kasati (He) ploughs sāyati (He) tastes eti (He) comes phusati (He) touches vapati (He) sows cinteti (He) thinks jināti (He) conquers, wins suṇāti (He) hears, listens bhāveti (He) develops tanoti (He) spreads"
+    }
+  ],
+  "tables": [],
+  "vocabulary": [],
+  "vocabulary_raw": [
+    "vasati (He) dwells, lives ghāyati (He) smells",
+    "kasati (He) ploughs sāyati (He) tastes",
+    "eti (He) comes phusati (He) touches",
+    "vapati (He) sows cinteti (He) thinks",
+    "jināti (He) conquers, wins suṇāti (He) hears, listens",
+    "bhāveti (He) develops tanoti (He) spreads"
+  ],
+  "exercises": [
+    {
+      "part": "a",
+      "header": "Translate into English:",
+      "items": [
+        "So kasati.",
+        "Mayaṃ sayāma.",
+        "Ahaṃ phusāmi.",
+        "Te vapanti.",
+        "Tumhe passatha.",
+        "So passati.",
+        "Ahaṃ cintemi.",
+        "Tumhe ghāyatha.",
+        "Te brūvanti.",
+        "So hanti.",
+        "Mayaṃ ema.",
+        "Tumhe etha."
+      ],
+      "items_raw": [
+        "1. So kasati. 2. Mayaṃ sayāma. 3. Ahaṃ phusāmi. 4. Te vapanti. 5. Tumhe passatha. 6. So passati. 7. Ahaṃ cintemi. 8. Tumhe ghāyatha. 9. Te brūvanti. 10. So hanti. 11. Mayaṃ ema. 12. Tumhe etha."
+      ],
+      "needs_review": false
+    },
+    {
+      "part": "b",
+      "header": "Translate into Pali:",
+      "items": [
+        "You come.",
+        "I smell.",
+        "He sows.",
+        "We think.",
+        "You heap up.",
+        "They are sowing.",
+        "We see.",
+        "You hear.",
+        "I am.",
+        "They kill."
+      ],
+      "items_raw": [
+        "1. You come. 2. I smell. 3. He sows. 4. We think. 5. You heap up. 6.",
+        "They are sowing. 7. We see. 8. You hear. 9. I am. 10. They kill."
+      ],
+      "needs_review": false
+    }
+  ],
+  "drills": []
+}

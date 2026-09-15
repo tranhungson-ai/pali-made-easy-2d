@@ -1,0 +1,773 @@
+{
+  "schema_version": 1,
+  "id": "lesson_02",
+  "number": 2,
+  "title_en": "Verbs — Bases Ending in ā / e / o (Present Tense)",
+  "title_vi": "Động từ — Căn (base) tận cùng bằng ā / e / o (thì hiện tại)",
+  "status": "ready",
+  "source": {
+    "pdf_pages": [15, 16]
+  },
+  "content_notes": [
+    "The book prints no answer keys. Every key in this file is authored by us and marked key_status: \"authored\".",
+    "Book errata (p.15): the root dis table prints '3rd pers,' with a comma instead of a full stop. The forms deseti / desenti are unaffected.",
+    "Both pāpuṇāti and pappoti are glossed '(He) approaches'; pāpuṇāti also means 'attains'. Both are accepted for 'They are approaching.' in exercise (c) item 2.",
+    "The third person plural of an ā-base drops the macron before -nti: kiṇāti > kiṇanti, suṇāti > suṇanti, cināti > cinanti, jināti > jinanti, jānāti > jānanti.",
+    "Exercise (c) items 8, 9 and 10 reuse verbs taught in Lesson 1: dhāvati (he runs), nisīdati (he sits), sayati (he lies down). They are listed in vocabulary with the tag 'review'.",
+    "Source page 15 prints 'base; kiṇā' with a semicolon where a colon is meant; the base is kiṇā."
+  ],
+  "grammar": [
+    {
+      "ref": "§15",
+      "text_en": "Some verbal bases end in 'ā', some in 'e' and some in 'o'. Their Present forms are given below. The terminations are the same as in Lesson 1 (-mi / -ma, -si / -tha, -ti / -(a)nti); only the final vowel of the base differs.",
+      "text_vi": "Một số căn động từ (verbal base) tận cùng bằng 'ā', một số bằng 'e' và một số bằng 'o'. Dạng hiện tại của chúng được trình bày dưới đây. Các đuôi động từ vẫn giống như ở Bài 1 (-mi / -ma, -si / -tha, -ti / -(a)nti); chỉ có nguyên âm cuối của căn là khác nhau.",
+      "examples": [
+        { "pali": "kiṇāmi", "en": "(I) purchase", "vi": "(tôi) mua" },
+        { "pali": "desema", "en": "(We) expound", "vi": "(chúng tôi) giảng giải" },
+        { "pali": "karonti", "en": "(They) make", "vi": "(họ) làm" }
+      ]
+    },
+    {
+      "ref": "§15 (finding the base)",
+      "text_en": "The verbal base is obtained by dropping the third person singular termination '-ti': kiṇāti gives kiṇā, deseti gives dese, karoti gives karo. The base then takes the Present terminations. A base ending in 'ā' keeps its long 'ā' before -mi, -ma, -si, -tha, but shortens it before -nti (kiṇāmi, kiṇāma, kiṇāsi, kiṇātha, kiṇāti, kiṇanti).",
+      "text_vi": "Căn động từ có được bằng cách bỏ đuôi '-ti' của ngôi thứ ba số ít: kiṇāti cho ta kiṇā, deseti cho ta dese, karoti cho ta karo. Căn ấy nhận các đuôi thì hiện tại. Căn tận cùng bằng 'ā' giữ nguyên 'ā' dài trước -mi, -ma, -si, -tha, nhưng rút ngắn lại trước -nti (kiṇāmi, kiṇāma, kiṇāsi, kiṇātha, kiṇāti, kiṇanti).",
+      "examples": [
+        { "pali": "kiṇāti", "en": "(He) purchases", "vi": "(ông ấy) mua" },
+        { "pali": "deseti", "en": "(He) expounds", "vi": "(ông ấy) giảng giải" },
+        { "pali": "karomi", "en": "(I) make", "vi": "(tôi) làm" }
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "pres_kina",
+      "caption_vi": "Căn kiṇā (gốc kī: mua) — thì hiện tại",
+      "columns": ["Ngôi", "Số ít", "Số nhiều"],
+      "rows": [
+        ["1", "kiṇāmi", "kiṇāma"],
+        ["2", "kiṇāsi", "kiṇātha"],
+        ["3", "kiṇāti", "kiṇanti"]
+      ]
+    },
+    {
+      "id": "pres_dese",
+      "caption_vi": "Căn dese (gốc dis: giảng giải) — thì hiện tại",
+      "columns": ["Ngôi", "Số ít", "Số nhiều"],
+      "rows": [
+        ["1", "desemi", "desema"],
+        ["2", "desesi", "desetha"],
+        ["3", "deseti", "desenti"]
+      ]
+    },
+    {
+      "id": "pres_karo",
+      "caption_vi": "Căn karo (gốc kar: làm, chế tạo) — thì hiện tại",
+      "columns": ["Ngôi", "Số ít", "Số nhiều"],
+      "rows": [
+        ["1", "karomi", "karoma"],
+        ["2", "karosi", "karotha"],
+        ["3", "karoti", "karonti"]
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "v_kinati",
+      "pali": "kiṇāti",
+      "en": "(he) purchases",
+      "vi": "(ông ấy) mua",
+      "pos": "verb",
+      "tags": ["present", "3sg", "base:kiṇā", "root:kī"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_deseti",
+      "pali": "deseti",
+      "en": "(he) expounds",
+      "vi": "(ông ấy) giảng giải, thuyết giảng",
+      "pos": "verb",
+      "tags": ["present", "3sg", "base:dese", "root:dis"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_karoti",
+      "pali": "karoti",
+      "en": "(he) makes, does, works",
+      "vi": "(ông ấy) làm, chế tạo",
+      "pos": "verb",
+      "tags": ["present", "3sg", "base:karo", "root:kar"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_papunati",
+      "pali": "pāpuṇāti",
+      "en": "(he) approaches, attains",
+      "vi": "(ông ấy) đến gần, đạt được",
+      "pos": "verb",
+      "tags": ["present", "3sg", "exercise_a"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_coreti",
+      "pali": "coreti",
+      "en": "(he) steals",
+      "vi": "(ông ấy) trộm, ăn cắp",
+      "pos": "verb",
+      "tags": ["present", "3sg", "exercise_a"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_sunati",
+      "pali": "suṇāti",
+      "en": "(he) hears",
+      "vi": "(ông ấy) nghe",
+      "pos": "verb",
+      "tags": ["present", "3sg", "exercise_a"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_pappoti",
+      "pali": "pappoti",
+      "en": "(he) approaches",
+      "vi": "(ông ấy) đến gần",
+      "pos": "verb",
+      "tags": ["present", "3sg", "exercise_a"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_chadeti",
+      "pali": "chādeti",
+      "en": "(he) covers up",
+      "vi": "(ông ấy) che đậy, che giấu",
+      "pos": "verb",
+      "tags": ["present", "3sg", "exercise_a"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_cinati",
+      "pali": "cināti",
+      "en": "(he) collects, piles up, heaps up",
+      "vi": "(ông ấy) thu gom, chất đống",
+      "pos": "verb",
+      "tags": ["present", "3sg", "exercise_a"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_jinati",
+      "pali": "jināti",
+      "en": "(he) conquers",
+      "vi": "(ông ấy) chinh phục, chiến thắng",
+      "pos": "verb",
+      "tags": ["present", "3sg", "exercise_a"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_tanoti",
+      "pali": "tanoti",
+      "en": "(he) spreads",
+      "vi": "(ông ấy) trải ra, lan tỏa",
+      "pos": "verb",
+      "tags": ["present", "3sg", "exercise_a"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_bhaveti",
+      "pali": "bhāveti",
+      "en": "(he) develops",
+      "vi": "(ông ấy) phát triển, tu tập",
+      "pos": "verb",
+      "tags": ["present", "3sg", "exercise_a"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_janati",
+      "pali": "jānāti",
+      "en": "(he) knows",
+      "vi": "(ông ấy) biết",
+      "pos": "verb",
+      "tags": ["present", "3sg", "exercise_a"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_base_kina",
+      "pali": "kiṇā",
+      "en": "(verbal base of kiṇāti — to purchase)",
+      "vi": "căn của kiṇāti (mua)",
+      "pos": "verb",
+      "tags": ["base", "ends_in_ā"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_base_dese",
+      "pali": "dese",
+      "en": "(verbal base of deseti — to expound)",
+      "vi": "căn của deseti (giảng giải)",
+      "pos": "verb",
+      "tags": ["base", "ends_in_e"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_base_karo",
+      "pali": "karo",
+      "en": "(verbal base of karoti — to do, make, work)",
+      "vi": "căn của karoti (làm, chế tạo)",
+      "pos": "verb",
+      "tags": ["base", "ends_in_o"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_dhavati",
+      "pali": "dhāvati",
+      "en": "(he) runs",
+      "vi": "(ông ấy) chạy",
+      "pos": "verb",
+      "tags": ["review", "lesson_01", "present", "3sg"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_nisidati",
+      "pali": "nisīdati",
+      "en": "(he) sits, sits down",
+      "vi": "(ông ấy) ngồi, ngồi xuống",
+      "pos": "verb",
+      "tags": ["review", "lesson_01", "present", "3sg"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_sayati",
+      "pali": "sayati",
+      "en": "(he) lies down",
+      "vi": "(ông ấy) nằm xuống",
+      "pos": "verb",
+      "tags": ["review", "lesson_01", "present", "3sg"],
+      "source_verbatim": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "e_l2_a_1_base",
+      "part": "a",
+      "kind": "find_base",
+      "prompt_vi": "Tìm căn (base) của động từ",
+      "given": "pāpuṇāti",
+      "gloss_en": "(He) approaches, attains",
+      "answer": "pāpuṇā",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_a_1_conj",
+      "part": "a",
+      "kind": "conjugate",
+      "prompt_vi": "Chia động từ ở thì hiện tại",
+      "given": "pāpuṇāti",
+      "gloss_en": "(He) approaches, attains",
+      "base": "pāpuṇā",
+      "answer": "pāpuṇāmi, pāpuṇāma; pāpuṇāsi, pāpuṇātha; pāpuṇāti, pāpuṇanti",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_a_2_base",
+      "part": "a",
+      "kind": "find_base",
+      "prompt_vi": "Tìm căn (base) của động từ",
+      "given": "coreti",
+      "gloss_en": "(He) steals",
+      "answer": "core",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_a_2_conj",
+      "part": "a",
+      "kind": "conjugate",
+      "prompt_vi": "Chia động từ ở thì hiện tại",
+      "given": "coreti",
+      "gloss_en": "(He) steals",
+      "base": "core",
+      "answer": "coremi, corema; coresi, coretha; coreti, corenti",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_a_3_base",
+      "part": "a",
+      "kind": "find_base",
+      "prompt_vi": "Tìm căn (base) của động từ",
+      "given": "suṇāti",
+      "gloss_en": "(He) hears",
+      "answer": "suṇā",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_a_3_conj",
+      "part": "a",
+      "kind": "conjugate",
+      "prompt_vi": "Chia động từ ở thì hiện tại",
+      "given": "suṇāti",
+      "gloss_en": "(He) hears",
+      "base": "suṇā",
+      "answer": "suṇāmi, suṇāma; suṇāsi, suṇātha; suṇāti, suṇanti",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_a_4_base",
+      "part": "a",
+      "kind": "find_base",
+      "prompt_vi": "Tìm căn (base) của động từ",
+      "given": "pappoti",
+      "gloss_en": "(He) approaches",
+      "answer": "pappo",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_a_4_conj",
+      "part": "a",
+      "kind": "conjugate",
+      "prompt_vi": "Chia động từ ở thì hiện tại",
+      "given": "pappoti",
+      "gloss_en": "(He) approaches",
+      "base": "pappo",
+      "answer": "pappomi, pappoma; papposi, pappotha; pappoti, papponti",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_a_5_base",
+      "part": "a",
+      "kind": "find_base",
+      "prompt_vi": "Tìm căn (base) của động từ",
+      "given": "chādeti",
+      "gloss_en": "(He) covers up",
+      "answer": "chāde",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_a_5_conj",
+      "part": "a",
+      "kind": "conjugate",
+      "prompt_vi": "Chia động từ ở thì hiện tại",
+      "given": "chādeti",
+      "gloss_en": "(He) covers up",
+      "base": "chāde",
+      "answer": "chādemi, chādema; chādesi, chādetha; chādeti, chādenti",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_a_6_base",
+      "part": "a",
+      "kind": "find_base",
+      "prompt_vi": "Tìm căn (base) của động từ",
+      "given": "cināti",
+      "gloss_en": "(He) collects, piles up, heaps up",
+      "answer": "cinā",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_a_6_conj",
+      "part": "a",
+      "kind": "conjugate",
+      "prompt_vi": "Chia động từ ở thì hiện tại",
+      "given": "cināti",
+      "gloss_en": "(He) collects, piles up, heaps up",
+      "base": "cinā",
+      "answer": "cināmi, cināma; cināsi, cinātha; cināti, cinanti",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_a_7_base",
+      "part": "a",
+      "kind": "find_base",
+      "prompt_vi": "Tìm căn (base) của động từ",
+      "given": "jināti",
+      "gloss_en": "(He) conquers",
+      "answer": "jinā",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_a_7_conj",
+      "part": "a",
+      "kind": "conjugate",
+      "prompt_vi": "Chia động từ ở thì hiện tại",
+      "given": "jināti",
+      "gloss_en": "(He) conquers",
+      "base": "jinā",
+      "answer": "jināmi, jināma; jināsi, jinātha; jināti, jinanti",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_a_8_base",
+      "part": "a",
+      "kind": "find_base",
+      "prompt_vi": "Tìm căn (base) của động từ",
+      "given": "tanoti",
+      "gloss_en": "(He) spreads",
+      "answer": "tano",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_a_8_conj",
+      "part": "a",
+      "kind": "conjugate",
+      "prompt_vi": "Chia động từ ở thì hiện tại",
+      "given": "tanoti",
+      "gloss_en": "(He) spreads",
+      "base": "tano",
+      "answer": "tanomi, tanoma; tanosi, tanotha; tanoti, tanonti",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_a_9_base",
+      "part": "a",
+      "kind": "find_base",
+      "prompt_vi": "Tìm căn (base) của động từ",
+      "given": "bhāveti",
+      "gloss_en": "(He) develops",
+      "answer": "bhāve",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_a_9_conj",
+      "part": "a",
+      "kind": "conjugate",
+      "prompt_vi": "Chia động từ ở thì hiện tại",
+      "given": "bhāveti",
+      "gloss_en": "(He) develops",
+      "base": "bhāve",
+      "answer": "bhāvemi, bhāvema; bhāvesi, bhāvetha; bhāveti, bhāventi",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_a_10_base",
+      "part": "a",
+      "kind": "find_base",
+      "prompt_vi": "Tìm căn (base) của động từ",
+      "given": "jānāti",
+      "gloss_en": "(He) knows",
+      "answer": "jānā",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_a_10_conj",
+      "part": "a",
+      "kind": "conjugate",
+      "prompt_vi": "Chia động từ ở thì hiện tại",
+      "given": "jānāti",
+      "gloss_en": "(He) knows",
+      "base": "jānā",
+      "answer": "jānāmi, jānāma; jānāsi, jānātha; jānāti, jānanti",
+      "key_status": "authored"
+    },
+
+    {
+      "id": "e_l2_b_1",
+      "part": "b",
+      "kind": "translate_pali_to_en",
+      "given": "Jānāmi.",
+      "answer_en": "I know.",
+      "answer_vi": "Tôi biết.",
+      "accepted_en": ["I know.", "I do know.", "I am knowing."],
+      "base": "jānā",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_b_1_base",
+      "part": "b",
+      "kind": "find_base",
+      "prompt_vi": "Tìm căn (base) của động từ",
+      "given": "Jānāmi.",
+      "gloss_en": "I know",
+      "answer": "jānā",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_b_2",
+      "part": "b",
+      "kind": "translate_pali_to_en",
+      "given": "Jinātha.",
+      "answer_en": "You (plural) conquer.",
+      "answer_vi": "Các bạn chinh phục.",
+      "accepted_en": ["You conquer.", "You (plural) conquer.", "You win.", "You do conquer.", "You are conquering."],
+      "base": "jinā",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_b_2_base",
+      "part": "b",
+      "kind": "find_base",
+      "prompt_vi": "Tìm căn (base) của động từ",
+      "given": "Jinātha.",
+      "gloss_en": "You (plural) conquer",
+      "answer": "jinā",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_b_3",
+      "part": "b",
+      "kind": "translate_pali_to_en",
+      "given": "Chādenti.",
+      "answer_en": "They cover up.",
+      "answer_vi": "Họ che đậy.",
+      "accepted_en": ["They cover up.", "They conceal.", "They are covering up.", "They do cover up."],
+      "base": "chāde",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_b_3_base",
+      "part": "b",
+      "kind": "find_base",
+      "prompt_vi": "Tìm căn (base) của động từ",
+      "given": "Chādenti.",
+      "gloss_en": "They cover up",
+      "answer": "chāde",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_b_4",
+      "part": "b",
+      "kind": "translate_pali_to_en",
+      "given": "Suṇanti.",
+      "answer_en": "They hear.",
+      "answer_vi": "Họ nghe.",
+      "accepted_en": ["They hear.", "They listen.", "They are hearing.", "They do hear."],
+      "base": "suṇā",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_b_4_base",
+      "part": "b",
+      "kind": "find_base",
+      "prompt_vi": "Tìm căn (base) của động từ",
+      "given": "Suṇanti.",
+      "gloss_en": "They hear",
+      "answer": "suṇā",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_b_5",
+      "part": "b",
+      "kind": "translate_pali_to_en",
+      "given": "Tanoma.",
+      "answer_en": "We spread.",
+      "answer_vi": "Chúng tôi trải ra.",
+      "accepted_en": ["We spread.", "We do spread.", "We are spreading."],
+      "base": "tano",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_b_5_base",
+      "part": "b",
+      "kind": "find_base",
+      "prompt_vi": "Tìm căn (base) của động từ",
+      "given": "Tanoma.",
+      "gloss_en": "We spread",
+      "answer": "tano",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_b_6",
+      "part": "b",
+      "kind": "translate_pali_to_en",
+      "given": "Bhāvemi.",
+      "answer_en": "I develop.",
+      "answer_vi": "Tôi phát triển.",
+      "accepted_en": ["I develop.", "I do develop.", "I am developing.", "I cultivate."],
+      "base": "bhāve",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_b_6_base",
+      "part": "b",
+      "kind": "find_base",
+      "prompt_vi": "Tìm căn (base) của động từ",
+      "given": "Bhāvemi.",
+      "gloss_en": "I develop",
+      "answer": "bhāve",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_b_7",
+      "part": "b",
+      "kind": "translate_pali_to_en",
+      "given": "Chādesi.",
+      "answer_en": "You cover up.",
+      "answer_vi": "Bạn che đậy.",
+      "accepted_en": ["You cover up.", "You do cover up.", "You are covering up.", "You conceal."],
+      "base": "chāde",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_b_7_base",
+      "part": "b",
+      "kind": "find_base",
+      "prompt_vi": "Tìm căn (base) của động từ",
+      "given": "Chādesi.",
+      "gloss_en": "You cover up",
+      "answer": "chāde",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_b_8",
+      "part": "b",
+      "kind": "translate_pali_to_en",
+      "given": "Coretha.",
+      "answer_en": "You (plural) steal.",
+      "answer_vi": "Các bạn trộm.",
+      "accepted_en": ["You steal.", "You (plural) steal.", "You are stealing.", "You do steal."],
+      "base": "core",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_b_8_base",
+      "part": "b",
+      "kind": "find_base",
+      "prompt_vi": "Tìm căn (base) của động từ",
+      "given": "Coretha.",
+      "gloss_en": "You (plural) steal",
+      "answer": "core",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_b_9",
+      "part": "b",
+      "kind": "translate_pali_to_en",
+      "given": "Pappomi.",
+      "answer_en": "I approach.",
+      "answer_vi": "Tôi đến gần.",
+      "accepted_en": ["I approach.", "I attain.", "I am approaching.", "I do approach."],
+      "base": "pappo",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_b_9_base",
+      "part": "b",
+      "kind": "find_base",
+      "prompt_vi": "Tìm căn (base) của động từ",
+      "given": "Pappomi.",
+      "gloss_en": "I approach",
+      "answer": "pappo",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_b_10",
+      "part": "b",
+      "kind": "translate_pali_to_en",
+      "given": "Cināmi.",
+      "answer_en": "I collect.",
+      "answer_vi": "Tôi thu gom.",
+      "accepted_en": ["I collect.", "I heap up.", "I pile up.", "I do collect.", "I am collecting."],
+      "base": "cinā",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_b_10_base",
+      "part": "b",
+      "kind": "find_base",
+      "prompt_vi": "Tìm căn (base) của động từ",
+      "given": "Cināmi.",
+      "gloss_en": "I collect",
+      "answer": "cinā",
+      "key_status": "authored"
+    },
+
+    {
+      "id": "e_l2_c_1",
+      "part": "c",
+      "kind": "translate_en_to_pali",
+      "given_en": "I conquer.",
+      "given_vi": "Tôi chinh phục.",
+      "accepted_pali": ["Jināmi.", "Ahaṃ jināmi."],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_c_2",
+      "part": "c",
+      "kind": "translate_en_to_pali",
+      "given_en": "They are approaching.",
+      "given_vi": "Họ đang đến gần.",
+      "accepted_pali": ["Papponti.", "Te papponti.", "Pāpuṇanti.", "Te pāpuṇanti."],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_c_3",
+      "part": "c",
+      "kind": "translate_en_to_pali",
+      "given_en": "We do develop.",
+      "given_vi": "Chúng tôi phát triển.",
+      "accepted_pali": ["Bhāvema.", "Mayaṃ bhāvema."],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_c_4",
+      "part": "c",
+      "kind": "translate_en_to_pali",
+      "given_en": "They are stealing.",
+      "given_vi": "Họ đang ăn cắp.",
+      "accepted_pali": ["Corenti.", "Te corenti."],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_c_5",
+      "part": "c",
+      "kind": "translate_en_to_pali",
+      "given_en": "I do cover up.",
+      "given_vi": "Tôi che đậy.",
+      "accepted_pali": ["Chādemi.", "Ahaṃ chādemi."],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_c_6",
+      "part": "c",
+      "kind": "translate_en_to_pali",
+      "given_en": "You collect.",
+      "given_vi": "Bạn thu gom.",
+      "accepted_pali": ["Cināsi.", "Tvaṃ cināsi.", "Cinātha.", "Tumhe cinātha."],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_c_7",
+      "part": "c",
+      "kind": "translate_en_to_pali",
+      "given_en": "We are hearing.",
+      "given_vi": "Chúng tôi đang nghe.",
+      "accepted_pali": ["Suṇāma.", "Mayaṃ suṇāma."],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_c_8",
+      "part": "c",
+      "kind": "translate_en_to_pali",
+      "given_en": "They are running.",
+      "given_vi": "Họ đang chạy.",
+      "accepted_pali": ["Dhāvanti.", "Te dhāvanti."],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_c_9",
+      "part": "c",
+      "kind": "translate_en_to_pali",
+      "given_en": "I sit down.",
+      "given_vi": "Tôi ngồi xuống.",
+      "accepted_pali": ["Nisīdāmi.", "Ahaṃ nisīdāmi."],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l2_c_10",
+      "part": "c",
+      "kind": "translate_en_to_pali",
+      "given_en": "They lie down.",
+      "given_vi": "Họ nằm xuống.",
+      "accepted_pali": ["Sayanti.", "Te sayanti."],
+      "key_status": "authored"
+    }
+  ],
+  "drills": [
+    { "id": "d_l2_table_kina", "kind": "table_fill", "source": "table:pres_kina" },
+    { "id": "d_l2_table_dese", "kind": "table_fill", "source": "table:pres_dese" },
+    { "id": "d_l2_table_karo", "kind": "table_fill", "source": "table:pres_karo" },
+    { "id": "d_l2_match", "kind": "vocab_match", "pairs": 6 },
+    { "id": "d_l2_recall_en_to_pali", "kind": "vocab_recall", "direction": "en_to_pali" },
+    { "id": "d_l2_recall_pali_to_en", "kind": "vocab_recall", "direction": "pali_to_en" },
+    { "id": "d_l2_memory_kina", "kind": "memory_hide", "text": "kiṇāmi kiṇāma kiṇāsi kiṇātha kiṇāti kiṇanti" },
+    { "id": "d_l2_memory_dese", "kind": "memory_hide", "text": "desemi desema desesi desetha deseti desenti" },
+    { "id": "d_l2_memory_karo", "kind": "memory_hide", "text": "karomi karoma karosi karotha karoti karonti" },
+    { "id": "d_l2_translate_b", "kind": "translate", "direction": "pali_to_en", "source": "exercises:b" },
+    { "id": "d_l2_translate_c", "kind": "translate", "direction": "en_to_pali", "source": "exercises:c" }
+  ]
+}

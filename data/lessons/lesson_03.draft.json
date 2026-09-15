@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "lesson_03",
+  "number": 3,
+  "title_en": "",
+  "title_vi": "",
+  "status": "draft",
+  "source": {
+    "pdf_pages": [
+      16,
+      17
+    ]
+  },
+  "content_notes": [],
+  "grammar": [
+    {
+      "ref": "§16",
+      "text": "Some Defective and Anomalous Verbs Root: as (to be) Singular Plural 1st pers. asmi, amhi (I) am asma, amha (We) are 2nd pers. asi (You) are attha (You) are 3rd pers. atthi (He) is (there) santi (They) are (there) Root: brū (to say) 1st pers. brūmi (I) say brūma (We) say 2nd pers. brūsi (You) say brūtha (You) say 3rd pers. brūti (He) says brūvanti (They) say Root: han (to kill, to hurt), base: hana 1st pers. hanāmi (I) kill hanāma (We) kill 2nd pers. hanasi (You) kill hanatha (You) kill 3rd pers. hanati, hanti (He) kills hananti (They) kill"
+    }
+  ],
+  "tables": [],
+  "vocabulary": [],
+  "vocabulary_raw": [],
+  "exercises": [
+    {
+      "part": "a",
+      "header": "Translate into Pali:",
+      "items": [
+        "I am.",
+        "You kill.",
+        "They hear.",
+        "He heaps up.",
+        "They say.",
+        "We are.",
+        "You are making.",
+        "We are running.",
+        "He is there.",
+        "They are.",
+        "You say.",
+        "You do kill."
+      ],
+      "items_raw": [
+        "1. I am. 2. You kill. 3. They hear. 4. He heaps up. 5. They say. 6. We are.",
+        "7. You are making. 8. We are running. 9. He is there. 10. They are. 11.",
+        "You say. 12. You do kill."
+      ],
+      "needs_review": false
+    },
+    {
+      "part": "b",
+      "header": "Translate into English:",
+      "items": [
+        "Brūma.",
+        "Hanti.",
+        "Hananti.",
+        "Tanoma.",
+        "Āgacchāma.",
+        "Hanasi.",
+        "Asmi.",
+        "Asi.",
+        "Attha.",
+        "Amha."
+      ],
+      "items_raw": [
+        "1. Brūma. 2. Hanti. 3. Hananti. 4. Tanoma. 5. Āgacchāma. 6. Hanasi. 7.",
+        "Asmi. 8. Asi. 9. Attha. 10. Amha."
+      ],
+      "needs_review": false
+    }
+  ],
+  "drills": []
+}

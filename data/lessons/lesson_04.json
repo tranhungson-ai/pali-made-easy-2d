@@ -1,0 +1,520 @@
+{
+  "schema_version": 1,
+  "id": "lesson_04",
+  "number": 4,
+  "title_en": "Personal Pronouns (their nominative forms) / Singular Plural",
+  "title_vi": "Đại từ nhân xưng (dạng chủ cách) / Số ít và số nhiều",
+  "status": "ready",
+  "source": {
+    "pdf_pages": [
+      17,
+      18
+    ]
+  },
+  "content_notes": [
+    "The book prints no answer keys. Every key in this file is authored by the curator and marked key_status = authored.",
+    "The Vocabulary section of Lesson 4 lists twelve verbs: vasati, kasati, eti, vapati, jināti, bhāveti, ghāyati, sāyati, phusati, cinteti, suṇāti, tanoti. The two-column layout of the printed page interleaves them; they are de-interleaved here.",
+    "Exercise (a) item 2 (Mayaṃ sayāma) uses sayati 'lies down' and items 5-6 (passatha / passati) use passati 'sees'. Neither verb is in this lesson's Vocabulary list - they come from Lesson 1 (sayati '(He) lies down') and from the book's later root/vocabulary list (dis, pass 'to see').",
+    "Exercise (b) item 5 'You heap up' uses cināti 'collects, piles up, heaps up' from Lesson 2's vocabulary, not from Lesson 4's list.",
+    "Exercise (a) items 11-12 (Mayaṃ ema, Tumhe etha) are the only book-attested present forms of eti besides the 3rd person singular; the 1st/2nd singular emi/esi and the 3rd plural enti used in the keys follow the same paradigm.",
+    "The book shows mayaṃ and amhe as alternative forms of the 1st person plural pronoun, and asma / amha as alternatives of its verb; both are accepted in the keys."
+  ],
+  "grammar": [
+    {
+      "ref": "§17",
+      "text_en": "Personal pronouns have distinct singular and plural forms in the nominative (subject) case. 1st person: ahaṃ (I), mayaṃ / amhe (We). 2nd person: tvaṃ (You), tumhe (You). 3rd person: so (He), te (They).",
+      "text_vi": "Đại từ nhân xưng ở chủ cách (nominative) có dạng số ít và số nhiều riêng. Ngôi thứ nhất: ahaṃ (tôi), mayaṃ / amhe (chúng tôi). Ngôi thứ hai: tvaṃ (bạn), tumhe (các bạn). Ngôi thứ ba: so (ông ấy), te (họ).",
+      "examples": [
+        { "pali": "ahaṃ", "en": "I", "vi": "tôi" },
+        { "pali": "mayaṃ", "en": "We", "vi": "chúng tôi" },
+        { "pali": "amhe", "en": "We", "vi": "chúng tôi (dạng khác của mayaṃ)" },
+        { "pali": "tvaṃ", "en": "You", "vi": "bạn" },
+        { "pali": "tumhe", "en": "You", "vi": "các bạn" },
+        { "pali": "so", "en": "He", "vi": "ông ấy" },
+        { "pali": "te", "en": "They", "vi": "họ" }
+      ]
+    },
+    {
+      "ref": "§17",
+      "text_en": "Personal pronouns with the verb 'to be' (root as): ahaṃ asmi (I am), mayaṃ asma (amha) (We are); tvaṃ asi (You are), tumhe attha (You are); so atthi (He is / there is), te santi (They are / there are).",
+      "text_vi": "Đại từ nhân xưng đi với động từ 'to be' (căn as): ahaṃ asmi (tôi là), mayaṃ asma (amha) (chúng tôi là); tvaṃ asi (bạn là), tumhe attha (các bạn là); so atthi (ông ấy là / có), te santi (họ là / có).",
+      "examples": [
+        { "pali": "ahaṃ asmi", "en": "I am", "vi": "tôi là" },
+        { "pali": "mayaṃ asma", "en": "We are", "vi": "chúng tôi là" },
+        { "pali": "tvaṃ asi", "en": "You are", "vi": "bạn là" },
+        { "pali": "tumhe attha", "en": "You are", "vi": "các bạn là" },
+        { "pali": "so atthi", "en": "He is (there)", "vi": "ông ấy là / có" },
+        { "pali": "te santi", "en": "They are (there)", "vi": "họ là / có" }
+      ]
+    },
+    {
+      "ref": "§17",
+      "text_en": "Personal pronouns with a present-tense verb (dhāvati, 'he runs'): ahaṃ dhāvāmi / mayaṃ dhāvāma, tvaṃ dhāvasi / tumhe dhāvatha, so dhāvati / te dhāvanti. The subject pronoun may be left out, because the verbal termination already shows the person and the number.",
+      "text_vi": "Đại từ nhân xưng đi với động từ thì hiện tại (dhāvati, 'ông ấy chạy'): ahaṃ dhāvāmi / mayaṃ dhāvāma, tvaṃ dhāvasi / tumhe dhāvatha, so dhāvati / te dhāvanti. Có thể lược bỏ đại từ chủ ngữ, vì đuôi động từ đã chỉ rõ ngôi và số.",
+      "examples": [
+        { "pali": "ahaṃ dhāvāmi", "en": "I run", "vi": "tôi chạy" },
+        { "pali": "mayaṃ dhāvāma", "en": "We run", "vi": "chúng tôi chạy" },
+        { "pali": "tvaṃ dhāvasi", "en": "You run", "vi": "bạn chạy" },
+        { "pali": "tumhe dhāvatha", "en": "You run", "vi": "các bạn chạy" },
+        { "pali": "so dhāvati", "en": "He runs", "vi": "ông ấy chạy" },
+        { "pali": "te dhāvanti", "en": "They run", "vi": "họ chạy" }
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "pron_nominative",
+      "caption_vi": "Đại từ nhân xưng — chủ cách (nominative)",
+      "columns": ["Ngôi", "Số ít", "Số nhiều"],
+      "rows": [
+        ["1st pers. (ngôi thứ nhất)", "ahaṃ (I)", "mayaṃ, amhe (We)"],
+        ["2nd pers. (ngôi thứ hai)", "tvaṃ (You)", "tumhe (You)"],
+        ["3rd pers. (ngôi thứ ba)", "so (He)", "te (They)"]
+      ]
+    },
+    {
+      "id": "pron_verb_as",
+      "caption_vi": "Đại từ nhân xưng với động từ 'to be' (căn as)",
+      "columns": ["Ngôi", "Số ít", "Số nhiều"],
+      "rows": [
+        ["1st pers.", "ahaṃ asmi — I am", "mayaṃ asma (amha) — We are"],
+        ["2nd pers.", "tvaṃ asi — You are", "tumhe attha — You are"],
+        ["3rd pers.", "so atthi — He is (there)", "te santi — They are (there)"]
+      ]
+    },
+    {
+      "id": "pron_verb_dhavati",
+      "caption_vi": "Đại từ nhân xưng với động từ dhāvati (chạy) — thì hiện tại",
+      "columns": ["Ngôi", "Số ít", "Số nhiều"],
+      "rows": [
+        ["1st pers.", "ahaṃ dhāvāmi — I run", "mayaṃ dhāvāma — We run"],
+        ["2nd pers.", "tvaṃ dhāvasi — You run", "tumhe dhāvatha — You run"],
+        ["3rd pers.", "so dhāvati — He runs", "te dhāvanti — They run"]
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "v_l4_aham",
+      "pali": "ahaṃ",
+      "en": "I",
+      "vi": "tôi",
+      "pos": "pron",
+      "tags": ["nominative", "1sg", "pronoun"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l4_mayam",
+      "pali": "mayaṃ",
+      "en": "We",
+      "vi": "chúng tôi",
+      "pos": "pron",
+      "tags": ["nominative", "1pl", "pronoun"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l4_amhe",
+      "pali": "amhe",
+      "en": "We",
+      "vi": "chúng tôi (dạng khác của mayaṃ)",
+      "pos": "pron",
+      "tags": ["nominative", "1pl", "pronoun"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l4_tvam",
+      "pali": "tvaṃ",
+      "en": "You",
+      "vi": "bạn",
+      "pos": "pron",
+      "tags": ["nominative", "2sg", "pronoun"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l4_tumhe",
+      "pali": "tumhe",
+      "en": "You",
+      "vi": "các bạn",
+      "pos": "pron",
+      "tags": ["nominative", "2pl", "pronoun"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l4_so",
+      "pali": "so",
+      "en": "He",
+      "vi": "ông ấy",
+      "pos": "pron",
+      "tags": ["nominative", "3sg", "pronoun"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l4_te",
+      "pali": "te",
+      "en": "They",
+      "vi": "họ",
+      "pos": "pron",
+      "tags": ["nominative", "3pl", "pronoun"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l4_vasati",
+      "pali": "vasati",
+      "en": "(he) dwells, lives",
+      "vi": "ở, cư trú, sinh sống",
+      "pos": "verb",
+      "tags": ["present", "3sg"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l4_kasati",
+      "pali": "kasati",
+      "en": "(he) ploughs",
+      "vi": "cày (ruộng)",
+      "pos": "verb",
+      "tags": ["present", "3sg"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l4_eti",
+      "pali": "eti",
+      "en": "(he) comes",
+      "vi": "đến, đi đến",
+      "pos": "verb",
+      "tags": ["present", "3sg"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l4_vapati",
+      "pali": "vapati",
+      "en": "(he) sows",
+      "vi": "gieo (hạt), gieo trồng",
+      "pos": "verb",
+      "tags": ["present", "3sg"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l4_jinati",
+      "pali": "jināti",
+      "en": "(he) conquers, wins",
+      "vi": "chinh phục, thắng",
+      "pos": "verb",
+      "tags": ["present", "3sg"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l4_bhaveti",
+      "pali": "bhāveti",
+      "en": "(he) develops",
+      "vi": "tu tập, phát triển",
+      "pos": "verb",
+      "tags": ["present", "3sg"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l4_ghayati",
+      "pali": "ghāyati",
+      "en": "(he) smells",
+      "vi": "ngửi, ngửi thấy mùi",
+      "pos": "verb",
+      "tags": ["present", "3sg"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l4_sayati_taste",
+      "pali": "sāyati",
+      "en": "(he) tastes",
+      "vi": "nếm, thưởng thức",
+      "pos": "verb",
+      "tags": ["present", "3sg"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l4_phusati",
+      "pali": "phusati",
+      "en": "(he) touches",
+      "vi": "chạm, chạm vào",
+      "pos": "verb",
+      "tags": ["present", "3sg"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l4_cinteti",
+      "pali": "cinteti",
+      "en": "(he) thinks",
+      "vi": "suy nghĩ, nghĩ",
+      "pos": "verb",
+      "tags": ["present", "3sg"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l4_sunati",
+      "pali": "suṇāti",
+      "en": "(he) hears, listens",
+      "vi": "nghe, lắng nghe",
+      "pos": "verb",
+      "tags": ["present", "3sg"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l4_tanoti",
+      "pali": "tanoti",
+      "en": "(he) spreads",
+      "vi": "trải rộng, lan ra",
+      "pos": "verb",
+      "tags": ["present", "3sg"],
+      "source_verbatim": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "e_l4_a_1",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "So kasati.",
+      "answer_en": "He ploughs.",
+      "answer_vi": "Ông ấy cày ruộng.",
+      "accepted_en": ["He ploughs.", "He does plough.", "He is ploughing."],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l4_a_2",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Mayaṃ sayāma.",
+      "answer_en": "We lie down.",
+      "answer_vi": "Chúng tôi nằm xuống.",
+      "accepted_en": ["We lie down.", "We do lie down.", "We are lying down."],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l4_a_3",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Ahaṃ phusāmi.",
+      "answer_en": "I touch.",
+      "answer_vi": "Tôi chạm vào.",
+      "accepted_en": ["I touch.", "I do touch.", "I am touching."],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l4_a_4",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Te vapanti.",
+      "answer_en": "They sow.",
+      "answer_vi": "Họ gieo hạt.",
+      "accepted_en": ["They sow.", "They do sow.", "They are sowing."],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l4_a_5",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Tumhe passatha.",
+      "answer_en": "You see.",
+      "answer_vi": "Các bạn thấy.",
+      "accepted_en": ["You see.", "You (plural) see.", "You do see.", "You are seeing."],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l4_a_6",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "So passati.",
+      "answer_en": "He sees.",
+      "answer_vi": "Ông ấy thấy.",
+      "accepted_en": ["He sees.", "He does see.", "He is seeing."],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l4_a_7",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Ahaṃ cintemi.",
+      "answer_en": "I think.",
+      "answer_vi": "Tôi suy nghĩ.",
+      "accepted_en": ["I think.", "I do think.", "I am thinking."],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l4_a_8",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Tumhe ghāyatha.",
+      "answer_en": "You smell.",
+      "answer_vi": "Các bạn ngửi.",
+      "accepted_en": ["You smell.", "You (plural) smell.", "You do smell.", "You are smelling."],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l4_a_9",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Te brūvanti.",
+      "answer_en": "They say.",
+      "answer_vi": "Họ nói.",
+      "accepted_en": ["They say.", "They do say.", "They are saying."],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l4_a_10",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "So hanti.",
+      "answer_en": "He kills.",
+      "answer_vi": "Ông ấy giết.",
+      "accepted_en": ["He kills.", "He does kill.", "He is killing."],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l4_a_11",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Mayaṃ ema.",
+      "answer_en": "We come.",
+      "answer_vi": "Chúng tôi đến.",
+      "accepted_en": ["We come.", "We do come.", "We are coming."],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l4_a_12",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Tumhe etha.",
+      "answer_en": "You come.",
+      "answer_vi": "Các bạn đến.",
+      "accepted_en": ["You come.", "You (plural) come.", "You do come.", "You are coming."],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l4_b_1",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_en": "You come.",
+      "given_vi": "Bạn đến.",
+      "accepted_pali": ["Esi.", "Tvaṃ esi.", "Etha.", "Tumhe etha."],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l4_b_2",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_en": "I smell.",
+      "given_vi": "Tôi ngửi.",
+      "accepted_pali": ["Ghāyāmi.", "Ahaṃ ghāyāmi."],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l4_b_3",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_en": "He sows.",
+      "given_vi": "Ông ấy gieo hạt.",
+      "accepted_pali": ["Vapati.", "So vapati."],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l4_b_4",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_en": "We think.",
+      "given_vi": "Chúng tôi suy nghĩ.",
+      "accepted_pali": ["Cintema.", "Mayaṃ cintema.", "Amhe cintema."],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l4_b_5",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_en": "You heap up.",
+      "given_vi": "Bạn chất đống, gom lại.",
+      "accepted_pali": ["Cināsi.", "Tvaṃ cināsi.", "Cinātha.", "Tumhe cinātha."],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l4_b_6",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_en": "They are sowing.",
+      "given_vi": "Họ đang gieo hạt.",
+      "accepted_pali": ["Vapanti.", "Te vapanti."],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l4_b_7",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_en": "We see.",
+      "given_vi": "Chúng tôi thấy.",
+      "accepted_pali": ["Passāma.", "Mayaṃ passāma.", "Amhe passāma."],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l4_b_8",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_en": "You hear.",
+      "given_vi": "Bạn nghe.",
+      "accepted_pali": ["Suṇāsi.", "Tvaṃ suṇāsi.", "Suṇātha.", "Tumhe suṇātha."],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l4_b_9",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_en": "I am.",
+      "given_vi": "Tôi là.",
+      "accepted_pali": ["Asmi.", "Ahaṃ asmi.", "Amhi.", "Ahaṃ amhi."],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l4_b_10",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_en": "They kill.",
+      "given_vi": "Họ giết.",
+      "accepted_pali": ["Hananti.", "Te hananti."],
+      "key_status": "authored"
+    }
+  ],
+  "drills": [
+    {
+      "id": "d_l4_pron_table",
+      "kind": "table_fill",
+      "source": "table:pron_nominative"
+    },
+    {
+      "id": "d_l4_as_table",
+      "kind": "table_fill",
+      "source": "table:pron_verb_as"
+    },
+    {
+      "id": "d_l4_dhavati_table",
+      "kind": "table_fill",
+      "source": "table:pron_verb_dhavati"
+    },
+    {
+      "id": "d_l4_match",
+      "kind": "vocab_match",
+      "pairs": 6
+    },
+    {
+      "id": "d_l4_recall",
+      "kind": "vocab_recall",
+      "direction": "en_to_pali"
+    },
+    {
+      "id": "d_l4_memory",
+      "kind": "memory_hide",
+      "text": "ahaṃ asmi tvaṃ asi so atthi"
+    },
+    {
+      "id": "d_l4_translate",
+      "kind": "translate",
+      "direction": "en_to_pali",
+      "source": "exercises:b",
+      "items": 10
+    }
+  ]
+}

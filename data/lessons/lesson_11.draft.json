@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "id": "lesson_11",
+  "number": 11,
+  "title_en": "",
+  "title_vi": "",
+  "status": "draft",
+  "source": {
+    "pdf_pages": [
+      32,
+      33,
+      34
+    ]
+  },
+  "content_notes": [],
+  "grammar": [
+    {
+      "ref": "§30",
+      "text": "The subject of a predicate may be a noun or its equivalent and it is expressed by Nominative Case. The subject should agree with the finite verb of the predicate in number and person. Example: Ahaṃ gacchāmi (I go) Mayaṃ gacchāma (We go) Tvaṃ gacchasi (You go) Sing. Tumhe gacchatha (You go) Plur. So gacchati (He goes) Te gacchanti (They go) Puriso gacchati (A man goes) Purisā gacchanti (Men go) Muni gacchati (A sage goes) Munī (Munayo) gacchanti (Sages go) Ravi uggacchati (Sun rises) Ahī (Ahayo) ḍasanti (Snakes bite) Veḷu calati (The bamboo sways or Veḷū (Veḷavo) calanti (Bamboos move moves) or sway) Sabbaññū deseti (The Omniscient Sabbaññū (Sabbaññuno) desenti (The One expounds) Omniscient Ones expound) Vocabulary Verb Gerund Infinitive ḍasati (he bites) ḍasitvā ḍasituṃ patati (he falls) patitvā patituṃ vicarati (he moves about, walks) vicaritvā vicarituṃ vaṇṇeti (he describes, praises) veṇṇetvā vaṇṇetuṃ harati (he takes away, carries) haritvā harituṃ ogacchati (he goes down) ogantvā, ogamma ogantuṃ anusāsati (he admonishes) anusāsitvā, anusāsiya anusāsituṃ rohati (it grows up) rohitvā rohituṃ ḍahati (it burns) ḍahitvā ḍahituṃ viharati (he dwells, stays) viharitvā viharituṃ jāyati (he is born, it is produced) jāyitvā jāyituṃ"
+    }
+  ],
+  "tables": [],
+  "vocabulary": [],
+  "vocabulary_raw": [
+    "Verb Gerund Infinitive",
+    "ḍasati (he bites) ḍasitvā ḍasituṃ",
+    "patati (he falls) patitvā patituṃ",
+    "vicarati (he moves about, walks) vicaritvā vicarituṃ",
+    "vaṇṇeti (he describes, praises) veṇṇetvā vaṇṇetuṃ",
+    "harati (he takes away, carries) haritvā harituṃ",
+    "ogacchati (he goes down) ogantvā, ogamma ogantuṃ",
+    "anusāsati (he admonishes) anusāsitvā, anusāsiya anusāsituṃ",
+    "rohati (it grows up) rohitvā rohituṃ",
+    "ḍahati (it burns) ḍahitvā ḍahituṃ",
+    "viharati (he dwells, stays) viharitvā viharituṃ",
+    "jāyati (he is born, it is produced) jāyitvā jāyituṃ"
+  ],
+  "exercises": [
+    {
+      "part": "a",
+      "header": "Translate into English:",
+      "items": [
+        "Migo āgacchati.",
+        "Manussā vasanti.",
+        "Alagaddo ḍasati.",
+        "Nāgā dhāvanti.",
+        "Isayo viharanti.",
+        "Aggi ḍahati.",
+        "Ravi uggacchati. Ahayo vicaranti.",
+        "Gahapati kiṇāti.",
+        "Maccu harati."
+      ],
+      "items_raw": [
+        "1. Migo āgacchati. 2. Manussā vasanti. 3. Alagaddo ḍasati. 4. Nāgā dhāvanti. 5. Isayo viharanti. 6. Aggi ḍahati. 7. Ravi uggacchati. Ahayo vicaranti. 9.",
+        "Gahapati kiṇāti. 10. Maccu harati."
+      ],
+      "needs_review": false
+    },
+    {
+      "part": "b",
+      "header": "Translate into Pali:",
+      "items": [
+        "The Omniscient One expounds.",
+        "Sugar cane grows.",
+        "There are bridges.",
+        "The sages teach.",
+        "The bamboo falls down.",
+        "The cobras move about.",
+        "The preceptor admonishes.",
+        "The cook cooks.",
+        "Merchants sell. 10 Sun sets (goes down)."
+      ],
+      "items_raw": [
+        "1. The Omniscient One expounds. 2. Sugar cane grows. 3. There are bridges. 4. The sages teach. 5. The bamboo falls down. 6. The cobras move about. 7. The preceptor admonishes. 8. The cook cooks. 9.",
+        "Merchants sell. 10 Sun sets (goes down)."
+      ],
+      "needs_review": false
+    },
+    {
+      "part": "c",
+      "header": "Exercise",
+      "items": [],
+      "items_raw": [
+        "Turn all the verbs in exercise (a) into past tense and form ten sentences."
+      ],
+      "needs_review": true
+    },
+    {
+      "part": "d",
+      "header": "Exercise",
+      "items": [],
+      "items_raw": [
+        "Turn the verbs in the exercise (b) into Imperative and Optative forms and make sentences."
+      ],
+      "needs_review": true
+    },
+    {
+      "part": "e",
+      "header": "Translate into English:",
+      "items": [
+        "Migo tatra gantvā sayi.",
+        "Manussā ajja idha vasitvā suve tahiṃ gacchissanti.",
+        "Alagaddo ḍasitvā tattha dhāvi.",
+        "Isayo idha viharituṃ na icchanti, te tattha gantvā vasituṃ icchanti.",
+        "Aggi uṭṭhāya ḍahi.",
+        "Idāni suriyo uggacchati, uṭṭhātha, mā idha sayittha.",
+        "Vāṇijā idha nisīditvā vikkiṇiṃsu.",
+        "Sace gahapati āgaccheyya, idha vihareyya.",
+        "Yadi tumhe vikkiṇeyyātha, mayaṃ kiṇeyyāma.",
+        "Sace sūdā na paceyyuṃ, mayaṃ bhuñjituṃ kuhiṃ gaccheyyāma?"
+      ],
+      "items_raw": [
+        "1. Migo tatra gantvā sayi.",
+        "2. Manussā ajja idha vasitvā suve tahiṃ gacchissanti.",
+        "3. Alagaddo ḍasitvā tattha dhāvi.",
+        "4. Isayo idha viharituṃ na icchanti, te tattha gantvā vasituṃ icchanti.",
+        "5. Aggi uṭṭhāya ḍahi.",
+        "6. Idāni suriyo uggacchati, uṭṭhātha, mā idha sayittha.",
+        "7. Vāṇijā idha nisīditvā vikkiṇiṃsu.",
+        "8. Sace gahapati āgaccheyya, idha vihareyya.",
+        "9. Yadi tumhe vikkiṇeyyātha, mayaṃ kiṇeyyāma.",
+        "10. Sace sūdā na paceyyuṃ, mayaṃ bhuñjituṃ kuhiṃ gaccheyyāma?"
+      ],
+      "needs_review": false
+    }
+  ],
+  "drills": []
+}

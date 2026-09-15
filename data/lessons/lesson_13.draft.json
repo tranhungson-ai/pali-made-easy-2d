@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "id": "lesson_13",
+  "number": 13,
+  "title_en": "",
+  "title_vi": "",
+  "status": "draft",
+  "source": {
+    "pdf_pages": [
+      36,
+      37,
+      38,
+      39
+    ]
+  },
+  "content_notes": [],
+  "grammar": [
+    {
+      "ref": "§40",
+      "text": "Vocative Case. All stems ending in „a‟, ‘i‟ or ‘u‟ remain unchanged in vocative singular. The final long „ī‟ and „ū‟ (of the ī-stems and ūstems) become short in vocative singular. The vocative plural of all these nouns are the same as their nominative plural. Vocative Case Stem Singular Plural Buddha Buddha (O Buddha) Buddhā (O Buddhas) muni muni munī garu garu garū senānī senāni senānī, senānino vidū vidu vidū go go gāvo Very seldom the form „Buddha‟ is found in vocative singular in verses. Some special vocative forms: Bho, he (hallo) (sing.); Bhavanto (pl.); āvuso (friend); (venerable sir, your holiness); tāta (dear one) (sing.); tātā (pl.)."
+    },
+    {
+      "ref": "§41",
+      "text": "Accusative Case In accusative singular the nasal „ṃ‟ is added to all nouns. Long „ī‟ and „ū‟ become short before „ṃ‟. Examples: Buddhaṃ, muniṃ, garuṃ, senāniṃ, viduṃ. The anomalous stem „go‟ becomes „gavaṃ, gāvaṃ, gāvuṃ‟. In accusative plural the final „a‟ of a-noun becomes „e‟ as „Buddhe‟, plural forms of other stems are the same as their nominative plurals. Accusative Case Stem Singular Plural Buddha Buddhaṃ Buddhe muni muniṃ munī, munayo garu garuṃ garū, garavo senānī senāniṃ senānī, senānino vidū viduṃ vidū, viduno go gavaṃ, gāvaṃ, gāvuṃ gāvo"
+    },
+    {
+      "ref": "§42",
+      "text": "The accusative case expresses the direct object of a verb (of active voice) as So rukkhaṃ chindati (he cuts down the tree). Here „rukkhaṃ‟ is the direct object. The accusative singular of „ka‟ (who) is „kaṃ‟ (whom), its plural is „ke‟ (whom), nom. sing.: „ko‟. The accusative of the goal of motion. The accusative form is also used to express the place or person to which or to whom one goes: So gāmaṃ gacchati (he goes to the village). So Buddhaṃ upasaṅkamati (he goes to the Buddha)."
+    },
+    {
+      "ref": "§43",
+      "text": "Ca. The particle „ca‟ (and) follows every word it joins together in sense. Sometimes it follows only one of those words, most often the last one: Kodho ca māno ca, kodho māno ca (wrath and conceit). Ahaṃ kasāmi ca vapāmi ca, ahaṃ kasāmi vapāmi ca (I plough and sow)."
+    },
+    {
+      "ref": "§44",
+      "text": "Hi. The enclitic „hi‟ is sometimes used to express the idea “as for” or “on… part”. Ahaṃ hi samaṇa kasāmi ca vapāmi ca (as for me, I, O recluse, plough and sow) or (on my part, O recluse, I plough and sow). Sometimes „hi‟ is used in the sense “certainly, indeed”: Na hi so socati (certainly he doesn‟t grieve). Vocabulary Nouns dhamma (the dhamma, the way of life, the doctrine, righteousness, duty, nature) adhamma (unrighteousness, false doctrine, injustice, mean way of life) kodha (wrath) niraya (unhappy destination after death, doom) Raṭṭhapāla (name of a person) kāma (desire, sensual pleasure) māna (conceit) kulla (a raft) paṇḍita (the wise man) brāhmaṇa (brahmin) mitta (friend) kumāra (boy) yakkha (demon) samaṇa (recluse) pamāda (negligence) sunakha (dog) vihāra (monastery) odana (boiled rice) Adjectives mānusaka (human) Indeclinables vata (alas, certainly, indeed), this is an enclitic particle and never begins a sentence. api, pi (also) (enclitic) musā (falsehood, lie) Verbs bhuñjati (he eats, enjoys) avajānāti (he despises, denies) bhajati (he associates, follows) jahāti, pajahati (he gives up, rejects) vandati (he adores, pays homage to) vippajahati (he dispels, drives away) neti, nayati (he leads) nassati (it ruins, vanishes, perishes) kīḷati (he plays) parivajjeti (he avoids) apadhāvati (he runs away) pivati (he drinks) carati (he behaves, wanders) jarati (he decays, be decrepit) pp. uggaṇhāti (he learns) jiṇṇa"
+    }
+  ],
+  "tables": [],
+  "vocabulary": [],
+  "vocabulary_raw": [
+    "dhamma (the dhamma, the way of life, the doctrine, righteousness, duty,",
+    "nature)",
+    "adhamma (unrighteousness, false doctrine, injustice, mean way of life)",
+    "kodha (wrath) niraya (unhappy destination after death, doom)",
+    "Raṭṭhapāla (name of a person) kāma (desire, sensual pleasure)",
+    "māna (conceit) kulla (a raft) paṇḍita (the wise man)",
+    "brāhmaṇa (brahmin) mitta (friend) kumāra (boy)",
+    "yakkha (demon) samaṇa (recluse) pamāda (negligence)",
+    "sunakha (dog) vihāra (monastery) odana (boiled rice)",
+    "mānusaka (human)",
+    "vata (alas, certainly, indeed), this is an enclitic particle and never begins a",
+    "sentence.",
+    "api, pi (also) (enclitic) musā (falsehood, lie)",
+    "bhuñjati (he eats, enjoys) avajānāti (he despises, denies)",
+    "bhajati (he associates, follows) jahāti, pajahati (he gives up, rejects)",
+    "vandati (he adores, pays homage to) vippajahati (he dispels, drives away)",
+    "neti, nayati (he leads) nassati (it ruins, vanishes, perishes)",
+    "kīḷati (he plays) parivajjeti (he avoids)",
+    "apadhāvati (he runs away) pivati (he drinks)",
+    "carati (he behaves, wanders) jarati (he decays, be decrepit) pp.",
+    "uggaṇhāti (he learns) jiṇṇa"
+  ],
+  "exercises": [
+    {
+      "part": "a",
+      "header": "Translate into English:",
+      "items": [
+        "Passāmi sadhane manusse.",
+        "Ahaṃ hi samaṇa kasāmi.",
+        "Ehi tāta Raṭṭhapāla, bhuñja ca piva ca.",
+        "Uṭṭhehi Vīra.",
+        "Kodhaṃ jahe vippajaheyya mānaṃ.",
+        "Nassati vata bho loko.",
+        "Paṇḍitaṃ nāvajānāmi.",
+        "Na bhaje pāpake mitte.",
+        "Bhuñja mānusake kāme.",
+        "Adhammo nirayaṃ neti."
+      ],
+      "items_raw": [
+        "1. Passāmi sadhane manusse. 2. Ahaṃ hi samaṇa kasāmi. 3. Ehi tāta",
+        "Raṭṭhapāla, bhuñja ca piva ca. 4. Uṭṭhehi Vīra. 5. Kodhaṃ jahe vippajaheyya mānaṃ. 6. Nassati vata bho loko. 7. Paṇḍitaṃ nāvajānāmi. 8. Na bhaje pāpake mitte. 9. Bhuñja mānusake kāme. 10. Adhammo nirayaṃ neti."
+      ],
+      "needs_review": false
+    },
+    {
+      "part": "b",
+      "header": "Translate into Pali",
+      "items": [
+        "Men tie up a raft.",
+        "Dispel sensual pleasures, O friend.",
+        "Brahman decayed you are.",
+        "O Suvīra, go there.",
+        "One should not follow the mean way of life.",
+        "He avoids a wicked dog.",
+        "We may adore the Buddha.",
+        "O friend, let us go to the monastery now.",
+        "The sage expounded the Dhamma there and came here.",
+        "The man cooks rice and eats.",
+        "O boys, come here, cal and drink and play.",
+        "We cannot go to the village now."
+      ],
+      "items_raw": [
+        "1. Men tie up a raft. 2. Dispel sensual pleasures, O friend. 3. Brahman decayed you are. 4. O Suvīra, go there. 5. One should not follow the mean way of life. 6. He avoids a wicked dog. 7. We may adore the",
+        "Buddha. 8. O friend, let us go to the monastery now. 9. The sage expounded the Dhamma there and came here. 10. The man cooks rice and eats. 11. O boys, come here, cal and drink and play. 12. We cannot go to the village now."
+      ],
+      "needs_review": false
+    },
+    {
+      "part": "c",
+      "header": "Answer in Pali:",
+      "items": [
+        "Ko idāni tatra dhammaṃ deseti?",
+        "Kiṃ tumhe ajja vihāraṃ na gacchittha?",
+        "Ahaṃ hi idha vasitvā dhammaṃ uggaṇhāmi, tumhe atra kiṃ karotha?",
+        "Kiṃ tumhe kumārā idha vasitvā dhammaṃ uggaṇhituṃ na icchatha?",
+        "Api nu tumhe tatra ahiṃ passatha?",
+        "Api tvaṃ yakkhaṃ disvā bhāyi?",
+        "Kiṃ ajja mayaṃ garuṃ passituṃ tahiṃ gacchissāma?",
+        "Kuhiṃ so gāvaṃ neti?",
+        "Kutra idāni senāni ca kumārā ca gacchanti?",
+        "Kaṃ disvā bhāyitvā kumārā tato apadhāvanti?"
+      ],
+      "items_raw": [
+        "1. Ko idāni tatra dhammaṃ deseti? 2. Kiṃ tumhe ajja vihāraṃ na gacchittha? 3. Ahaṃ hi idha vasitvā dhammaṃ uggaṇhāmi, tumhe atra kiṃ karotha? 4. Kiṃ tumhe kumārā idha vasitvā dhammaṃ uggaṇhituṃ na icchatha? 5. Api nu tumhe tatra ahiṃ passatha? 6. Api tvaṃ yakkhaṃ disvā bhāyi? 7. Kiṃ ajja mayaṃ garuṃ passituṃ tahiṃ gacchissāma? 8. Kuhiṃ so gāvaṃ neti? 9. Kutra idāni senāni ca kumārā ca gacchanti? 10. Kaṃ disvā bhāyitvā kumārā tato apadhāvanti?"
+      ],
+      "needs_review": false
+    }
+  ],
+  "drills": []
+}

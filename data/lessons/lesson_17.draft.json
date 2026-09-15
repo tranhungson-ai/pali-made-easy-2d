@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "id": "lesson_17",
+  "number": 17,
+  "title_en": "Locative Case",
+  "title_vi": "",
+  "status": "draft",
+  "source": {
+    "pdf_pages": [
+      50,
+      51,
+      52
+    ]
+  },
+  "content_notes": [],
+  "grammar": [
+    {
+      "ref": "§61",
+      "text": "The Locative Case answers the questions „where?‟, „in whom?‟, „in what?‟, „on whom?‟, „on what?‟, and „among whom?‟ To form the Locative Singular, „-smiṃ‟ or „-mhi‟ is added to all masculine nouns. A long vowel becomes short before these case-endings. N.B. Noun-stems ending in „a‟ have a special form in Locative Singular, in which the final „a‟ of the stem becomes „e‟ as: Buddhe. Locative Singular forms Stem Locative Singular Buddha Buddhe, Baddhasmiṃ, Buddhamhi muni munismiṃ, munimhi senānī senānismiṃ, senānimhi garu garusmiṃ, garumhi vidū vidusmiṃ, vidumhi go gavasmiṃ, gāvasmiṃ, gavamhi, gāvamhi"
+    },
+    {
+      "ref": "§62",
+      "text": "To form the Locative Plural, „su‟ is added to all nouns. Before „su‟ the final „a‟ of the stem becomes „e‟ as: Buddhesu. Other short vowels become long, or optionally may remain short before „su‟ as: munisu, munīsu, senānīsu, garusu, garūsu, vidūsu. Locative Plural forms Stem Locative Plural Buddha Buddhesu muni munisu, munīsu senānī senānīsu garu garusu, garūsu vidū vidūsu Vocabulary Nouns Indeclinables Adjectives deva (god, rain) pāto (morning) dhammika (righteous) ratha (chariot, carriage) pāto’va (pāto + eva) seṭṭha (best, highest) giri (rock, mountain) (early morning) sissa (student) sāyaṃ (evening) sakuṇa (bird) divā (at day time, noon) kalaha (quarrel) bahi (outside, out) vijjālaya (college) tatra tatra (here and there) mañca (bed) kapi, vānara (monkey, ape) geṇḍuka, kanduka (ball) Verbs pabbajati (goes forth, enters a religious order) pp. pabbajita calati (moves) pp. calita pasīdati (is pleased, is delighted in) pp. pasanna ramati (is pleased, is delighted in) pp. rata vassati (rains, rain falls) pp. vuṭṭha vijjhati (shoots) pp. viddha māpeti (builds) pp. māpita upapajjati (is born in, reaches) pp. upapanna uppajjati (is born) pp. uppanna"
+    }
+  ],
+  "tables": [],
+  "vocabulary": [],
+  "vocabulary_raw": [
+    "Nouns Indeclinables Adjectives",
+    "deva (god, rain) pāto (morning) dhammika (righteous)",
+    "ratha (chariot, carriage) pāto’va (pāto + eva) seṭṭha (best, highest)",
+    "giri (rock, mountain) (early morning)",
+    "sissa (student) sāyaṃ (evening)",
+    "sakuṇa (bird) divā (at day time, noon)",
+    "kalaha (quarrel) bahi (outside, out)",
+    "vijjālaya (college) tatra tatra (here and there)",
+    "mañca (bed)",
+    "kapi, vānara (monkey, ape)",
+    "geṇḍuka, kanduka (ball)",
+    "pabbajati (goes forth, enters a religious order) pp. pabbajita",
+    "calati (moves) pp. calita",
+    "pasīdati (is pleased, is delighted in) pp. pasanna",
+    "ramati (is pleased, is delighted in) pp. rata",
+    "vassati (rains, rain falls) pp. vuṭṭha",
+    "vijjhati (shoots) pp. viddha",
+    "māpeti (builds) pp. māpita",
+    "upapajjati (is born in, reaches) pp. upapanna",
+    "uppajjati (is born) pp. uppanna"
+  ],
+  "exercises": [
+    {
+      "part": "a",
+      "header": "Translate into English:",
+      "items": [
+        "Ahaṃ hiyyo bhātikassa gehe vasitvā ajja pāto’va idhāgacchiṃ.",
+        "Idāni thero vihārasmiṃ dhammaṃ deseti, kiṃ tumhe dhammaṃ sotuṃ tahiṃ na gacchatha?",
+        "Girisu tatra tatra ahāyo vicaranti.",
+        "Idāni devo vassati, mā bahi gacchatha.",
+        "Ajja bahū manussā gāme sannipatiṃsu.",
+        "Maggesu rathā calanti.",
+        "Viduno Buddhe pasannā.",
+        "Bahū manussā dhamme pasannā dhammaṃ caritvā saggesu uppannā ahesuṃ.",
+        "Sissā ārāme sannipatitvā kandukehi kīḷiṃsu.",
+        "Gahapatino kumārā vijjālayamhā āgantvā bhutvā idāni mañcesu sayanti."
+      ],
+      "items_raw": [
+        "1. Ahaṃ hiyyo bhātikassa gehe vasitvā ajja pāto’va idhāgacchiṃ. 2. Idāni thero vihārasmiṃ dhammaṃ deseti, kiṃ tumhe dhammaṃ sotuṃ tahiṃ na gacchatha? 3. Girisu tatra tatra ahāyo vicaranti. 4. Idāni devo vassati, mā bahi gacchatha. 5. Ajja bahū manussā gāme sannipatiṃsu. 6. Maggesu rathā calanti. 7. Viduno Buddhe pasannā. 8. Bahū manussā dhamme pasannā dhammaṃ caritvā saggesu uppannā ahesuṃ. 9. Sissā ārāme sannipatitvā kandukehi kīḷiṃsu. 10. Gahapatino kumārā vijjālayamhā āgantvā bhutvā idāni mañcesu sayanti."
+      ],
+      "needs_review": false
+    },
+    {
+      "part": "b",
+      "header": "Translate into Pali:",
+      "items": [
+        "Monkeys move about on the trees.",
+        "Today many people will gather in the monastery.",
+        "Good people are delighted in Dhamma.",
+        "They, having seen the disadvantage of sensual pleasures, entered the order of monks.",
+        "The king, having delighted in the dhamma expounded by the Buddha, went for refuge to the Buddha, Dhamma and Saṅgha.",
+        "The boys moved about in the grove with (their) bad friends and shot and killed many birds.",
+        "Now there is a quarrel among people in the village.",
+        "O friends, you may abstain from killing.",
+        "The Buddha stayed in the vihāra built by the householder with his friends.",
+        "Among gods and men the righteous are the best."
+      ],
+      "items_raw": [
+        "1. Monkeys move about on the trees. 2. Today many people will gather in the monastery. 3. Good people are delighted in Dhamma. 4.",
+        "They, having seen the disadvantage of sensual pleasures, entered the order of monks. 5. The king, having delighted in the dhamma expounded by the Buddha, went for refuge to the Buddha, Dhamma and",
+        "Saṅgha. 6. The boys moved about in the grove with (their) bad friends and shot and killed many birds. 7. Now there is a quarrel among people in the village. 8. O friends, you may abstain from killing. 9. The",
+        "Buddha stayed in the vihāra built by the householder with his friends. 10. Among gods and men the righteous are the best."
+      ],
+      "needs_review": false
+    }
+  ],
+  "drills": []
+}

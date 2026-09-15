@@ -1,0 +1,782 @@
+{
+  "schema_version": 1,
+  "id": "lesson_01",
+  "number": 1,
+  "title_en": "Verbs / Present Tense (Indicative Mood)",
+  "title_vi": "Động từ — Thì hiện tại (thức chỉ định)",
+  "status": "ready",
+  "source": {
+    "pdf_pages": [
+      14,
+      15
+    ]
+  },
+  "content_notes": [
+    "The book prints no answer key for any exercise; every key in this file is authored by us and marked key_status=\"authored\".",
+    "Exercise (a) is printed as an unnumbered list of nine verb + gloss pairs (three columns of the page); it has been split into nine individual items here.",
+    "In the source, exercise (b) item 5 is printed as \"Sayatha\" without a full stop; the given text keeps the book's punctuation.",
+    "The book's N.B. (page 14) states the base-final \"a\" is lengthened before the \"m\" of the terminations: dhāvāmi, dhāvāma. This is recorded as the grammar entry with ref \"§14 N.B.\".",
+    "The lesson proper has no separate Vocabulary section; the vocabulary list here is taken from the terminations table, the dhāv paradigm and the verbs introduced in exercise (a)."
+  ],
+  "grammar": [
+    {
+      "ref": "§11",
+      "text_en": "The person and the number are determined by the verbal terminations. Hence they are understood even though they are not given in the sentence.",
+      "text_vi": "Ngôi và số của câu được xác định bởi đuôi (vĩ tố) của động từ. Vì vậy, dù chủ ngữ không được nêu ra trong câu, người nghe vẫn hiểu được ngôi và số.",
+      "examples": [
+        {
+          "pali": "dhāvāmi",
+          "en": "(I) run — the subject pronoun need not be expressed",
+          "vi": "(tôi) chạy — không cần nêu đại từ chủ ngữ"
+        }
+      ]
+    },
+    {
+      "ref": "§12",
+      "text_en": "The present tense generally states a happening or action that occurs at the present moment. This same tense is used as the Present Emphatic and also as the Present Continuous. So, \"dhāvāmi\" may mean \"I run\", \"I do run\", or \"I am running\".",
+      "text_vi": "Thì hiện tại thường diễn tả một việc hay một hành động xảy ra ngay lúc này. Cũng thì này được dùng với nghĩa nhấn mạnh (Present Emphatic) và nghĩa tiếp diễn (Present Continuous). Do đó \"dhāvāmi\" có thể nghĩa là \"tôi chạy\", \"tôi có chạy\" hoặc \"tôi đang chạy\".",
+      "examples": [
+        {
+          "pali": "dhāvāmi",
+          "en": "I run / I do run / I am running",
+          "vi": "tôi chạy / tôi có chạy / tôi đang chạy"
+        }
+      ]
+    },
+    {
+      "ref": "§13",
+      "text_en": "This tense is also used to express a happening common to all times as: Jātā mīyanti (those that have been born die).",
+      "text_vi": "Thì này cũng được dùng để diễn tả một việc đúng với mọi thời: Jātā mīyanti (những ai đã sinh ra thì phải chết).",
+      "examples": [
+        {
+          "pali": "Jātā mīyanti",
+          "en": "Those that have been born die.",
+          "vi": "Những ai đã sinh ra thì phải chết."
+        }
+      ]
+    },
+    {
+      "ref": "§14",
+      "text_en": "If the personal termination (\"-ti\") of the third person singular of the Present Tense is removed we would get the verbal base. Dhāvati is the verb. When it is removed we get dhāva, which is the base of the same verb.",
+      "text_vi": "Nếu bỏ đuôi chỉ ngôi (\"-ti\") của ngôi thứ ba số ít thì ta được căn của động từ (verbal base). Dhāvati là động từ; khi bỏ \"-ti\" ta được dhāva, chính là căn của động từ ấy.",
+      "examples": [
+        {
+          "pali": "dhāvati",
+          "en": "he runs (3rd person singular, present)",
+          "vi": "(ông ấy) chạy (ngôi thứ ba số ít, thì hiện tại)"
+        },
+        {
+          "pali": "dhāva",
+          "en": "the verbal base of dhāvati, obtained by removing -ti",
+          "vi": "căn của dhāvati, có được khi bỏ \"-ti\""
+        }
+      ]
+    },
+    {
+      "ref": "§14 N.B.",
+      "text_en": "N. B. The final \"a\" of the base is lengthened before \"m\" of the verbal terminations: dhāvāmi, dhāvāma.",
+      "text_vi": "Ghi chú: nguyên âm \"a\" ở cuối căn được kéo dài thành \"ā\" trước \"m\" của các đuôi động từ: dhāvāmi, dhāvāma.",
+      "examples": [
+        {
+          "pali": "dhāvāmi",
+          "en": "(I) run — base-final a lengthened before -mi",
+          "vi": "(tôi) chạy — \"a\" cuối căn được kéo dài trước \"-mi\""
+        },
+        {
+          "pali": "dhāvāma",
+          "en": "(We) run — base-final a lengthened before -ma",
+          "vi": "(chúng tôi) chạy — \"a\" cuối căn được kéo dài trước \"-ma\""
+        }
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "pres_terminations",
+      "caption_en": "Present Tense (Indicative Mood) — verbal terminations",
+      "caption_vi": "Đuôi động từ thì hiện tại (thức chỉ định)",
+      "columns": [
+        "Ngôi",
+        "Số ít",
+        "Số nhiều"
+      ],
+      "rows": [
+        [
+          "Ngôi thứ nhất",
+          "-mi",
+          "-ma"
+        ],
+        [
+          "Ngôi thứ hai",
+          "-si",
+          "-tha"
+        ],
+        [
+          "Ngôi thứ ba",
+          "-ti",
+          "-(a)nti"
+        ]
+      ]
+    },
+    {
+      "id": "pres_dhava",
+      "caption_en": "Root: dhāv (to run), verbal base: dhāva",
+      "caption_vi": "Căn (root): dhāv (chạy), căn động từ (base): dhāva",
+      "columns": [
+        "Ngôi",
+        "Số ít",
+        "Số nhiều"
+      ],
+      "rows": [
+        [
+          "Ngôi thứ nhất",
+          "dhāvāmi (I run)",
+          "dhāvāma (We run)"
+        ],
+        [
+          "Ngôi thứ hai",
+          "dhāvasi (You run)",
+          "dhāvatha (You run)"
+        ],
+        [
+          "Ngôi thứ ba",
+          "dhāvati (He runs)",
+          "dhāvanti (They run)"
+        ]
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "v_dhav_root",
+      "pali": "dhāv",
+      "en": "to run (verbal root)",
+      "vi": "chạy (căn/root)",
+      "pos": "verb",
+      "tags": [
+        "root"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_dhava_base",
+      "pali": "dhāva",
+      "en": "verbal base of dhāvati",
+      "vi": "căn động từ của dhāvati",
+      "pos": "verb",
+      "tags": [
+        "base"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_dhavati",
+      "pali": "dhāvati",
+      "en": "(he) runs",
+      "vi": "(ông ấy) chạy",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_dhavami",
+      "pali": "dhāvāmi",
+      "en": "(I) run",
+      "vi": "(tôi) chạy",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "1sg"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_dhavama",
+      "pali": "dhāvāma",
+      "en": "(we) run",
+      "vi": "(chúng tôi) chạy",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "1pl"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_dhavasi",
+      "pali": "dhāvasi",
+      "en": "(you) run",
+      "vi": "(bạn) chạy",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "2sg"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_dhavatha",
+      "pali": "dhāvatha",
+      "en": "(you) run",
+      "vi": "(các bạn) chạy",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "2pl"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_dhavanti",
+      "pali": "dhāvanti",
+      "en": "(they) run",
+      "vi": "(họ) chạy",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3pl"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_vasati",
+      "pali": "vasati",
+      "en": "(he) dwells, lives",
+      "vi": "(ông ấy) trú ngụ, sống",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg",
+        "ex_a"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_gacchati",
+      "pali": "gacchati",
+      "en": "(he) goes",
+      "vi": "(ông ấy) đi",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg",
+        "ex_a"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_titthati",
+      "pali": "tiṭṭhati",
+      "en": "(he) stands",
+      "vi": "(ông ấy) đứng",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg",
+        "ex_a"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_utthahati",
+      "pali": "uṭṭhahati",
+      "en": "(he) gets up",
+      "vi": "(ông ấy) đứng lên, thức dậy",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg",
+        "ex_a"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_uttitthati",
+      "pali": "uttiṭṭhati",
+      "en": "(he) stands up, gets up",
+      "vi": "(ông ấy) đứng dậy, chỗi dậy",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg",
+        "ex_a"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_nisidati",
+      "pali": "nisīdati",
+      "en": "(he) sits",
+      "vi": "(ông ấy) ngồi",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg",
+        "ex_a"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_sayati",
+      "pali": "sayati",
+      "en": "(he) lies down",
+      "vi": "(ông ấy) nằm xuống",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg",
+        "ex_a"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_apagacchati",
+      "pali": "apagacchati",
+      "en": "(he) goes away",
+      "vi": "(ông ấy) đi khỏi, rời đi",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg",
+        "ex_a"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_agacchati",
+      "pali": "āgacchati",
+      "en": "(he) comes",
+      "vi": "(ông ấy) đến",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg",
+        "ex_a"
+      ],
+      "source_verbatim": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "e_l1_a_1",
+      "part": "a",
+      "kind": "find_base",
+      "prompt_vi": "Tìm căn (base) của động từ sau (bỏ đuôi \"-ti\" của ngôi thứ ba số ít).",
+      "given": "vasati",
+      "gloss_en": "(he) dwells",
+      "gloss_vi": "(ông ấy) trú ngụ",
+      "answer": "vasa",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l1_a_2",
+      "part": "a",
+      "kind": "find_base",
+      "prompt_vi": "Tìm căn (base) của động từ sau (bỏ đuôi \"-ti\" của ngôi thứ ba số ít).",
+      "given": "gacchati",
+      "gloss_en": "(he) goes",
+      "gloss_vi": "(ông ấy) đi",
+      "answer": "gaccha",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l1_a_3",
+      "part": "a",
+      "kind": "find_base",
+      "prompt_vi": "Tìm căn (base) của động từ sau (bỏ đuôi \"-ti\" của ngôi thứ ba số ít).",
+      "given": "tiṭṭhati",
+      "gloss_en": "(he) stands",
+      "gloss_vi": "(ông ấy) đứng",
+      "answer": "tiṭṭha",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l1_a_4",
+      "part": "a",
+      "kind": "find_base",
+      "prompt_vi": "Tìm căn (base) của động từ sau (bỏ đuôi \"-ti\" của ngôi thứ ba số ít).",
+      "given": "uṭṭhahati",
+      "gloss_en": "(he) gets up",
+      "gloss_vi": "(ông ấy) đứng lên",
+      "answer": "uṭṭhaha",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l1_a_5",
+      "part": "a",
+      "kind": "find_base",
+      "prompt_vi": "Tìm căn (base) của động từ sau (bỏ đuôi \"-ti\" của ngôi thứ ba số ít).",
+      "given": "uttiṭṭhati",
+      "gloss_en": "(he) stands up, gets up",
+      "gloss_vi": "(ông ấy) đứng dậy",
+      "answer": "uttiṭṭha",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l1_a_6",
+      "part": "a",
+      "kind": "find_base",
+      "prompt_vi": "Tìm căn (base) của động từ sau (bỏ đuôi \"-ti\" của ngôi thứ ba số ít).",
+      "given": "nisīdati",
+      "gloss_en": "(he) sits",
+      "gloss_vi": "(ông ấy) ngồi",
+      "answer": "nisīda",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l1_a_7",
+      "part": "a",
+      "kind": "find_base",
+      "prompt_vi": "Tìm căn (base) của động từ sau (bỏ đuôi \"-ti\" của ngôi thứ ba số ít).",
+      "given": "sayati",
+      "gloss_en": "(he) lies down",
+      "gloss_vi": "(ông ấy) nằm xuống",
+      "answer": "saya",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l1_a_8",
+      "part": "a",
+      "kind": "find_base",
+      "prompt_vi": "Tìm căn (base) của động từ sau (bỏ đuôi \"-ti\" của ngôi thứ ba số ít).",
+      "given": "apagacchati",
+      "gloss_en": "(he) goes away",
+      "gloss_vi": "(ông ấy) đi khỏi",
+      "answer": "apagaccha",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l1_a_9",
+      "part": "a",
+      "kind": "find_base",
+      "prompt_vi": "Tìm căn (base) của động từ sau (bỏ đuôi \"-ti\" của ngôi thứ ba số ít).",
+      "given": "āgacchati",
+      "gloss_en": "(he) comes",
+      "gloss_vi": "(ông ấy) đến",
+      "answer": "āgaccha",
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l1_b_1",
+      "part": "b",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Anh.",
+      "given": "Uttiṭṭhāmi.",
+      "answer_en": "I stand up.",
+      "answer_vi": "Tôi đứng dậy.",
+      "accepted_en": [
+        "I stand up.",
+        "I get up.",
+        "I am standing up.",
+        "I do stand up."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l1_b_2",
+      "part": "b",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Anh.",
+      "given": "Vasasi.",
+      "answer_en": "You dwell.",
+      "answer_vi": "Bạn trú ngụ.",
+      "accepted_en": [
+        "You dwell.",
+        "You live.",
+        "You are dwelling.",
+        "You do dwell."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l1_b_3",
+      "part": "b",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Anh.",
+      "given": "Tiṭṭhanti.",
+      "answer_en": "They stand.",
+      "answer_vi": "Họ đứng.",
+      "accepted_en": [
+        "They stand.",
+        "They are standing.",
+        "They do stand."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l1_b_4",
+      "part": "b",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Anh.",
+      "given": "Gacchāma.",
+      "answer_en": "We go.",
+      "answer_vi": "Chúng tôi đi.",
+      "accepted_en": [
+        "We go.",
+        "We are going.",
+        "We do go."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l1_b_5",
+      "part": "b",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Anh.",
+      "given": "Sayatha",
+      "answer_en": "You lie down.",
+      "answer_vi": "Các bạn nằm xuống.",
+      "accepted_en": [
+        "You lie down.",
+        "You are lying down.",
+        "You do lie down."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l1_b_6",
+      "part": "b",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Anh.",
+      "given": "Apagacchāmi.",
+      "answer_en": "I go away.",
+      "answer_vi": "Tôi đi khỏi.",
+      "accepted_en": [
+        "I go away.",
+        "I am going away.",
+        "I do go away."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l1_b_7",
+      "part": "b",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Anh.",
+      "given": "Nisīdatha.",
+      "answer_en": "You sit.",
+      "answer_vi": "Các bạn ngồi.",
+      "accepted_en": [
+        "You sit.",
+        "You sit down.",
+        "You are sitting.",
+        "You do sit."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l1_b_8",
+      "part": "b",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Anh.",
+      "given": "Āgacchanti.",
+      "answer_en": "They come.",
+      "answer_vi": "Họ đến.",
+      "accepted_en": [
+        "They come.",
+        "They are coming.",
+        "They do come."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l1_b_9",
+      "part": "b",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Anh.",
+      "given": "Vasati.",
+      "answer_en": "He dwells.",
+      "answer_vi": "Ông ấy trú ngụ.",
+      "accepted_en": [
+        "He dwells.",
+        "He lives.",
+        "He is dwelling.",
+        "He does dwell."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l1_b_10",
+      "part": "b",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Anh.",
+      "given": "Sayanti.",
+      "answer_en": "They lie down.",
+      "answer_vi": "Họ nằm xuống.",
+      "accepted_en": [
+        "They lie down.",
+        "They are lying down.",
+        "They do lie down."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l1_c_1",
+      "part": "c",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pali (dùng thì hiện tại).",
+      "given_en": "I stand.",
+      "given_vi": "Tôi đứng.",
+      "accepted_pali": [
+        "Tiṭṭhāmi.",
+        "Ahaṃ tiṭṭhāmi.",
+        "Uttiṭṭhāmi.",
+        "Ahaṃ uttiṭṭhāmi."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l1_c_2",
+      "part": "c",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pali (dùng thì hiện tại).",
+      "given_en": "We get up.",
+      "given_vi": "Chúng tôi đứng lên.",
+      "accepted_pali": [
+        "Uṭṭhahāma.",
+        "Mayaṃ uṭṭhahāma.",
+        "Uttiṭṭhāma.",
+        "Mayaṃ uttiṭṭhāma."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l1_c_3",
+      "part": "c",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pali (dùng thì hiện tại).",
+      "given_en": "They are lying down.",
+      "given_vi": "Họ đang nằm.",
+      "accepted_pali": [
+        "Sayanti.",
+        "Te sayanti."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l1_c_4",
+      "part": "c",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pali (dùng thì hiện tại).",
+      "given_en": "You sit.",
+      "given_vi": "Bạn ngồi.",
+      "accepted_pali": [
+        "Nisīdatha.",
+        "Tumhe nisīdatha.",
+        "Nisīdasi.",
+        "Tvaṃ nisīdasi."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l1_c_5",
+      "part": "c",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pali (dùng thì hiện tại).",
+      "given_en": "We do dwell.",
+      "given_vi": "Chúng tôi trú ngụ.",
+      "accepted_pali": [
+        "Vasāma.",
+        "Mayaṃ vasāma."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l1_c_6",
+      "part": "c",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pali (dùng thì hiện tại).",
+      "given_en": "They are going.",
+      "given_vi": "Họ đang đi.",
+      "accepted_pali": [
+        "Gacchanti.",
+        "Te gacchanti."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l1_c_7",
+      "part": "c",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pali (dùng thì hiện tại).",
+      "given_en": "We go away.",
+      "given_vi": "Chúng tôi đi khỏi.",
+      "accepted_pali": [
+        "Apagacchāma.",
+        "Mayaṃ apagacchāma."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l1_c_8",
+      "part": "c",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pali (dùng thì hiện tại).",
+      "given_en": "You are running.",
+      "given_vi": "Bạn đang chạy.",
+      "accepted_pali": [
+        "Dhāvatha.",
+        "Tumhe dhāvatha.",
+        "Dhāvasi.",
+        "Tvaṃ dhāvasi."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l1_c_9",
+      "part": "c",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pali (dùng thì hiện tại).",
+      "given_en": "He is coming.",
+      "given_vi": "Ông ấy đang đến.",
+      "accepted_pali": [
+        "Āgacchati.",
+        "So āgacchati."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l1_c_10",
+      "part": "c",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pali (dùng thì hiện tại).",
+      "given_en": "I do go.",
+      "given_vi": "Tôi đi.",
+      "accepted_pali": [
+        "Gacchāmi.",
+        "Ahaṃ gacchāmi."
+      ],
+      "key_status": "authored"
+    }
+  ],
+  "drills": [
+    {
+      "id": "d_l1_terms",
+      "kind": "table_fill",
+      "source": "table:pres_terminations"
+    },
+    {
+      "id": "d_l1_conj",
+      "kind": "table_fill",
+      "source": "table:pres_dhava"
+    },
+    {
+      "id": "d_l1_match",
+      "kind": "vocab_match",
+      "pairs": 6
+    },
+    {
+      "id": "d_l1_recall",
+      "kind": "vocab_recall",
+      "direction": "en_to_pali"
+    },
+    {
+      "id": "d_l1_memory",
+      "kind": "memory_hide",
+      "text": "dhāvāmi dhāvāma dhāvasi dhāvatha dhāvati dhāvanti"
+    }
+  ]
+}

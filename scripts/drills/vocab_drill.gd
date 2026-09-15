@@ -1,0 +1,316 @@
+extends Control
+
+## Vocabulary drills: two of the five drill types.
+##
+##   mode "recall" - the meaning is shown and the learner types the Pali word.
+##   mode "match"  - pair Pali words with their meanings by clicking.
+##
+## Both are driven by the lesson's own vocabulary list, and both feed the
+## spaced-repetition store, so the items the learner keeps getting wrong come
+## back sooner. That is the "vocabulary" pillar working together with the memory
+## pillar rather than as separate mini-games.
+
+const Grading := preload("res://scripts/systems/grading.gd")
+const Punna := preload("res://scripts/systems/punna.gd")
+const Strings := preload("res://scripts/l10n/strings_vi.gd")
+
+const ITEMS_PER_ROUND := 6
+
+@export var lesson_number: int = 0
+## "recall" or "match"
+@export var mode: String = "recall"
+
+var _items: Array = []
+var _index := 0
+var _asked := 0
+var _right := 0
+var _answered := false
+var _done := false
+
+# recall widgets
+var _prompt: Label
+var _input: LineEdit
+var _check: Button
+var _next: Button
+# match widgets
+var _match_box: HBoxContainer
+var _left_buttons: Array[Button] = []
+var _right_buttons: Array[Button] = []
+var _picked_left: Button = null
+var _pairs_left := 0
+
+var _feedback: Label
+var _progress: Label
+var _title: Label
+
+
+func _ready() -> void:
+	if lesson_number <= 0:
+		lesson_number = GameState.pending_lesson if GameState.pending_lesson > 0 \
+				else GameState.max_unlocked_lesson()
+	_pick_items()
+	_build_ui()
+	if mode == "match":
+		_start_match()
+	else:
+		_show_recall()
+
+
+## Prefer vocabulary that is due for review, hardest (lowest box) first.
+func _pick_items() -> void:
+	var vocab := ContentDB.get_vocabulary(lesson_number)
+	var due_ids := {}
+	for id in GameState.srs_due(lesson_number):
+		due_ids[id] = true
+	var due := []
+	var rest := []
+	for v in vocab:
+		if due_ids.has(String(v.get("id", ""))):
+			due.append(v)
+		else:
+			rest.append(v)
+	_items = due + rest
+	if _items.size() > ITEMS_PER_ROUND:
+		_items = _items.slice(0, ITEMS_PER_ROUND)
+
+
+func _build_ui() -> void:
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	var bg := ColorRect.new()
+	bg.color = Color(0.10, 0.10, 0.14)
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(bg)
+
+	var margin := MarginContainer.new()
+	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
+	for side in ["left", "right"]:
+		margin.add_theme_constant_override("margin_" + side, 64)
+	for side in ["top", "bottom"]:
+		margin.add_theme_constant_override("margin_" + side, 48)
+	add_child(margin)
+
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 16)
+	margin.add_child(col)
+
+	_title = Label.new()
+	_title.text = ("Từ vựng - nối cặp" if mode == "match" else "Từ vựng - nhớ lại") \
+			+ " · " + Strings.tf(Strings.LESSON_LABEL, [lesson_number])
+	_title.add_theme_font_size_override("font_size", 26)
+	col.add_child(_title)
+
+	_progress = Label.new()
+	_progress.add_theme_font_size_override("font_size", 15)
+	col.add_child(_progress)
+
+	_prompt = Label.new()
+	_prompt.add_theme_font_size_override("font_size", 28)
+	col.add_child(_prompt)
+
+	_input = LineEdit.new()
+	_input.add_theme_font_size_override("font_size", 22)
+	_input.placeholder_text = Strings.t(Strings.TYPING_HINT)
+	_input.text_submitted.connect(func(_t): _on_check())
+	col.add_child(_input)
+
+	_match_box = HBoxContainer.new()
+	_match_box.add_theme_constant_override("separation", 80)
+	col.add_child(_match_box)
+
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	col.add_child(row)
+
+	_check = Button.new()
+	_check.text = Strings.t(Strings.CHECK)
+	_check.pressed.connect(_on_check)
+	row.add_child(_check)
+
+	_next = Button.new()
+	_next.text = Strings.t(Strings.NEXT)
+	_next.pressed.connect(_on_next)
+	row.add_child(_next)
+
+	var back := Button.new()
+	back.text = Strings.t(Strings.BACK)
+	back.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/world/World.tscn"))
+	row.add_child(back)
+
+	_feedback = Label.new()
+	_feedback.add_theme_font_size_override("font_size", 18)
+	_feedback.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	col.add_child(_feedback)
+
+
+func _refresh_progress() -> void:
+	_progress.text = "%s: %d  ·  %s: %d/%d" % [
+		Strings.t(Strings.PUNNA_LABEL), GameState.punna_total(),
+		Strings.t(Strings.CORRECT), _right, _asked]
+
+
+# ------------------------------------------------------------ recall mode
+
+func _show_recall() -> void:
+	_answered = false
+	_feedback.text = ""
+	_next.disabled = true
+	_input.editable = true
+	_check.disabled = false
+	if _index >= _items.size():
+		_finish()
+		return
+	var v: Dictionary = _items[_index]
+	# Ask from the meaning; the Pali is the answer.
+	_prompt.text = "%s → ?" % String(v.get("en", ""))
+	_input.text = ""
+	_input.grab_focus()
+	_refresh_progress()
+
+
+func _on_check() -> void:
+	if mode == "match" or _answered or _index >= _items.size():
+		return
+	_answered = true
+	_asked += 1
+	var v: Dictionary = _items[_index]
+	var pali := String(v.get("pali", ""))
+	var exercise := {"id": "vocab", "kind": "translate_en_to_pali",
+			"key_status": "authored", "accepted_pali": [pali]}
+	var r := Grading.grade(exercise, _input.text)
+	var verdict := String(r["verdict"])
+	var known: bool = Grading.counts_as_known(verdict)
+	if known:
+		_right += 1
+		_feedback.modulate = Color(0.5, 1.0, 0.6)
+		_feedback.text = Strings.t(Strings.FB_CORRECT)
+	else:
+		_feedback.modulate = Color(1.0, 0.55, 0.55)
+		_feedback.text = Strings.tf(Strings.FB_WRONG, [pali])
+	if verdict == Grading.VERDICT_ALMOST:
+		var marks: PackedStringArray = r["missing_marks"]
+		_feedback.modulate = Color(1.0, 0.85, 0.4)
+		_feedback.text = Strings.tf(Strings.FB_ALMOST,
+				[" ".join(marks) if marks.size() > 0 else pali])
+	GameState.note_answer(known)
+	GameState.srs_record(String(v.get("id", "")), known)
+	_input.editable = false
+	_check.disabled = true
+	_next.disabled = false
+	_refresh_progress()
+
+
+func _on_next() -> void:
+	if mode == "match":
+		return
+	_index += 1
+	_show_recall()
+
+
+# ------------------------------------------------------------- match mode
+
+func _start_match() -> void:
+	_input.hide()
+	_check.hide()
+	_next.hide()
+	_prompt.text = "Nối từ Pali với nghĩa của nó."
+	if _items.size() < 2:
+		_feedback.text = "Bài này không đủ từ để nối cặp."
+		return
+	_left_buttons.clear()
+	_right_buttons.clear()
+	_picked_left = null
+	_pairs_left = _items.size()
+
+	var left := VBoxContainer.new()
+	var right := VBoxContainer.new()
+	left.add_theme_constant_override("separation", 8)
+	right.add_theme_constant_override("separation", 8)
+	_match_box.add_child(left)
+	_match_box.add_child(right)
+
+	for v in _items:
+		var b := Button.new()
+		b.text = String(v.get("pali", ""))
+		b.set_meta("vid", String(v.get("id", "")))
+		b.pressed.connect(_on_left_pressed.bind(b))
+		left.add_child(b)
+		_left_buttons.append(b)
+
+	# meanings in a different order, deterministically derived from the lesson
+	var meanings := _items.duplicate()
+	meanings.reverse()
+	for v in meanings:
+		var b := Button.new()
+		b.text = String(v.get("en", ""))
+		b.set_meta("vid", String(v.get("id", "")))
+		b.pressed.connect(_on_right_pressed.bind(b))
+		right.add_child(b)
+		_right_buttons.append(b)
+
+	_refresh_progress()
+
+
+func _on_left_pressed(b: Button) -> void:
+	if b.disabled:
+		return
+	if _picked_left != null:
+		_picked_left.modulate = Color(1, 1, 1)
+	_picked_left = b
+	b.modulate = Color(1.0, 0.9, 0.5)
+
+
+func _on_right_pressed(b: Button) -> void:
+	if b.disabled or _picked_left == null:
+		return
+	_asked += 1
+	var want := String(_picked_left.get_meta("vid", ""))
+	var got := String(b.get_meta("vid", ""))
+	var ok := want == got
+	GameState.srs_record(want, ok)
+	GameState.note_answer(ok)
+	if ok:
+		_right += 1
+		_picked_left.disabled = true
+		b.disabled = true
+		_picked_left.modulate = Color(0.6, 1.0, 0.6)
+		b.modulate = Color(0.6, 1.0, 0.6)
+		_feedback.modulate = Color(0.5, 1.0, 0.6)
+		_feedback.text = Strings.t(Strings.FB_CORRECT)
+		_pairs_left -= 1
+	else:
+		_picked_left.modulate = Color(1.0, 0.5, 0.5)
+		b.modulate = Color(1.0, 0.5, 0.5)
+		_feedback.modulate = Color(1.0, 0.55, 0.55)
+		_feedback.text = Strings.tf(Strings.FB_WRONG,
+				[String(_items[_idx_of(want)].get("pali", ""))])
+	_picked_left = null
+	_refresh_progress()
+	if _pairs_left <= 0:
+		_finish()
+
+
+func _idx_of(vid: String) -> int:
+	for i in _items.size():
+		if String(_items[i].get("id", "")) == vid:
+			return i
+	return 0
+
+
+# ---------------------------------------------------------------- finish
+
+func _finish() -> void:
+	if _done:
+		return
+	_done = true
+	_input.editable = false
+	_check.disabled = true
+	_next.disabled = true
+	var reward := GameState.register_drill_result(
+			"vocab_%s_l%02d" % [mode, lesson_number], _right, _asked,
+			Punna.SOURCE_BHAVANA)
+	GameState.save_progress()
+	_feedback.modulate = Color(0.5, 1.0, 0.6)
+	_feedback.text = "%s  (%d/%d)" % [
+		Strings.tf(Strings.MERIT_EARNED, [int(reward["award"])]), _right, _asked]
+	_prompt.text = ""
+	_refresh_progress()

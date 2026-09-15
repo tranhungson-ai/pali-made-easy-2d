@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "id": "lesson_09",
+  "number": 9,
+  "title_en": "Negation: To express negation, the particle „na‟ is placed before a verb, e.g. / na gacchati (he does not go).",
+  "title_vi": "",
+  "status": "draft",
+  "source": {
+    "pdf_pages": [
+      27,
+      28,
+      29,
+      30
+    ]
+  },
+  "content_notes": [],
+  "grammar": [],
+  "tables": [],
+  "vocabulary": [],
+  "vocabulary_raw": [
+    "ajja: today, suve: tomorrow, sā: she, āma: yes"
+  ],
+  "exercises": [
+    {
+      "part": "a",
+      "header": "Translate into English:",
+      "items": [
+        "So tatra nisīditvā (nisajja) tato uṭṭhāti.",
+        "Mayaṃ ajja idha vasitvā suve tahiṃ gacchissāma.",
+        "Ahaṃ bhuñjitvā sayituṃ na icchāmi.",
+        "Kadā tvaṃ desetuṃ tatra gacchissasi?",
+        "Tvaṃ āgantvā idha vasāhi.",
+        "Te kasitvā bhuñjituṃ idha āgacchiṃsu.",
+        "Mayaṃ idāni atra bhutvā vapituṃ tahiṃ gacchissāma.",
+        "Te atra coretvā ito dhāvitvā tatra pāpuṇiṃsu.",
+        "So vikkiṇituṃ ito gantvā, tato kiṇitvā idha āgacchi.",
+        "Sace so coretvā idha āgaccheyya, ahaṃ daṇḍayissāmi.",
+        "Sace tumhe tato āgamma idha vaseyyātha, mayaṃ tatra gantvā vasituṃ sakkuṇissāma.",
+        "Sace tvaṃ tattha gantvā deseyyāsi, mayaṃ sotuṃ tahiṃ gacchissāma.",
+        "Yadi sā desetuṃ sakkuṇeyya, suve idha āgaccheyya.",
+        "Tumhe atra āgantvā pacitvā bhuñjitvā ajja idha sayitvā suve tattha gaccheyyātha.",
+        "Tumhe idha nisīditvā mā rodittha, tatra gacchatha, gantvā bhutvā sayatha."
+      ],
+      "items_raw": [
+        "1. So tatra nisīditvā (nisajja) tato uṭṭhāti. 2. Mayaṃ ajja idha vasitvā suve tahiṃ gacchissāma. 3. Ahaṃ bhuñjitvā sayituṃ na icchāmi. 4. Kadā tvaṃ desetuṃ tatra gacchissasi? 5. Tvaṃ āgantvā idha vasāhi. 6. Te kasitvā bhuñjituṃ idha āgacchiṃsu. 7. Mayaṃ idāni atra bhutvā vapituṃ tahiṃ gacchissāma. 8. Te atra coretvā ito dhāvitvā tatra pāpuṇiṃsu. 9. So vikkiṇituṃ ito gantvā, tato kiṇitvā idha āgacchi. 10. Sace so coretvā idha āgaccheyya, ahaṃ daṇḍayissāmi. 11. Sace tumhe tato āgamma idha vaseyyātha, mayaṃ tatra gantvā vasituṃ sakkuṇissāma. 12. Sace tvaṃ tattha gantvā deseyyāsi, mayaṃ sotuṃ tahiṃ gacchissāma. 13. Yadi sā desetuṃ sakkuṇeyya, suve idha āgaccheyya. 14. Tumhe atra āgantvā pacitvā bhuñjitvā ajja idha sayitvā suve tattha gaccheyyātha. 15. Tumhe idha nisīditvā mā rodittha, tatra gacchatha, gantvā bhutvā sayatha."
+      ],
+      "needs_review": false
+    },
+    {
+      "part": "b",
+      "header": "Translate into Pali:",
+      "items": [
+        "If you like to live here, come and stay.",
+        "I wish to go there and expound.",
+        "We do not go there to buy.",
+        "They come here and cook and go, and you eat and drink and lie down.",
+        "After ploughing there, they came here.",
+        "We do not like to kill.",
+        "Yes, I know, you like to steal.",
+        "If he wishes to go there, let him go.",
+        "They wanted to reach there.",
+        "If you go there and teach (expound), they would listen.",
+        "Where will you stay there, after going from here?",
+        "If you like, slay here.",
+        "Do you like to cook?",
+        "He cannot conquer.",
+        "I can see (I am able to see)."
+      ],
+      "items_raw": [
+        "1. If you like to live here, come and stay. 2. I wish to go there and expound. 3. We do not go there to buy. 4. They come here and cook and go, and you eat and drink and lie down. 5. After ploughing there, they came here. 6. We do not like to kill. 7. Yes, I know, you like to steal. 8. If he wishes to go there, let him go. 9. They wanted to reach there. 10. If you go there and teach (expound), they would listen. 11.",
+        "Where will you stay there, after going from here? 12. If you like, slay here. 13. Do you like to cook? 14. He cannot conquer. 15. I can see (I am able to see)."
+      ],
+      "needs_review": false
+    }
+  ],
+  "drills": []
+}

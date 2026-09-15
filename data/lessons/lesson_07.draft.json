@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "id": "lesson_07",
+  "number": 7,
+  "title_en": "Optative (or Potential) Mood / Verbal Terminations",
+  "title_vi": "",
+  "status": "draft",
+  "source": {
+    "pdf_pages": [
+      23,
+      24
+    ]
+  },
+  "content_notes": [],
+  "grammar": [
+    {
+      "ref": "§23",
+      "text": "The optative verbs are used to express a supposition, doubt, possibility, mild command, request invitation, courteous question, and also a prayer. These verbs may be translated into English by using the auxiliary verbs „may, might, should‟ or „would‟. Thus “so dhāreyya” means „he may run‟, „he might run‟, „he should run‟ or „he would run‟. Vocabulary itthaṃ : thus, in this way evaṃ : this tathā : so, in that way na : not yathā : in whatever way, such as kathaṃ : how?, in what way? sace (if), yadi (if). These particles begin a sentence when it expresses a supposition: sace (yadi) so gaccheyya, if he would go, if he should go. sakkoti (root: sak), he is able."
+    }
+  ],
+  "tables": [],
+  "vocabulary": [],
+  "vocabulary_raw": [
+    "itthaṃ : thus, in this way evaṃ : this",
+    "tathā : so, in that way na : not",
+    "yathā : in whatever way, such as",
+    "kathaṃ : how?, in what way?",
+    "sace (if), yadi (if). These particles begin a sentence when it expresses a",
+    "supposition: sace (yadi) so gaccheyya, if he would go, if he should",
+    "go.",
+    "sakkoti (root: sak), he is able."
+  ],
+  "exercises": [
+    {
+      "part": "a",
+      "header": "Translate into English:",
+      "items": [
+        "So tatra kaseyya.",
+        "Tumhe idha vapeyyātha.",
+        "Mayaṃ passeyyāma.",
+        "Te tahiṃ sayeyyuṃ.",
+        "Ahaṃ phuseyyāmi.",
+        "Tvaṃ cinteyyāsi.",
+        "Mayaṃ tahiṃ gaccheyyāma. Ahaṃ cineyyāmi.",
+        "Kuto te āgaccheyyuṃ?",
+        "Kutra mayaṃ vaseyyāma?",
+        "Yatra te vaseyyuṃ mayaṃ tatra gaccheyyāma.",
+        "Yahiṃ te nisīdeyyuṃ tato tumhe apagaccheyyātha."
+      ],
+      "items_raw": [
+        "1. So tatra kaseyya. 2. Tumhe idha vapeyyātha. 3. Mayaṃ passeyyāma. 4.",
+        "Te tahiṃ sayeyyuṃ. 5. Ahaṃ phuseyyāmi. 6. Tvaṃ cinteyyāsi. 7. Mayaṃ tahiṃ gaccheyyāma. Ahaṃ cineyyāmi. 9. Kuto te āgaccheyyuṃ? 10. Kutra mayaṃ vaseyyāma? 11. Yatra te vaseyyuṃ mayaṃ tatra gaccheyyāma. 12.",
+        "Yahiṃ te nisīdeyyuṃ tato tumhe apagaccheyyātha."
+      ],
+      "needs_review": false
+    },
+    {
+      "part": "b",
+      "header": "Translate into Pali:",
+      "items": [
+        "I should stay here.",
+        "They would go away from here.",
+        "Where should they run?",
+        "They might conquer there.",
+        "You should know.",
+        "They would conquer.",
+        "Where should we purchase from?",
+        "You should approach there.",
+        "How should they conquer?",
+        "You should work in this way.",
+        "You may do as I do.",
+        "You should expound."
+      ],
+      "items_raw": [
+        "1. I should stay here. 2. They would go away from here. 3. Where should they run? 4. They might conquer there. 5. You should know. 6.",
+        "They would conquer. 7. Where should we purchase from? 8. You should approach there. 9. How should they conquer? 10. You should work in this way. 11. You may do as I do. 12. You should expound."
+      ],
+      "needs_review": false
+    }
+  ],
+  "drills": []
+}

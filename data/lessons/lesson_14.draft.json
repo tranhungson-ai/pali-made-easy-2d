@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "id": "lesson_14",
+  "number": 14,
+  "title_en": "Instrumental and Ablative Cases",
+  "title_vi": "",
+  "status": "draft",
+  "source": {
+    "pdf_pages": [
+      39,
+      40,
+      41,
+      42,
+      43
+    ]
+  },
+  "content_notes": [],
+  "grammar": [
+    {
+      "ref": "§45",
+      "text": "The Instrumental Cases answers the questions: „with whom or with what by whom or by what, by means of what, and because of whom or what?‟ Thus, „Buddhena‟ means „with the Buddha, by the Buddha, by means of the Buddha‟ or „because of the Buddha‟."
+    },
+    {
+      "ref": "§46",
+      "text": "The Ablative Case answers the questions: „from whom, from what, from where, out of whom, out of what?‟ Thus, „Buddhasmā‟ means „from the Buddha, out of the Buddha‟."
+    },
+    {
+      "ref": "§47",
+      "text": "In Instrumental singular the final „a‟ of the noun-stem becomes „ena‟ as: Buddhena. To the stems ending in i, ī, u, and ū, „-nā‟ is added. When it is added the final long vowel of the stem becomes short, e.g. muninā, senāninā, garunā, vidunā."
+    },
+    {
+      "ref": "§48",
+      "text": "In Ablative singular the final „a‟ of the stem becomes „ā‟ or „-smā‟ is added to the stem as: Buddhasmā. To the stems ending in i, ī, u, and ū, the ending „-smā‟ instead of „-nā‟ may be added. The final long vowel of the stem becomes short, e.g. muninā, munismā, senāninā, senānismā, garunā, garusmā, vidunā, vidusmā. Note: „-smā‟ may become „-mhā‟ as: Buddhamhā, munimhā, senānimhā, garumhā, and vidumhā."
+    },
+    {
+      "ref": "§49",
+      "text": "The plural of both the cases are formed by adding „-bhi‟ to the stem. When it is added the final „a‟ of the stem becomes „e‟ as: Buddhebhi. When „-bhi‟ is added the short final vowels „i‟ and „u‟ of other nouns become long as: munībhi, garūbhi. Note: „-bhi‟ may often become „-hi‟, Buddhehi, munīhi, senānīhi, garūhi, vidūhi. Instrumental Instrumental and Stem Ablative Singular Singular Ablative Plural Buddhā, Buddhasmā, Buddhebhi, Buddha Buddhena Buddhamhā, Buddhato Buddhehi muni muninā muninā, munismā, munimhā munībhi, munīhi senānībhi, senānī senāninā senāninā, senānismā, senānimhā senānīhi garu garunā garunā, garusmā, garumhā garūbhi, garūhi vidū vidunā vidunā, vidusmā, vidumhā vidūbhi, vidūhi Anomalous noun - „go‟ gāvena, gavā, gāvā, gavasmā, gāvebhi, gavebhi, gāvehi, go gavena gāvasmā, gavamhā, gāvamhā gavehi, gobhi, gohi"
+    },
+    {
+      "ref": "§50",
+      "text": "„-to‟ form. An alternative suffix „-to‟ may be added to any noun to give the sense of the Ablative case, e.g. Buddhato (from the Buddha), munito, senānīto, garuto, viduto."
+    },
+    {
+      "ref": "§51",
+      "text": "Saddhiṃ, saha. Either of these two particles is added to a noun in the Instrumental case to give the sense of „together with‟, e.g. Buddhena saddhiṃ, Buddhena saha (together with the Buddha), garunā saddhiṃ, garunā saha (together with the preceptor), vidūhi saddhiṃ, vidūhi saha (together with the wise men)."
+    },
+    {
+      "ref": "§52",
+      "text": "The particle „vinā‟ (without) governs the Accusative, Instrumental and Ablative Cases, e.g. Buddhaṃ vinā, Buddhena vinā, Buddhamhā vinā (without the Buddha, apart from the Buddha). 53 Api, pi (also, even). As these two are enclitics, these always follow a word. e.g. so api, so pi (also he, even he). Pana, tu (but, as for) are also enclitics: So kīḷati ahaṃ pana (ahaṃ tu) paṭhāmi (he is playing but I am reading)."
+    },
+    {
+      "ref": "§54",
+      "text": "Vā (or). This particle follows a noun or a verb to express the sense „either… or‟, e.g. So vā sā vā gacchatu (may either he or she go). Vocabulary Nouns geha (house) kulla (raft) satta (living being) pamāda (negligence, heedlessness) putta (son) appamāda (vigilance) samudda (sea) assama (hermitage) sahāyaka (companion) ayya (venerable One) sevaka (servant) devakāya (group of Devas) kodha (anger) ari (enemy) akkodha (non-anger, amity) bhātika (brother) sagga (happy abode, heaven) Adjectives pāpaka (bad, wicked, evil) daḷidda (poor) asādhu (not good, bad) duggata (poor) sādhu (good) Verbs Root Verb Gerund Infinitive jīv jīvati (lives) jīvitvā jīvituṃ sam + lap sallapati (converses) sallapitvā sallapituṃ tar tarati (crosses over) taritvā tarituṃ nis + kam nikkhamati (departs) nikkhamitvā nikkhamituṃ sam + vas saṃvasati (lives together) saṃvasitvā saṃvasituṃ nud nudati (dispels) nuditvā nudituṃ pa + vis pavisati (enters) pavisitvā pavisituṃ cyu cavati (falls away, dies) cavitvā cavituṃ"
+    }
+  ],
+  "tables": [],
+  "vocabulary": [],
+  "vocabulary_raw": [
+    "geha (house) kulla (raft)",
+    "satta (living being) pamāda (negligence, heedlessness)",
+    "putta (son) appamāda (vigilance)",
+    "samudda (sea) assama (hermitage)",
+    "sahāyaka (companion) ayya (venerable One)",
+    "sevaka (servant) devakāya (group of Devas)",
+    "kodha (anger) ari (enemy)",
+    "akkodha (non-anger, amity) bhātika (brother)",
+    "sagga (happy abode, heaven)",
+    "pāpaka (bad, wicked, evil) daḷidda (poor)",
+    "asādhu (not good, bad) duggata (poor)",
+    "sādhu (good)",
+    "Root Verb Gerund Infinitive",
+    "jīv jīvati (lives) jīvitvā jīvituṃ",
+    "sam + lap sallapati (converses) sallapitvā sallapituṃ",
+    "tar tarati (crosses over) taritvā tarituṃ",
+    "nis + kam nikkhamati (departs) nikkhamitvā nikkhamituṃ",
+    "sam + vas saṃvasati (lives together) saṃvasitvā saṃvasituṃ",
+    "nud nudati (dispels) nuditvā nudituṃ",
+    "pa + vis pavisati (enters) pavisitvā pavisituṃ",
+    "cyu cavati (falls away, dies) cavitvā cavituṃ"
+  ],
+  "exercises": [
+    {
+      "part": "a",
+      "header": "Translate into English:",
+      "items": [
+        "Mayaṃ dhammena jīvāma, na tu adhammena.",
+        "Tumhe paṇḍitehi saddhiṃ sallapatha.",
+        "Ahaṃ mittena vinā gāmaṃ na gamissāmi.",
+        "Sattā pāpakehi mittehi saddhiṃ mā vicarantu.",
+        "Brāhmaṇo puttehi saddhiṃ Buddhaṃ upasaṅkamati.",
+        "Tvaṃ kullena samuddaṃ tarituṃ sakkosi kiṃ?",
+        "Raṭṭhapālo sahāyakehi saddhiṃ gehato nikkhamati.",
+        "Pamādena na saṃvase.",
+        "Paṇḍito appamādena pamādaṃ nudati.",
+        "Isayo assamamhā nikkhamanti.",
+        "Bhikkhū upāsakehi saddhiṃ gāmaṃ pavisanti.",
+        "Devā devakāyamhā cavanti.",
+        "Bhante, ayyo āgacchatu, idha nisīdatu.",
+        "Mayaṃ atra uggaṇhāma, so pana tatra sayati."
+      ],
+      "items_raw": [
+        "1. Mayaṃ dhammena jīvāma, na tu adhammena. 2. Tumhe paṇḍitehi saddhiṃ sallapatha. 3. Ahaṃ mittena vinā gāmaṃ na gamissāmi. 4. Sattā pāpakehi mittehi saddhiṃ mā vicarantu. 5. Brāhmaṇo puttehi saddhiṃ",
+        "Buddhaṃ upasaṅkamati. 6. Tvaṃ kullena samuddaṃ tarituṃ sakkosi kiṃ?",
+        "7. Raṭṭhapālo sahāyakehi saddhiṃ gehato nikkhamati. 8. Pamādena na saṃvase. 9. Paṇḍito appamādena pamādaṃ nudati. 10. Isayo assamamhā nikkhamanti. 11. Bhikkhū upāsakehi saddhiṃ gāmaṃ pavisanti. 12. Devā devakāyamhā cavanti. 13. Bhante, ayyo āgacchatu, idha nisīdatu. 14. Mayaṃ atra uggaṇhāma, so pana tatra sayati."
+      ],
+      "needs_review": false
+    },
+    {
+      "part": "b",
+      "header": "Translate into Pali:",
+      "items": [
+        "We depart from the village together with (our) servants.",
+        "The monk departs from the monastery and goes to the village.",
+        "By anger you cannot conquer your enemies.",
+        "One should defeat anger by means of amity (non-anger).",
+        "I conquer bad people by means of good.",
+        "Are you coming from the monastery?",
+        "Don‟t move about with bad men",
+        "I do not like to stay here without my brother.",
+        "They are rich, but I am a poor man.",
+        "We read our lessons here, but you are playing over there.",
+        "Without dhamma you can‟t go to heaven.",
+        "We can‟t live apart from the Buddha, the Dhamma and the Saṅgha."
+      ],
+      "items_raw": [
+        "1. We depart from the village together with (our) servants. 2. The monk departs from the monastery and goes to the village. 3. By anger you cannot conquer your enemies. 4. One should defeat anger by means of amity (non-anger). 5. I conquer bad people by means of good. 6. Are you coming from the monastery? 7. Don‟t move about with bad men 8. I do not like to stay here without my brother. 9. They are rich, but I am a poor man. 10. We read our lessons here, but you are playing over there. 11. Without dhamma you can‟t go to heaven.",
+        "12. We can‟t live apart from the Buddha, the Dhamma and the Saṅgha."
+      ],
+      "needs_review": false
+    },
+    {
+      "part": "c",
+      "header": "Turn all the verbs in Exercises (a) and (b) into Past, Imperative, Optat-",
+      "items": [],
+      "items_raw": [
+        "ive and Future tenses, and form sentences. Use gerunds and infinitives, too."
+      ],
+      "needs_review": true
+    }
+  ],
+  "drills": []
+}

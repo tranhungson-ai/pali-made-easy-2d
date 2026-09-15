@@ -1,0 +1,296 @@
+extends Node
+
+## Player progress, the merit ledger and the spaced-repetition store.
+## Autoload name: `GameState`.
+##
+## Owns a `Punna` instance instead of exposing the ledger as its own autoload:
+## merit only ever changes as a consequence of progress, so keeping them in one
+## object guarantees a save is internally consistent.
+##
+## Scripts are reached with `preload()` rather than `class_name` so that symbol
+## resolution never depends on the editor's global class cache being warm.
+
+const Punna := preload("res://scripts/systems/punna.gd")
+const InputSetup := preload("res://scripts/systems/input_setup.gd")
+
+signal punna_changed(total: int, delta: int, source: String)
+signal streak_changed(streak: int)
+signal progress_changed()
+
+const DEFAULT_REGION := "savatthi"
+
+## Spaced-repetition intervals in seconds, indexed by Leitner box 0-5.
+## This is the engine behind the "memory training" pillar.
+const SRS_INTERVALS := [300, 900, 3600, 86400, 259200, 604800]
+const SRS_MAX_BOX := 5
+
+## A wrong answer used to set `due` to *now*, which made the same question come
+## straight back - the same item could reappear immediately, which is discouraging
+## and wastes the learner's attention. Instead a wrong answer parks the item for a
+## short cooldown, long enough that it is not repeated in the same sitting.
+const SRS_WRONG_COOLDOWN := 600
+
+## How long a question stays out of rotation after being asked, so the drill does
+## not serve the same question twice in a row. Fifteen minutes covers a sitting.
+const RECENT_WINDOW := 900
+
+## exercise id -> unix time it was last asked. Persisted, so restarting the game
+## does not immediately repeat what the learner just saw.
+var recent_ids: Dictionary = {}
+
+var punna                                    ## Punna instance
+var streak: int = 0
+var completed_lessons: Dictionary = {}       ## lesson number -> true
+var completed_drills: Dictionary = {}        ## drill id -> true
+var srs: Dictionary = {}                     ## vocab id -> {box,due,seen,right}
+var current_region: String = DEFAULT_REGION
+var player_position: Vector2 = Vector2.ZERO
+var last_drill_id: String = ""
+## Lesson picked in the world; DrillHost uses it when none is set explicitly.
+var pending_lesson: int = 0
+
+
+func _ready() -> void:
+	punna = Punna.new()
+	InputSetup.ensure_actions()
+
+
+# ------------------------------------------------------------------- merit
+
+func award_punna(amount: int, source: String) -> int:
+	var got: int = punna.award(amount, source)
+	if got > 0:
+		punna_changed.emit(punna.total, got, source)
+		progress_changed.emit()
+	return got
+
+
+func spend_punna(amount: int) -> bool:
+	var ok: bool = punna.spend(amount)
+	if ok:
+		punna_changed.emit(punna.total, -amount, "")
+		progress_changed.emit()
+	return ok
+
+
+func punna_total() -> int:
+	return punna.total
+
+
+func punna_title() -> String:
+	return punna.titre()
+
+
+# ------------------------------------------------------------------ streak
+
+func note_answer(correct: bool) -> void:
+	if correct:
+		streak += 1
+	else:
+		streak = 0
+	streak_changed.emit(streak)
+
+
+# ------------------------------------------------------- drill completion
+
+## Records a finished drill and pays out merit.  Returns a summary Dictionary
+## the results screen can render.
+func register_drill_result(drill_id: String, correct: int, total: int,
+		source: String = Punna.SOURCE_BHAVANA) -> Dictionary:
+	var accuracy := 0.0 if total <= 0 else float(correct) / float(total)
+	var first_time := not completed_drills.has(drill_id)
+	var amount: int = punna.compute_reward(accuracy, first_time, streak)
+	var awarded := award_punna(amount, source)
+	completed_drills[drill_id] = true
+	last_drill_id = drill_id
+	return {
+		"drill_id": drill_id,
+		"correct": correct,
+		"total": total,
+		"accuracy": accuracy,
+		"first_time": first_time,
+		"award": awarded,
+	}
+
+
+# ---------------------------------------------------------------- lessons
+
+func is_lesson_unlocked(n: int) -> bool:
+	return n <= 1 or completed_lessons.has(n - 1)
+
+
+func is_lesson_complete(n: int) -> bool:
+	return completed_lessons.has(n)
+
+
+func complete_lesson(n: int) -> void:
+	if completed_lessons.has(n):
+		return
+	completed_lessons[n] = true
+	progress_changed.emit()
+
+
+## Highest lesson the player may currently study.
+func max_unlocked_lesson() -> int:
+	var n := 1
+	while n + 1 <= ContentDB.MAX_LESSON and is_lesson_unlocked(n + 1):
+		n += 1
+	return n
+
+
+func completed_lesson_count() -> int:
+	return completed_lessons.size()
+
+
+# -------------------------------------------------------------------- SRS
+
+func srs_record(vocab_id: String, correct: bool) -> void:
+	var e: Dictionary = srs.get(vocab_id,
+			{"box": 0, "due": 0, "seen": 0, "right": 0})
+	e["seen"] = int(e["seen"]) + 1
+	if correct:
+		e["right"] = int(e["right"]) + 1
+		e["box"] = mini(int(e["box"]) + 1, SRS_MAX_BOX)
+		e["due"] = _now() + SRS_INTERVALS[int(e["box"])]
+	else:
+		# Back to the start of the ladder, but NOT due immediately: repeating a
+		# question the learner just got wrong is what makes a drill feel like it is
+		# picking on them. Park it for the cooldown instead.
+		e["box"] = 0
+		e["due"] = _now() + SRS_WRONG_COOLDOWN
+	srs[vocab_id] = e
+
+
+# ------------------------------------------------------- repeat suppression
+
+## Remember that a question has just been asked.
+func mark_asked(exercise_id: String) -> void:
+	if exercise_id == "":
+		return
+	recent_ids[exercise_id] = _now()
+
+
+## True when this question was asked within the recent window, so a drill should
+## prefer something else. Falls back to allowing it once everything is exhausted.
+func is_recent(exercise_id: String) -> bool:
+	if not recent_ids.has(exercise_id):
+		return false
+	return _now() - int(recent_ids[exercise_id]) < RECENT_WINDOW
+
+
+## Split a candidate list into "fresh" and "recently asked", preserving order.
+## Drills serve the fresh ones first and only fall back to the rest when they run
+## out, which is what keeps a small lesson from becoming unplayable.
+func split_by_recency(exercises: Array) -> Dictionary:
+	var fresh := []
+	var seen := []
+	for e in exercises:
+		if is_recent(String(e.get("id", ""))):
+			seen.append(e)
+		else:
+			fresh.append(e)
+	return {"fresh": fresh, "recent": seen}
+
+
+## Forget the repeat history (used when starting a new game).
+func clear_recent() -> void:
+	recent_ids.clear()
+
+
+## Vocabulary ids from a lesson that are due for review, hardest first.
+func srs_due(lesson_number: int) -> Array:
+	var now := _now()
+	var due := []
+	for v in ContentDB.get_vocabulary(lesson_number):
+		var id := String(v.get("id", ""))
+		var e: Dictionary = srs.get(id, {})
+		if e.is_empty() or int(e.get("due", 0)) <= now:
+			due.append(id)
+	due.sort_custom(func(a, b):
+		var ea: Dictionary = srs.get(a, {})
+		var eb: Dictionary = srs.get(b, {})
+		return int(ea.get("box", 0)) < int(eb.get("box", 0)))
+	return due
+
+
+func srs_strength() -> float:
+	## Average box across all studied items, 0.0-1.0. Purely for the HUD.
+	if srs.is_empty():
+		return 0.0
+	var sum := 0
+	for id in srs:
+		sum += int(srs[id].get("box", 0))
+	return float(sum) / float(srs.size() * SRS_MAX_BOX)
+
+
+# ------------------------------------------------------------- persistence
+
+func reset_progress() -> void:
+	punna = Punna.new()
+	streak = 0
+	completed_lessons.clear()
+	completed_drills.clear()
+	srs.clear()
+	recent_ids.clear()
+	current_region = DEFAULT_REGION
+	player_position = Vector2.ZERO
+	last_drill_id = ""
+	progress_changed.emit()
+	punna_changed.emit(0, 0, "")
+	streak_changed.emit(0)
+
+
+func to_dict() -> Dictionary:
+	return {
+		"punna": punna.to_dict(),
+		"streak": streak,
+		"completed_lessons": completed_lessons.duplicate(),
+		"completed_drills": completed_drills.duplicate(),
+		"srs": srs.duplicate(true),
+		"recent_ids": recent_ids.duplicate(),
+		"current_region": current_region,
+		"player_position": [player_position.x, player_position.y],
+		"last_drill_id": last_drill_id,
+		"pending_lesson": pending_lesson,
+	}
+
+
+func from_dict(data: Dictionary) -> void:
+	punna = Punna.new()
+	punna.from_dict(data.get("punna", {}))
+	streak = int(data.get("streak", 0))
+	# JSON object keys are always strings, so an int-keyed Dictionary comes back
+	# as {"1": true}. Convert the keys back to int, otherwise every lookup by
+	# lesson number silently fails after a load.
+	completed_lessons = {}
+	var raw_lessons: Dictionary = data.get("completed_lessons", {})
+	for k in raw_lessons:
+		completed_lessons[int(k)] = bool(raw_lessons[k])
+	completed_drills = (data.get("completed_drills", {}) as Dictionary).duplicate()
+	srs = (data.get("srs", {}) as Dictionary).duplicate(true)
+	recent_ids = (data.get("recent_ids", {}) as Dictionary).duplicate()
+	current_region = String(data.get("current_region", DEFAULT_REGION))
+	var pos: Variant = data.get("player_position", [0.0, 0.0])
+	if typeof(pos) == TYPE_ARRAY and (pos as Array).size() == 2:
+		player_position = Vector2(float(pos[0]), float(pos[1]))
+	last_drill_id = String(data.get("last_drill_id", ""))
+	pending_lesson = int(data.get("pending_lesson", 0))
+	progress_changed.emit()
+	punna_changed.emit(punna.total, 0, "")
+	streak_changed.emit(streak)
+
+
+func save_progress() -> bool:
+	return SaveSystem.save_game(to_dict())
+
+
+func load_progress() -> bool:
+	var data := SaveSystem.load_game()
+	if data.is_empty():
+		return false
+	from_dict(data)
+	return true
+
+
+func _now() -> int:
+	return int(Time.get_unix_time_from_system())

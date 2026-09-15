@@ -1,0 +1,935 @@
+{
+  "schema_version": 1,
+  "id": "lesson_03",
+  "number": 3,
+  "title_en": "Some Defective and Anomalous Verbs",
+  "title_vi": "Một số động từ khuyết thiếu và bất quy tắc",
+  "status": "ready",
+  "source": {
+    "pdf_pages": [
+      16,
+      17
+    ]
+  },
+  "content_notes": [
+    "The book prints no answer keys; every key in this file is authored by us and marked key_status: \"authored\".",
+    "Lesson 3 has no separate vocabulary list. The new words are the anomalous forms printed in §16 (roots as, brū, han); suṇāti, cināti, dhāvati, karoti, tanoti and āgacchati are reused from Lessons 1–2 in exercise (a) and are listed in vocabulary with the tag 'review'.",
+    "At the third person singular of root han the book prints both hanati and hanti; both are correct and both are accepted. hanti is the shorter anomalous form.",
+    "English 'you' does not distinguish number, so every 'You …' item accepts both the 2nd person singular ending -si and the 2nd person plural ending -tha, with or without the pronoun (tvaṃ / tumhe). The singular form is listed first because Lessons 1–3 use 'You' in the singular.",
+    "Exercise (b) item 4 Tanoma is the 1st person plural of the Lesson 2 verb tanoti (he spreads), so it is keyed 'We spread.'"
+  ],
+  "grammar": [
+    {
+      "ref": "§16",
+      "text_en": "Some Defective and Anomalous Verbs. Besides the regular bases in -a, -ā, -e, -o, the book gives three roots whose present forms must simply be learnt: as (to be), brū (to say) and han (to kill, to hurt), the last of these having the base hana.",
+      "text_vi": "Một số động từ khuyết thiếu và bất quy tắc. Ngoài các căn thông thường tận cùng bằng -a, -ā, -e, -o, sách đưa ra ba gốc mà các dạng hiện tại phải học thuộc lòng: as (là, tồn tại), brū (nói) và han (giết, làm hại) — gốc han có căn là hana.",
+      "examples": [
+        {
+          "pali": "asmi",
+          "en": "I am",
+          "vi": "tôi là"
+        },
+        {
+          "pali": "brūmi",
+          "en": "I say",
+          "vi": "tôi nói"
+        },
+        {
+          "pali": "hanāmi",
+          "en": "I kill",
+          "vi": "tôi giết"
+        }
+      ]
+    },
+    {
+      "ref": "§16a",
+      "text_en": "Root as (to be). 1st person: asmi, amhi (I) am / asma, amha (We) are. 2nd person: asi (You) are / attha (You) are. 3rd person: atthi (He) is (there) / santi (They) are (there). Each of the first two persons has two alternative singular or plural forms.",
+      "text_vi": "Gốc as (là, tồn tại). Ngôi 1: asmi, amhi (tôi) là / asma, amha (chúng tôi) là. Ngôi 2: asi (bạn) là / attha (các bạn) là. Ngôi 3: atthi (ông ấy) là, có, ở đó / santi (họ) là, có, ở đó. Hai ngôi đầu đều có hai dạng thay thế cho nhau.",
+      "examples": [
+        {
+          "pali": "asmi",
+          "en": "I am",
+          "vi": "tôi là"
+        },
+        {
+          "pali": "amha",
+          "en": "We are",
+          "vi": "chúng tôi là"
+        },
+        {
+          "pali": "asi",
+          "en": "You are",
+          "vi": "bạn là"
+        },
+        {
+          "pali": "attha",
+          "en": "You (plural) are",
+          "vi": "các bạn là"
+        },
+        {
+          "pali": "atthi",
+          "en": "He is (there)",
+          "vi": "ông ấy có, ở đó"
+        },
+        {
+          "pali": "santi",
+          "en": "They are (there)",
+          "vi": "họ có, ở đó"
+        }
+      ]
+    },
+    {
+      "ref": "§16b",
+      "text_en": "Root brū (to say). 1st person: brūmi (I) say / brūma (We) say. 2nd person: brūsi (You) say / brūtha (You) say. 3rd person: brūti (He) says / brūvanti (They) say. Note the third person plural brūvanti with a v, not brūnti.",
+      "text_vi": "Gốc brū (nói). Ngôi 1: brūmi (tôi) nói / brūma (chúng tôi) nói. Ngôi 2: brūsi (bạn) nói / brūtha (các bạn) nói. Ngôi 3: brūti (ông ấy) nói / brūvanti (họ) nói. Chú ý ngôi 3 số nhiều là brūvanti có v, không phải brūnti.",
+      "examples": [
+        {
+          "pali": "brūma",
+          "en": "We say",
+          "vi": "chúng tôi nói"
+        },
+        {
+          "pali": "brūti",
+          "en": "He says",
+          "vi": "ông ấy nói"
+        },
+        {
+          "pali": "brūvanti",
+          "en": "They say",
+          "vi": "họ nói"
+        }
+      ]
+    },
+    {
+      "ref": "§16c",
+      "text_en": "Root han (to kill, to hurt), base hana. 1st person: hanāmi (I) kill / hanāma (We) kill. 2nd person: hanasi (You) kill / hanatha (You) kill. 3rd person: hanati, hanti (He) kills / hananti (They) kill. The book allows both hanati (regular, from the base hana) and the shorter hanti for the third person singular.",
+      "text_vi": "Gốc han (giết, làm hại), căn là hana. Ngôi 1: hanāmi (tôi) giết / hanāma (chúng tôi) giết. Ngôi 2: hanasi (bạn) giết / hanatha (các bạn) giết. Ngôi 3: hanati, hanti (ông ấy) giết / hananti (họ) giết. Sách cho phép dùng cả hanati (đúng quy tắc, từ căn hana) lẫn dạng ngắn hanti ở ngôi 3 số ít.",
+      "examples": [
+        {
+          "pali": "hanasi",
+          "en": "You kill",
+          "vi": "bạn giết"
+        },
+        {
+          "pali": "hanati",
+          "en": "He kills",
+          "vi": "ông ấy giết"
+        },
+        {
+          "pali": "hanti",
+          "en": "He kills",
+          "vi": "ông ấy giết"
+        },
+        {
+          "pali": "hananti",
+          "en": "They kill",
+          "vi": "họ giết"
+        }
+      ]
+    },
+    {
+      "ref": "§11–§12",
+      "text_en": "The person and the number are carried by the verbal termination, so the subject pronoun need not be expressed: hanasi and tvaṃ hanasi are both 'You kill'. The present tense also serves as the Present Emphatic, so 'You do kill' takes the very same form as 'You kill'.",
+      "text_vi": "Ngôi và số đã được đuôi động từ diễn đạt, nên không cần nêu đại từ chủ ngữ: hanasi và tvaṃ hanasi đều là 'bạn giết'. Thì hiện tại cũng dùng làm hiện tại nhấn mạnh, nên 'You do kill' dùng đúng dạng Pali như 'You kill'.",
+      "examples": [
+        {
+          "pali": "dhāvāmi",
+          "en": "I run, I do run, I am running",
+          "vi": "tôi chạy, tôi đang chạy"
+        },
+        {
+          "pali": "hanasi",
+          "en": "You kill, you do kill",
+          "vi": "bạn giết"
+        }
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "pres_as",
+      "caption_vi": "Gốc as (to be) — thì hiện tại",
+      "columns": [
+        "Ngôi",
+        "Số ít",
+        "Số nhiều"
+      ],
+      "rows": [
+        [
+          "1",
+          "asmi, amhi (I) am",
+          "asma, amha (We) are"
+        ],
+        [
+          "2",
+          "asi (You) are",
+          "attha (You) are"
+        ],
+        [
+          "3",
+          "atthi (He) is (there)",
+          "santi (They) are (there)"
+        ]
+      ]
+    },
+    {
+      "id": "pres_bru",
+      "caption_vi": "Gốc brū (to say) — thì hiện tại",
+      "columns": [
+        "Ngôi",
+        "Số ít",
+        "Số nhiều"
+      ],
+      "rows": [
+        [
+          "1",
+          "brūmi (I) say",
+          "brūma (We) say"
+        ],
+        [
+          "2",
+          "brūsi (You) say",
+          "brūtha (You) say"
+        ],
+        [
+          "3",
+          "brūti (He) says",
+          "brūvanti (They) say"
+        ]
+      ]
+    },
+    {
+      "id": "pres_han",
+      "caption_vi": "Gốc han (to kill, to hurt), căn hana — thì hiện tại",
+      "columns": [
+        "Ngôi",
+        "Số ít",
+        "Số nhiều"
+      ],
+      "rows": [
+        [
+          "1",
+          "hanāmi (I) kill",
+          "hanāma (We) kill"
+        ],
+        [
+          "2",
+          "hanasi (You) kill",
+          "hanatha (You) kill"
+        ],
+        [
+          "3",
+          "hanati, hanti (He) kills",
+          "hananti (They) kill"
+        ]
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "v_asmi",
+      "pali": "asmi",
+      "en": "(I) am",
+      "vi": "tôi là, tôi có",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "1sg",
+        "root:as"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_amhi",
+      "pali": "amhi",
+      "en": "(I) am (alternative form)",
+      "vi": "tôi là (dạng thay thế)",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "1sg",
+        "root:as"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_asma",
+      "pali": "asma",
+      "en": "(We) are",
+      "vi": "chúng tôi là, chúng tôi có",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "1pl",
+        "root:as"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_amha",
+      "pali": "amha",
+      "en": "(We) are (alternative form)",
+      "vi": "chúng tôi là (dạng thay thế)",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "1pl",
+        "root:as"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_asi",
+      "pali": "asi",
+      "en": "(You) are",
+      "vi": "bạn là, bạn có",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "2sg",
+        "root:as"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_attha",
+      "pali": "attha",
+      "en": "(You) are (plural)",
+      "vi": "các bạn là, các bạn có",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "2pl",
+        "root:as"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_atthi",
+      "pali": "atthi",
+      "en": "(He) is (there)",
+      "vi": "ông ấy là, có, ở đó",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg",
+        "root:as"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_santi",
+      "pali": "santi",
+      "en": "(They) are (there)",
+      "vi": "họ là, có, ở đó",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3pl",
+        "root:as"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_brumi",
+      "pali": "brūmi",
+      "en": "(I) say",
+      "vi": "tôi nói",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "1sg",
+        "root:brū"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_bruma",
+      "pali": "brūma",
+      "en": "(We) say",
+      "vi": "chúng tôi nói",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "1pl",
+        "root:brū"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_brusi",
+      "pali": "brūsi",
+      "en": "(You) say",
+      "vi": "bạn nói",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "2sg",
+        "root:brū"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_brutha",
+      "pali": "brūtha",
+      "en": "(You) say (plural)",
+      "vi": "các bạn nói",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "2pl",
+        "root:brū"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_bruti",
+      "pali": "brūti",
+      "en": "(He) says",
+      "vi": "ông ấy nói",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg",
+        "root:brū"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_bruvanti",
+      "pali": "brūvanti",
+      "en": "(They) say",
+      "vi": "họ nói",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3pl",
+        "root:brū"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_hanami",
+      "pali": "hanāmi",
+      "en": "(I) kill",
+      "vi": "tôi giết",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "1sg",
+        "root:han"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_hanama",
+      "pali": "hanāma",
+      "en": "(We) kill",
+      "vi": "chúng tôi giết",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "1pl",
+        "root:han"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_hanasi",
+      "pali": "hanasi",
+      "en": "(You) kill",
+      "vi": "bạn giết",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "2sg",
+        "root:han"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_hanatha",
+      "pali": "hanatha",
+      "en": "(You) kill (plural)",
+      "vi": "các bạn giết",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "2pl",
+        "root:han"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_hanati",
+      "pali": "hanati",
+      "en": "(He) kills",
+      "vi": "ông ấy giết",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg",
+        "root:han"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_hanti",
+      "pali": "hanti",
+      "en": "(He) kills (alternative form)",
+      "vi": "ông ấy giết (dạng thay thế)",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg",
+        "root:han"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_hananti",
+      "pali": "hananti",
+      "en": "(They) kill",
+      "vi": "họ giết",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3pl",
+        "root:han"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_dhavati",
+      "pali": "dhāvati",
+      "en": "(He) runs",
+      "vi": "ông ấy chạy",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg",
+        "review"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_karoti",
+      "pali": "karoti",
+      "en": "(He) makes, does",
+      "vi": "ông ấy làm",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg",
+        "review"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_sunati",
+      "pali": "suṇāti",
+      "en": "(He) hears, listens",
+      "vi": "ông ấy nghe",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg",
+        "review"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_cinati",
+      "pali": "cināti",
+      "en": "(He) collects, piles up, heaps up",
+      "vi": "ông ấy gom lại, chất đống",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg",
+        "review"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_tanoti",
+      "pali": "tanoti",
+      "en": "(He) spreads",
+      "vi": "ông ấy trải ra, lan ra",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg",
+        "review"
+      ],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_agacchati",
+      "pali": "āgacchati",
+      "en": "(He) comes",
+      "vi": "ông ấy đến",
+      "pos": "verb",
+      "tags": [
+        "present",
+        "3sg",
+        "review"
+      ],
+      "source_verbatim": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "e_l3_a_1",
+      "part": "a",
+      "kind": "translate_en_to_pali",
+      "given_en": "I am.",
+      "given_vi": "Tôi là.",
+      "accepted_pali": [
+        "Asmi.",
+        "Amhi.",
+        "Ahaṃ asmi.",
+        "Ahaṃ amhi."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l3_a_2",
+      "part": "a",
+      "kind": "translate_en_to_pali",
+      "given_en": "You kill.",
+      "given_vi": "Bạn giết.",
+      "accepted_pali": [
+        "Hanasi.",
+        "Tvaṃ hanasi.",
+        "Hanatha.",
+        "Tumhe hanatha."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l3_a_3",
+      "part": "a",
+      "kind": "translate_en_to_pali",
+      "given_en": "They hear.",
+      "given_vi": "Họ nghe.",
+      "accepted_pali": [
+        "Suṇanti.",
+        "Te suṇanti."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l3_a_4",
+      "part": "a",
+      "kind": "translate_en_to_pali",
+      "given_en": "He heaps up.",
+      "given_vi": "Ông ấy gom lại, chất đống.",
+      "accepted_pali": [
+        "Cināti.",
+        "So cināti."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l3_a_5",
+      "part": "a",
+      "kind": "translate_en_to_pali",
+      "given_en": "They say.",
+      "given_vi": "Họ nói.",
+      "accepted_pali": [
+        "Brūvanti.",
+        "Te brūvanti."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l3_a_6",
+      "part": "a",
+      "kind": "translate_en_to_pali",
+      "given_en": "We are.",
+      "given_vi": "Chúng tôi là.",
+      "accepted_pali": [
+        "Asma.",
+        "Amha.",
+        "Mayaṃ asma.",
+        "Mayaṃ amha."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l3_a_7",
+      "part": "a",
+      "kind": "translate_en_to_pali",
+      "given_en": "You are making.",
+      "given_vi": "Bạn đang làm.",
+      "accepted_pali": [
+        "Karosi.",
+        "Tvaṃ karosi.",
+        "Karotha.",
+        "Tumhe karotha."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l3_a_8",
+      "part": "a",
+      "kind": "translate_en_to_pali",
+      "given_en": "We are running.",
+      "given_vi": "Chúng tôi đang chạy.",
+      "accepted_pali": [
+        "Dhāvāma.",
+        "Mayaṃ dhāvāma."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l3_a_9",
+      "part": "a",
+      "kind": "translate_en_to_pali",
+      "given_en": "He is there.",
+      "given_vi": "Ông ấy ở đó.",
+      "accepted_pali": [
+        "Atthi.",
+        "So atthi."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l3_a_10",
+      "part": "a",
+      "kind": "translate_en_to_pali",
+      "given_en": "They are.",
+      "given_vi": "Họ là.",
+      "accepted_pali": [
+        "Santi.",
+        "Te santi."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l3_a_11",
+      "part": "a",
+      "kind": "translate_en_to_pali",
+      "given_en": "You say.",
+      "given_vi": "Bạn nói.",
+      "accepted_pali": [
+        "Brūsi.",
+        "Tvaṃ brūsi.",
+        "Brūtha.",
+        "Tumhe brūtha."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l3_a_12",
+      "part": "a",
+      "kind": "translate_en_to_pali",
+      "given_en": "You do kill.",
+      "given_vi": "Bạn giết (nhấn mạnh).",
+      "accepted_pali": [
+        "Hanasi.",
+        "Tvaṃ hanasi.",
+        "Hanatha.",
+        "Tumhe hanatha."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l3_b_1",
+      "part": "b",
+      "kind": "translate_pali_to_en",
+      "given": "Brūma.",
+      "answer_en": "We say.",
+      "answer_vi": "Chúng tôi nói.",
+      "accepted_en": [
+        "We say.",
+        "We do say.",
+        "We are saying."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l3_b_2",
+      "part": "b",
+      "kind": "translate_pali_to_en",
+      "given": "Hanti.",
+      "answer_en": "He kills.",
+      "answer_vi": "Ông ấy giết.",
+      "accepted_en": [
+        "He kills.",
+        "He does kill.",
+        "He is killing.",
+        "He hurts."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l3_b_3",
+      "part": "b",
+      "kind": "translate_pali_to_en",
+      "given": "Hananti.",
+      "answer_en": "They kill.",
+      "answer_vi": "Họ giết.",
+      "accepted_en": [
+        "They kill.",
+        "They do kill.",
+        "They are killing."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l3_b_4",
+      "part": "b",
+      "kind": "translate_pali_to_en",
+      "given": "Tanoma.",
+      "answer_en": "We spread.",
+      "answer_vi": "Chúng tôi trải ra, lan ra.",
+      "accepted_en": [
+        "We spread.",
+        "We are spreading.",
+        "We extend."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l3_b_5",
+      "part": "b",
+      "kind": "translate_pali_to_en",
+      "given": "Āgacchāma.",
+      "answer_en": "We come.",
+      "answer_vi": "Chúng tôi đến.",
+      "accepted_en": [
+        "We come.",
+        "We are coming."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l3_b_6",
+      "part": "b",
+      "kind": "translate_pali_to_en",
+      "given": "Hanasi.",
+      "answer_en": "You kill.",
+      "answer_vi": "Bạn giết.",
+      "accepted_en": [
+        "You kill.",
+        "You do kill.",
+        "You are killing."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l3_b_7",
+      "part": "b",
+      "kind": "translate_pali_to_en",
+      "given": "Asmi.",
+      "answer_en": "I am.",
+      "answer_vi": "Tôi là.",
+      "accepted_en": [
+        "I am.",
+        "I am there.",
+        "I exist."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l3_b_8",
+      "part": "b",
+      "kind": "translate_pali_to_en",
+      "given": "Asi.",
+      "answer_en": "You are.",
+      "answer_vi": "Bạn là.",
+      "accepted_en": [
+        "You are.",
+        "You are there.",
+        "You exist."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l3_b_9",
+      "part": "b",
+      "kind": "translate_pali_to_en",
+      "given": "Attha.",
+      "answer_en": "You are.",
+      "answer_vi": "Các bạn là.",
+      "accepted_en": [
+        "You are.",
+        "You all are.",
+        "You are there."
+      ],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l3_b_10",
+      "part": "b",
+      "kind": "translate_pali_to_en",
+      "given": "Amha.",
+      "answer_en": "We are.",
+      "answer_vi": "Chúng tôi là.",
+      "accepted_en": [
+        "We are.",
+        "We are there.",
+        "We exist."
+      ],
+      "key_status": "authored"
+    }
+  ],
+  "drills": [
+    {
+      "id": "d_l3_as_fill",
+      "kind": "table_fill",
+      "source": "table:pres_as"
+    },
+    {
+      "id": "d_l3_bru_fill",
+      "kind": "table_fill",
+      "source": "table:pres_bru"
+    },
+    {
+      "id": "d_l3_han_fill",
+      "kind": "table_fill",
+      "source": "table:pres_han"
+    },
+    {
+      "id": "d_l3_match",
+      "kind": "vocab_match",
+      "pairs": 6
+    },
+    {
+      "id": "d_l3_recall_en",
+      "kind": "vocab_recall",
+      "direction": "en_to_pali"
+    },
+    {
+      "id": "d_l3_recall_pali",
+      "kind": "vocab_recall",
+      "direction": "pali_to_en"
+    },
+    {
+      "id": "d_l3_memory_brū",
+      "kind": "memory_hide",
+      "text": "brūmi brūma brūsi brūtha brūti brūvanti"
+    },
+    {
+      "id": "d_l3_memory_han",
+      "kind": "memory_hide",
+      "text": "hanāmi hanāma hanasi hanatha hanati hanti hananti"
+    },
+    {
+      "id": "d_l3_translate_a",
+      "kind": "translate",
+      "direction": "en_to_pali",
+      "source": "exercises:a",
+      "count": 6
+    },
+    {
+      "id": "d_l3_translate_b",
+      "kind": "translate",
+      "direction": "pali_to_en",
+      "source": "exercises:b",
+      "count": 5
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "id": "lesson_02",
+  "number": 2,
+  "title_en": "Verbs",
+  "title_vi": "",
+  "status": "draft",
+  "source": {
+    "pdf_pages": [
+      15,
+      16
+    ]
+  },
+  "content_notes": [],
+  "grammar": [
+    {
+      "ref": "§15",
+      "text": "Some verbal bases end in „ā‟, some in „e‟ and some in „o‟. Their Present forms are given below. Root: kī (to purchase), base; kiṇā Singular Plural 1st pers. kiṇāmi (I) purchase kiṇāma (We) purchase 2nd pers. kiṇāsi (You) purchase kiṇātha (You) purchase 3rd pers. kiṇāti (He) purchases kiṇanti (They) purchase Root: dis (to expound), base: dese. 1st pers. desemi (I) expound desema (We) expound 2nd pers. desesi (You) expound desetha (You) expound 3rd pers, deseti (He) expounds desenti (They) expound Root: kar (to do, make, work), base: karo 1st pers. karomi (I) make karoma (We) make 2nd pers. karosi (You) make karotha (You) make 3rd pers. karoti (He) makes karonti (They) make"
+    }
+  ],
+  "tables": [],
+  "vocabulary": [],
+  "vocabulary_raw": [],
+  "exercises": [
+    {
+      "part": "a",
+      "header": "Find out the bases of the following verbs and conjugate them in the",
+      "items": [],
+      "items_raw": [
+        "Present Tense: pāpuṇāti (He) approaches, attains jināti (He) conquers coreti (He) steals tanoti (He) spreads suṇāti (He) hears bhāveti (He) develops pappoti (He) approaches jānāti (He) knows chādeti (He) covers up cināti (He) collects, piles up, heaps up"
+      ],
+      "needs_review": true
+    },
+    {
+      "part": "b",
+      "header": "Translate into English and find out the bases:",
+      "items": [
+        "Jānāmi.",
+        "Jinātha.",
+        "Chādenti.",
+        "Suṇanti.",
+        "Tanoma.",
+        "Bhāvemi.",
+        "Chādesi.",
+        "Coretha.",
+        "Pappomi.",
+        "Cināmi."
+      ],
+      "items_raw": [
+        "1. Jānāmi. 2. Jinātha. 3. Chādenti. 4. Suṇanti. 5. Tanoma. 6. Bhāvemi. 7.",
+        "Chādesi. 8. Coretha. 9. Pappomi. 10. Cināmi."
+      ],
+      "needs_review": false
+    },
+    {
+      "part": "c",
+      "header": "Translate into Pali:",
+      "items": [
+        "I conquer.",
+        "They are approaching.",
+        "We do develop.",
+        "They are stealing.",
+        "I do cover up.",
+        "You collect.",
+        "We are hearing.",
+        "They are running.",
+        "I sit down.",
+        "They lie down."
+      ],
+      "items_raw": [
+        "1. I conquer. 2. They are approaching. 3. We do develop. 4. They are stealing. 5. I do cover up. 6. You collect. 7. We are hearing. 8. They are running. 9. I sit down. 10. They lie down."
+      ],
+      "needs_review": false
+    }
+  ],
+  "drills": []
+}

@@ -1,0 +1,1 @@
+{"steps":[{"tool":"run","action":"play","scene":"res://scenes/tests/QaProbe.tscn","wait":true},{"tool":"game.node.call","path":"/root/QaProbe","method":"qa_run_all"}]}

@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "id": "lesson_12",
+  "number": 12,
+  "title_en": "",
+  "title_vi": "",
+  "status": "draft",
+  "source": {
+    "pdf_pages": [
+      34,
+      35,
+      36
+    ]
+  },
+  "content_notes": [],
+  "grammar": [
+    {
+      "ref": "§31",
+      "text": "Adjective. An adjective agrees with the noun it qualifies in gender, number and case. Generally an adjective stands before the noun it qualifies. But if there are many adjectives qualifying the same noun, most often they may follow it. Examples: seto asso (a white horse), setā assā (white horses), kuṭumbiko aḍḍho mahaddhano mahābhogo (a householder opulent, very wealthy and possessing much property)"
+    },
+    {
+      "ref": "§32",
+      "text": "Predicative use. Sometimes a noun plays the part of a predicate and it should necessarily agree with its subject in case: Puttā manussānaṃ vatthu (children are men‟s wealth)."
+    },
+    {
+      "ref": "§33",
+      "text": "If the predicate be an adjective, it should agree with the subject in gender, number and case: Kāmā hi citrā madhurā manoharā (sensepleasures are diverse, sweet and delightful) M.II.74."
+    },
+    {
+      "ref": "§34",
+      "text": "Noun in apposition. A noun in apposition, too, agrees with the noun it modifies in case, and if possible, in gender and number, too. Examples: suppiyo paribbājako (Suppiya the wandering mendicant monk) D.I. Samaṇo gotamo (the recluse Gotama) M.I.375. Sometimes the particle „nāma‟ (by name, named) follows the proper noun in this construction: Yaññadatto nāma brāhmaṇo (a brahmin named Yaññadatta) D.II.8."
+    },
+    {
+      "ref": "§35",
+      "text": "Natthi (there is not, there are not), musā (lie): these particles may stand as predicate. Saṅkhārā sassatā natthi (no conditioned things are eternal) Dh.255. Taṃ musā (it is a lie)."
+    },
+    {
+      "ref": "§36",
+      "text": "Past participles stand as predicate: Apārutā tesaṃ amatassa dvārā (opened are the gates of immortality for them) S.I.138."
+    },
+    {
+      "ref": "§37",
+      "text": "Subjective complement agrees with the subject in case and number: Tvaṃ kiso asi (you are lean). Here „kiso‟ is adjective used as subjective complement."
+    },
+    {
+      "ref": "§38",
+      "text": "Euphonic combinations (a) When two vowels of the same kind meet together (only when they are followed by a single consonant), they blend into the long vowel of the same kind: a + a = ā; i + i = ī; u + u = ū Examples: na ahaṃ = nāhaṃ; muni idha = munīdha (b) The short vowel that follows „o‟ is elided and an apostrophe is put in its place: kiso asi = kiso ’si. (c) The „ṃ‟ followed by a vowel is changed into „m‟ and is joined to the following vowel: tvaṃ asi = tvam asi = tvamasi."
+    },
+    {
+      "ref": "§39",
+      "text": "Pronouns are also used as adjectives. Then they agree with the noun they qualify in gender, number and case. So puriso (that man), te puriso (those men). Vocabulary Masculine nouns magga (road, way, path) kheḷa (saliva) ācariya (teacher) dhamma (state, tendency, saṅkhāra (conditioned ayya (venerable one, doctrine, nature) thing) master, gentleman) purisa (person, man) bhataka (hired servant) thera (elderly monk) pañha (question) kāya (body) gūtha (excrement) saddhamma (true doctrine) pāṭha (lesson) sappurisa (good man) bālaka, dāraka, kumāra kuṭumbika, gahapati (boy) (householder) Adjectives Adjectives Verbs dubbaṇṇa (discoloured) kisa (lean, emaciated) vaḍḍhati (it grows) pāpaka (mean, ignoble, uppajjati (it arises, is sassata (eternal) bad) born) dullabha (hard to find, nikkhamati, niggacchati akusala (unwholesome) rare) (he sets out) abhirūpa (beautiful) kalla (clever, proper, fit) caṇḍa (wicked, violent) duggandha (ill-smelling) Indeclinables khema (safe) bhidura (breakable) udāhu (or) sadhana (rich) evaṃ (thus) dhanika (rich) Interrogatives hiyyo (yesterday) kasmā (why?)"
+    }
+  ],
+  "tables": [],
+  "vocabulary": [],
+  "vocabulary_raw": [
+    "magga (road, way, path) kheḷa (saliva) ācariya (teacher)",
+    "dhamma (state, tendency, saṅkhāra (conditioned ayya (venerable one,",
+    "doctrine, nature) thing) master, gentleman)",
+    "purisa (person, man) bhataka (hired servant) thera (elderly monk)",
+    "pañha (question) kāya (body) gūtha (excrement)",
+    "saddhamma (true doctrine) pāṭha (lesson) sappurisa (good man)",
+    "bālaka, dāraka, kumāra kuṭumbika, gahapati",
+    "(boy) (householder)",
+    "Adjectives Adjectives Verbs",
+    "dubbaṇṇa (discoloured) kisa (lean, emaciated) vaḍḍhati (it grows)",
+    "pāpaka (mean, ignoble, uppajjati (it arises, is",
+    "sassata (eternal)",
+    "bad) born)",
+    "dullabha (hard to find,",
+    "nikkhamati, niggacchati",
+    "akusala (unwholesome)",
+    "rare) (he sets out)",
+    "abhirūpa (beautiful) kalla (clever, proper, fit)",
+    "caṇḍa (wicked, violent) duggandha (ill-smelling) Indeclinables",
+    "khema (safe) bhidura (breakable) udāhu (or)",
+    "sadhana (rich) evaṃ (thus)",
+    "dhanika (rich) Interrogatives hiyyo (yesterday)",
+    "kasmā (why?)"
+  ],
+  "exercises": [
+    {
+      "part": "a",
+      "header": "Translate into English",
+      "items": [
+        "Kiso tvamasi dubbaṇṇo.",
+        "Maggo khemo.",
+        "Pāpakā akusalā dhammā uppajjanti.",
+        "Ayyo abhirūpo.",
+        "Pañho kallo.",
+        "Kheḷo duggandho.",
+        "Kāyo bhiduro.",
+        "Saṅkhārā aniccā.",
+        "Nāhaṃ (na ahaṃ) bhatako ’smi (bhatako asmi).",
+        "Idāni kasmā so puriso ito nikkhamati?"
+      ],
+      "items_raw": [
+        "1. Kiso tvamasi dubbaṇṇo. 2. Maggo khemo. 3. Pāpakā akusalā dhammā uppajjanti. 4. Ayyo abhirūpo. 5. Pañho kallo. 6. Kheḷo duggandho. 7. Kāyo bhiduro. 8. Saṅkhārā aniccā. 9. Nāhaṃ (na ahaṃ) bhatako ’smi (bhatako asmi). 10. Idāni kasmā so puriso ito nikkhamati?"
+      ],
+      "needs_review": false
+    },
+    {
+      "part": "b",
+      "header": "Translate into Pali:",
+      "items": [
+        "Conditioned things are not eternal.",
+        "The householder was Sudatta by name.",
+        "The body grows.",
+        "Excrement is ill-smelling.",
+        "The true doctrine is hard to find.",
+        "Don‟t be wicked.",
+        "Then he was beautiful.",
+        "When the road is safe, then shall we set out from here.",
+        "Good men are rare.",
+        "They are not rich."
+      ],
+      "items_raw": [
+        "1. Conditioned things are not eternal. 2. The householder was Sudatta by name. 3. The body grows. 4. Excrement is ill-smelling. 5. The true doctrine is hard to find. 6. Don‟t be wicked. 7. Then he was beautiful. 8. When the road is safe, then shall we set out from here. 9.",
+        "Good men are rare. 10. They are not rich."
+      ],
+      "needs_review": false
+    },
+    {
+      "part": "c",
+      "header": "Answer in Pali",
+      "items": [
+        "Hiyyo tumhe kuhiṃ vasitvā ajja idhāgacchatha (idha āgacchatha)?",
+        "Kiṃ tvaṃ uṭṭhātuṃ na sakkosi?",
+        "Api nu ācariyo idha nisīdituṃ na icchati?",
+        "Kiṃ so jānitvā evaṃ karoti udāhu ajānitvā?",
+        "So pāpako puriso kasmā idhāgacchati?",
+        "Kiṃ te purisā vapituṃ tahiṃ gacchissanti?",
+        "So thero idāni kuhiṃ vasati?",
+        "Kiṃ bālako pāṭhaṃ paṭhati?",
+        "Dārakā idha bhutvā kasmā tahiṃ gacchanti?",
+        "Kadā munayo idhāgacchissanti?"
+      ],
+      "items_raw": [
+        "1. Hiyyo tumhe kuhiṃ vasitvā ajja idhāgacchatha (idha āgacchatha)? 2.",
+        "Kiṃ tvaṃ uṭṭhātuṃ na sakkosi? 3. Api nu ācariyo idha nisīdituṃ na icchati?",
+        "4. Kiṃ so jānitvā evaṃ karoti udāhu ajānitvā? 5. So pāpako puriso kasmā idhāgacchati? 6. Kiṃ te purisā vapituṃ tahiṃ gacchissanti? 7. So thero idāni kuhiṃ vasati? 8. Kiṃ bālako pāṭhaṃ paṭhati? 9. Dārakā idha bhutvā kasmā tahiṃ gacchanti? 10. Kadā munayo idhāgacchissanti?"
+      ],
+      "needs_review": false
+    }
+  ],
+  "drills": []
+}

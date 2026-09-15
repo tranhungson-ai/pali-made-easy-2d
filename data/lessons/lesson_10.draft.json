@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "id": "lesson_10",
+  "number": 10,
+  "title_en": "Nouns",
+  "title_vi": "",
+  "status": "draft",
+  "source": {
+    "pdf_pages": [
+      30,
+      31,
+      32
+    ]
+  },
+  "content_notes": [],
+  "grammar": [
+    {
+      "ref": "§24",
+      "text": "Nouns are declined in three genders, two numbers and eight cases. Three genders: masculine, feminine and neuter. Two numbers: singular and plural. Eight cases: Nominative, Vocative, Accusative, Instrumental, Ablative, Dative, Genitive and Locative."
+    },
+    {
+      "ref": "§25",
+      "text": "Nouns are divided into two groups with reference to their endings: some ending in vowels and others ending in consonants."
+    },
+    {
+      "ref": "§26",
+      "text": "Masculine nouns: some masculine nouns end in „a‟, some in „i‟, some in „ī‟ some in „u‟ and others in „ū‟ and some end in „o‟. These are the masculine nouns ending in vowels. Those ending in consonants will be dealt with in lessons 21, 22, 23 and 24."
+    },
+    {
+      "ref": "§27",
+      "text": "„Buddha‟ is a masculine noun ending in „a‟, „muni‟ ending in „i‟. „senānī‟ ending in „ī‟, „garu‟ ending in „u‟, „vidū‟ ending in „ū‟ and the anomalous noun „go‟ ending in „o‟."
+    },
+    {
+      "ref": "§28",
+      "text": "Nominative Case. In nominative singular the final „a‟ of the nounstem becomes „o‟, the final „i, ī, u, ū‟ or „o‟ remains unchanged. Noun stems Nominative Singular Buddha (Buddha) Buddha (a Buddha or the Buddha) muni (sage) muni (a sage or the sage) senānī (general of the army) senānī (a general or the general) garu (preceptor) garu (a preceptor or the preceptor) vidū (wise man or knower) vidū (a wise man or the wise man) go (ox) go (an ox or the ox)"
+    },
+    {
+      "ref": "§29",
+      "text": "In Nominative Plural, the final a becomes ā, the final i becomes ī or ayo, the final u becomes ū or avo, the final ī becomes ī or ino, the final ū becomes ū or uno, the final o becomes āvo. Examples: Noun stems Nominative Plural Buddha Buddhā (Buddhas, the Buddhas) muni munī, munayo (sages, the sages) garu garū, garavo (preceptors, the preceptors) senānī senānī, senānino (generals, the generals) vidū vidū, viduno (wise men, the wise men) go gāvo (oxen, the oxen)"
+    }
+  ],
+  "tables": [],
+  "vocabulary": [],
+  "vocabulary_raw": [],
+  "exercises": [
+    {
+      "part": "a",
+      "header": "Give the Nominative singular and plural forms of the following nouns:",
+      "items": [],
+      "items_raw": [
+        "vāṇija (merchant) nāga (cobra, elephant) setu (bridge) suriya (sun) isi (seer) ucchu (sugar cane) miga (deer) aggi (fire) veḷu (bamboo) sūda (cook) ravi (sun) maccu (death) manussa (man) ahi (snake) sabbaññū (the Omniscient alagadda (snake) gahapati (householder) one, The Buddha)"
+      ],
+      "needs_review": true
+    }
+  ],
+  "drills": []
+}

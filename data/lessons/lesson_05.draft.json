@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "lesson_05",
+  "number": 5,
+  "title_en": "Future Tense / Singular Plural",
+  "title_vi": "",
+  "status": "draft",
+  "source": {
+    "pdf_pages": [
+      18,
+      19,
+      20
+    ]
+  },
+  "content_notes": [],
+  "grammar": [],
+  "tables": [],
+  "vocabulary": [],
+  "vocabulary_raw": [],
+  "exercises": [
+    {
+      "part": "a",
+      "header": "Translate into English:",
+      "items": [
+        "Ahaṃ vasissāmi.",
+        "Tumhe gacchissatha.",
+        "Te āgacchissanti.",
+        "Mayaṃ nisīdissāma.",
+        "Tvaṃ sayissasi.",
+        "Ahaṃ uṭṭhahissāmi.",
+        "Te apagacchissanti.",
+        "Ahaṃ jānissāmi.",
+        "Te jinissanti.",
+        "Tumhe suṇissatha."
+      ],
+      "items_raw": [
+        "1. Ahaṃ vasissāmi. 2. Tumhe gacchissatha. 3. Te āgacchissanti. 4. Mayaṃ nisīdissāma. 5. Tvaṃ sayissasi. 6. Ahaṃ uṭṭhahissāmi. 7. Te apagacchissanti. 8. Ahaṃ jānissāmi. 9. Te jinissanti. 10. Tumhe suṇissatha."
+      ],
+      "needs_review": false
+    },
+    {
+      "part": "b",
+      "header": "Translate into Pali:",
+      "items": [
+        "I shall know.",
+        "They will conquer.",
+        "He will cover up.",
+        "I shall develop.",
+        "They will steal.",
+        "He will spread.",
+        "We shall heap up.",
+        "We shall attain.",
+        "He will steal.",
+        "They will come."
+      ],
+      "items_raw": [
+        "1. I shall know. 2. They will conquer. 3. He will cover up. 4. I shall develop. 5. They will steal. 6. He will spread. 7. We shall heap up. 8.",
+        "We shall attain. 9. He will steal. 10. They will come."
+      ],
+      "needs_review": false
+    }
+  ],
+  "drills": []
+}
