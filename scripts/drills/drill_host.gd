@@ -145,7 +145,9 @@ func _build_queue() -> void:
 			continue
 		# Items whose key we have not written yet cannot be graded, so they are
 		# left out of a scored session rather than silently counted wrong.
-		if String(e.get("key_status", "pending")) != "authored":
+		# "book" keys are verbatim from the FINAL edition's Bài Giải - graded
+		# exactly like authored ones.
+		if not String(e.get("key_status", "pending")) in ["authored", "book"]:
 			continue
 		usable.append(e)
 

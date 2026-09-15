@@ -55,7 +55,7 @@ const SHORT_KINDS := ["find_base", "conjugate", "decline", "identify_case",
 		"table_cell"]
 
 ## Translation / free-answer kinds eligible for LLM fallback.
-const LLM_KINDS := ["translate_pali_to_en", "translate_en_to_pali", "answer_in_pali"]
+const LLM_KINDS := ["translate_pali_to_en", "translate_en_to_pali", "answer_in_pali", "vocab_recall"]
 
 
 
@@ -194,7 +194,7 @@ const GLOSS_SYNONYM_GROUPS := [
 	["ông ấy", "ông ta", "anh ấy", "anh ta", "cô ấy", "cô ta", "bà ấy", "nó", "hắn", "y"],
 	["tôi", "mình", "tôi đây", "con"],
 	["chúng tôi", "chúng ta", "chúng mình"],
-	["họ", "các ông ấy", "các anh ấy", "chúng nó", "chúng"],
+	["họ", "bọn họ", "bọn", "các ông ấy", "các anh ấy", "chúng nó", "chúng", "bọn chúng"],
 ]
 
 
