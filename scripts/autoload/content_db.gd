@@ -127,9 +127,11 @@ func validate_shape(lesson: Dictionary, path: String = "") -> PackedStringArray:
 	for e in lesson.get("exercises", []):
 		var kind := String(e.get("kind", ""))
 		var status := String(e.get("key_status", ""))
-		if status != "authored" and status != "pending":
+		# "book" = key copied verbatim from the FINAL edition's Bài Giải
+		# section; graded exactly like an authored key.
+		if status != "authored" and status != "pending" and status != "book":
 			out.append("%s/%s: bad key_status %s" % [where, e.get("id", "?"), status])
-		if status == "authored":
+		if status == "authored" or status == "book":
 			if kind == "translate_en_to_pali" and (e.get("accepted_pali", []) as Array).is_empty():
 				out.append("%s/%s: authored but accepted_pali empty" % [where, e.get("id", "?")])
 			if kind == "translate_pali_to_en" and String(e.get("answer_en", "")).strip_edges() == "":
@@ -212,7 +214,8 @@ func count_authored() -> int:
 	var total := 0
 	for n in lessons:
 		for e in lessons[n].get("exercises", []):
-			if String(e.get("key_status", "")) == "authored":
+			var st := String(e.get("key_status", ""))
+			if st == "authored" or st == "book":
 				total += 1
 	return total
 

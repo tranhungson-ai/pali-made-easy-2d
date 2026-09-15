@@ -6,6 +6,22 @@ extends Control
 ## the curated lessons.
 
 const Strings := preload("res://scripts/l10n/strings_vi.gd")
+const MenuArt := preload("res://scripts/ui/menu_art.gd")
+
+const FONT_TITLE := preload("res://resources/fonts/literata-semibold.ttf")
+const FONT_SANS := preload("res://resources/fonts/be-vietnam-pro-semibold.ttf")
+const FONT_BODY := preload("res://resources/fonts/be-vietnam-pro-regular.ttf")
+const FONT_PALI := preload("res://resources/fonts/literata-italic.ttf")
+
+## Front-page palette, after the notebooklm-debate parchment design.
+const INK := Color("#2A1C12")
+const INK_SOFT := Color("#6E5039")
+const INK_FAINT := Color("#97745C")
+const GROUND := Color("#F6E7D7")
+const SURFACE := Color("#FDF7F0")
+const SURFACE_2 := Color("#EDDCC8")
+const LINE_STRONG := Color("#CBA987")
+const KIM := Color("#C08A2E")   ## vàng lá — focus/hover viền, họa tiết sen
 
 ## Opening invocation from the textbook's front matter (page 11).  It contains
 ## ā and , so it doubles as a visible glyph check.
@@ -42,6 +58,66 @@ func _ready() -> void:
 	CloudSync.sync_state_changed.connect(_on_sync_state_changed)
 
 	_refresh()
+	_apply_style()
+
+
+func _apply_style() -> void:
+	# backdrop: parchment ground with the drawn lotus/spine art behind the UI
+	var art := Control.new()
+	art.set_script(MenuArt)
+	art.name = "MenuArt"
+	add_child(art)
+	move_child(art, 1)   # above the plain Background rect, below the content
+	art.set_anchors_preset(Control.PRESET_FULL_RECT)
+	($Background as ColorRect).color = GROUND
+
+	var vbox := $Center/VBox
+	var title := vbox.get_node("Title") as Label
+	title.add_theme_font_override("font", FONT_TITLE)
+	title.add_theme_font_size_override("font_size", 46)
+	title.add_theme_color_override("font_color", INK)
+
+	var subtitle := vbox.get_node("Subtitle") as Label
+	subtitle.add_theme_font_override("font", FONT_SANS)
+	subtitle.add_theme_font_size_override("font_size", 17)
+	subtitle.add_theme_color_override("font_color", INK_SOFT)
+
+	var pali := vbox.get_node("PaliSample") as Label
+	pali.add_theme_font_override("font", FONT_PALI)
+	pali.add_theme_font_size_override("font_size", 20)
+	pali.add_theme_color_override("font_color", INK)
+
+	var status := vbox.get_node("Status") as Label
+	status.add_theme_font_override("font", FONT_BODY)
+	status.add_theme_font_size_override("font_size", 14)
+	status.add_theme_color_override("font_color", INK_FAINT)
+
+	for node in vbox.get_node("Buttons").get_children():
+		var b := node as Button
+		b.add_theme_font_override("font", FONT_SANS)
+		b.add_theme_font_size_override("font_size", 16)
+		b.add_theme_color_override("font_color", INK)
+		b.add_theme_color_override("font_hover_color", INK)
+		b.add_theme_color_override("font_pressed_color", INK)
+		b.add_theme_color_override("font_disabled_color", INK_FAINT)
+		b.add_theme_stylebox_override("normal", _button_box(SURFACE, LINE_STRONG))
+		b.add_theme_stylebox_override("hover", _button_box(SURFACE, KIM))
+		b.add_theme_stylebox_override("pressed", _button_box(SURFACE_2, LINE_STRONG))
+		b.add_theme_stylebox_override("focus", _button_box(SURFACE, KIM))
+		b.add_theme_stylebox_override("disabled", _button_box(Color(SURFACE, 0.55), LINE_STRONG))
+
+
+func _button_box(bg: Color, border: Color) -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = bg
+	sb.border_color = border
+	sb.set_border_width_all(1.5)
+	sb.set_corner_radius_all(12)
+	sb.content_margin_left = 16.0
+	sb.content_margin_right = 16.0
+	sb.content_margin_top = 8.0
+	sb.content_margin_bottom = 8.0
+	return sb
 
 
 func _refresh() -> void:
