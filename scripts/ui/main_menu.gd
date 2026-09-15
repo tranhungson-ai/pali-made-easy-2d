@@ -189,7 +189,8 @@ func _on_login() -> void:
 		# poll for the credential it leaves on window.__pali_token.
 		_sign_in_requested = true
 		JavaScriptBridge.eval("window.__pali_show_gis()", true)
-		JavaScriptBridge.eval("google.accounts.id.prompt()", true)
+		# One Tap prompt() uses the FedCM/iframe path which hangs when third-party
+		# cookies are blocked; the rendered button uses a popup instead.
 		$Center/VBox/Status.text = "Chọn tài khoản Google trên khung đăng nhập…"
 		return
 	$Center/VBox/Status.text = "Đăng nhập Google: cần cấu hình OAuth trên bản web — xem deploy/README.md"
