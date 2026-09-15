@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "id": "lesson_34",
+  "number": 34,
+  "title_vi": "BÀI HỌC 34",
+  "title_en": "",
+  "status": "draft",
+  "source": {
+    "pdf_pages": [
+      355,
+      356,
+      357,
+      358,
+      359,
+      360,
+      361,
+      362
+    ],
+    "kind": "vi_final"
+  },
+  "content_notes": [],
+  "grammar": [
+    {
+      "ref": "§196",
+      "text": "Có bảy dạng động từ. ‘A’ là tướng của Đệ nhất Động từ. Khi nó được thêm vào gốc động  từ,  âm  gốc  i  và  u  được  biến  thành  trường  âm  (tức  là: chúng tương ứng trở thành e và o). Nhưng, gốc ‘a’ giữ nguyên không thay đổi. √is (tìm kiếm) + a  = isa     = esa  esati (tìm kiếm) √ruh (lớn lên) + a = ruha = roha  rohati (lớn lên) √pac (nấu) + a                 = paca  pacati (nấu)"
+    },
+    {
+      "ref": "§197",
+      "text": "Nếu ‘e’ được theo sau bởi một nguyên âm, nó trở thành ‘ay’ và ‘o’ (theo sau bởi một nguyên âm) trở thành ‘av’. √nī (dẫn dắt) + a        = ne a   = nay a   = naya  nayati (dẫn dắt) √bhū (trở thành) + a = bho a = bhav  a = bhava  bhavati (trở thành)"
+    },
+    {
+      "ref": "§198",
+      "text": "Nguyên âm gốc của vài gốc động từ được giữ nguyên không đổi.  -43 IÀB √vis (đi vào) + a       = visa  visati (đi vào) √tud (đâm, chọc) + a      = tuda  tudati (đâm, chọc)"
+    },
+    {
+      "ref": "§199",
+      "text": "Đệ nhị Động từ: ‘A’ là tướng của Đệ nhị Động từ, và ‘ṃ' được thêm vào giữa hai phụ âm của gốc động từ đó. Sau đó, ‘ṃ’ này được đổi thành nhóm âm mũi mà nó phụ thuộc các phụ âm ở sau (Xem năm nhóm phụ âm trong phần Giới Thiệu về Mẫu tự Pāḷi, trang 3). √rudh (ngăn cản) + a  = ruṃdh + a   = rundha  rundhati (ngăn cản) √muc (giải thoát) + a  = muṃc + a = muñca  muñcati (giải thoát) √hiḍ (du hành) + a   = hiṃḍ + a    = hiṇḍa  hiṇḍati (du hành)"
+    },
+    {
+      "ref": "§200",
+      "text": "Đệ tam Động từ: ‘Ya’ là tướng của Đệ tam Động từ. Âm ‘y’ của tướng động từ được đồng hóa với phụ âm đứng trước của gốc động từ (√). Nếu  gốc  động  từ  kết  thúc  bằng  một  nguyên  âm  thì  nó  giữ nguyên không thay đổi. Về sự thay đổi của 'y' trước một phụ âm, xem BÀI HỌC 33, Số 177. √div (chơi) + ya  = divya     = dibba dibbati (chơi) √siv (may, vá) + ya      = sivya     = sibba  sibbati (may, vá) √budh (giác ngộ) + ya = budhya  = bujjha  bujjhati (giác ngộ, hiểu) √jhā (trầm ngâm) + ya   = jhāya  jhāyati (trầm ngâm, thiền tập)"
+    },
+    {
+      "ref": "§201",
+      "text": "Fourth Conjugation: The signs of the Fourth Conjugation are ‘nu, nā,’ and ‘unā’. ‘Nu’  remains  unchanged  before  the  Attano-pada  (medial) terminations.  Otherwise,  it  is  changed  into  ‘no’.  The  ‘n’  of  the conjugational sign is assimilated to the preceding radical consonant. pa + √ap (to approach) + nu = papnu = papno = pappo  pappoti (he approaches) √sak (to be able) + nu = saknu = sakno = sakko  sakkoti (he is able) Exception: √as (to eat) + nu = asnu = asno  asnoti (he eats) ā + √vu (to string together) + nā  āvuṇāti (he strings together) pa + √ap (to approach) + uṇā = pāpuṇā  pāpuṇāti (he approaches, attains) sakkuṇāti (he is able). √sak (to be able) + uṇā = sakkuṇā k of sak is reduplicated. √su (to hear) + nā = suṇā  suṇāti(he hears)"
+    },
+    {
+      "ref": "§202",
+      "text": "Fifth Conjugation: ‘Nā’  is  the  conjugational  sign  that  is  added  to  the  roots belonging to the Fifth Conjugation. The long vowel before the sign -nā  becomes short and ‘hn’ is transformed into ‘ṇh’. √kī (to purchase) + nā  = kīṇā = kiṇā  kiṇāti (he purchases) √mi (to measure) + nā  = minā  mināti (he measures) √gah (to take, to accept) + nā = gahnā = gaṇhā  gaṇhāti (he takes, accepts) √as (to eat) + nā               = asnā  asnāti (he eats) √ñā (√jā) (to know) + nā = ñānā = jānā  jānāti (he knows)"
+    },
+    {
+      "ref": "§203",
+      "text": "Sixth Conjugation: 'O' is the signs of the Sixth Conjugation. Before the Attano-pada (medial) terminations this sign ‘o’ becomes ‘u’. This conjugation has very few roots. √tan (to spread) + o = tano  tanoti, tanute (he spreads) √kar (to do, to make) + o = karo  karoti, kurute (he does, he makes) √man (to think) + o = mano  manoti, manute (he thinks)"
+    },
+    {
+      "ref": "§201",
+      "text": "Đệ tứ Động từ: Tướng của Đệ tứ Động từ là: ‘nu, nā,’ và ‘uṇā’. ‘Nu’ giữ nguyên không đổi trước các biến tố của Attano-pada (thể phản thân). Ngược lại, nó sẽ được đổi thành ‘no’. Tướng động từ ‘n’ được đồng hóa với phụ âm gốc phía sau. pa + √ap (đến gần) + nu = papnu = papno = pappo  pappoti (đến gần) √sak (có thể) + nu = saknu = sakno = sakko  sakkoti (có thể) Ngoại lệ: √as (ăn) + nu = asnu = asno  asnoti (ăn, dùng, thọ, ngự) ā + √vu (xâu / cột lại với nhau) + nā  āvuṇāti (xâu / cột lại với nhau) pa + √ap (lại gần) + uṇā = pāpuṇā  pāpuṇāti (lại gần, chứng đắc) sakkuṇāti (có thể). √sak (có thể) + uṇā = sakkuṇā k của sak được lặp lại. √su (nghe) + nā = suṇā  suṇāti(nghe) -4"
+    },
+    {
+      "ref": "§202",
+      "text": "Đệ ngũ Động từ:  3 IÀ B ‘Nā’ là tướng động từ được thêm vào các gốc động từ; nó thuộc về Đệ ngũ Động từ. Trường nguyên âm đứng trước của tướng động từ -nā này trở thành đoản nguyên âm, và ‘hn’ được biến thành ‘ṇh’. √kī (mua) + nā  = kīṇā = kiṇā  kiṇāti (mua) √mi (đo) + nā  = minā  mināti (đo) √gah (lấy, chấp nhận) + nā = gahnā = gaṇhā  gaṇhāti (lấy, chấp nhận) √as (ăn) + nā               = asnā  asnāti (ăn) √ñā (√jā) (biết) + nā = ñānā = jānā  jānāti (biết)"
+    },
+    {
+      "ref": "§203",
+      "text": "Đệ lục Động từ: 'O' là tướng của Đệ lục Động từ. Trước các biến tố của Attano-pada (thể phản thân), tướng động từ ‘o’ này trở thành ‘u’. Đệ lục Động từ này có rất ít gốc động từ. √tan (trải ra) + o = tano  tanoti, tanute (trải ra) √kar (làm, tạo) + o = karo  karoti, kurute (làm, tạo) √man (nghĩ) + o = mano  manoti, manute (nghĩ)"
+    },
+    {
+      "ref": "§204",
+      "text": "Seventh Conjugation: ‘E’  and  ‘aya’  are  the  conjugational  signs  of  the  Seventh conjugation.  If  the  radical  vowel  is  followed  by  a  single consonant,  most  often  it  is  strengthened  i.e.  a,  i  and  u becomes ā, e and o respectively. Otherwise (if it is followed by more than one consonant) the radical vowel remains unchanged. Note that all the roots of this‑class are transitive. √cur (to steal) + e, aya = cure, curaya coreti, corayati (he steals) = core, coraya √dhar (to hold) + e, aya = dhāre, dhāraya  dhāreti, dhārayati (he holds) √var (to prevent) + e, aya = vāre, vāraya  vāreti, vārayati (he prevents) √dham (to blow) + e, aya = dhame, dhamaya  dhameti, dhamayati (he blows) ‑> dham is an exception. Its radical vowel is not strengthened. √cint (to think) + e, aya = cinte, cintaya  cinteti, cintayati (he thinks) EXERCISE 34 A. Give the Present Tense Third Person Singular and Plural forms of the following roots: ‑ √arah (to be worthy),     √īr (to shake), ‑ √kaḍḍh (to drag),            √ji (to conquer), ‑ √plu (to float),                                  √mih (to make water, urinate). All these belong to 1st Conjugation. B.  Give  the  Optative  forms  both  Active  Voice  (Parassa-pada)  and Reflexive  Voice  (Attano-pada)  of  the  following  roots  belonging  to Second Conjugation, Third Person Singular and Plural: ‑ √pis (to grind),     √lip (to smear),      √his (to assault). Give their meanings too. C.  Give  both  Parassa‑pada  and  Attano‑pada  forms  of  Imperative mood of the following roots belonging to Third Conjugation: ‑ √idh (to become successful),   √gā (to sing), ‑ √nas (to perish),       √tā (to protect)."
+    },
+    {
+      "ref": "§204",
+      "text": "Đệ thất Động từ: ‘E’ và ‘aya’ là hai tướng của Đệ thất Động từ. Nếu  nguyên  âm gốc  được  theo  sau  bởi  phụ  âm  đơn  thì  hầu  như  nó  được chuyển thành trường nguyên âm, tức là: a, i và u tương ứng trở thành ā, e và o. Ngược lại, (nếu nó được theo sau bởi nhiều hơn một phụ âm) thì nguyên âm gốc được giữ nguyên không thay đổi. Lưu ý rằng tất cả các gốc động từ loại này là ngoại động từ. √cur (ăn trộm) + e, aya = cure, curaya coreti, corayati (ăn trộm) = core, coraya √dhar (nắm giữ) + e, aya = dhāre, dhāraya  dhāreti, dhārayati (nắm giữ) √var (ngăn cản) + e, aya = vāre, vāraya  vāreti, vārayati (ngăn cản) √dham (thổi) + e, aya = dhame, dhamaya  dhameti, dhamayati (thổi) ‑> dham là ngoại lệ. Nguyên âm gốc không được chuyển thành trường âm. √cint (suy nghĩ) + e, aya = cinte, cintaya  cinteti, cintayati (suy nghĩ) -4 IÀ B BÀI TẬP 34 A. Hãy viết các hình thức Thì Hiện Tại, Ngôi 3, Số ít, và Số nhiều của các gốc động từ sau: ‑ √arah (xứng đáng),     √īr (rung, lắc), ‑ √kaḍḍh (kéo),            √ji (thắng, chinh phục), ‑ √plu (nổi),                               √mih (cho ra nước, đi tiểu). Tất cả đều thuộc về Đệ nhất Động từ. B. Hãy viết các hình thức Mong Mỏi Cách ở Thể Chủ Động (Parassa- pada) và Thể Phản Thân (Attano-pada) của các gốc động từ thuộc Đệ nhị Động từ, ngôi thứ 3, Số ít và Số nhiều sau: ‑ √pis (xay, mài),     √lip (vấy bẩn),      √his (tấn công). Hãy cho biết nghĩa của chúng. C. Hãy viết các hình thức Mệnh Lệnh Cách ở Thể Chủ Động (Parassa-pada) và Thể Phản Thân (Attano-pada) của các gốc động từ thuộc Đệ tam Động từ sau: ‑ √idh (thành công),     √gā (hát), ‑ √nas (diệt vong),      √tā (bảo vệ). D.  Conjugate the following roots of the Fourth Conjugation in Aorist Tense (Third Person Singular and Plural), and give their meanings: ‑ √hi (to send),     √sak (to be able). E.  Conjugate  the  following  roots  of  the  5th  Conjugation  in Conditional tense and make five sentenses using them and also give their meanings: ‑ √pu (to cleanse), √gah (to take, accept), √thu (to praise). Give  the  Gerund,  Infinitive,  Potential  Participle,  Past Participle and Present Participle of the same verbs. F. Conjugate the root √kar in Present and Past Tenses. This root belongs to 6th Conjugation. G.  Conjugate  the  root  √chad  (to  cover)  in  Present  and  Future tenses. This root belongs to 7th Conjugation. H. Give the Causative forms of the following roots: ‑ √kath (to say), 7th conj.; ‑ √vu (to string), 4th conj.; ‑ √budh (to understand), 3rd conj.; ‑ √vid (to feel), 2nd conj.; ‑ √sar (to remember), 1st conjugation. D. Hãy chia Động từ ở Thì Quá Khứ (Ngôi 3, Số ít, Số nhiều) của các gốc động từ sau thuộc Đệ tứ Động từ, và cho biết nghĩa của chúng: ‑ √hi (gởi),     √sak (có thể). E.  Hãy chia Động từ ở Thì Điều Kiện của các gốc động từ sau thuộc Đệ ngũ Động từ; viết ra năm câu có sử dụng động từ, và cho biết nghĩa của chúng: ‑ √pu (làm sạch), √gah (lấy, chấp nhận), √thu (khen ngợi). Viết ra dạng: Danh Động Từ, Nguyên Thể, Khả Năng Phân từ, Quá khứ Phân từ, và Hiện tại Phân từ của các gốc động từ trên. F. Hãy chia gốc động từ √kar ở Thì Hiện Tại và Thì Quá Khứ. Gốc động từ này thuộc Đệ lục Động từ. G.  Hãy  chia  gốc  động  từ  √chad  (che  đậy)  ở  thì  Hiện  Tại  và  Thì Tương Lai. Gốc động từ này thuộc Đệ thất Động từ. -4 H. Hãy viết các hình thức Sai Khiến của các gốc động từ sau:    IÀ B ‑ √kath (nói), Đệ thất Đt.; ‑ √vu (xâu, buộc), Đệ tứ Đt.; ‑ √budh (giác ngộ), Đệ tam Đt.; ‑ √vid (cảm  ), Đệ nhị Đt.; ‑ √sar (nhớ), Đệ nhất Đt. giác LESSON 35 Word-building"
+    },
+    {
+      "ref": "§205",
+      "text": "In  Pāḷi  language  words  are  formed  in  three  ways:  1.  by conjoining substantives, 2. by adding suffixes to roots or verbal bases and 3. by adding suffixes to substantives. The first way of forming words has already been dealt with in the LESSONS 29 and 30. In this lesson we are going to explain the second way of  forming  words  by  adding  suffixes  to  Substantives.  The Grammarians  have  named  this  way  of  word‑formation  as “Secondary Derivation of Wordsnoun” (Taddhitanta). The  suffixes  that  are  to  be  added  to  substantives  are classed into seven groups as, Patronymics, Words expressive of  Possession,  Abstract  Nouns,  Miscellaneous  Derivatives, Numeral Derivatives, Pronominals, and Feminine bases."
+    },
+    {
+      "ref": "§206",
+      "text": "Patronymics: The suffixes -a, -ava, -āyana, -āna, -eyya, -era and -ya express descendency. When any one of these is added to  a  noun  the  initial  vowel  of  the  noun,  if  not  followed  by double  consonants,  is  strengthened.  When  these  are  added, the final vowel of the noun is dropped. -a  a + a = a vasudeva + a   = Vāsudeva              (the son of Vasudeva) Baladeva + a   = Bāladeva                (the son of Baladeva) The  final  u  of  a  noun  becomes  o  before  the  suffix  ‑a.  O followed by ‘a’ is changed into ‘av’. -a  u = o, u -> o (av), av + a = ava Manu + a = Māno + a   = mānav + a = Mānava (descendent of Manu) Upagu + a = Opago + a   = Opagav + a = Opagava (descendent of Upagu) Paṇḍu + a = Paṇḍo + a   = Paṇḍav + a = Paṇḍava (descendent of Paṇḍu)"
+    }
+  ],
+  "tables": [],
+  "vocabulary": [],
+  "exercises": [],
+  "drills": [],
+  "answer_key": {
+    "lesson": 34,
+    "trang": 541
+  },
+  "needs_review": true
+}

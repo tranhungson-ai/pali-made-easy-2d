@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "id": "lesson_29",
+  "number": 29,
+  "title_vi": "BÀI HỌC 29",
+  "title_en": "",
+  "status": "draft",
+  "source": {
+    "pdf_pages": [
+      261,
+      262,
+      263,
+      264,
+      265,
+      266,
+      267,
+      268,
+      269,
+      270,
+      271,
+      272,
+      273,
+      274,
+      275,
+      276,
+      277,
+      278,
+      279,
+      280
+    ],
+    "kind": "vi_final"
+  },
+  "content_notes": [],
+  "grammar": [
+    {
+      "ref": "§135",
+      "text": "Gồm có 20 tiền tố là: abhi, adhi, anu, apa, api, ati, ava, ā, du(s), ni, nis (nī), pa, parā, pari, pati, saṃ, su, ud, upa, vi. Các tiền tố này được ghép với động từ, phân từ, danh động từ, động từ nguyên thể, danh từ và tính từ; nhằm nhấn mạnh hoặc thay đổi ý nghĩa của các từ mà chúng được ghép. Tiền tố  Sự hình thành  Ý nghĩa  -62 IÀ B abhi (đến, tới, hướng về)  abhigacchati  đi về, đi đến, đi hướng về adhi (trên)  adhigacchati  đi qua, đạt được, liễu ngộ anu (sau)  anugacchati  đi theo, theo sau apa (khỏi, xa)  apagacchati  rời đi, đi khỏi, đi ra xa api (trên)  apidahati  đắp lên, đậy lại (với cái nắp) ati (quá, lên trên)  atikkamati  băng qua, vượt qua, đi lên ava, o (xuống)  okkamati  đi xuống ā (lui, về lại)  āgacchati  đi lại, đi về dus, dur (xấu, tệ)  dujjana  người xấu, người ác ni (xuống)  nisīdati  ngồi xuống nis, nir, nī (ngoài)  niggacchati  đi khỏi pa (phía trước)  pabbajati  xuất gia parā (ngược lại)  parābhavati  hư hại, sụp đổ, bại vong pari (quanh,   paribbhavati  mắng nhiếc, la mắng, lăng mạ xúc phạm)  paribbhamati  đi lòng vòng pati (lần nữa, trở lui)  paṭipucchati  hỏi lại saṃ (cùng với, tự mình)  saṅgacchati  gặp nhau, đi với nhau su (tốt, đẹp, lành)  sugati  sanh về cõi lành ud, ut (trên, lên)  uggacchati  đi lên, sanh lên upa (đến, hướng về, gần)  upagacchati  lại gần, đi đến vi (khỏi, rời)  vigacchati  đi khỏi"
+    },
+    {
+      "ref": "§136",
+      "text": "Euphonic combinations: (a) The first consonant of some words is reduplicated when it is  preceded  by  a  vowel.  Mostly  this  occurs,  if  the corresponding vedic form consists of two consonants (as kr,  pr,  bhr,  etc.),  to  give  the  same  force  to  the corresponding Pāḷi sound (letter). - abhi  +  kanta  =  abhikkanta (Vedic: abhikrānta) - anu  +  gaha  =  anuggaha (Vedic: anugraha) - pari  +  bhama  =  paribbhama (Vedic: paribhrama) - abhi  +  pasanna  =  abhippasanna (Vedic: abhiprasanna) (b)  The  ‘s(r)’  of  ‘dus  (dur)’,  ‘nis  (nir)’  and  ‘d’  of  ‘ud’  are assimilated to the succeeding consonant. - nirgacchati  =  niggacchati (goes out); - durjana  =  dujjana; - udgacchati = uggacchati sc becomes cch: ‑ nis + carati = niccharati. (c) rv becomes bb: ‑ nir + vāna = nibbāna v after pa becomes bb: - pa + vajati = pabbajati (Vedic: pravrajati) (d) As regards the change of ‘ṃ’ read LESSON 26. - saṃ  +  gacchati  =  saṅgacchati - saṃ  +  carati  =  sañcarati - saṃ  +  ṭhahati  =  saṇṭhahati - saṃ  +  tussati  =  santussati - taṃ  +  pajjati  =  sampajjati (e) ‘i’ followed by a dissimilar vowel is changed into ‘y’ (see LESSON 28, No. 134.). ‘bhy’, ‘dhy’, ‘ty’ are changed into ‘bbh’, ‘jjh’, and ‘cc’ respectively. - abhi  +  uggato  = abhyuggato  =  abbhuggato - adhi  +  eti  =  adhyeti  =  ajjheti - pati   +  āgacchati  =  patyāgacchati  =  paccāgacchati (f) ‘t’ of ‘pati’ is optionally changed into ‘ṭ’: - patigacchati = paṭigacchati. The prefix ‘saṃ’ becomes ‘sā’ before rajjati, ratta and rāga. - saṃ  +  rajjati  =  sārajjati; - saṃ + ratta = sāratta; - saṃ  +  rāga  =  sārāga"
+    },
+    {
+      "ref": "§136",
+      "text": "Sự kết hợp âm: (a) Phụ âm đầu của một vài từ được lặp lại khi nó đứng trước một nguyên âm. Điều này thường xảy ra nếu tương tự hình thức vedic (Sanskrit cổ, Skt cổ) bao gồm 2 phụ âm (như kr, pr, bhr, v.v..), để tạo ra cùng một lực âm Pāḷi tương tự. - abhi  +  kanta  =  abhikkanta (Skt cổ:: abhikrānta) - anu  +  gaha  =  anuggaha (Skt cổ: anugraha) - pari  +  bhama  =  paribbhama (Skt cổ: paribhrama) - abhi  +  pasanna  =  abhippasanna (Skt cổ: abhiprasanna) (b) Phụ âm ‘s(r)’ như ‘dus (dur)’, ‘nis (nir)’, và ‘d’ như ‘ud’ được đồng hóa với phụ âm đứng sau. - nirgacchati  =  niggacchati (đi ra khỏi);   -6 - durjana  =  dujjana;    IÀ B - udgacchati = uggacchati sc trở thành cch: ‑ nis + carati = niccharati. (c) rv trở thành bb: ‑ nir + vāna = nibbāna v sau pa trở thành bb: - pa + vajati = pabbajati (Skt cổ: pravrajati) (d) Về sự biến đổi của ‘ṃ’, hãy xem lại BÀI HỌC 26. - saṃ  +  gacchati  =  saṅgacchati - saṃ  +  carati  =  sañcarati - saṃ  +  ṭhahati  =  saṇṭhahati - saṃ  +  tussati  =  santussati - taṃ  +  pajjati  =  sampajjati (e) Nguyên âm ‘i’ theo sau một nguyên âm khác thì được đổi thành  ‘y’  (Xem  BÀI  HỌC  28,  Số  134.).  ‘bhy’,  ‘dhy’,  ‘ty’ được tương tự đổi thành ‘bbh’, ‘jjh’, và ‘cc’. - abhi  +  uggato  = abhyuggato  =  abbhuggato - adhi  +  eti  =  adhyeti  =  ajjheti - pati   +  āgacchati  =  patyāgacchati  =  paccāgacchati (f) Phụ âm ‘t’ của ‘pati’ được biến đổi tùy ý sang ‘ṭ’: - patigacchati = paṭigacchati. Tiền tố ‘saṃ’ trở thành ‘sā’ trước rajjati, ratta và rāga. - saṃ  +  rajjati  =  sārajjati; - saṃ + ratta = sāratta; - saṃ  +  rāga  =  sārāga Compounds - Samāsa"
+    },
+    {
+      "ref": "§137",
+      "text": "Two or more words combined together to form a single term are called a compound (samāsa). There are several varieties of compounds in Pāḷi. Of the first variety, the first member is generally  an  adjective  and  the  second  one  is  a  noun.  Crude forms (stems) are combined and the last member is declined according to its own gender. Setaṃ uppalaṃ (while lotus). Here  are  two  words  “setaṃ”  and  “uppalaṃ”.  When  we compound them we drop off their case endings and bring them back to their former crude forms (stems) thus: seta-uppala. When  two  vowels  meet,  if  the  first  vowel  is  ‘a’,  it  is dropped  most  often.  Thus  the  final  vowel  ‘a’  of  ‘seta’  is dropped  and  the  remaining  consonant  ‘t’  is  combined  with the succeeding vowel. Seta + uppala = set + uppala = settuppala. ‘Uppala’  is  a  Neuter  noun.  Therefore  the  compounded form ‘setuppala’ is to be declined in Neuter gender."
+    },
+    {
+      "ref": "§138",
+      "text": "Both the noun and the apposition to the same noun are also compounded. - Ānando thero = Ānandatthera (the Elder Ānanda) [Ānanda + thera = Ānandattthera] - Sumedho tāpaso = Sumedha-tāpasa (the ascetic Sumedha)"
+    },
+    {
+      "ref": "§139",
+      "text": "Comparative Compound: If a  person  or thing is  compared with  any  other  thing  the  word  in  comparison  stands  as  the last member of the compound. - Osadhaṃ viya dhammo = dhammosadhaṃ [dhamma + osadha  = dhammosadha] (the Dhamma like a medicine, the medicine of Dhamma) - Aggi viya rāgo = rāgaggi [rāga + aggi] (the firelike lust, fire of lust)"
+    },
+    {
+      "ref": "§140",
+      "text": "Negative  Compound:  When  the  particle  ‘na’  (not)  is compounded as the first member, it is changed into ‘a’ before a consonant and into ‘an’ before a vowel. - na karaṇaṃ = akaraṇa (not doing) - na + āgamo = anāgamo (not coming) - na kusalaṃ = akusala (not i.e. opposite to kusala) - na āgamanaṃ = anāgamana (not coming) Từ Ghép - Samāsa"
+    },
+    {
+      "ref": "§137",
+      "text": "Hai hoặc nhiều từ kết hợp với nhau để tạo thành một thuật ngữ  riêng  được  gọi  là  từ  ghép  (samāsa).  Có  nhiều  dạng  từ ghép khác nhau trong tiếng Pāḷi. Trong dạng thứ nhất, thường chữ đầu là tính từ và chữ thứ hai là danh từ. Các hình thức chưa chia biến cách (căn)  được kết hợp, và chữ thứ hai (cuối) được chia biến cách theo giống của chính nó. Setaṃ uppalaṃ (hoa sen trắng). Ở đây có hai từ “setaṃ” và “uppalaṃ”. Khi chúng ta ghép chúng lại, chúng ta bỏ đi biến cách, và giữ chúng lại bằng hình thức danh từ căn ban đầu, như: seta-uppala.  -6 Khi 2 nguyên âm gặp nhau, nếu nguyên âm đầu là ‘a’ thì   IÀ B hầu như nó thường được lược bỏ. Do vậy, nguyên âm cuối ‘a’ trong  ‘seta’  được  lược  bỏ,  và  giữ  lại  phụ  âm  ‘t’  liên  kết  với nguyên âm sau. Seta + uppala = set + uppala = settuppala. ‘Uppala’ là danh từ Trung tánh. Do vậy, hình thức từ ghép ‘setuppala’ cần được chia theo danh từ Trung tánh."
+    },
+    {
+      "ref": "§138",
+      "text": "Cả danh từ và đồng cách ngữ với danh từ cũng được ghép lại. - Ānando thero = Ānandatthera (trưởng lão Ānanda) [Ānanda + thera = Ānandattthera] - Sumedho tāpaso = Sumedha-tāpasa (ẩn sĩ Sumedha)"
+    },
+    {
+      "ref": "§139",
+      "text": "Từ  ghép  So  sánh:  Nếu  người  hay  vật  được  so  sánh  với  cái khác, thì chữ được so sánh đứng cuối cùng của từ ghép đó. - Osadhaṃ viya dhammo = dhammosadhaṃ [dhamma + osadha  = dhammosadha] (Giáo Pháp như phương dược, phương dược của Giáo Pháp) - Aggi viya rāgo = rāgaggi [rāga + aggi] (ngọn lửa như tham ái, lửa tham ái)"
+    },
+    {
+      "ref": "§140",
+      "text": "Từ ghép Phủ định:Khi mạo từ ‘na’ (không) được ghép lại với phần đầu, trước một phụ âm, nó được đổi thành ‘a’, và trước một nguyên âm thì nó đổi thành ‘an’. - na karaṇaṃ = akaraṇa (không làm) - na + āgamo = anāgamo (việc không đi về) - na kusalaṃ = akusala (bất thiện) - na āgamanaṃ = anāgamana (việc không đi về / trở về)"
+    },
+    {
+      "ref": "§141",
+      "text": "The adjective ‘mahant’ becomes ‘mahā’ when it stands as the first member of the compound. - mahanto vīro = mahā-vīra (a great hero)"
+    },
+    {
+      "ref": "§142",
+      "text": "A noun in an oblique case depending on the following member is  compounded.  The  second  member  may  be  a  noun, adjective, or a Past Participle. Before compounding  Compounded  Meaning gāmaṃ gato  gāma-gata  gone to the village buddhena desito  Buddha-desita  expounded by the Buddha cīvarāya dussaṃ  cīvara-dussa  cloth for a monk’s robe corasmā bhayaṃ  cora-bhaya  danger from a robber rañño putto  rāja-putta  the king’s son vikāle bhojanaṃ  vikāla-bhojana  eating at improper time attanā kataṃ  atta-kata  done by oneself pituno santakaṃ  pitu-santaka  belonging to the father Note:  The  final  ‘n’  of  consonantals  like  ‘rājan’,  ‘attan’,  and ‘daṇḍin’ is dropped when they are compounded, and ‘ar’ of the ar‑nouns like pitar, becomes ‘u’: - pituno dhanaṃ = pitu-dhana"
+    },
+    {
+      "ref": "§143",
+      "text": "Two words related by the particle ‘iti’ or the gerund ‘hutvā’ (having  been)  are  also  compounded  and  the  words  ‘iti’  etc. are dropped. - aniccaṃ iti saññā = anicca-saññā (the perception ‘impermanence’) - ārammaṇaṃ hutvā paccayo = ārammaṇa-paccaya (the relation being the object of mind)"
+    },
+    {
+      "ref": "§144",
+      "text": "Two  or  more  substantives  conjoined  by  ‘ca’  (and)  are compounded and the conjunction ‘ca’ (and) is dropped. - cando ca suriyo ca = canda-suriya (moon and sun) As many beings are implied by this compound, the words thus formed are declined in Plural number as: canda-suriyā; canda-suriye; canda-suriyehi; canda-suriyānaṃ, etc. But if the collective sense is implied, they are declined in Neuter Singular as: nacca-gīta-vāditaṃ; nacca-gīta-vāditena, etc."
+    },
+    {
+      "ref": "§141",
+      "text": "Tính từ ‘mahant’ trở thành ‘mahā’ khi nó đứng trước chữ đầu tiên của từ ghép đó. - mahanto vīro = mahā-vīra (đại anh hùng, bậc Đại Hùng)"
+    },
+    {
+      "ref": "§142",
+      "text": "Một danh từ trong trường hợp gián tiếp phụ thuộc vào vế sau thì được nối lại. Vế thứ hai có thể là một danh từ, tính từ hay một Quá khứ Phân từ. Trước khi ghép  Từ ghép  Ý nghĩa gāmaṃ gato  gāma-gata  việc đã đi đến làng buddhena desito  Buddha-desita  đã được thuyết bởi Đức Phật cīvarāya dussaṃ  cīvara-dussa  phấn tảo y  -6 IÀ corasmā bhayaṃ  cora-bhaya  sự hiểm nguy từ kẻ trộm  B rañño putto  rāja-putta  con trai của đức vua vikāle bhojanaṃ  vikāla-bhojana  việc thọ thực phi thời attanā kataṃ  atta-kata  đã tự mình làm pituno santakaṃ  pitu-santaka  thuộc về người cha Lưu ý: Phụ âm cuối ‘n’ như trong ‘rājan’, ‘attan’, và ‘daṇḍin’ được lược bỏ khi chúng được ghép lại, và âm ‘ar’ của danh từ tận cùng ar‑ như pitar, trở thành ‘u’: - pituno dhanaṃ = pitu-dhana"
+    },
+    {
+      "ref": "§143",
+      "text": "Hai từ liên kết bởi mạo từ ‘iti’, hoặc danh động từ ‘hutvā’ (đã được) cũng được ghép lại, và mạo từ ‘iti’ và ' hutvā’ bị lược bỏ đi. - aniccaṃ iti saññā = anicca-saññā (tưởng về 'vô thường') - ārammaṇaṃ hutvā paccayo = ārammaṇa-paccaya (duyên cho 'cảnh')"
+    },
+    {
+      "ref": "§144",
+      "text": "Có hai hay nhiều danh từ được liên kết lại với nhau bằng từ ‘ca’ (và) để tạo thành từ ghép, và liên từ ‘ca’ (và) bị lược bỏ đi. - cando ca suriyo ca = canda-suriya (mặt trăng và mặt trời) Khi nhiều thực thể được liệt kê theo dạng từ ghép này vẫn được  chia  biến  cách  ở  dạng  Số  nhiều,  như:  canda-suriyā; canda-suriye; canda-suriyehi; canda-suriyānaṃ, etc. Nhưng nếu mang nghĩa tổng hợp được liệt kê thì từ ghép này được chia biến cách ở Trung tánh, Số ít, như: nacca-gīta- vāditaṃ; nacca-gīta-vāditena, v.v..."
+    },
+    {
+      "ref": "§145",
+      "text": "Attributive Compound:  Some  terms formed  by  compounding two  or  more  words  are  used  attributively,  modifying  some other  person  or  thing  and  are  used  as  adjectives.  This compound is equivalent to the relative clause in English. Before compounding  Compound  Meaning that to which the recluses āgatā samaṇā yaṃ so  āgatasamaṇa have come kataṃ pāpaṃ yena so  katapāpa  one by whom is evil done one who has no obstacles, natthi kiñcanaṃ yassa so  akiñcana one who has no possessions sukhito attā yassa so  sukhitatta  happy‑minded bilaṃ āsayo yassa so   bilāsaya  he whose lair is a den / hole / cave Note: The suffix ‘-ka’ is added most often to the kind of this compound. E.g. - Bahū nadiyo yasmiṃ so bahunadiko (the district in which there are many rivers)."
+    },
+    {
+      "ref": "§146",
+      "text": "Attributive  Compound:  In  the  sense  ‘together  with’,  ‘sa’  is prefixed in forming this kind of compound. -  Saha  devehi  yo  vattati  so  sadevako  (that  which  is together with Devas is ‘sadevaka’ [including Devas])."
+    },
+    {
+      "ref": "§147",
+      "text": "The Infinitive ending in ‘-tuṃ’ stands as the first member of some compounds and the final ‘ṃ’ of ‘-tuṃ’ is dropped. - Gantuṃ kāmoti gantu-kāmo (one who wishes to go is “gantu-kāma”). VOCABULARY: Nouns satta, m. living being  Nālandā, f. a city so known paṭhavi-dhātu, f. earth‑element  pāṇa, m. living being kāsu, f. pit  muhutta, n. moment aṅgāra, m. charcoal  khala, m. mass, collection, threshing ﬂoor yāgu, f. rice gruel  puñja, m. heap, pile, mass khudhā, f. hunger  kesa, m. hair pipāsā, f. thirst  massu, n. beard vāta, m. internal air  agāra, n. house, home vatthi, f. bladder  anagāriya, n. homelessness"
+    },
+    {
+      "ref": "§145",
+      "text": "Từ ghép Thuộc ngữ: Một số từ ghép (thuật ngữ) được thành lập bằng cách ghép hai hoặc nhiều từ được sử dụng như thuộc ngữ, bổ nghĩa người hay vật, và được sử dụng như tính từ. Từ ghép này tương đương với mệnh đề quan hệ trong tiếng Anh. Trước khi ghép  Từ ghép  Ý nghĩa āgatā samaṇā yaṃ so  āgatasamaṇa  vị Sa‑môn nào mới đến kataṃ pāpaṃ yena so  katapāpa  người tạo ác nghiệp người không có chướng natthi kiñcanaṃ yassa so  akiñcana duyên, người vô sở hữu sukhito attā yassa so  sukhitatta  sự an lạc, trạng thái / tâm an lạc bilaṃ āsayo yassa so   bilāsaya  người sống trong hang / hố / động  2 -6 IÀ Lưu ý: Hậu tố ‘-ka’ thường được thêm sau vào dạng từ ghép  B sau, ví dụ: - Bahū nadiyo yasmiṃ so bahunadiko (ở nơi nào có nhiều sông, thì nơi đó gọi là 'bahunadiko' [có nhiều sông])."
+    },
+    {
+      "ref": "§146",
+      "text": "Từ ghép Thuộc tính: Trong ý nghĩa ‘cùng với’, từ ‘sa’ được thêm vào trước để tạo thành dạng từ ghép sau. - Saha devehi yo vattati so sadevako (vị nào đi với chư thiên thì vị đó gọi là ‘sadevaka’ [cùng với chư thiên])."
+    },
+    {
+      "ref": "§147",
+      "text": "Nguyên thể tận cùng bằng ‘-tuṃ’ được giữ lại như vế đầu của vài từ ghép, và phụ âm cuối ‘ṃ’ của ‘-tuṃ’ bị lược bỏ đi. - Gantuṃ kāmoti gantu-kāmo (người muốn đi gọi là “gantu-kāma”). TỪ VỰNG: Danh từ satta, na. chúng sanh  Nālandā, nữ. thành Nālandā paṭhavi-dhātu, nữ. địa đại, địa giới  pāṇa, na. chúng sanh kāsu, nữ. cái hố (đất)  muhutta, n. khoảnh khắc, lúc, chốc aṅgāra, na. than  khala, na. cả đống, sự tập hợp, sàn đập lúa yāgu, nữ. cháo  puñja, na. đống, bó, khối khudhā, nữ. sự đói  kesa, na. tóc pipāsā, nữ. sự khát nước  massu, n. râu vāta, na. nội phong, gió trong  agāra, n. nhà, ngôi nhà vatthi, nữ. bong bóng  anagāriya, n. không gia đình Nouns (cont.) avasesa, m. remnant   maṃsa, n. flesh kukkuṭa, m. cock   Raṭṭhapāla, m. a person so named potaka, m. little one, young plant  kula-putta, m. young gentlement sikkhā, f. training, kukkuṭa-potaka, m. chick monkhood, precepts nakha, m. nail of finger or toe, claw   hīna, n. lower state, secular life sikhā, f. tip, point, end, crest   pāṇātipāta, m. onslaught mukha-tuṇḍaka, n. beak   paccaya, m. cause aṇḍa, n. egg, testicle  Kassapa, m. a Buddha so known kosa, m. shell   Bhagavant, m. Lord sotthi, n. safety  pubbaṇha-samaya, m. forenoon Kikī, m. a king so known  patta-cīvara, n. bowl and robe nivesana, n. a residence, Kāsi-rājan, m. king of Kāsi country house, palace kāsāya-vattha, n.  monk's robe  kassaka, m. farmer vajja, n. fault  putta, m. son, child vāḷagga (vāḷa + agga), n. hair‑tip  puttehi, m. on account of children abbha, n. cloud, sky  puttimant, m. one who has children ākāsa, m. sky, space  sahacara, m. comrade para-loka, m. next life, life after upakkītaka, m. hireling death (lit. next world) para-loka-hetu, m. for the sake   upakkītaka-vāda, m. of next life                            name \"hireling\" dāsa, m. male servant  bhataka, m. menial dāsī, f. female servant   bhataka-vāda, m. (Nom.Pl. dasiyo, dasso)                              name \"menial\" anujīvin, m. retainer  puggala, m. person rāja-ratha, m. king's chariot, royal chariot  attha, m. profit, meaning gopāla, m. cowherd  hita, n. well‑being, good aja-pāla, m. goatherd  sukha, n. happiness mārisa (Voc.Sing), dear sir loma-haṃsa, m. horrification (pl. mārisā) dhajagga (dhaja + agga), n. crest   chambhitatta, n. panic, of the banner     terror brahma-cariya, n. brahma‑faring, aṅgana, n. evil stain higher religious life vata, n. religious observance Danh từ (tiếp) avasesa, na. tàn dư, còn sót lại  maṃsa, tr. thịt kukkuṭa, na. con gà trống   Raṭṭhapāla, na. Raṭṭhapāla potaka, na. nhỏ, non (cây), tơ  kula-putta, na. thiện nam tử sikkhā, nữ. điều học, sự huân kukkuṭa-potaka, na. gà con tập, học giới nakha, na. móng (tay, chân), vuốt  hīna, tr. đời sống thế tục, hạ liệt sikhā, nữ. đỉnh, chóp, điểm, đuôi, mồng  pāṇātipāta, na. sự sát sanh mukha-tuṇḍaka, tr. mỏ (chim)  paccaya, na. duyên, nhân duyên aṇḍa, tr. trứng, tinh hoàn   Kassapa, na. Đức Phật Kassapa kosa, na. vỏ (ốc, ...), mai (rùa)   Bhagavant, na. Đức Thế Tôn  2 -6 sotthi, tr. sự an toàn  pubbaṇha-samaya, na. buổi sáng   IÀ B Kikī, na. vua Kikī  patta-cīvara, tr. y bát nivesana, tr. trú xứ, ngôi nhà, Kāsi-rājan, na. đức vua nước Kāsi cung điện kāsāya-vattha, tr.  y, y phục (tu sĩ)  kassaka, na. người nông dân vajja, tr. lỗi, lỗi lầm, tội lỗi  putta, na. con cái, con trai vāḷagga (vāḷa + agga), tr. đầu ngọn  tóc puttehi, na. bởi/từ những người con abbha, tr. mây, bầu trời  puttimant, na. người có con ākāsa, na. hư không, bầu trời  sahacara, na. bà̆ng hữu, bạn bè para-loka, na. kiếp sau, đời sống upakkītaka, na. người làm công sau khi chết (nđ. thế giới kế tiếp) upakkītaka-vāda, na. para-loka-hetu, na. vì kiếp sau gọi là 'người đầy tớ' dāsa, na. người hầu nam, đầy tớ nam  bhataka, na. người hầu dāsī, nữ. nữ nô tỳ, đầy tớ nữ   bhataka-vāda, na. gọi là (cc. sn. dasiyo, dasso)                    'người hầu / đầy tớ' anujīvin, na. người tùy thuộc, người sống nhờ  puggala, na. người, nhân rāja-ratha, na. long xa, xe ngựa của vua  attha, na. sự lợi ích, ý nghĩa gopāla, na. người chăn bò  hita, tr. an lạc, sự tốt đẹp aja-pāla, na. người chăn dê  sukha, tr. hạnh phúc loma-haṃsa, na. sự kinh khiếp,   mārisa (hc., si), bạch ngài lông tóc dựng ngược                                   (pl. mārisā) chambhitatta, tr. sự hoảng dhajagga (dhaja + agga), tr. ngọn cờ loạn, sự khiếp sợ, kinh hoàng brahma-cariya, tr. phạm hạnh, việc aṅgana, tr. cấu uế, bợn nhơ sống đời cao quý vata, tr. sự tu hành, sự gìn giữ Adjectives āma, not digested, unripe, raw   eka, single, certain bhabba, able  kāsāya, brownish, dyed in brown colour, monks’ robes abhabba, not able, impossible  sukha-kāma, yearning for comfort dukkha-paṭikkūla, recoiling from puṇṇa, full, filled discomfort, loathing uneasiness yāvataka, as any as, whatever  saṅgama-gata, gone into the battle saṅkiliṭṭha, defiled (pp. of anaṅgaṇa, free from evil stain saṅkilissati, gets defiled) suci-gavesin, seeking after purity  saṅkassara, stained valagga-matta (vala-agga-matta), atīta, past as tiny as a hair‑tip abbha-matta, as large as a cloud  paccuppanna, present (time) mahapphala (mahat-phala), anāgata, future producing great (good) results Indeclinables ve, certainly  ca, and, also dūrato'va (dūrato eva), from afar Verbs sārajjati (saṃ + √raj), is attached to,           pp. sāratta pūrati (√pur), is filled,              pp. puṇṇa (full) hanti (√han), kills, destroys, removes, checks vinodeti (vi + √nud), keeps off, dispels, removes anulometi (denom. fr. anuloma), regulates, settles, balances sodheti (√sudh), cleanses, purifies pāceti (caus. fr. paccati), digests (causes to cook, √pac + e + ti) padāleti (pa + √dāl), pierces, cleaves, breaks open paccakkhāti (pati + ā + √khā), disavows, rejects. ger. paccakkhāya. ātāpeti (ā + √tap), afflicts, mortifies Tính từ āma, chưa tiêu, chưa chín, xanh (trái)   eka, một, nào đó (chắc chắn) bhabba, có thể  kāsāya, màu nâu, nhuộm nâu, màu y, y nhà sư abhabba, không có thể, không thể  sukha-kāma, muốn an lạc dukkha-paṭikkūla, chống lại puṇṇa, đầy, tròn đủ khổ đau (nhờm gớm khổ đau) yāvataka, bất cứ cái gì, bất cứ gì  saṅgama-gata, đã đi đến chiến trường saṅkiliṭṭha, lậu hoặc, đã bị cấu uế anaṅgaṇa, không còn cấu uế (qkpt. của saṅkilissati, cấu uế) -6 suci-gavesin, người tìm kiếm sự thanh tịnh  saṅkassara, cấu uế, bẩn  2 IÀ B valagga-matta (vala-agga-matta), atīta, quá khứ nhỏ như đầu ngọn tóc abbha-matta, lớn như đám mây  paccuppanna, hiện tại mahapphala (mahat-phala), anāgata, tương lai, vị lai quả lớn, nhiều quả, sai quả Bất biến từ ve, một cách chắc chắn  ca, và, cũng dūrato'va (dūrato eva), xa, từ xa, Động từ sārajjati (saṃ + √raj), trói buộc, dính mắc,        qkpt. sāratta pūrati (√pur), đổ đầy, làm đầy,     qkpt. puṇṇa (đã được đổ đầy) hanti (√han), giết, phá hủy, loại bỏ, kiểm soát, ngăn chặn vinodeti (vi + √nud), tránh xa, xua tan, loại bỏ anulometi (đt.đd. từ anuloma), tuần tự, thứ tự, yên ổn, cân bằng sodheti (√sudh), làm sạch, làm cho thanh tịnh pāceti (skh. từ paccati), tiêu hóa (khiến được nấu, √pac + e + ti) padāleti (pa + √dāl), đâm thủng, tách ra, vỡ ra paccakkhāti (pati + ā + √khā), chối bỏ, bác bỏ. dđt. paccakkhāya. ātāpeti (ā + √tap), khổ hạnh, ép xác Verbs (cont.) upavadati (upa + √vad), blames, upbraids.    pot. upavadeyya ādeti (ā + √dā), takes.            ger. ādāya carati (√car), walks, practises, applies oneself to. dhammaṃ carati, applies oneself to goodness jīrati (√jar), wears out, ages, grows old passati (√dis), sees.              aor.pl. addasaṃsu, they saw brūti (√brū), calls, says abhinibbijjhati (abhi + nir +√vidh), breaks forth, breaks through. pp. abhinibbiddha, inf. abhinibbijjhituṃ pahoti (pa + √hū), is able, he can icchati (√is), wishes.                pp. iṭṭha ohāreti (caus. of oharari), removes, shaves. ger. ohāretvā (having shaved) pabbajati (√pa + vaj), goes forth. inf. pabbajituṃ. āvattati (ā + √vatt), returns, turns back.              inf. āvattituṃ. paritāpeti (pari + √tap), torments, burns nivāseti (ni + denom. fr. vāsa) dresses oneself, puts on the under‑garment. ger. nivāsetvā socati (√suc), grieves uppajjati (ud + √pad), is born. loke uppajjati, is born into the world ulloketi (ud + √lok), looks up at samudācarati (saṃ + ud + ā + √car), behaves, calls EXERCISE 29 A. Translate into English:"
+    },
+    {
+      "ref": "§1",
+      "text": "Sattā paṭhavi-dhātuyā sārajjanti. S II 172"
+    },
+    {
+      "ref": "§2",
+      "text": "Kāsu puṇṇā aṅgārānaṃ. M II 74"
+    },
+    {
+      "ref": "§3",
+      "text": "Yāgu khudhaṃ hanti, pipāsaṃ vinodeti, vātaṃ anulometi, vatthiṃ sodheti, āmāvasesaṃ pāceti. A III 250"
+    },
+    {
+      "ref": "§4",
+      "text": "Bhabbā’va  te  kukkuṭa-potakā  pāda-nakha-sikhāya  vā mukha-tuṇḍakena  vā  aṇḍa-kosaṃ  padāletvā  sotthinā abhinibbijjhituṃ. M I 357 Động từ (tiếp) upavadati (upa + √vad), trách móc, khiển trách.           khn. upavadeyya ādeti (ā + √dā), lấy, lấy lại.                dđt. ādāya carati (√car), đi, du hành, thực hành, chuyên tâm. dhammaṃ carati, thực hành pháp jīrati (√jar), hao mòn, có tuổi, già passati (√dis), nhìn thấy.             qk., sn. addasaṃsu, họ đã thấy brūti (√brū), nói, thuyết abhinibbijjhati (abhi + nir +√vidh), đâm, chọc thủng, đâm xuyên qua. qkpt. abhinibbiddha, ngt. abhinibbijjhituṃ  9 -6 pahoti (pa + √hū), có thể   IÀ B icchati (√is), muốn.                    qkpt. iṭṭha ohāreti (skh. của oharari), cạo, di dời. dđt. ohāretvā (sau khi đã cạo) pabbajati (√pa + vaj), xuất gia.                          ngt. pabbajituṃ. āvattati (ā + √vatt), trở về, trở lui.                     ngt. āvattituṃ. paritāpeti (pari + √tap), giày vò, thiêu đốt nivāseti (ni + đt.đd. từ vāsa) mặc (quần áo), vận, đắp (y phục). dđt. nivāsetvā socati (√suc), than khóc, buồn rầu uppajjati (ud + √pad), sanh ra / lên.       loke uppajjati, sanh ra ở đời ulloketi (ud + √lok), nhìn lên samudācarati (saṃ + ud + ā + √car), hành xử, gọi, nói BÀI TẬP 29 A. Dịch sang tiếng Việt:"
+    },
+    {
+      "ref": "§1",
+      "text": "Sattā paṭhavi-dhātuyā sārajjanti. S II 172"
+    },
+    {
+      "ref": "§2",
+      "text": "Kāsu puṇṇā aṅgārānaṃ. M II 74"
+    },
+    {
+      "ref": "§3",
+      "text": "Yāgu khudhaṃ hanti, pipāsaṃ vinodeti, vātaṃ anulometi, vatthiṃ sodheti, āmāvasesaṃ pāceti. A III 250"
+    },
+    {
+      "ref": "§4",
+      "text": "Bhabbā’va  te  kukkuṭa-potakā  pāda-nakha-sikhāya  vā mukha-tuṇḍakena  vā  aṇḍa-kosaṃ  padāletvā  sotthinā abhinibbijjhituṃ. M I 357"
+    },
+    {
+      "ref": "§5",
+      "text": "Pahoti nu kho so puriso yāvatakā imissā Nālandāya pāṇā te  ekena  muhuttena  eka-maṃsa-khalaṃ  eka-maṃsa- puñjaṃ kātuṃ? M I 377"
+    },
+    {
+      "ref": "§6",
+      "text": "Icchāmahaṃ  kesamassuṃ  ohāretvā  kāsāyāni  vatthāni acchādetvā agārasmā anagāriyaṃ pabbajituṃ. M II 56"
+    },
+    {
+      "ref": "§7",
+      "text": "Abhabbo  kho  Raṭṭhapālo  kulaputto  sikkhaṃ paccakkhāya hīnāyāvattituṃ. M II 61"
+    },
+    {
+      "ref": "§8",
+      "text": "So  attānaṃ  sukha-kāmaṃ  dukkha-paṭikkūlaṃ  ātāpeti paritāpeti. M I 341"
+    },
+    {
+      "ref": "§9",
+      "text": "Attā pi maṃ upavadeyya pāṇātipāta-paccayā. M I 361"
+    },
+    {
+      "ref": "§10",
+      "text": "Atha  kho  Ānanda  Kassapo  bhagavā  arahaṃ sammāsambuddho  pubbaṇha-samayaṃ  nivāsetvā patta-cīvaramādāya  yena  Kikissa  Kāsi-rañño nivesanaṃ tenupasaṅkami. M II 50"
+    },
+    {
+      "ref": "§11",
+      "text": "Sumedhaṃ  bhagavantaṃ  loka-jeṭṭhaṃ  narāsabhaṃ vūpakaṭṭhaṃ viharantaṃ addasaṃ loka-nāyakaṃ. Ap 423"
+    },
+    {
+      "ref": "§12",
+      "text": "Mā vo khaṇaṃ virādhetha khaṇātītā hi socare. Ap 583"
+    },
+    {
+      "ref": "§13",
+      "text": "Acāri  vatāyaṃ  vitudaṃ  vanāni  kaṭṭhaṅga-rukkhesu asārakesu, athāsadā khadiraṃ jātasāraṃ yatthabbhidā garuḷo uttamaṅgaṃ. J 210"
+    },
+    {
+      "ref": "§14",
+      "text": "Evaṃ  gacchante  kāle  Bodhisatto  eka-divasaṃ  pāto'va ratha-varamāruyha  uyyāna-kīlaṃ  gacchanto  rukkhagga- tinagga-sākhagga-makkaṭaka-sutta-jālādīsu  lagge  ussāva- bindū  disvā  \"Samma  sārathi,  kinnāmetanti  pucchitvā, \"Etaṃ deva hima-samaye patanaka-ussāva-bindu nāmā\"ti sutvā  divasa-bhāgaṃ  uyyāne  kīḷitvā  sāyaṇha-kāle paccāgacchanto  te  adisvā  \"Samma  sārathi,  kahaṃ  te ussāva-bindū?  Na  te  passamī\"ti  pucchi.  \"Deva,  te  suriye uggacchante  sabbe'va  chijjitvā  paṭhaviyaṃ  patantī\"ti sārathi āha.  J IV 120"
+    },
+    {
+      "ref": "§5",
+      "text": "Pahoti nu kho so puriso yāvatakā imissā Nālandāya pāṇā te  ekena  muhuttena  eka-maṃsa-khalaṃ  eka-maṃsa- puñjaṃ kātuṃ? M I 377"
+    },
+    {
+      "ref": "§6",
+      "text": "Icchāmahaṃ  kesamassuṃ  ohāretvā  kāsāyāni  vatthāni acchādetvā agārasmā anagāriyaṃ pabbajituṃ. M II 56"
+    },
+    {
+      "ref": "§7",
+      "text": "Abhabbo  kho  Raṭṭhapālo  kulaputto  sikkhaṃ paccakkhāya hīnāyāvattituṃ. M II 61"
+    },
+    {
+      "ref": "§8",
+      "text": "So  attānaṃ  sukha-kāmaṃ  dukkha-paṭikkūlaṃ  ātāpeti paritāpeti. M I 341  92 -6 IÀ"
+    },
+    {
+      "ref": "§9",
+      "text": "Attā pi maṃ upavadeyya pāṇātipāta-paccayā. M I 361  B"
+    },
+    {
+      "ref": "§10",
+      "text": "Atha  kho  Ānanda  Kassapo  bhagavā  arahaṃ sammāsambuddho  pubbaṇha-samayaṃ  nivāsetvā patta-cīvaramādāya  yena  Kikissa  Kāsi-rañño nivesanaṃ tenupasaṅkami. M II 50"
+    },
+    {
+      "ref": "§11",
+      "text": "Sumedhaṃ  bhagavantaṃ  loka-jeṭṭhaṃ  narāsabhaṃ vūpakaṭṭhaṃ viharantaṃ addassaṃ loka-nāyakaṃ. Ap 423"
+    },
+    {
+      "ref": "§12",
+      "text": "Mā vo khaṇaṃ virādhetha khaṇātītā hi socare. Ap 583"
+    },
+    {
+      "ref": "§13",
+      "text": "Acāri  vatāyaṃ  vitudaṃ  vanāni  kaṭṭhaṅga-rukkhesu asārakesu, athāsadā khadiraṃ jātasāraṃ yatthabbhidā garuḷo uttamaṅgaṃ. J 210"
+    },
+    {
+      "ref": "§14",
+      "text": "Evaṃ  gacchante  kāle  Bodhisatto  eka-divasaṃ  pāto'va ratha-varamāruyha  uyyāna-kīlaṃ  gacchanto  rukkhagga- tinagga-sākhagga-makkaṭaka-sutta-jālādīsu  lagge  ussāva- bindū  disvā  \"Samma  sārathi,  kinnāmetanti  pucchitvā, \"Etaṃ deva hima-samaye patanaka-ussāva-bindu nāmā\"ti sutvā  divasa-bhāgaṃ  uyyāne  kīḷitvā  sāyaṇha-kāle paccāgacchanto  te  adisvā  \"Samma  sārathi,  kahaṃ  te ussāva-bindū?  Na  te  passamī\"ti  pucchi.  \"Deva,  te  suriye uggacchante  sabbe'va  chijjitvā  paṭhaviyaṃ  patantī\"ti sārathi āha.  J IV 120"
+    },
+    {
+      "ref": "§15",
+      "text": "Rājā  puttassa  vacanaṃ  sutvā,  \"Gaccha  bhadde,  tava sivikāyā  nisīditvā  pāsādaṃ  yeva  abhirūhā\"ti  āha.  Sā tassa  vacanaṃ  sutvā  ṭhātuṃ  asakkontī  nārī-gaṇa- parivuttā gantvā pāsādaṃ āruyha \"Kā nu kho puttassa pavattī”ti vinicchayaṭṭhānaṃ olokentī aṭṭhāsi. J IV 122 B. Translate into Pāḷi:"
+    },
+    {
+      "ref": "§1",
+      "text": "A person who is free from evil stains and seeks after purity sees a fault even tiny as a hair‑tip as large as a cloud in the sky. J III 309"
+    },
+    {
+      "ref": "§2",
+      "text": "For  the  sake  of  next  life,  our  male  and  female  servants  and retainers apply their lives to goodness. J IV 43"
+    },
+    {
+      "ref": "§3",
+      "text": "Certainly,  the  gaily  decked  royal  chariots  (king’s  chariots) wear out. Dh 151"
+    },
+    {
+      "ref": "§4",
+      "text": "Cowherds, goatherds and farmers saw the Lord coming from afar and seeing him they said this to the Lord. Vin IV 108"
+    },
+    {
+      "ref": "§5",
+      "text": "The man who has children grieves on account of (his) chidlren. S I 6"
+    },
+    {
+      "ref": "§6",
+      "text": "Then  the  monks,  comrades  of  Venerable  Nanda  call  him  by the name “hireling” and also by the name “menial”. Ud 23"
+    },
+    {
+      "ref": "§7",
+      "text": "Monks, a certain person is born into the world for the profit, for the well‑being, for the happiness of gods and men. A I 22"
+    },
+    {
+      "ref": "§8",
+      "text": "If, in you, dear sirs, who are gone into the battle, fear or panic or horrification would arise, look up then at the crest of my banner. S I 219"
+    },
+    {
+      "ref": "§9",
+      "text": "The observance, which is defiled, the Brahma‑faring, which is stained, are not producing good results. Dh 312"
+    },
+    {
+      "ref": "§10",
+      "text": "Whosoever  has  no  attachment  to  the  past,  future  and present, possessing nothing, him do I call a Brahmin. Dh 421"
+    },
+    {
+      "ref": "§15",
+      "text": "Rājā  puttassa  vacanaṃ  sutvā,  \"Gaccha  bhadde,  tava sivikāyā  nisīditvā  pāsādaṃ  yeva  abhirūhā\"ti  āha.  Sā tassa  vacanaṃ  sutvā  ṭhātuṃ  asakkontī  nārī-gaṇa- parivuttā gantvā pāsādaṃ āruyha \"Kā nu kho puttassa pavattī”ti vinicchayaṭṭhānaṃ olokentī aṭṭhāsi. J IV 122 B. Dịch sang tiếng Pāḷi:"
+    },
+    {
+      "ref": "§1",
+      "text": "Đối với người không còn cấu uế, luôn tầm cầu sự thanh tịnh, (thì đối với) điều ác dù nhỏ như đầu ngọn tóc cũng to như đám mây. J III 309  9 -6"
+    },
+    {
+      "ref": "§2",
+      "text": "Vì nhân của kiếp sau (thế giới khác), mà các tôi trai, các tớ gái,   IÀ B các người hầu cận, các người làm công, và tất cả đều thực hành giáo pháp. J IV 43"
+    },
+    {
+      "ref": "§3",
+      "text": "Chắc chắn, xe vua (long xa) đẹp rồi cũng cũ. Dh 151"
+    },
+    {
+      "ref": "§4",
+      "text": "Những người chăn bò, những người chăn dê, và các nông dân đã nhìn thấy Đức Thế Tôn đang tiến lại từ xa, và sau khi đã nhìn thấy Đức Thế Tôn (Ngài), họ đã nói điều này. Vin IV 108"
+    },
+    {
+      "ref": "§5",
+      "text": "Người có con cái sầu muộn vì những đứa con. S I 6"
+    },
+    {
+      "ref": "§6",
+      "text": "Và rồi,  các vị pháp lữ của tôn giả Nanda gọi tôn giả Nanda bằng cái tên ‘người làm thuê’, và cũng bằng cái tên ‘người đầy tớ’. Ud 23"
+    },
+    {
+      "ref": "§7",
+      "text": "Này các tỳ khưu, một số người sanh ra ở đời vì an lạc, vì lợi ích và vì hạnh phúc cho chư thiên và loài người. A I 22"
+    },
+    {
+      "ref": "§8",
+      "text": "Thưa các ông, nếu trong các ông có những vị bước vào chiến trường mà sợ hãi, hốt hoảng, hay lông tóc dựng ngược có khởi lên thì (các ông) nên nhìn lên ngọn cờ của ta. S I 219"
+    },
+    {
+      "ref": "§9",
+      "text": "Sự hành trì nào bị nhiễm ô, và việc hành Phạm hạnh (nào) bị hoen ố, việc đó không có quả lớn. Dh 312"
+    },
+    {
+      "ref": "§10",
+      "text": "Người nào không sở hữu gì, không có sự dính mắc vào việc không có gì ở trước (quá khứ), ở sau (tương lai) và ở giữa (hiện tại), Ta gọi vị ấy là Bà‑la‑môn. Dh 421 LESSON 30 Numerals"
+    },
+    {
+      "ref": "§148",
+      "text": "Cardinals & Ordinals: Cardinals  Ordinals eka  1  paṭhama  1st dvi  2  dutiya  2nd ti  3  tatiya  3rd catu(s)  4  catuttha  4th pañca  5  pañcama  5th cha  6  chaṭṭha  6th satta  7  sattama  7th aṭṭha  8  aṭṭhama  8th nava  9  navama  9th dasa  10  dasama  10th ekādasa, ekādasa  11  11th ekādasama dvādasa, dvādasa, 12  dvādasama,  12th bārasa bārasa, barasama tedasa, 13  telasa, telasama  13th terasa, teḷasa catuddasa,  catuddasa, 14  14th cuddasa  catuddasama pañcadasa,  pañcadasa, 15  15th pannarasa  pañcadasama soḷasa  16  soḷasa, soḷasama  16th sattadasa,  sattadasa, 17  17th sattarasa  sattadasama aṭṭhādasa,  aṭṭhādasa, 18  18th aṭṭhārasa  aṭṭhādasama navadasa, ekūna-vīsati,  19  ekūnavīsatima  19th ekūna-vīsā vīsati, vīsā  20  vīsatima  20th"
+    }
+  ],
+  "tables": [],
+  "vocabulary": [],
+  "exercises": [],
+  "drills": [],
+  "answer_key": {
+    "lesson": 29,
+    "trang": 511
+  },
+  "needs_review": true
+}

@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "id": "lesson_01",
+  "number": 1,
+  "title_vi": "-1",
+  "title_en": "",
+  "status": "draft",
+  "source": {
+    "pdf_pages": [
+      51,
+      52
+    ],
+    "kind": "vi_final"
+  },
+  "content_notes": [],
+  "grammar": [
+    {
+      "ref": "§11",
+      "text": "Ngôi và số được quyết định bằng các biến tố động từ. Do vậy, chúng vẫn có thể hiểu được, mặc dù chúng không thể hiện đầy đủ trong câu."
+    },
+    {
+      "ref": "§12",
+      "text": "Thì hiện tại thường diễn tả một sự việc hoặc hành động xảy ra ở thời điểm hiện tại. Tương tự, thì này được sử dụng như Thì Hiện Tại nhấn mạnh và thì Hiện Tại Tiếp Diễn. Do vậy, “dhāvāmi” có thể dịch là ‘Tôi chạy’, ‘Tôi thật sự chạy’, hay ‘Tôi đang chạy’."
+    },
+    {
+      "ref": "§13",
+      "text": "Thì Hiện Tại cũng được dùng để diễn tả một sự việc thường xảy ra tại mọi thời điểm như: Jātā mīyanti (những ai đã sanh sẽ phải chết)."
+    },
+    {
+      "ref": "§14",
+      "text": "Nếu biến tố động từ ('-ti') của ngôi thứ ba, Số ít trong Thì Hiện Tại được lược bỏ đi thì chúng ta có được căn động từ. Dhāvati là động từ. Khi '-ti' được lược bỏ đi, chúng ta có được là dhāva, là căn động từ. EXERCISE 1 A. Find out the bases of the following verbs. vasati  (He) dwells  nisīdati  (He) sits gacchati  (He) goes  āgacchati  (He) comes tiṭṭhati  (He) stands  sayati  (He) lies down uṭṭhahati  (He) gets up  apagacchati  (He) goes away uttiṭṭhati  (He) stands up, gets up B. Translate into English:"
+    },
+    {
+      "ref": "§1",
+      "text": "Uttiṭṭhāmi.   2. Vasasi."
+    },
+    {
+      "ref": "§3",
+      "text": "Tiṭṭhanti.   4. Gacchāma."
+    },
+    {
+      "ref": "§5",
+      "text": "Sayatha.  6. Apagacchāmi."
+    },
+    {
+      "ref": "§7",
+      "text": "Nisīdatha.   8. Āgacchanti."
+    },
+    {
+      "ref": "§9",
+      "text": "Vasati.   10. Sayanti. C. Translate into Pāḷi:"
+    },
+    {
+      "ref": "§1",
+      "text": "I stand.    2.  We  get  up / stand up."
+    },
+    {
+      "ref": "§3",
+      "text": "They  are  lying  down.    4.  You  sit."
+    },
+    {
+      "ref": "§5",
+      "text": "We do dwell.   6. They are going."
+    },
+    {
+      "ref": "§7",
+      "text": "We go away.   8. You are running."
+    },
+    {
+      "ref": "§9",
+      "text": "He is coming.   10. I do go. LESSON 2 Verbs Present Tense (Indicative Mood)"
+    },
+    {
+      "ref": "§15",
+      "text": "Some verbal bases end in ‘ā’, some in ‘e’ and some in ‘o’. Their Present forms are given below. Root: √kī (to purchase), base; kiṇā Singular  Plural 1st pers.  kiṇāmi   (I) purchase  kiṇāma (We) purchase 2nd pers.  kiṇāsi  (You) purchase  kiṇātha (You) purchase 3rd pers.  kiṇāti  (He) purchases  kiṇanti (They) purchase"
+    }
+  ],
+  "tables": [],
+  "vocabulary": [],
+  "exercises": [],
+  "drills": [],
+  "answer_key": null,
+  "needs_review": true
+}

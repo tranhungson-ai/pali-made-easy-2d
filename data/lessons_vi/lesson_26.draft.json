@@ -1,0 +1,421 @@
+{
+  "schema_version": 1,
+  "id": "lesson_26",
+  "number": 26,
+  "title_vi": "BÀI HỌC 26",
+  "title_en": "",
+  "status": "draft",
+  "source": {
+    "pdf_pages": [
+      217,
+      218,
+      219,
+      220,
+      221,
+      222,
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231,
+      232,
+      233,
+      234,
+      235,
+      236
+    ],
+    "kind": "vi_final"
+  },
+  "content_notes": [],
+  "grammar": [
+    {
+      "ref": "§107",
+      "text": "Đại từ được chia biến cách ở cả 3 tánh. Chúng cũng được sử dụng như các tính từ. ‘Amha’ và ‘tumha’ là những trường hợp ngoại lệ, nhưng chúng chia biến cách cả 3 tánh."
+    },
+    {
+      "ref": "§108",
+      "text": "Đại từ nghi vấn: ‘kiṃ’ (ai, cái gì, cái nào ?): Nam tánh, Trung tánh -6 kiṃ (ai, cái gì, cái nào?)  2 IÀ B Nam tánh  Trung tánh Cách  Số ít  Số nhiều  Số ít  Số nhiều CC.  ko  ke  kiṃ, kaṃ  ke, kāni ĐC.  kaṃ  ke  kiṃ, kaṃ  ke, kāni SDC.  kena  kehi, kebhi kasmā, XXC.  kehi, kebhi kamhā Tất cả phần còn lại như CĐC.  kesaṃ, kassa  Nam tánh STC.  kesānaṃ kasmiṃ, ĐSC.  kesu kamhi Đại từ nghi vấn: ‘kiṃ’ (ai, cái gì, cái nào?):  Nữ tánh kiṃ (ai, cái gì, cái nào?) Nữ tánh Cách  Số ít  Số nhiều CC.  kā  kā, kāyo ĐC.   kaṃ  kā, kāyo SDC., kāya  kāhi, kābhi XXC. CĐC. kāya, kassā, kissā  kāsaṃ, kāsānaṃ STC. ĐSC.  kāya, kāyaṃ, kassaṃ, kissaṃ  kāsu Meanings"
+    },
+    {
+      "ref": "§109",
+      "text": "Interrogative  Pronoun:  kiṃ  (who,  what,  which?):  As  a Pronoun, as a pronominal Adjective: As a Pronoun  As a pronominal Adjective Masc. ko (who, what or which one?)  ko puriso (what or which man?) Sg. Masc.  ke purisā (what or ke (who, what or which ones?) Pl.           which men?) Neut.  kiṃ, kaṃ phalaṃ (what or kiṃ, kaṃ (what, which?) Sg.    which fruit?) Neut.  ke, kāni phalāni (what or ke, kāni (what, which things?) Pl.    which fruits?) Fem.  kā itthī (what, which kā  (who, what, which one?) Sg.    woman?) Fem.  kā, kāyo (who, what,   kā, kāyo itthiyo (what, Pl.        which ones?)    which women?)"
+    },
+    {
+      "ref": "§110",
+      "text": "Relative Pronoun: ‘yad’ (who, what, which?) : Masculine, Neuter yad (who, what, which?) Masculine  Neuter Case  Singular  Plural  Singular  Plural Nom.  yo  ye  yaṃ  ye, yāni Acc.  yaṃ  ye  yaṃ  ye, yāni Instr.  yena  yehi, yebhi All the rest are like Abl.  yasmā, yamhā  yehi, yebhi those Dat.,Gen.  yassa  yesaṃ, yesānaṃ in Masculine Loc.  yasmiṃ, yamhi  yesu"
+    },
+    {
+      "ref": "§111",
+      "text": "Relative Pronoun: ‘yad’ (who, what, which?) : Feminine yad (who, what, which?) Feminine Case  Singular  Plural Nom.  yā  yā, yāyo Acc.  yaṃ  yā, yāyo Instr., Abl.  yayā  yāhi, yābhi Dat., Gen.  yayā, yassā  yāsaṃ, yāsānaṃ Loc.  yāya, yāyaṃ, yassaṃ  yāsu Ý Nghĩa"
+    },
+    {
+      "ref": "§109",
+      "text": "Đại từ nghi vấn: kiṃ (ai, cái gì, cái nào): được sử dụng như một Đại từ, Tính từ thuộc đại từ: Như một Đại từ  Như Tính từ thuộc đại từ Na. Si.  ko (ai, cái gì, cái nào?)  ko puriso (người đàn ông nào?) ke (những ai, các cái gì,  ke purisā (những người đàn Na. Sn. những cái nào?)                        ông nào?) kiṃ, kaṃ phalaṃ (quả nào, Tr. Si.  kiṃ, kaṃ (cái gì, cái nào?) quả gì?) ke, kāni (các cái gì, những  ke, kāni phalāni (các quả nào, Tr. Sn. cái nào?)                                những quả gì?)  9 -6 Nữ. Si.  kā  (ai, cái gì, cái nào?)  kā itthī (người nữ nào?)  2 IÀ B kā, kāyo (những ai, các cái  kā, kāyo itthiyo (những người Nữ. Sn. gì, những cái nào?)                                     nữ nào?)"
+    },
+    {
+      "ref": "§110",
+      "text": "Đại từ quan hệ: ‘yad’ (ai, cái gì, cái nào?): Nam tánh, Trung tánh yad (ai, cái gì, cái nào, người nào?) Nam tánh  Trung tánh Cách  Số ít  Số nhiều  Số ít  Số nhiều CC.  yo  ye  yaṃ  ye, yāni ĐC.  yaṃ  ye  yaṃ  ye, yāni SDC  yena  yehi, yebhi XXC.  yasmā, yamhā  yehi, yebhi  Tất cả phần còn CĐC.,STC.  yassa  yesaṃ, yesānaṃ  lại như yasmiṃ,  Nam tánh ĐSC.  yesu yamhi"
+    },
+    {
+      "ref": "§111",
+      "text": "Đại từ quan hệ: ‘yad’ (ai, cái gì, cái nào, người nào?): Nữ tánh yad (ai, cái gì, cái nào, người nào?) Nữ tánh Case  Số ít  Số nhiều CC.  yā  yā, yāyo ĐC.,   yaṃ  yā, yāyo SDC., XXC  yayā  yāhi, yābhi CĐC., STC.  yayā, yassā  yāsaṃ, yāsānaṃ ĐSC.  yāya, yāyaṃ, yassaṃ  yāsu Meanings"
+    },
+    {
+      "ref": "§112",
+      "text": "Relative Pronoun: 'yad' (who, what, which?): As a Pronoun, as a Pronominal Adjective: yad (who, what, which?) As a pronoun  As a pronominal Adjective Masc. yo  (who, what, which person?)  yo puriso (what, which person?) Sg. Masc. ye (who, what,which persons?)  ye purisā (what, which persons?) Pl. Neut. yaṃ (what, which?)  yaṃ phalaṃ (what, which fruit?) Sg. Neut. yāni (what, which things?)  yāni phalāni (what, which fruits?) Pl. Fem. yā  (who, what, which  person?)  yā itthī (what, which woman?) Sg. Fem.  yā, yāyo (who, what, which   yā, yāyo itthiyo (whatever, Pl.  persons?)  which women?) [See LESSON 24: 99-100. Demonstrative Pronoun: so (he), tad (that); LESSON 26: 110-112. Relative Pronoun: ‘yad’ (who, what, which?), 108-109. Interrogative Pronoun: ‘kiṃ’ (who, what, which?)]"
+    },
+    {
+      "ref": "§113",
+      "text": "The Pronouns or pronominal Adjectives as: ‑ sabba (all, every), ‑ eka (one certain), ‑ katara (which one of the two), ‑ katama (which one of the many), ‑ pubba (former, previous, east), ‑ apara (other, west), ‑ para (other, another), ‑ itara (other, next), ‑ añña (another), ‑ aññatara (certain), ‑ aññatama (certain, one out of many) are declined like ‘yad’. Note: In Locative Singular of ‘pubba’ there is an extra form as “pubbe’. Ý Nghĩa"
+    },
+    {
+      "ref": "§112",
+      "text": "Đại từ quan hệ: 'yad' (ai, cái gì, cái nào, người nào?): Sử dụng như một Đại từ, như một Tính từ thuộc Đại từ(Đại Tính từ): yad (ai, cái gì, cái nào, người nào?) như một Đại từ  như Tính từ thuộc đại từ Na. Si.  yo  (ai, cái gì, người nào?)  yo puriso (người đàn ông nào?) ye (những ai, các cái gì,   ye purisā (những người đàn Na. Sn. những người nào?)                        ông nào?) Tr. Si.  yaṃ (cái gì, cái nào?)  yaṃ phalaṃ (quả gì, quả nào?)  -62 IÀ B yāni phalāni (các quả nào, Tr. Sn.  yāni (những cái gì, các cái nào?) các quả gì?) Nữ. Si.  yā  (ai, cái gì, người nào?)  yā itthī (người  nữ nào?) yā, yāyo (những ai, các cái   yā, yāyo itthiyo (những người Nữ. Sn. gì, những người nào?)                                    nữ nào?) [Xem BÀI HỌC 24: 99-100. Đại từ Chỉ định: so (anh ấy), tad (cái đó); BÀI HỌC 26: 110-112. Đại từ Quan hệ: ‘yad’ (ai, cái gì, cái nào, người nào?), 108-109. Đại từ Nghi vấn: ‘kiṃ’ (ai, cái gì, cái nào, người nào?)]"
+    },
+    {
+      "ref": "§113",
+      "text": "Các Đại từ hay Tính từ thuộc đại từ như: ‑ sabba (tất cả, mỗi một), ‑ eka (một, một cái nào đó), ‑ katara (cái nào trong hai), ‑ katama (cái nào trong nhiều), ‑ pubba (cái trước, trước đây, hướng đông), ‑ apara (cái khác, hướng tây), ‑ para (cái khác, cái khác nữa), ‑ itara (cái khác, cái bên cạnh), ‑ añña (cái khác), ‑ aññatara (một cái nào đó, một người nào đó), ‑ aññatama (cái nào đó, một trong những cái/người ấy) được chia biến cách như ‘yad’. Lưu ý: Định Sở Cách, Số ít của ‘pubba’ có thêm một hình thức khác nữa là “pubbe’."
+    },
+    {
+      "ref": "§114",
+      "text": "Some examples for the use of the relative ‘yad’. -   Ye āsavā ... pahīnā te tathāgatassa (whatever  mental  defilements  there  may  be,  they  have been got rid of by the Tathāgata). -   Yo  appaduṭṭhassa  narassa  dussati  ...  taṃ  eva  bālaṃ pacceti  pāpaṃ  (whosoever  offends  against  a  harmless one, the evil rebounds upon the very foolish fellow). In some sentences the Relative pronoun is used in one clause and the Demonstrative pronoun is absent but is to be understood. ‑   Ye  cittaṃ  saññamessanti  mokkhanti  māra-bandhanā (whoever restrain their mind, they will liberate themselves from the clutch of the Māra)."
+    },
+    {
+      "ref": "§115",
+      "text": "Indefinite pronoun: Indefinite pronoun is formed by adding the particle ci, cana, api or pi to the declined form of the Interrogative pronoun ‘kiṃ’ (ka). kiṃ/ka + ci (someone, something; anyone; anything; whoever) Masculine Case  Singular  Plural keci, kepi, kecana (some ones) Nom.  koci, kopi, kocana (some one) kañci, kampi,   keci, kepi, kecana Acc. kamapi, kañcana        (some ones) Instr.  kenaci, kenāpi  kehici, kehipi Abl.  kasmāci, kasmāpi, etc.  kehici, kehipi Dat.   kesañci, kesampi, kassaci, kassapi, kassacana Gen.  kesañcana kasmiñci, kismici, Loc.  kasmimpi, kasmiñcana,  kesuci, kesupi kismicipi"
+    },
+    {
+      "ref": "§116",
+      "text": "In neuter: kañci, kañcana, kiñci, kiñcana, kampi, kimpi, kimapi. kiṃ/ka + ci (someone, something; anyone; anything; whoever) Neuter Case  Singular  Plural Nom.  kiñci, (kañcana, kañci)  kānici Acc.  kiñci, (kiñcana, kampi, kimpi, kimapi)  kānici Instr.  All the rest are like those in Masculine"
+    },
+    {
+      "ref": "§114",
+      "text": "Vài ví dụ cho cách dùng Đại từ Quan hệ ‘yad’. -   Ye āsavā ... pahīnā te tathāgatassa (các lậu hoặc nào sanh khởi, chúng đã được đoạn trừ bởi Đức Thế Tôn). -   Yo  appaduṭṭhassa  narassa  dussati  ...  taṃ  eva  bālaṃ pacceti pāpaṃ (người nào xúc phạm đến bậc vô hại, chắc chắn điều ác này trổ lại cho kẻ ngu). Đối với một số câu, Đại từ Quan hệ được sử dụng trong một mệnh đề, và Đại từ Chỉ định vắng mặt nhưng được hiểu ngầm. ‑   Ye  cittaṃ  saññamessanti  mokkhanti  māra-bandhanā (những ai điều phục tâm, họ sẽ thoát khỏi sự trói buộc của Ma Vương). -6 IÀ B"
+    },
+    {
+      "ref": "§115",
+      "text": "Đại từ Bất định: Đại từ bất định được thành lập bằng cách thêm các mạo từ ci, cana, api hay pi vào hình thức biến cách của Đại từ Nghi vấn ‘kiṃ’ (ka) (ai đó). kiṃ/ka + ci (người nào đó, cái gì đó; bất cứ ai; bất cứ điều gì; bất cứ ai) Nam tánh Cách  Số ít  Số nhiều keci, kepi, kecana (những CC.  koci, kopi, kocana (người nào) người nào) kañci, kampi,   keci, kepi, kecana ĐC. kamapi, kañcana         (những người nào) SDC.  kenaci, kenāpi  kehici, kehipi XXC.  kasmāci, kasmāpi, v.v...  kehici, kehipi CĐC.  kesañci, kesampi, kassaci, kassapi, kassacana STC  kesañcana kasmiñci, kismici, ĐSC.  kasmimpi, kasmiñcana,  kesuci, kesupi kismicipi"
+    },
+    {
+      "ref": "§116",
+      "text": "Trung Tánh: kañci, kañcana, kiñci, kiñcana, kampi, kimpi, kimapi. kiṃ/ka + ci (người nào đó, cái gì đó; bất cứ ai; bất cứ điều gì; bất cứ ai) Trung tánh Cách  Số ít  Số nhiều CC.  kiñci, (kañcana, kañci)  kānici ĐC.  kiñci, (kiñcana, kampi, kimpi, kimapi)  kānici SDC.  Tất cả phần còn lại như Nam tánh"
+    },
+    {
+      "ref": "§117",
+      "text": "In Feminine gender: ‑ kāci, kācana, kāpi (in Nom. Sing.); ‑ kāci, kāpi, etc. (in Nom. Plur.); - kāyaci, kāyacana, kāyapi (in Instr. Sing.), etc. ka + ci (someone, something; anyone; anything; whoever) Feminine Case  Singular  Plural Nom.  kāci, (kācana, kāpi)  kāci, kāyoci (kāpi) Acc.  kañci  kāci, kāyoci Instr.  kāyaci (kāyacana, kāyapi)  kāhici, kābhici Abl.  kāyaci  kāhici, kābhici Dat. kāyaci, kassāci  kāsañci, kāsānañci Gen. Loc.  kāyaci, kāyañci  kāsuci"
+    },
+    {
+      "ref": "§118",
+      "text": "Euphonic Combinations: (a)  ṃ  before a guttural letter becomes  guttaral nasal  ṅ saranaṃ + gato = saraṇaṅgato (b)  ṃ  before a palatal letter becomes  palatal nasal  ñ kaṃ + ci = kañci (c)  ṃ  before a letter of back palate becomes  back palate nasal  ṇ saṃ + ṭhāti = saṇthāti (d)  ṃ  before a dental letter becomes  dental nasal  n saṃ + tiṭṭhati = santiṭṭhati (e)  ṃ  before a labial letter becomes  labial nasal  m kaṃ + pi = kampi"
+    },
+    {
+      "ref": "§119",
+      "text": "Iti:  The  particle  “iti”  is  placed  after  a  statement  quoted  or thought out and stands in the place of or instead of inverted commas  in  English.  It  involves  the  senses  of  “thinking, considering, supposing, knowing, saying, or calling”. Examples: - Bhagavā bhikkhū āmantesi ‘bhikkhavo’ti (The Lord addressed the monks saying ‘O monks’.) - Taṃ jaññā vasalo iti (one should know him ‘an outcast’)."
+    },
+    {
+      "ref": "§117",
+      "text": "Nữ tánh: ‑ kāci, kācana, kāpi (Na., Si); ‑ kāci, kāpi, v.v... (Na., Sn); - kāyaci, kāyacana, kāyapi (SDC., Si), v.v... ka + ci (người nào đó, cái gì đó; bất cứ ai; bất cứ điều gì; bất cứ ai) Nữ tánh Cách  Số ít  Số nhiều CC.  kāci, (kācana, kāpi)  kāci, kāyoci (kāpi) ĐC.  kañci  kāci, kāyoci SDC.  kāyaci (kāyacana, kāyapi)  kāhici, kābhici  9 -6 XXC.  kāyaci  kāhici, kābhici  2 IÀ B CĐC. kāyaci, kassāci  kāsañci, kāsānañci STC ĐSC.  kāyaci, kāyañci  kāsuci"
+    },
+    {
+      "ref": "§118",
+      "text": "Sự Kết hợp Âm: (a)  ṃ  trước âm cổ họng trở thành  âm họng mũi  ṅ saranaṃ + gato = saraṇaṅgato (b)  ṃ  trước âm vòm họng trở thành  âm vòm mũi  ñ kaṃ + ci = kañci (c)  ṃ  trước âm sau vòm họng trở thành  âm sau vòm họng mũi  ṇ saṃ + ṭhāti = saṇthāti (d)  ṃ  trước âm răng trở thành  âm răng mũi  n saṃ + tiṭṭhati = santiṭṭhati (e)  ṃ  trước âm môi trở thành  âm môi mũi  m kaṃ + pi = kampi"
+    },
+    {
+      "ref": "§119",
+      "text": "Iti:  Mạo  từ  “iti” được  đặt  sau  một  câu  trích  dẫn  hay  điều suy nghĩ, và được đặt trong dấu ngoặc như trong tiếng Anh. Nó diễn đạt ý nghĩa về ‘suy nghĩ, cân nhắc, giả sử, hiểu, nói, hay gọi là’. Ví dụ: - Bhagavā bhikkhū āmantesi ‘bhikkhavo’ti (Đức Thế  Tôn đã gọi chư tỳ khưu rằng ‘Này chư tỳ khưu’) - Taṃ jaññā vasalo iti (người ta nên biết nó như ‘người hạ tiện’). -  Bhagavā  bhikkhū  āmantesi  ‘Anujānāmi  bhikkhave ārāman’ti (The Lord addressed the monks saying ‘I allow you, monks, to accept a grove’.) -  Bhavampi  no 1  Gotamo  ‘anuttaraṃ  sammāsambodhiṃ abhisambuddho’ti paṭijānāti?  (Does  Master  Gotama  also claim ‘I have attained to the Supreme Enlightenment’?) - Khattiyaṃ ‘daharo’ti nāvamaññeyya (one should not despise a princely youth thinking ‘This is a boy’)."
+    },
+    {
+      "ref": "§120",
+      "text": "Pronominal Adverbs: Demonstrative  Relative  Interrogative tadā (then)  yadā (when, whenever)  kadā (When?) tahiṃ, tatra,  yattha, yatra, yahiṃ   kuhiṃ, kutra, tattha (there)        (where, wherever)  kattha (where?) yato (from whom, tato         from what, from   kuto (from there)        when, whence,        (from where?) because, since) tathā (so), yathā (in what way, itthaṃ, iti, evaṃ   katthaṃ (how?) such as) (thus) Indefinite Adverbs: - katthaci, katthāpi, kuhiñcipi (somewhere) -  kadāci, kadācana, kadāpi, kudācanaṃ (at certain time, sometimes) - na kudācanaṃ (never) - kutocipi, kutopi (from somewhere) Miscellaneous Adverbs: - sabbadā, sadā (ever, for ever, every day) - sabbattha (everywhere) - sabbadhi (everywhere) - sabbathā (in every way) - sabbaso (by every means, altogether) 1  Bhavampi no: Here 'no' is the expanded form of the questioning particle 'nu'. -  Bhagavā  bhikkhū  āmantesi  ‘Anujānāmi  bhikkhave ārāman’ti (Đức Thế Tôn đã dạy chư tỳ khưu rằng ‘Này chư tỳ khưu, Ta cho phép các con thọ nhận tịnh xá’.) -  Bhavampi  no 1  Gotamo  ‘anuttaraṃ  sammāsambodhiṃ abhisambuddho’ti  paṭijānāti?  (Có  phải  Đức  Gotama  cũng tuyên bố ‘Ta đã được chứng đắc Vô thượng Chánh Đẳng Giác?) - Khattiyaṃ ‘daharo’ti nāvamaññeyya (người ta không nên xem thường vị thái tử trẻ, nghĩ rằng ‘Nó chỉ là một đứa trẻ’)."
+    },
+    {
+      "ref": "§120",
+      "text": "Trạng từ chỉ Đại từ: -6 Chỉ định  Quan hệ  Nghi vấn  2 IÀ B tadā (rồi thì)  yadā (khi, khi nào)  kadā (khi nào?) tahiṃ, tatra,  yattha, yatra, yahiṃ   kuhiṃ, kutra, tattha (ở đó)        (ở đâu, bất cứ đâu)  kattha (ở đâu?) tato   yato  (từ ai, từ cái gì, từ  kuto (từ đó)  khi, từ đâu, bởi vì, kể từ).        (từ đâu?) tathā (so), yathā (theo cách này,   katthaṃ itthaṃ, iti, evaṃ như là)               (thế nào?) (cũng vậy) Các trạng từ không xác định (bất định): - katthaci, katthāpi, kuhiñcipi (ở nơi nào đó) -  kadāci, kadācana, kadāpi, kudācanaṃ (tại lúc nào đó, thỉnh thoảng) - na kudācanaṃ (không bao giờ) - kutocipi, kutopi (từ nơi nào đó) Trạng từ khác: - sabbadā, sadā (luôn luôn, mãi mãi, mỗi ngày) - sabbattha (mọi nơi, khắp nơi) - sabbadhi (mọi nơi, khắp nơi) - sabbathā (trong mọi cách) - sabbaso (bằng mọi phương tiện, cùng nhau) 1  Bhavampi no: Ở đây, 'no' là một dạng mở rộng của mạo từ nghi vấn 'nu'."
+    },
+    {
+      "ref": "§121",
+      "text": "Articles: There  are  no  particular  articles  in  Pāḷi  that  correspond  to English articles ‘a, an’ and ‘the’. Therefore ‘puriso’ may mean either ‘a man’ or ‘the man’. The Demonstrative pronominals ‘tad’ (that), ‘ima’ (this), ‘etat’ (this), may occasionally be used in  the  sense  of  the  Definite  Article  'the':  so  puriso,  ayaṃ puriso, eso puriso (the man). The  sense  of  Indefinite  article  is  supplied  by  the  pronoun ‘kiñci’ or the pronouns such as ‘eka, ekacca’ (a, certain). - Eko puriso, ekacco puriso (a certain man, a man), ‑ eke, ekacce purisā (certain men, men)."
+    },
+    {
+      "ref": "§122",
+      "text": "‘Yad’ repeated means ‘whatever, whoever’ (Relative Pronoun) ‑ yo yo puriso (whatever man), ‑ yā yā itthī (whatever woman), ‑ yaṃ yaṃ phalaṃ (whatever fruit). ‘Tad’ repeated means ‘this and that’ or ‘all that’. The particle ‘eva’ follows them to give emphasis. - yaṃ yadeva (yaṃ yaṃ eva) = whatever."
+    },
+    {
+      "ref": "§123",
+      "text": "Euphonic combinations: (a) The final ṃ of the Neuter forms of ‘yaṃ’, ‘taṃ’ and ‘etaṃ’ followed by a vowel is changed into ‘d’ very often. - Yaṃ idaṃ    = yadidaṃ; - taṃ eva         = tadeva; - etaṃ avoca  = etadavoca (b) ṃ + y are optionally changed into ññ: - taṃ yeva         = taññeva; ‑ yaṃ yaṃ eva = yaññadeva (c)  ‘Añño  aññaṃ’  becomes  aññamaññaṃ  (one  another, each other). VOCABULARY: Masculine Nouns vaṇibbaka, pauper  musā-vāda, falsehood, lie sāvaka, disciple  khipita-sadda, sound of sneezing ukkāsita-sadda, noise of kakkaṭaka, crab clearing one’s throat ala, claw (of a crab and the like)  kaṭhala, potsherd"
+    },
+    {
+      "ref": "§121",
+      "text": "Mạo từ: Không có mạo từ cụ thể nào trong tiếng Pāḷi tương đương với mạo từ tiếng Việt là 'một', và 'này, đó'. Vì thế, ‘puriso’ có thể có nghĩa là ‘một người đàn ông’ (không xác định), hay ‘người đàn ông này’. Các Đại từ Chỉ định ‘tad’ (cái kia), ‘ima’ (cái này), ‘etat’ (cái này) đôi khi có thể dùng như Mạo từ Xác định ‘này’: so puriso, ayaṃ puriso, eso puriso (người đàn ông này). Ý nghĩa của Mạo từ không xác định thường đi cùng bởi đại từ ‘kiñci’, hay các đại từ như ‘eka, ekacca’ (một, một số). - Eko puriso, ekacco puriso (một người đàn ông nào đó, một người đàn ông), ‑ eke, ekacce purisā (những người đàn ông nào đó,   9 -6 những người đàn ông).  2 IÀ B"
+    },
+    {
+      "ref": "§122",
+      "text": "‘Yad’ được lặp lại thì nghĩa là ‘bất cứ cái gì, bất cứ ai’’ (Đại từ Quan hệ): ‑ yo yo puriso (bất cứ người đàn ông nào), ‑ yā yā itthī (bất cứ người nữ nào), ‑ yaṃ yaṃ phalaṃ (bất cứ trái cây nào). ‘Tad’ được lặp lại thì nghĩa là ‘đây và đó’ hay ‘tất cả’. Mạo từ ‘eva’ theo sau chúng để nhấn mạnh. - yaṃ yadeva (yaṃ yaṃ eva) = bất cứ điều gì."
+    },
+    {
+      "ref": "§123",
+      "text": "Kết hợp ngữ âm: (a) âm cuối ṃ của các hình thức Trung tánh như ‘yaṃ’, ‘taṃ’ và ‘etaṃ’ theo sau bởi một nguyên âm thì thường được đổi thành ‘d’. - Yaṃ idaṃ    = yadidaṃ; - taṃ eva         = tadeva; - etaṃ avoca  = etadavoca (b) ṃ + y không bắt buộc phải đổi thành ññ: - taṃ yeva         = taññeva; ‑ yaṃ yaṃ eva = yaññadeva (c) ‘Añño aññaṃ’ trở thành aññamaññaṃ (lẫn nhau, cùng nhau, người này lẫn người kia, cái này lẫn cái kia). TỪ VỰNG: Danh từ Nam tánh vaṇibbaka, người nghèo khổ  musā-vāda, sự nói dối sāvaka, đệ tử   khipita-sadda, tiếng hắt hơi ukkāsita-sadda, tiếng đằng hắng  kakkaṭaka, con cua ala, càng (cua), móng (thú)  kaṭhala, mảnh gốm Masculine Nouns chanda-rāga-vinaya, removal   upaddava, misfortune, of lust, control of lust            distress, accident, injury samaya, time, occasion  padesa, place, region, district nidāgha, drought  upāya, way, means uposatha, sabbath day,   khuddaka-pāṇa, (insect) fasting day                                 small creature sambādha, difficulty Feminine Nouns girā, word, sound  vedanā, feeling paññā, wisdom, insight  kitti, fame dakkhiṇā, gift  jīvikā, livelihood bhikkhā, alms‑food Neuter Nouns nissaraṇa, escape, getting away  dukkha, pain soka, sorrow  pahāna, destruction, giving up asuci, filth, disgusting, unclean  kaṭṭha, stick, piece of wood jīvita, life  mitta, friend Adjectives kakkasa, rough, coarse  viññāpana, instructive, enlightening sacca, true  parihīna, fallen away, bereft suparihīna, thoroughly bereft, much emaciated, greatly fallen away Verbs vañceti (√vañc),     cheats, deceives, cheats, swindles vijānāti (vi + √ñā),     knows, comprehends udīrayati (ud + √īr),   says, speaks, utters abhininnāmeti (abhi + nir + √nam), stretches out, extends sañchindati (saṃ + √chid),  breaks off, cuts, destroys ganthati (√ganth),     binds, fastens Danh từ Nam tánh chanda-rāga-vinaya,  sự  đoạn  upaddava, điều bất hạnh, điều tận dục tham, sự tiết chế dục tham        tổn hại, sự buồn rầu, nạn tai samaya, thời, lúc  padesa, nơi, vùng, miền, địa phận nidāgha, sự hạn hán, trận hạn hán  upāya, con đường, phương tiện uposatha, ngày bố‑tát, ngày   khuddaka-pāṇa, côn trùng, trai giới                                        sinh vật nhỏ sambādha, sự khó khăn Danh từ Nữ tánh girā, lời nói, âm thanh  vedanā, cảm thọ  -6 IÀ paññā, trí tuệ  kitti, danh vọng  B dakkhiṇā, món quà  jīvikā, sự nuôi mạng, lối sống bhikkhā, đồ ăn khất thực Danh từ Trung tánh nissaraṇa, sự trốn thoát, sự tránh xa  dukkha, đau khổ soka, sầu muộn  pahāna, sự đoạn tận, sự từ bỏ asuci, sự bẩn thỉu, rác bẩn, đống rác  kaṭṭha, cây gậy, miếng gỗ jīvita, mạng sống  mitta, người bạn Tính từ kakkasa, sự thô nhám, thô ráp  viññāpana, sự hướng dẫn, khai sáng sacca, sự thật, chân thật, chân đế  parihīna, sự rớt khỏi, sự bỏ rơi suparihīna, hoàn toàn mất mát, sự ốm yếu tiều tụy, hoàn toàn rời xa Động từ vañceti (√vañc),     lừa gạt, dối trá, gian lận, lừa đảo vijānāti (vi + √ñā),     hiểu biết, liễu tri udīrayati (ud + √īr),   nói, thốt ra, tuyên bố abhininnāmeti (abhi + nir + √nam), trải dài ra, mở rộng sañchindati (saṃ + √chid),  bẻ gãy, cắt đứt, phá tan ganthati (√ganth),     buộc, trói buộc, ràng buộc Verbs parihāyati (pari + √hā),   diminishes, falls away pariyesati (pari + √is),   searches bhāyati (√bhī),     is afraid of, fears visīdati (vi + √sad),      1. falters, to be dejected, displeased 2. sinks down nimanteti (ni + √mant),   invites nikkhamati (nis + √kam),   goes out, goes forth vindati (√vid),     acquires, enjoys, undergoes, knows abhisajati (abhi + √saj),   curses, gets angry with pattheti (pa + √atth),   wishes, aspires atirocati (ati + √ruc),   outshines jaññā (opt.) (√ñā + nā + eyya) could know; must understand (contracted from jāneyya) dajjā (opt.) (√dā + a + ā)   would give; should give (contracted from dadeyya) Adverb sakkaccaṃ, respectfully, carefully, zealously thoroughly Phrases jīvikaṃ kappeti, gets one’s living, leads one’s life, lives EXERCISE 26 A. Translate into English:"
+    },
+    {
+      "ref": "§1",
+      "text": "Yo brāhmaṇaṃ vā samaṇaṃ vā aññaṃ vā pi vaṇibbakaṃ musā-vādena vañceti, taṃ jaññā vasalo iti. Sn 23"
+    },
+    {
+      "ref": "§2",
+      "text": "Yamhā dhammaṃ vijāneyya, sakkaccaṃ taṃ namasseyya. Dh 392"
+    },
+    {
+      "ref": "§3",
+      "text": "Akakkasaṃ  viññapaniṃ  giraṃ  saccamudīraye  yāya nābhisaje  kañci,  tamahaṃ  (taṃ+ahaṃ)  brūmi brāhmaṇaṃ. Dh 408"
+    },
+    {
+      "ref": "§4",
+      "text": "Yasmiṃ samaye samaṇo Gotamo dhammaṃ deseti, neva tasmiṃ  samaye  samaṇassa  Gotamassa  sāvakānaṃ khipita-saddo vā hoti ukkāsita-saddo vā. M II 5 Động từ parihāyati (pari + √hā),   hao mòn, tổn giảm, rời bỏ pariyesati (pari + √is),   tìm kiếm bhāyati (√bhī),     sợ, sợ hãi, kinh sợ visīdati (vi + √sad),      1. chùn bước, chán nản, khó chịu, 2. chìm xuống nimanteti (ni + √mant),   mời, thỉnh nikkhamati (nis + √kam),   đi khỏi, rời khỏi, xuất gia vindati (√vid),     đạt được, vui thích, trải nghiệm, chịu, biết abhisajati (abhi + √saj),   mắng nhiếc, nổi giận  -62 IÀ B pattheti (pa + √atth),   mong ước, ước nguyện atirocati (ati + √ruc),   tỏa sáng hơn, sáng tỏa, chói lọi jaññā (mm.) (√ñā + nā + eyya) có thể biết; phải hiểu (được rút gọn từ jāneyya) dajjā (mm.) (√dā + a + ā)   sẽ cho; nên cho (được rút gọn từ dadeyya) Trạng từ sakkaccaṃ, một cách cung kính, một cách cẩn thận, nhiệt tình, kỹ lưỡng Nhóm từ jīvikaṃ kappeti, kiếm sống, thu xếp cuộc sống, sống BÀI TẬP 26 A. Dịch sang tiếng Việt:"
+    },
+    {
+      "ref": "§1",
+      "text": "Yo brāhmaṇaṃ vā samaṇaṃ vā aññaṃ vā pi vaṇibbakaṃ musā-vādena vañceti, taṃ jaññā vasalo iti. Sn 23"
+    },
+    {
+      "ref": "§2",
+      "text": "Yamhā dhammaṃ vijāneyya, sakkaccaṃ taṃ namasseyya. Dh 392"
+    },
+    {
+      "ref": "§3",
+      "text": "Akakkasaṃ  viññapaniṃ  giraṃ  saccamudīraye  yāya nābhisaje  kañci,  tamahaṃ  (taṃ+ahaṃ)  brūmi brāhmaṇaṃ. Dh 408"
+    },
+    {
+      "ref": "§4",
+      "text": "Yasmiṃ samaye samaṇo Gotamo dhammaṃ deseti, neva tasmiṃ  samaye  samaṇassa  Gotamassa  sāvakānaṃ khipita-saddo vā hoti ukkāsita-saddo vā. M II 5"
+    },
+    {
+      "ref": "§5",
+      "text": "Yaññadeva  so  kakkaṭako  alaṃ  abhininnāmeyya,  taṃ tadeva  te  kumārakā  vā  (tā)  kumārikā  vā  kaṭṭhena  vā kaṭhalena vā sañchindeyyuṃ. S I 123"
+    },
+    {
+      "ref": "§6",
+      "text": "Kiñca bhikkhave vedanānaṃ nissaraṇaṃ? Yo bhikkhave vedanānaṃ chanda-rāga-vinayo chanda-rāgappahānaṃ, idaṃ vedanānaṃ nissaraṇaṃ. M I 90"
+    },
+    {
+      "ref": "§7",
+      "text": "Te bhikkhave sattā suparihīnā, ye ariyāya paññāya parihīnā. It 35"
+    },
+    {
+      "ref": "§8",
+      "text": "Yesaṃ natthi piyaṃ, natthi tesaṃ dukkhaṃ. Ud 92"
+    },
+    {
+      "ref": "§9",
+      "text": "Saccena kittiṃ pappoti, dadaṃ mittāni ganthati. S I 215"
+    },
+    {
+      "ref": "§10",
+      "text": "Katamena maggena so āgato? Vin I 30"
+    },
+    {
+      "ref": "§11",
+      "text": "Sā kataraṃ upaddavaṃ na kareyya? J I 298"
+    },
+    {
+      "ref": "§12",
+      "text": "Petānaṃ dakkhiṇaṃ dajjā pubbe katamanussaraṃ. PV I 4"
+    },
+    {
+      "ref": "§13",
+      "text": "Aparasmiṃ samaye tasmiṃ padese mahā nidāgho ahosi."
+    },
+    {
+      "ref": "§14",
+      "text": "Te  jīvikaṃ  kappetuṃ  upāyaṃ  pariyesamānā aññataraṃ gāmaṃ pāpuniṃsu."
+    },
+    {
+      "ref": "§15",
+      "text": "Katamā ca sā bhikkhave majjhimā paṭipadā? Ayameva ariyo  aṭṭhaṅgiko  maggo,  seyyathīdaṃ  sammādiṭṭhi sammāsaṅkappo  sammāvācā  sammākammanto sammāājīvo  sammāvāyāmo  sammāsati sammāsamādhī’ti. B. Translate into Pāḷi:"
+    },
+    {
+      "ref": "§1",
+      "text": "In the world there is none equal to me."
+    },
+    {
+      "ref": "§2",
+      "text": "Ever is the pure man’s fasting day."
+    },
+    {
+      "ref": "§3",
+      "text": "All his riches will gradually diminish."
+    },
+    {
+      "ref": "§4",
+      "text": "Herein a certain one understands as it really is."
+    },
+    {
+      "ref": "§5",
+      "text": "They attacked one another with their hands."
+    },
+    {
+      "ref": "§6",
+      "text": "All are afraid of death."
+    },
+    {
+      "ref": "§7",
+      "text": "Some insects are born in filth."
+    },
+    {
+      "ref": "§8",
+      "text": "Many are the difficulties there, where the fool falters."
+    },
+    {
+      "ref": "§9",
+      "text": "To all, life is dear."
+    },
+    {
+      "ref": "§10",
+      "text": "At  that time  a  certain  Brahman,  having  invited  the  monks, gave them a meal."
+    },
+    {
+      "ref": "§11",
+      "text": "Some ate and some went out taking the alms food (with themselves)."
+    },
+    {
+      "ref": "§12",
+      "text": "Say ‘How one may acquire wealth (wisdom)'."
+    },
+    {
+      "ref": "§13",
+      "text": "He outshone the other Devas."
+    },
+    {
+      "ref": "§14",
+      "text": "A person is a giver to some, but to others he does not give."
+    },
+    {
+      "ref": "§15",
+      "text": "If a monk should wish, “May I acquire Jhānas,” he should keep precepts and develop concentration."
+    },
+    {
+      "ref": "§16",
+      "text": "Whatever danger would there be, all that would arise from the foolish and not from the wise."
+    },
+    {
+      "ref": "§5",
+      "text": "Yaññadeva  so  kakkaṭako  alaṃ  abhininnāmeyya,  taṃ tadeva  te  kumārakā  vā  (tā)  kumārikā  vā  kaṭṭhena  vā kaṭhalena vā sañchindeyyuṃ. S I 123"
+    },
+    {
+      "ref": "§6",
+      "text": "Kiñca bhikkhave vedanānaṃ nissaraṇaṃ? Yo bhikkhave vedanānaṃ chanda-rāga-vinayo chanda-rāgappahānaṃ, idaṃ vedanānaṃ nissaraṇaṃ. M I 90"
+    },
+    {
+      "ref": "§7",
+      "text": "Te bhikkhave sattā suparihīnā, ye ariyāya paññāya parihīnā. It 35"
+    },
+    {
+      "ref": "§8",
+      "text": "Yesaṃ natthi piyaṃ, natthi tesaṃ dukkhaṃ. Ud 92"
+    },
+    {
+      "ref": "§9",
+      "text": "Saccena kittiṃ pappoti, dadaṃ mittāni ganthati. S I 215"
+    },
+    {
+      "ref": "§10",
+      "text": "Katamena maggena so āgato? Vin I 30"
+    },
+    {
+      "ref": "§11",
+      "text": "Sā kataraṃ upaddavaṃ na kareyya? J I 298"
+    },
+    {
+      "ref": "§12",
+      "text": "Petānaṃ dakkhiṇaṃ dajjā pubbe katamanussaraṃ. PV I 4"
+    },
+    {
+      "ref": "§13",
+      "text": "Aparasmiṃ samaye tasmiṃ padese mahā nidāgho ahosi.  2-6"
+    },
+    {
+      "ref": "§14",
+      "text": "Te  jīvikaṃ  kappetuṃ  upāyaṃ  pariyesamānā   IÀ B aññataraṃ gāmaṃ pāpuniṃsu."
+    },
+    {
+      "ref": "§15",
+      "text": "Katamā ca sā bhikkhave majjhimā paṭipadā? Ayameva ariyo  aṭṭhaṅgiko  maggo,  seyyathīdaṃ  sammādiṭṭhi sammāsaṅkappo  sammāvācā  sammākammanto sammāājīvo  sammāvāyāmo  sammāsati sammāsamādhī’ti. B. Dịch sang tiếng Pāḷi:"
+    },
+    {
+      "ref": "§1",
+      "text": "Không có ai ngang bằng Ta trên thế gian này."
+    },
+    {
+      "ref": "§2",
+      "text": "Luôn luôn là ngày bát quan trai (bố‑tát) của bậc thanh tịnh."
+    },
+    {
+      "ref": "§3",
+      "text": "Tất cả tài sản của anh ấy dần dần sẽ bị tiêu hao."
+    },
+    {
+      "ref": "§4",
+      "text": "Ở đây, một số người biết rõ như thật."
+    },
+    {
+      "ref": "§5",
+      "text": "Họ đã đánh nhau qua lại bằng những bàn tay."
+    },
+    {
+      "ref": "§6",
+      "text": "Tất cả đều sợ hãi (đến) sự chết."
+    },
+    {
+      "ref": "§7",
+      "text": "Một vài côn trùng sanh ra trong đống rác."
+    },
+    {
+      "ref": "§8",
+      "text": "Thật vậy, nơi nào lắm gian nan, thì nơi đó kẻ ngu chùn bước."
+    },
+    {
+      "ref": "§9",
+      "text": "Đối với tất cả, đời sống là khả ái (đáng yêu)."
+    },
+    {
+      "ref": "§10",
+      "text": "Lúc bấy giờ, một vị Bà‑la‑môn, sau khi thỉnh mời chư tỳ khưu, đã cúng dường vật thực (đồ khất thực) đến chư vị đó."
+    },
+    {
+      "ref": "§11",
+      "text": "Một vài (vị) đã dùng (thọ thực), và một vài (vị) đã ra ngoài để khất thực."
+    },
+    {
+      "ref": "§12",
+      "text": "Bạn hãy nói ‘Làm thế nào người ta đạt được tài sản (trí tuệ)?’."
+    },
+    {
+      "ref": "§13",
+      "text": "Vị ấy đã chiếu sáng rỡ ràng giữa các vị thiên khác."
+    },
+    {
+      "ref": "§14",
+      "text": "Một  người  bố  thí  cho  một  số  người  này,  nhưng  lại  không muốn bố thí cho những người khác."
+    },
+    {
+      "ref": "§15",
+      "text": "Nếu tỳ khưu ước muốn rằng  ‘Mong  họ chứng đắc các tầng thiền’, thì vị ấy phải giữ giới, và tu tập thiền định."
+    },
+    {
+      "ref": "§16",
+      "text": "Bất kỳ sự sợ hãi nào khởi sanh, tất cả điều đó chỉ khởi sanh từ kẻ ngu, chứ không từ bậc trí. LESSON 27 Pronouns amha (I) Case  Singular  Plural Nom.  ahaṃ (I)  mayaṃ, amhe (we) Acc.  maṃ, mamaṃ (me)  amhe     (us) mayā   amhebhi, amhehi Instr. (by me, with me)                    (by us, with us) Abl.  mayā   (from me)  amhebhi, amhehi (from us) mama, mayhaṃ   amhākaṃ, asmākaṃ, Dat. (to or for me)  amhaṃ   (to or for us) mama, mayhaṃ   amhākaṃ, asmākaṃ, Gen. (my, mine)  amhaṃ (our, of us, ours) Loc.  mayi   (in me)  amhesu   (in us) tumha (you) Case  Singular  Plural Nom.  tvaṃ (you)  tumhe (you) Acc.  tvaṃ, taṃ, tavaṃ (you)  tumhe (you) Instr.  tvayā, tayā (by / with you)  tumhebhi, tumhehi (by / with you) Abl.  tvayā, tayā  (from you)  tumhebhi, tumhehi (from you) Dat.  tava, tuyhaṃ  (to or for you)  tumhākaṃ, tumhe (to or for you) Gen.  tava, tuyhaṃ (your)  tumhākaṃ, tumhe (your) Loc.  tvayi, tayi  (in you)  tumhesu (in you, among you) Enclitic forms te, me, vo, and no stand always after a word. Me  is  used  in  Instrumental,  Dative  and  Genitive  cases  in Singular number. Kataṃ me (it is done by me)  Dadāhi me  (give me) Dhanaṃ me (my wealth)  Rakkhatha no (protect us) Dadāhi no (give us)  Mittā no (our friends) Kataṃ no (done by us)  Kataṃ te (done by you) Dadāmi te (I give you)  Dhanaṃ te (your wealth) Passami vo (I see you)  Kataṃ vo (done by you) Dadami vo (I give you)  Dhanaṃ vo (your wealth) These pronouns are common to all the three genders"
+    }
+  ],
+  "tables": [],
+  "vocabulary": [],
+  "exercises": [],
+  "drills": [],
+  "answer_key": {
+    "lesson": 26,
+    "trang": 499
+  },
+  "needs_review": true
+}

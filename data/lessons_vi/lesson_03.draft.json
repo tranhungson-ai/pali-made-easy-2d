@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "id": "lesson_03",
+  "number": 3,
+  "title_vi": "BBài Giải 3, tr.439  1",
+  "title_en": "",
+  "status": "draft",
+  "source": {
+    "pdf_pages": [
+      57,
+      58
+    ],
+    "kind": "vi_final"
+  },
+  "content_notes": [],
+  "grammar": [
+    {
+      "ref": "§16",
+      "text": "Vài Động từ Khiếm khuyết và Bất quy tắc: Gốc: √as (là, trở thành) Số ít  Số nhiều Ngôi  (1)  asmi, amhi (tôi) là  asma, amha (chúng tôi) là Ngôi  (2)  asi (bạn) là  attha (các bạn) là Ngôi  (3)  atthi (anh ấy) là (ở đó)  santi (họ) là (ở đó) Gốc: √brū (nói) Số ít  Số nhiều Ngôi  (1)  brūmi   (tôi)         nói  brūma  (chúng tôi)  nói Ngôi  (2)  brūsi   (bạn)       nói  brūtha  (các bạn)      nói Ngôi  (3)  brūti  (anh ấy)    nói  brūvanti   (họ)               nói Gốc: √han (giết, tổn thương), căn từ: hana Số ít  Số nhiều Ngôi  (1)  hanāmi     (tôi)      giết  hanāma     (chúng tôi) giết Ngôi  (2)  hanasi     (bạn)    giết  hanatha     (các bạn)     giết Ngôi  (3)  hanati, hanti (anh ấy) giết  hananti   (họ)              giết BÀI TẬP 3 A. Dịch sang tiếng Pāḷi:"
+    },
+    {
+      "ref": "§1",
+      "text": "Tôi là.   2. Bạn / các bạn giết."
+    },
+    {
+      "ref": "§3",
+      "text": "Họ lắng nghe.   4. Anh ấy chồng lên."
+    },
+    {
+      "ref": "§5",
+      "text": "Họ nói.   6. Chúng tôi là."
+    },
+    {
+      "ref": "§7",
+      "text": "Bạn / các bạn đang làm.   8. Chúng tôi đang chạy."
+    },
+    {
+      "ref": "§9",
+      "text": "Anh ấy ở đó.   10. Họ là."
+    },
+    {
+      "ref": "§11",
+      "text": "Bạn / các bạn nói.   12. Bạn / các bạn thật sự giết. B. Dịch sang tiếng Việt:"
+    },
+    {
+      "ref": "§1",
+      "text": "Brūma.   2. Hanti."
+    },
+    {
+      "ref": "§3",
+      "text": "Hananti.   4. Tanoma."
+    },
+    {
+      "ref": "§5",
+      "text": "Āgacchāma.   6. Hanasi."
+    },
+    {
+      "ref": "§7",
+      "text": "Asmi.   8. Asi."
+    },
+    {
+      "ref": "§9",
+      "text": "Attha.   10. Amha. Answer 4, p.438 LESSON 4 Personal Pronouns (their nominative forms) Singular  Plural 1st pers.  ahaṃ   (I)  mayaṃ, amhe (We) 2nd pers.  tvaṃ    (You)  tumhe        (You) 3rd pers.  so     (He)  te          (They)"
+    },
+    {
+      "ref": "§17",
+      "text": "Personal Pronouns with verbs: Singular  Plural 1st pers.  ahaṃ asmi I am  mayaṃ asma (amha) We are 2nd pers.  tvaṃ asi You are  tumhe attha You are 3rd pers.  so atthi He is (there)  te santi   They are (there) Personal Pronouns with verbs: Singular  Plural 1st pers.  ahaṃ dhāvāmi I run  mayaṃ dhāvāma We run 2nd pers.  tvaṃ dhāvasi You run  tumhe dhāvatha You run 3rd pers.  so dhāvati    He runs  te dhāvanti     They run VOCABULARY: vasati   (He) dwells, lives  ghāyati   (He) smells kasati   (He) ploughs  sāyati   (He) tastes eti   (He) comes  phusati   (He) touches vapati   (He) sows  cinteti   (He) thinks jināti   (He) conquers, wins  suṇāti   (He) hears, listens bhāveti   (He) develops  tanoti  (He) spreads EXERCISE 4 A. Translate into English:"
+    },
+    {
+      "ref": "§1",
+      "text": "So kasati.  2. Mayaṃ sayāma."
+    },
+    {
+      "ref": "§3",
+      "text": "Ahaṃ phusāmi.   4. Te vapanti."
+    },
+    {
+      "ref": "§5",
+      "text": "Tumhe passatha.   6. So passati."
+    },
+    {
+      "ref": "§7",
+      "text": "Ahaṃ cintemi.   8. Tumhe ghāyatha."
+    },
+    {
+      "ref": "§9",
+      "text": "Te brūvanti.   10. So hanti."
+    },
+    {
+      "ref": "§11",
+      "text": "Mayaṃ ema.   12. Tumhe etha."
+    }
+  ],
+  "tables": [],
+  "vocabulary": [],
+  "exercises": [],
+  "drills": [],
+  "answer_key": {
+    "lesson": 3,
+    "trang": 439
+  },
+  "needs_review": true
+}

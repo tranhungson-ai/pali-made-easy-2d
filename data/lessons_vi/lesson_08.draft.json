@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "id": "lesson_08",
+  "number": 8,
+  "title_vi": "-1",
+  "title_en": "",
+  "status": "draft",
+  "source": {
+    "pdf_pages": [
+      75,
+      76,
+      77,
+      78
+    ],
+    "kind": "vi_final"
+  },
+  "content_notes": [],
+  "grammar": [
+    {
+      "ref": "§1",
+      "text": "Ahaṃ tatra vasiṃ."
+    },
+    {
+      "ref": "§2",
+      "text": "Te kadā tatra gacchiṃsu?"
+    },
+    {
+      "ref": "§3",
+      "text": "Yadā tvaṃ tato āgacchi, tadā mayaṃ atra āsimhā."
+    },
+    {
+      "ref": "§4",
+      "text": "Tumhe kadā jinittha?"
+    },
+    {
+      "ref": "§5",
+      "text": "Mayaṃ idāni kiṇimhā."
+    },
+    {
+      "ref": "§6",
+      "text": "Yato ahaṃ ajāniṃ tato avadiṃ."
+    },
+    {
+      "ref": "§7",
+      "text": "Te tahiṃ desesuṃ."
+    },
+    {
+      "ref": "§8",
+      "text": "Ahaṃ tadā idha āsiṃ."
+    },
+    {
+      "ref": "§9",
+      "text": "Yadi evaṃ siyā, ahaṃ idha āgaccheyyāmi."
+    },
+    {
+      "ref": "§10",
+      "text": "Kadā te tatra haniṃsu?"
+    },
+    {
+      "ref": "§11",
+      "text": "Tumhe mā idha vasittha."
+    },
+    {
+      "ref": "§12",
+      "text": "Mā te evaṃ kariṃsu. B. Translate into Pāḷi:"
+    },
+    {
+      "ref": "§1",
+      "text": "They went there."
+    },
+    {
+      "ref": "§2",
+      "text": "We dwelt here."
+    },
+    {
+      "ref": "§3",
+      "text": "When did you come from there? (sg., pl.)"
+    },
+    {
+      "ref": "§4",
+      "text": "Then you were there."
+    },
+    {
+      "ref": "§5",
+      "text": "We went there when you were here."
+    },
+    {
+      "ref": "§6",
+      "text": "How did you know? (sg.)"
+    },
+    {
+      "ref": "§7",
+      "text": "Where did you purchase?"
+    },
+    {
+      "ref": "§8",
+      "text": "When did you plough?"
+    },
+    {
+      "ref": "§9",
+      "text": "When I touched, (then) I knew."
+    },
+    {
+      "ref": "§10",
+      "text": "We thought when we heard (when we heard, then we thought). -1 IÀ B Gốc (bất quy tắc): √as (là, có mặt, ở) Ngôi 1  āsiṃ         (tôi đã là)  āsimhā  (chúng tôi đã là) Ngôi 2  āsi       (bạn đã là)  āsittha      (các bạn đã là) Ngôi 3  āsi  (anh ấy đã là)  āsuṃ                (họ đã là) Lưu ý 1: ‘a’ được đặt trước các động từ ở Thì Quá Khứ. Nhưng cũng tùy,  đôi  khi  nó  có  thể  bị  lược  bỏ  đi,  ví  dụ:  dhāviṃ,  kiṇiṃ, desesiṃ,  kariṃ,  haniṃ,  v.v...,  thay  vì  như  adhāviṃ,  akiṇiṃ, adesesiṃ, akariṃ, và ahaniṃ. Lưu ý 2: Mạo từ ‘mā’ đứng trước động từ Thì Quá Khứ để diễn tả sự cấm đoán, như: mā āgacchi (Đừng lại), mā gacchi (Đừng đi), mā kari (Đừng làm, đừng tạo). Lưu ý 3: idāni (bây giờ), tadā (khi đó, rồi), yadā (bất cứ khi nào, khi), kadā (khi nào?). BÀI TẬP 8 A. Dịch sang tiếng Việt:"
+    },
+    {
+      "ref": "§1",
+      "text": "Ahaṃ tatra vasiṃ."
+    },
+    {
+      "ref": "§2",
+      "text": "Te kadā tatra gacchiṃsu?"
+    },
+    {
+      "ref": "§3",
+      "text": "Yadā tvaṃ tato āgacchi, tadā mayaṃ atra āsimhā."
+    },
+    {
+      "ref": "§4",
+      "text": "Tumhe kadā jinittha?"
+    },
+    {
+      "ref": "§5",
+      "text": "Mayaṃ idāni kiṇimhā."
+    },
+    {
+      "ref": "§6",
+      "text": "Yato ahaṃ ajāniṃ tato avadiṃ."
+    },
+    {
+      "ref": "§7",
+      "text": "Te tahiṃ desesuṃ."
+    },
+    {
+      "ref": "§8",
+      "text": "Ahaṃ tadā idha āsiṃ."
+    },
+    {
+      "ref": "§9",
+      "text": "Yadi evaṃ siyā, ahaṃ idha āgaccheyyāmi."
+    },
+    {
+      "ref": "§10",
+      "text": "Kadā te tatra haniṃsu?"
+    },
+    {
+      "ref": "§11",
+      "text": "Tumhe mā idha vasittha."
+    },
+    {
+      "ref": "§12",
+      "text": "Mā te evaṃ kariṃsu. B. Dịch sang tiếng Pāḷi:"
+    },
+    {
+      "ref": "§1",
+      "text": "Họ đã đi đến đó."
+    },
+    {
+      "ref": "§2",
+      "text": "Chúng tôi đã ở đây."
+    },
+    {
+      "ref": "§3",
+      "text": "Từ nơi đó, bạn đã trở về khi nào? (si., sn.)"
+    },
+    {
+      "ref": "§4",
+      "text": "Rồi bạn đã ở (có mặt, là) đó."
+    },
+    {
+      "ref": "§5",
+      "text": "Cho tới khi nào bạn đã ở đó, cho đến khi ấy chúng tôi đã đi đến đó."
+    },
+    {
+      "ref": "§6",
+      "text": "Bạn đã biết thế nào? (si.)"
+    },
+    {
+      "ref": "§7",
+      "text": "Bạn đã mua ở đâu?"
+    },
+    {
+      "ref": "§8",
+      "text": "Bạn đã cày khi nào?"
+    },
+    {
+      "ref": "§9",
+      "text": "Cho đến khi nào có sự xúc chạm, tôi đã biết cho đến khi ấy."
+    },
+    {
+      "ref": "§10",
+      "text": "Cho đến khi nào còn có sự lắng nghe, cho đến khi ấy chúng tôi đã suy nghĩ. LESSON 9 Negation: To express negation, the particle ‘na’ is placed before a verb, e.g. na gacchati (he does not go). Question: A question begins with ‘api’, ‘api nu’ or ‘kiṃ’. ‘kiṃ’ may be placed even at the end of a sentence, e.g. ‑ api gacchasi? api nu gacchasi? kiṃ gacchasi? ◈ or: - gacchasi kiṃ? (Do you go?) Gerund “(i)tvā” A Gerund in Pāḷi expresses such statements as ‘having gone’ or ‘after going’, e.g. ‑ So tatra gantvā idha āgacchati (he, having gone there, comes back  here),  (he,  after  going  there,  comes  here),  or  (he  goes there and comes here). ‑  So  tatra  gantvā  idha  āgacchi  (having  gone  there,  he  came here), or (he went there and came here). - So tatra gantvā idha āgacchissati (having gone there, he will come here), or (he will go there and come here, i.e. he will go there and return). ◈ In these sentences gantvā is the gerund (of gacchati). Infinitive (of purpose) “(i)tuṃ” So idha vasituṃ icchati (he wishes, likes, hopes to stay here). ◈ Here ‘vasituṃ’ is the infinitive of vasati (He dwells, He stays, He lives).  Generally  the  Infinitive  stands  before  the  finite  verb  or predicative participle. Root  Verb present  Gerund  Infinitive √vas   vasati   vasitvā  vasituṃ (to stay)  (he stays)  (having stayed)  (to stay) √gam   gacchati   gantvā  gantuṃ (to go)  (he goes)  (having gone)  (to go) √thā   tiṭṭhati   ṭhatvā   ṭhātuṃ (to stand)  (he stands)  (having stood)  (to stand) uṭṭhahati,  uṭṭhahitvā,  uṭṭhahituṃ, ud+√ṭhā uṭṭhāti   uṭṭhāya  uṭṭhātuṃ (to get up) (he gets up)  (having got up)  (to get up) ni+√sad1 nisīdati  nisīditvā  nisīdituṃ (to sit, sit down)  (he sits down)  (having sat down)  (to sit down) 1 √sad is changed into √sīd"
+    }
+  ],
+  "tables": [],
+  "vocabulary": [],
+  "exercises": [],
+  "drills": [],
+  "answer_key": {
+    "lesson": 8,
+    "trang": 447
+  },
+  "needs_review": true
+}

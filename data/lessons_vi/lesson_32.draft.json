@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "id": "lesson_32",
+  "number": 32,
+  "title_vi": "BÀI HỌC 32",
+  "title_en": "",
+  "status": "draft",
+  "source": {
+    "pdf_pages": [
+      323,
+      324,
+      325,
+      326,
+      327,
+      328,
+      329,
+      330,
+      331,
+      332,
+      333,
+      334
+    ],
+    "kind": "vi_final"
+  },
+  "content_notes": [],
+  "grammar": [
+    {
+      "ref": "§174",
+      "text": "Trong ngôn ngữ Pāḷi, có hai loại biến tố động từ, đó là Parassa- pada (Thể chủ động), và Attano-pada (Thể phản thân). Về ý nghĩa của chúng thì không có sự phân biệt nào cả. Cho  đến  bài  học  này,  chỉ  có  các  dạng  Parassa-pada  đã được đề cập. Chúng được tìm thấy trong văn xuôi và thể kệ. Các hình thức Attano-pada chủ yếu được nhìn thấy trong các câu kệ. Cả hai loại sẽ được đề cập dưới đây."
+    },
+    {
+      "ref": "§1",
+      "text": "Thì Hiện Tại (Vattamānā Vibhatti) Parassa‑pada (Thể chủ động)  Attano‑pada (Thể phản thân)   3 -0 Số ít  Số nhiều  Số ít  Số nhiều  3 IÀ B 1 mi  ma  e  mhe 2 si  tha  se  vhe 3 ti  anti  te  ante"
+    },
+    {
+      "ref": "§2",
+      "text": "Thì Tương Lai (Anāgata Vibhatti) Parassa‑pada (Thể chủ động)  Attano‑pada (Thể phản thân) Số ít  Số nhiều  Số ít  Số nhiều 1 ssāmi  ssāma  ssaṃ  ssāmhe 2 ssasi  ssatha  ssase  ssavhe 3 ssati  ssanti  ssate  ssante"
+    },
+    {
+      "ref": "§3",
+      "text": "Mệnh Lệnh Cách (Pañcamī Vibhatti) Parassa‑pada (Thể chủ động)  Attano‑pada (Thể phản thân) Số ít  Số nhiều  Số ít  Số nhiều 1 mi  ma  e  āmase 2 hi  tha  ssu  vho 3 tu  antu  taṃ  antaṃ"
+    },
+    {
+      "ref": "§4",
+      "text": "Mong Mỏi Cách (Sattamī Vibhatti) Parassa‑pada (Thể chủ động)  Attano‑pada (Thể phản thân) Số ít  Số nhiều  Số ít  Số nhiều 1 eyyāmi (emi)  eyyāma (ema)  eyyaṃ  eyyāmhe 2 eyyāsi (esi)  eyyātha (etha)  etho  eyyavho 3 eyya (e)  eyyuṃ  etha  eraṃ"
+    },
+    {
+      "ref": "§5",
+      "text": "Aorist (Past Definite) (Ajjatanī) Parassa‑pada (Active voice)  Attano‑pada (Reflexive voice) Singular  Plural  Singular  Plural 1  iṃ  (i)mhā  aṃ, ā  (i)mhe 2  o (i)  (i)ttha  (i)se  (i)vhaṃ 3  i, ī  (i)ṃsu, uṃ  ā  ū"
+    },
+    {
+      "ref": "§6",
+      "text": "Past Indefinite (Hīyattanī) Parassa‑pada (Active voice)  Attano‑pada (Refletive voice) Singular  Plural  Singular  Plural 1  a, aṃ  mhā  iṃ  mhase 2  o  ttha  se  vhaṃ 3  ā  ū  ttha  tthuṃ"
+    },
+    {
+      "ref": "§7",
+      "text": "Conditional (Kālātipatti) Parassa‑pada (Active voice)  Attano‑pada (Reflexive voice) Singular  Plural  Singular  Plural 1  ssaṃ  ssamhā  ssaṃ  ssāmhase 2  sse  ssatha  ssase  ssavhe 3  ssa, ssā  ssaṃsu  ssatha  ssiṃsu Examples Root: √vad (to say)"
+    },
+    {
+      "ref": "§1",
+      "text": "Present Tense (Vattamānā Vibhatti) Parassa‑pada (Active Voice)  Attano‑pada (Reflexive Voice) Singular  Plural  Singular  Plural 1  vadāmi  vadāma  vade  vadāmhe 2  vadasi  vadatha  vadase  vadavhe 3  vadati  vadanti  vadate  vadante"
+    },
+    {
+      "ref": "§2",
+      "text": "Future tense (Anāgata Vibhatti) Parassa‑pada (Active Voice)  Attano‑pada (Reflexive Voice) Singular  Plural  Singular  Plural 1  vadissāmi  vadissāma  vadissaṃ  vadissāmhe 2  vadissasi  vadissatha  vadissase  vadissavhe 3  vadissati  vadissanti  vadissate  vadissante"
+    },
+    {
+      "ref": "§5",
+      "text": "Thì Quá Khứ (Xác Định Khứ) (Ajjatanī) Parassa‑pada (Thể chủ động)  Attano‑pada (Thể phản thân) Số ít  Số nhiều  Số ít  Số nhiều 1  iṃ  (i)mhā  aṃ, ā  (i)mhe 2  o (i)  (i)ttha  (i)se  (i)vhaṃ 3  i, ī  (i)ṃsu, uṃ  ā  ū"
+    },
+    {
+      "ref": "§6",
+      "text": "Bất Định Khứ (Hīyattanī) Parassa‑pada (Thể chủ động)  Attano‑pada (Thể phản thân) Số ít  Số nhiều  Số ít  Số nhiều 1  a, aṃ  mhā  iṃ  mhase 2  o  ttha  se  vhaṃ 3  ā  ū  ttha  tthuṃ -0"
+    },
+    {
+      "ref": "§7",
+      "text": "Điều Kiện (Kālātipatti)   IÀB Parassa‑pada (Thể chủ động)  Attano‑pada (Thể phản thân) Số ít  Số nhiều  Số ít  Số nhiều 1  ssaṃ  ssamhā  ssaṃ  ssāmhase 2  sse  ssatha  ssase  ssavhe 3  ssa, ssā  ssaṃsu  ssatha  ssiṃsu Ví Dụ Gốc động từ: √vad (nói)"
+    },
+    {
+      "ref": "§1",
+      "text": "Thì Hiện Tại (Vattamānā Vibhatti) Parassa‑pada (Thể chủ động)  Attano‑pada (Thể phản thân) Số ít  Số nhiều  Số ít  Số nhiều 1  vadāmi  vadāma  vade  vadāmhe 2  vadasi  vadatha  vadase  vadavhe 3  vadati  vadanti  vadate  vadante"
+    },
+    {
+      "ref": "§2",
+      "text": "Thì Tương Lai (Anāgata Vibhatti) Parassa‑pada (Thể chủ động)  Attano‑pada (Thể phản thân) Số ít  Số nhiều  Số ít  Số nhiều 1  vadissāmi  vadissāma  vadissaṃ  vadissāmhe 2  vadissasi  vadissatha  vadissase  vadissavhe 3  vadissati  vadissanti  vadissate  vadissante"
+    },
+    {
+      "ref": "§3",
+      "text": "Imperative Mood (Pañcamī Vibhatti) Root: √vad (to say) Parassa‑pada (Active Voice)  Attano‑pada (Reflexive Voice) Singular  Plural  Singular  Plural 1  vadāmi  vadāma   vade  vadāmase 2  vada,vadāhi  vadatha  vadassu  vadavho 3  vadatu  vadantu  vadataṃ  vadantaṃ"
+    },
+    {
+      "ref": "§4",
+      "text": "Optative Mood (Sattamī Vibhatti) Parassa‑pada (Active Voice)  Attano‑pada (Reflexive Voice) Singular  Plural  Singular  Plural vadeyyāmi,  vadeyyāma, 1  vadeyyaṃ  vadeyyāmhe vademi  vadema vadeyyāsi,  vadeyyātha, 2  vadetho  vadeyyavho vadesi   vadetha vadeyya, 3  vadeyyuṃ  vadetha  vaderaṃ vade"
+    },
+    {
+      "ref": "§5",
+      "text": "Aorist (Past Definite) (Ajjatanī) Parassa‑pada (Active Voice)  Attano‑pada (Reflexive Voice) Singular  Plural  Singular  Plural 1  avadiṃ  avadimhā  avadaṃ  avadimhe 2  avadi, avado  avadittha  avadise  avadivhaṃ 3  avadi  avadiṃsu, avaduṃ  avadā  avadū"
+    },
+    {
+      "ref": "§6",
+      "text": "Past Indefinite (Hīyattanī) Parassa‑pada (Active Voice)  Attano‑pada (Reflexive Voice) Singular  Plural  Singular  Plural 1  avada, avadaṃ  avadamhā  avadiṃ  avadāmhase 2  avado  avadattha  avadase  avadavhaṃ 3  avadā  avadū  avadattha  avadatthuṃ"
+    },
+    {
+      "ref": "§7",
+      "text": "Conditional (Kālātipatti) Parassa‑pada (Active Voice)  Attano‑pada (Reflexive Voice) Singular  Plural  Singular  Plural 1  avadissaṃ  avadissamhā  avadissaṃ  avadissamhase 2  avadisse  avadissatha  avadissase  avadissavhe 3  avadissā  avadissaṃsu  avadissatha  avadissiṃsu"
+    },
+    {
+      "ref": "§3",
+      "text": "Mệnh lệnh cách (Pañcamī Vibhatti) Gốc động từ: √vad (nói) Parassa‑pada (Thể chủ động)  Attano‑pada (Thể phản thân) Số ít  Số nhiều  Số ít  Số nhiều 1  vadāmi  vadāma   vade  vadāmase 2  vada,vadāhi  vadatha  vadassu  vadavho 3  vadatu  vadantu  vadataṃ  vadantaṃ"
+    },
+    {
+      "ref": "§4",
+      "text": "Mong mỏi cách (Sattamī Vibhatti) Parassa‑pada (Thể chủ động)  Attano‑pada (Thể phản thân) Số ít  Số nhiều  Số ít  Số nhiều vadeyyāmi,  vadeyyāma, 1  vadeyyaṃ  vadeyyāmhe vademi  vadema vadeyyāsi,  vadeyyātha, 2  vadetho  vadeyyavho  3 vadesi   vadetha  -03 IÀ vadeyya,  B 3  vadeyyuṃ  vadetha  vaderaṃ vade"
+    },
+    {
+      "ref": "§5",
+      "text": "Quá khứ (Xác định khứ) (Ajjatanī) Parassa‑pada (Thể chủ động)  Attano‑pada (Thể phản thân) Số ít  Số nhiều  Số ít  Số nhiều 1  avadiṃ  avadimhā  avadaṃ  avadimhe 2  avadi, avado  avadittha  avadise  avadivhaṃ 3  avadi  avadiṃsu, avaduṃ  avadā  avadū"
+    },
+    {
+      "ref": "§6",
+      "text": "Bất định khứ (Hīyattanī) Parassa‑pada (Thể chủ động)  Attano‑pada (Thể phản thân) Số ít  Số nhiều  Số ít  Số nhiều 1  avada, avadaṃ  avadamhā  avadiṃ  avadāmhase 2  avado  avadattha  avadase  avadavhaṃ 3  avadā  avadū  avadattha  avadatthuṃ"
+    },
+    {
+      "ref": "§7",
+      "text": "Điều kiện (Chỉ Định Cách) (Kālātipatti) Parassa‑pada (Thể chủ động)  Attano‑pada (Thể phản thân) Số ít  Số nhiều  Số ít  Số nhiều 1  avadissaṃ  avadissamhā  avadissaṃ  avadissamhase 2  avadisse  avadissatha  avadissase  avadissavhe 3  avadissā  avadissaṃsu  avadissatha  avadissiṃsu VOCABULARY: Masculine Nouns bojjhaṅga, factor of Enlightenment otāra, 1. defect, imperfection, 2. chance, opportunity dhamma, nature, behaviour, duty, habit, practice accaya, fault, offence, transgression Gandhāra-rājan, the king of Gandhāra deva, deity, king, lord, your majesty khaṇa, instant, moment aṃsa, shoulder Feminine Nouns Takkhasilā, the city Taxila  Udayā, a lady so named timisikā, pitch darkness  vīṇā, harp Neuter Nouns kaccha, armpit  vitta, wealth piya, pleasantness  pajja, oil (for feet) pāna, drinking water  mūla, root pura, city  ṭhāna, place, spot raṭṭha, country  pīṭha, chair Adjectives puthu, many  anāsava, free of mental cankers kalyāna, good   sirimant, glorious, splendid dhuva, firm, steady   appiya, unpleasant siva, blissful, happy, blessed  ramma, attractive, delightful andha-karaṇa, blinding, tie  asanta, not calmed, unsaintly, bad piya, pleasant  soka-pareta, afflicted with sorrow sabandhana, together with bindings (bond, fetter) Verbs nibbāyati (ni + √vā), becomes cooled, comes to inner peace.   pp. nibbuta odahati (ava + √dhā/√dah), puts down.    ‑> sotaṃ odahati, listens bhassati (√bhas), falls down, drops, descends TỪ VỰNG: Danh từ Nam tánh bojjhaṅga, giác chi, chi phần giác ngộ otāra, 1. nhược điểm, không hoàn hảo, 2. cơ hội, thời cơ dhamma, bản chất, hành vi, bổn phận, thói quen, sự thực hành accaya, lỗi lầm, sự phạm tội, điều vi phạm Gandhāra-rājan, đức vua của xứ Gandhāra deva, vị thiên, đức vua, ngài, bệ hạ khaṇa, sát‑na, khoảnh khắc, giây lát aṃsa, vai, bờ vai Danh từ Nữ tánh Takkhasilā, thành Takkhasilā  Udayā, Udāyā -0 timisikā, bóng tối, đêm đen, tối u  vīṇā, đàn cầm, cổ cầm, đàn luýt  3 IÀ B Danh từ Trung tánh kaccha, cái nách, nách  vitta, tài sản, của cải piya, sự dễ chịu, sự yêu mến  pajja, dầu, pāna, nước uống  mūla, gốc, căn pura, châu thành, huyện lỵ  ṭhāna, nơi, chỗ, địa điểm raṭṭha, quốc độ  pīṭha, cái ghế Tính từ puthu, nhiều  anāsava, không còn lậu hoặc kalyāna, tốt   sirimant, huy hoàng, lộng lẫy dhuva, chắc chắn, vững chắc   appiya, không dễ chịu, khó chịu siva, vui sướng, an vui, an lành  ramma, quyến rũ, làm say mê andha-karaṇa, mê mờ, sự   asanta, không an tịnh, không thánh trói buộc                  thiện, xấu ác piya, dễ mến, yêu mến  soka-pareta, có sự ưu phiền vì sầu muộn sabandhana, cùng với sự ràng buộc (sự trói buộc, kiết sử) Động từ nibbāyati (ni + √vā), trở nên nguội lạnh, bình an nội tâm.   qkpt. nibbuta odahati (ava + √dhā/√dah), để xuống.    ‑> sotaṃ odahati, lắng nghe bhassati (√bhas), rơi xuống, rớt / té xuống, đi xuống Verbs (cont.) adhigacchati (adhi + √gam), finds, attains, obtains, understands vinayati (vi + √nī), trains, instructs (removes; dispels).      Prest.p. vinayant bhajati (√bhaj), associates with, resorts to, keeps company yajati (√yaj), sacrifices, gives ceremonially kurute (pres.t. attano-pada of karoti, √kar + o + te), he does. ‑> piyaṃ kurute, he holds dear pamadā (attano-pada 3rd pers. sing. of pamajjati. pa + √mad). ‑>mā pamadā, don't be negligent. bhāveti (√bhū), develops.                       pp. bhāvita kuppati (kup), is wrathful, is agitated, is angered (by) ahuvā (past Imperfect sing. of hoti), it was cecchati (future of chindati. √chid), he will cut off adhipatati (adhi + √pat), falls off, passes by (fly past, vanish) cavati (√cu), dies, falls away.                            pp. cuta parijīyati (pari + jar), decays in every aspect, becomes old saṅghaṭṭayati (saṃ + √ghaṭṭ) knocks together, flings together EXERCISE 32 A. Translate into English:"
+    },
+    {
+      "ref": "§1",
+      "text": "Bhāvetvāna bojjhaṅge nibbāyissamanāsavo. Th 162"
+    },
+    {
+      "ref": "§2",
+      "text": "Tena hi brāhmaṇa odahassu sotaṃ."
+    },
+    {
+      "ref": "§3",
+      "text": "Tassa soka-paretassa vīṇā kacchā abhassatha. Sn 446"
+    },
+    {
+      "ref": "§4",
+      "text": "Otāraṃ nādhigacchissaṃ sambuddhassa satimato. Sn 446"
+    },
+    {
+      "ref": "§5",
+      "text": "Raṭṭhā raṭṭhaṃ vicarissaṃ sāvake vinayaṃ puthū. Sn 444"
+    },
+    {
+      "ref": "§6",
+      "text": "Rāgaṃ vinayetha mānusesu dibbesu kāmesu cāpi bhikkhu. Sn 361"
+    },
+    {
+      "ref": "§7",
+      "text": "Mitte bhajassu kalyāne pantaṃ ca sayanāsanaṃ. Sn 337"
+    },
+    {
+      "ref": "§8",
+      "text": "Yajassu, bahu te vittaṃ, yajassu, bahu te dhanaṃ. Sn 31"
+    },
+    {
+      "ref": "§9",
+      "text": "Sa lokaṃ bhajate sivaṃ. Sn 114"
+    },
+    {
+      "ref": "§10",
+      "text": "Asantā’ssa piyā honti, sante na kurute piyaṃ. Sn 93"
+    },
+    {
+      "ref": "§11",
+      "text": "Esa'smākaṃ  kule  dhammo  āsanaṃ  udakaṃ  pajjaṃ, sabbametaṃ nippadāmase. J III 120 Động từ (tiếp) adhigacchati (adhi + √gam), tìm thấy, đạt được, có được, hiểu vinayati (vi + √nī), huấn luyện, hướng dẫn (diệt trừ, xua tan).       htpt. vinayant bhajati (√bhaj), liên kết với, thường đi với, đồng hành với yajati (√yaj), hiến tế, cúng tế, dâng lễ vật kurute (ht. attano-pada của karoti, √kar + o + te), làm. ‑> piyaṃ kurute, (anh ấy) thân thiện, dễ mến pamadā (attano-pada, 3, si. của pamajjati. pa + √mad). ‑>mā pamadā, đừng phóng dật. bhāveti (√bhū), tu tập, phát triển.      qkpt. bhāvita kuppati (kup), bị phẫn nộ, bị kích động, bị tức giận (bởi) ahuvā (bất thành khứ, si. của hoti), đã là, đã trở thành cecchati (tương lai của chindati. √chid), sẽ cắt đứt  -0 IÀ adhipatati (adhi + √pat), rơi khỏi, đi qua (bay qua, biến mất)  B cavati (√cu), chết, gầy mòn đi.                      qkpt. cuta parijīyati (pari + jar), suy tàn về mọi mặt, trở nên già saṅghaṭṭayati (saṃ + √ghaṭṭ) đánh lẫn nhau, ném vào nhau BÀI TẬP 32 A. Dịch sang tiếng Việt:"
+    },
+    {
+      "ref": "§1",
+      "text": "Bhāvetvāna bojjhaṅge nibbāyissamanāsavo. Th 162"
+    },
+    {
+      "ref": "§2",
+      "text": "Tena hi brāhmaṇa odahassu sotaṃ."
+    },
+    {
+      "ref": "§3",
+      "text": "Tassa soka-paretassa vīṇā kacchā abhassatha. Sn 446"
+    },
+    {
+      "ref": "§4",
+      "text": "Otāraṃ nādhigacchissaṃ sambuddhassa satimato. Sn 446"
+    },
+    {
+      "ref": "§5",
+      "text": "Raṭṭhā raṭṭhaṃ vicarissaṃ sāvake vinayaṃ puthū. Sn 444"
+    },
+    {
+      "ref": "§6",
+      "text": "Rāgaṃ vinayetha mānusesu dibbesu kāmesu cāpi bhikkhu. Sn 361"
+    },
+    {
+      "ref": "§7",
+      "text": "Mitte bhajassu kalyāne pantaṃ ca sayanāsanaṃ. Sn 337"
+    },
+    {
+      "ref": "§8",
+      "text": "Yajassu, bahu te vittaṃ, yajassu, bahu te dhanaṃ. Sn 31"
+    },
+    {
+      "ref": "§9",
+      "text": "Sa lokaṃ bhajate sivaṃ. Sn 114"
+    },
+    {
+      "ref": "§10",
+      "text": "Asantā’ssa piyā honti, sante na kurute piyaṃ. Sn 93"
+    },
+    {
+      "ref": "§11",
+      "text": "Esa'smākaṃ  kule  dhammo  āsanaṃ  udakaṃ  pajjaṃ, sabbametaṃ nippadāmase. J III 120"
+    },
+    {
+      "ref": "§12",
+      "text": "Na  te  pīṭhaṃ  adāsimhā,  na  pānaṃ  nāpi  bhojanaṃ, brahmacāri khamassu me, etaṃ passāmi accayaṃ. J III 120"
+    },
+    {
+      "ref": "§13",
+      "text": "Tasmā evaṃ vadema se 'Jinaṃ vandatha Gotamaṃ, Jinaṃ vandāma Gotamaṃ'. D III 197"
+    },
+    {
+      "ref": "§14",
+      "text": "Ime na kiñci jānanti maññe."
+    },
+    {
+      "ref": "§15",
+      "text": "Nevābhisajjāmi  na  vā  pi  kuppe,  na  vā  pi  me  appiyamāsi kiñci. J 120"
+    },
+    {
+      "ref": "§16",
+      "text": "Nikkhamassu vanā tuvaṃ. Apa 818"
+    },
+    {
+      "ref": "§17",
+      "text": "Akaramha se te kiccaṃ yaṃ balaṃ ahuvā'mha se, Migarāja namo tyatthu, api kiñci labhāma se. J III 26"
+    },
+    {
+      "ref": "§18",
+      "text": "Te  andha-karaṇā  kāmā,  bahu-dukkhā  mahā-visā,  tesaṃ mūlaṃ gavesissaṃ, checchaṃ rāgaṃ sabandhanaṃ. J III 500"
+    },
+    {
+      "ref": "§19",
+      "text": "Adhipatati  vayo  khaṇo  tatheva,  ṭhānaṃ  natthi  dhuvaṃ cavanti  sattā,  parijīyati  addhuvaṃ  sarīraṃ,    udaye  mā pamāda  carassu dhammaṃ. J IV III"
+    },
+    {
+      "ref": "§20",
+      "text": "Gandhāra-rājassa  puramhi  ramme,  avasimhase Takkhasilāya  deva,  Tatthandakāramhi  timisikāyaṃ aṃsena aṃsaṃ samaghaṭṭayimha. J IV 98 B. Conjugate the following verbs in all the afore-given tenses and moods: harati, kiṇāti, karoti, pamajjati (pa + √mad)."
+    },
+    {
+      "ref": "§12",
+      "text": "Na  te  pīṭhaṃ  adāsimhā,  na  pānaṃ  nāpi  bhojanaṃ, brahmacāri khamassu me, etaṃ passāmi accayaṃ. J III 120"
+    },
+    {
+      "ref": "§13",
+      "text": "Tasmā evaṃ vadema se 'Jinaṃ vandatha Gotamaṃ, Jinaṃ vandāma Gotamaṃ'. D IIl 197"
+    },
+    {
+      "ref": "§14",
+      "text": "Ime na kiñci jānanti maññe."
+    },
+    {
+      "ref": "§15",
+      "text": "Nevābhisajjāmi  na  vā  pi  kuppe,  na  vā  pi  me  appiyamāsi kiñci. J 120"
+    },
+    {
+      "ref": "§16",
+      "text": "Nikkhamassu vanā tuvaṃ. Apa 818"
+    },
+    {
+      "ref": "§17",
+      "text": "Akaramha se te kiccaṃ yaṃ balaṃ ahuvā'mha se, Migarāja namo tyatthu, api kiñci labhāma se. J III 26"
+    },
+    {
+      "ref": "§18",
+      "text": "Te  andha-karaṇā  kāmā,  bahu-dukkhā  mahā-visā,  tesaṃ mūlaṃ gavesissaṃ, checchaṃ rāgaṃ sabandhanaṃ. J III 500"
+    },
+    {
+      "ref": "§19",
+      "text": "Adhipatati  vayo  khaṇo  tatheva,  ṭhānaṃ  natthi  dhuvaṃ cavanti  sattā,  parijīyati  addhuvaṃ  sarīraṃ,    udaye  mā  3 -0 pamāda  carassu dhammaṃ. J IV III  3 IÀ B"
+    },
+    {
+      "ref": "§20",
+      "text": "Gandhāra-rājassa  puramhi  ramme,  avasimhase Takkhasilāya  deva,  Tatthandakāramhi  timisikāyaṃ aṃsena aṃsaṃ samaghaṭṭayimha. J IV 98 B. Chia các động từ sau ở tất cả các thì, và cách đã nêu trên: harati, kiṇāti, karoti, pamajjati (pa + √mad). LESSON 33 Passive Voice"
+    },
+    {
+      "ref": "§175",
+      "text": "Passive  verbs  are  formed  by  adding  the  usual  verbal terminations to the passive base. There are two ways to form the passive verbal base by adding the affix -īya to the present active base or by adding the affix ‑ya directly to the root."
+    },
+    {
+      "ref": "§176",
+      "text": "First method: Present 3rd pers. Sing.  Active base  Passive verb bandhati (he binds)  bandha  bandhīyati (it is bound) kiṇāti (he buys)  kiṇā  kiṇīyati (it is bought) deseti (he expounds)  dese  desīyati(it is expounded) karoti (he does)  karo  karīyati (it is done) Note:  The  final  vowel  of  the  present  active  base  is  dropped before the affix -īya."
+    },
+    {
+      "ref": "§177",
+      "text": "When  the  letter  y  is  added  to  a  consonant  the  following changes take place. by  becomes  bb  hy becomes  yh bhy becomes  bbh  jy  becomes  jj cy  becomes  cc  jhy  becomes  jjh chy  becomes  cch  ky becomes  kk dy  becomes  jj  khy  becomes  kkh dhy  becomes  jjh  ly  becomes  ll dy  becomes  dd  my  becomes  mm dhy  becomes  ddh  ny  becomes  ññ gy  becomes  gg  py  becomes  pp ghy  becomes  ggh  phy  becomes  pph ry  becomes  yr  sy  becomes  ss ty  becomes  cc  thy  becomes  cch vy  becomes  bb"
+    }
+  ],
+  "tables": [],
+  "vocabulary": [],
+  "exercises": [],
+  "drills": [],
+  "answer_key": {
+    "lesson": 32,
+    "trang": 527
+  },
+  "needs_review": true
+}

@@ -1,0 +1,395 @@
+{
+  "schema_version": 1,
+  "id": "lesson_30",
+  "number": 30,
+  "title_vi": "BÀI HỌC 30",
+  "title_en": "",
+  "status": "draft",
+  "source": {
+    "pdf_pages": [
+      281,
+      282,
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289,
+      290,
+      291,
+      292,
+      293,
+      294,
+      295,
+      296,
+      297,
+      298,
+      299,
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306
+    ],
+    "kind": "vi_final"
+  },
+  "content_notes": [],
+  "grammar": [
+    {
+      "ref": "§148",
+      "text": "Số đếm và Số thứ tự: Số đếm  Số thứ tự eka  1  paṭhama  thứ nhất (1) dvi  2  dutiya  thứ nhì (2) ti  3  tatiya  thứ ba (3) catu(s)  4  catuttha  thứ tư (4) pañca  5  pañcama  thứ năm (5) cha  6  chaṭṭha  thứ sáu (6) satta  7  sattama  thứ bảy (7)  -03 IÀ aṭṭha  8  aṭṭhama  thứ tám (8)  B nava  9  navama  thứ chín (9) dasa  10  dasama  thứ mười (10) ekādasa, ekādasa  11  thứ 11 ekādasama dvādasa, dvādasa, 12  dvādasama,  thứ 12 bārasa bārasa, barasama tedasa, 13  telasa, telasama  thứ 13 terasa, teḷasa catuddasa,  catuddasa, 14  thứ 14 cuddasa  catuddasama pañcadasa,  pañcadasa, 15  thứ 15 pannarasa  pañcadasama soḷasa  16  soḷasa, soḷasama  thứ 16 sattadasa,  sattadasa, 17  thứ 17 sattarasa  sattadasama aṭṭhādasa,  aṭṭhādasa, 18  thứ 18 aṭṭhārasa  aṭṭhādasama navadasa, ekūna-vīsati,  19  ekūnavīsatima  thứ 19 ekūna-vīsā vīsati, vīsā  20  vīsatima  thứ 20 Cardinals  Ordinals eka-vīsati, 21  ekavīsatima  21st eka-vīsā bāvīsati,  dvāsīsatima, 22  22nd dvāvīsati  bāvīsatima tevīsati, 23  tevīsatima  23rd tevīsā catubbīsati, 24  catubbīsatima  24th catubbīsā pañcavīsati, 25  pañcavīsatima  25th pañcavīsā chabbīsati, 26  chabbīsatima  26th chabbīsā sattavīsati  27  sattavīsatima  27th aṭṭhavīsati, 28  aṭṭhavīsatima  28th aṭṭhavīsā ekūnatiṃsati, 29  ekūnatiṃsatima  29th ekūnatiṃsā tiṃsati, tiṃsā  30  tiṃsatima  30th cattālīsati, 40  cattālīsatima  40th cattālīsā paṇṇāsā 50  paṇṇāsatama  50th (paññāsa) saṭṭhi  60  saṭṭhitama  60th sattatima, sattati  70  70th sattatitama asīti  80  asītima, asītitama  80th navuti  90  navutitama  90th sata, n.  100  satama, satatama  100th sahassa  1,000  sahassatama  1,000th dasa-sahassa  10,000  dasa-sahassatama  10,000th sata-sahassa  satasahassatama 100,000  100,000th (= lakkha)  (= lakkhatama) dasa-lakkha  1,000,000  dasalakkhatama  1,000,000th koṭi, f.  10,000,000  koṭitama  10,000,000th pakoṭi  = koṭi x 100 Số đếm  Số thứ tự eka-vīsati, 21  ekavīsatima  thứ 21 eka-vīsā bāvīsati,  dvāsīsatima, 22  thứ 22 dvāvīsati  bāvīsatima tevīsati, 23  tevīsatima  thứ 23 tevīsā catubbīsati, 24  catubbīsatima  thứ 24 catubbīsā pañcavīsati, 25  pañcavīsatima  thứ 25 pañcavīsā chabbīsati, 26  chabbīsatima  thứ 26 chabbīsā sattavīsati  27  sattavīsatima  thứ 27  -0 IÀ aṭṭhavīsati,  B 28  aṭṭhavīsatima  thứ 28 aṭṭhavīsā ekūnatiṃsati, 29  ekūnatiṃsatima  thứ 29 ekūnatiṃsā tiṃsati, tiṃsā  30  tiṃsatima  thứ 30 cattālīsati, 40  cattālīsatima  thứ 40 cattālīsā paṇṇāsā 50  paṇṇāsatama  thứ 50 (paññāsa) saṭṭhi  60  saṭṭhitama  thứ 60 sattatima, sattati  70  thứ 70 sattatitama asīti  80  asītima, asītitama  thứ 80 navuti  90  navutitama  thứ 90 sata, n.  100  satama, satatama  thứ 100 sahassa  1,000  sahassatama  thứ 1,000 dasa-sahassa  10,000  dasa-sahassatama  thứ 10,000 sata-sahassa  satasahassatama 100,000  thứ 100,000 (= lakkha)  (= lakkhatama) dasa-lakkha  1,000,000  dasalakkhatama  thứ 1,000,000 koṭi, f.  10,000,000  koṭitama  thứ 10,000,000 pakoṭi  = koṭi x 100 Declensions"
+    },
+    {
+      "ref": "§149",
+      "text": "eka is declined like the pronoun ya(d). See LESSON 26"
+    },
+    {
+      "ref": "§150",
+      "text": "From dvi up to aṭṭhārasa, all cardinals are declined only in Plural  number.  From  ekūnavīsati  up  to  navuti,  all  cardinals  are declined only in Feminine gender, Singular number. Dvi (two) The declension of dvi is alike in all the three genders Dvi (two) Masculine  Neuter   Feminine Nom. Voc. Acc.  dve (two) Instr. Abl.  dvīhi, dvībhi Dat. Gen.   dvinnaṃ Loc.  dvīsu Ti (three) Masculine  Neuter  Feminine Nom. Voc. Acc.  tayo  tīni  tisso Instr. Abl.  tīhi, tībhi  tīhi, tībhi  tīhi, tībhi Dat. Gen.   tinnaṃ  tinnaṃ  tissannaṃ Loc.  tīsu  tīsu  tīsu Catu(s) (four) Masculine  Neuter  Feminine Nom. Voc. Acc.   cattāro, caturo  cattāri  catasso Instr. Abl.  catūhi, catūbhi  catūhi, catūbhi  catūhi, catūbhi Dat. Gen.  catunnaṃ  catunnaṃ  catassannaṃ Loc.  catūsu  catūsu  catūsu Pañca (five) (Alike in all the three genders) Pañca (five) Masculine  Neuter   Feminine Nom. Voc. Acc.  pañca Instr. Abl.  pañcahi, pañcabhi Dat. Gen.   pañcannaṃ Loc.  pañcasu Chia Biến Cách"
+    },
+    {
+      "ref": "§149",
+      "text": "eka được chia biến cách như đại từ ya(d). Xem BÀI HỌC 26"
+    },
+    {
+      "ref": "§150",
+      "text": "Từ dvi cho đến aṭṭhārasa, tất cả số đếm chỉ được chia biến cách ở dạng Số nhiều. Từ ekūnavīsati cho đến navuti, tất cả số đếm chỉ được chia biến cách theo Nữ tánh, Số ít. Dvi (hai) Biến cách của dvi là giống cả ba tánh Dvi (hai) Nam tánh  Trung tánh   Nữ tánh CC. HC. ĐC.  dve (hai) SDC. XXC.  dvīhi, dvībhi CĐC. STC.   dvinnaṃ  33 -0 ĐSC.  dvīsu   IÀ B Ti (ba) Nam tánh  Trung tánh  Nữ tánh CC. HC. ĐC.  tayo  tīni  tisso SDC. XXC.  tīhi, tībhi  tīhi, tībhi  tīhi, tībhi CĐC. STC.   tinnaṃ  tinnaṃ  tissannaṃ ĐSC.  tīsu  tīsu  tīsu Catu(s) (bốn) Nam tánh  Trung tánh  Nữ tánh CC. HC. ĐC.  cattāro, caturo  cattāri  catasso SDC. XXC.  catūhi, catūbhi  catūhi, catūbhi  catūhi, catūbhi CĐC. STC.   catunnaṃ  catunnaṃ  catassannaṃ ĐSC.  catūsu  catūsu  catūsu Pañca (năm) (Giống ở tất cả ba tánh) Pañca (năm) Nam tánh  Trung tánh   Nữ tánh CC. HC. ĐC.  pañca SDC. XXC.  pañcahi, pañcabhi CĐC. STC.   pañcannaṃ ĐSC.  pañcasu"
+    },
+    {
+      "ref": "§151",
+      "text": "‘Cha’ (6), ‘satta’ (7) and all other cardinals up to ‘aṭṭhārasa’ (18) are declined like ‘pañca’ in Plural in all the three genders. Cardinals are used also as adjectives. Eko puriso              (one man)  Ekā itthī              (one woman) Ekaṃ kulaṃ        (one family) Ekassa purisassa       (to or of one man) Ekāya itthiyā       (to or of one woman) Ekassa kulassa       (to or of one family) Dve purisā               (two men)  Dve itthiyo (two women) Dve kulāni        (two families) Tayo purisā          (three men)  Tisso itthiyo (three women) Tīni kulāni         (three families) Dvinnaṃ purisānaṃ     (to or of two men) Dvinnaṃ itthīnaṃ       (to or of two women) Dvinnaṃ kulānaṃ      (to or two families) Cattāro purisā (four men)  Catasso itthiyo (four women) Cattāri kulāni       (four families) Catunnaṃ purisānaṃ     (to or of four men) Catassannaṃ itthīnaṃ     (to or of four women) Catunnaṃ kulānaṃ     (to or of four families) Sataṃ manussā       (a hundred men) Satassa manussānaṃ     (to or of hundred men) Sahassaṃ manussā     (a thousand men) Sahassassa manussānaṃ    (to or of thousand men)"
+    },
+    {
+      "ref": "§152",
+      "text": "Sata and sahassa are declined in Neuter. - koṭi and pakoṭi are declined in Feminine gender (like ‘ratti’). ‑ Those  ending  in  ā  like  vīsā,  tiṃsā,  etc.  are  declined  like Feminine nouns ending in ā, but only in Singular number."
+    },
+    {
+      "ref": "§153",
+      "text": "Numeral adverbs: dvidhā (in two ways, into two ekadhā                   (in one way) parts or divisions) tidhā               (in three ways, into three parts or divisions) catudhā, catuddhā (in four ways, into four parts or divisions) ekaso       (one by one)  pañcaso       (five by five,  in five ways) akakkhattuṃ     (one time)  pañcakkhattuṃ  (five times) dvikkhattuṃ    (twice)  chakkhattuṃ          (six times) tikkhattuṃ      (thrice)  sattakkhattuṃ  (seven times) catukkhattuṃ    (four times)  sattaso (seven by seven, in seven ways)"
+    },
+    {
+      "ref": "§151",
+      "text": "‘Cha’ (6), ‘satta’ (7), và tất cả số đếm khác cho đến ‘aṭṭhārasa’ (18) được chia biến cách như ‘pañca’ ở Số nhiều cả ba tánh. Các số đếm cũng được dùng như tính từ. Eko puriso     (một người đàn ông)  Ekā itthī        (một người phụ nữ) Ekaṃ kulaṃ        (một gia đình) Ekassa purisassa       (đến / của người đàn ông) Ekāya itthiyā       (đến / của người phụ nữ) Ekassa kulassa       (đến / của một gia đình) Dve purisā   (hai người đàn ông)  Dve itthiyo (hai người phụ nữ) Dve kulāni        (hai gia đình) Tayo purisā        (ba người đàn ông)  Tisso itthiyo (ba người phụ nữ) Tīni kulāni         (ba gia đình) Dvinnaṃ purisānaṃ     (đến / của hai người đàn ông) Dvinnaṃ itthīnaṃ       (đến / của hai người phụ nữ) Dvinnaṃ kulānaṃ      (đến / của hai gia đình)  -03 IÀ Cattāro purisā (bốn người đàn ông)  Catasso itthiyo (bốn người nữ)  B Cattāri kulāni       (bốn gia đình) Catunnaṃ purisānaṃ     (đến / của bốn người đàn ông) Catassannaṃ itthīnaṃ     (đến / của bốn người phụ nữ) Catunnaṃ kulānaṃ     (đến / của bốn gia đình) Sataṃ manussā       (một trăm người) Satassa manussānaṃ     (đến / của một trăm người) Sahassaṃ manussā     (một ngàn người) Sahassassa manussānaṃ    (đến / của một ngàn người)"
+    },
+    {
+      "ref": "§152",
+      "text": "Sata và sahassa được chia biến cách ở Trung tánh. - koṭi và pakoṭi được chia biến cách ở Nữ tánh (như ‘ratti’). ‑ Những từ tận cùng ā như vīsā, tiṃsā, v.v... được chia biến cách như danh từ Nữ tánh tận cùng bằng ā, nhưng chỉ ở Số ít."
+    },
+    {
+      "ref": "§153",
+      "text": "Trạng từ các số: dvidhā (trong hai cách, trong ekadhā            (trong một cách) hai phần, hoặc khu vực) tidhā               (trong ba cách, trong ba phần, hay khu vực) catudhā, catuddhā (trong bốn cách, trong bốn phần, hay khu vực) ekaso           (từng cái một)  pañcaso (từng 5 cái, trong năm cách) akakkhattuṃ    (một lần)  pañcakkhattuṃ  (năm lần) dvikkhattuṃ    (hai lần)  chakkhattuṃ          (sáu lần) tikkhattuṃ        (ba lần)  sattakkhattuṃ       (bảy lần) catukkhattuṃ            (bốn lần)  sattaso  (từng bảy cái, trong bảy cách)"
+    },
+    {
+      "ref": "§154",
+      "text": "Numeral compounds: A  numeral  (cardinal)  as  the  first  member  may  be compounded with a noun. If it is considered as a collection, the last member of the compound takes Singular case‑endings of Neuter gender, otherwise it takes Plural case‑endings of the gender it belongs to. Before compounded  Compound  Meaning tayo lokā  tilokaṃ  three worlds cattāri saccāni  catusaccaṃ  four truths but tayo janā   ti-janā  three persons pañca khandhā  pañcakkhandhā  five aggregates aṭṭha ariyā  aṭṭhāriyā  eight Holy ones Note: The final ‘s’ of catu(s) (4) is either dropped or joined with  the  succeeding  ‘s’  or  assimilated  to  the  following consonant:  catusaccaṃ, catussaccaṃ, catukkhattuṃ."
+    },
+    {
+      "ref": "§155",
+      "text": "Verbal roots as the last member1. (a)  Sometimes  a  verbal  root  forms  the  last  member  of  a compound.  If  the  root  ends  in  a  consonant,  it  takes  the vowel  \"a\"  as  its  final  letter.  In  some  forms  the  radical vowel is strengthened2. Note: The final ‘n’ of consonantals is dropped when they are compounded. kamma(n) + √kar + a = kammakara, kammakāra        (workman) pāṇa + √har + a = paṇahara                (that which takes away life) atta(n) + √bhar + a = attabhara (optionally ‘attambhara’) (one who supports oneself) (b) The roots ending in i, ī, u or ū remain unchanged when they are the last members of compounds. māra +  √ji = māraji     (conqueror of Māra) senā + √nī = senānī     (leader of an army) māra + abhibhū = mārābhibhū   (one who subjugates Māras) 1  This  variety  of  compounds  belong  to  the  group  of  compounds  called Dependment Determinative compound. See LESSON 29, No. 142. 2 ‘A’ becomes ‘ā’, ‘i’ becomes ‘e’, and ‘u’ becomes ‘o’. This is called strengthening (vuddhi) of vowel in Pāḷi."
+    },
+    {
+      "ref": "§154",
+      "text": "Các từ ghép chữ số: Một chữ số (số đếm) như là thành phần đầu tiên có thể được ghép với một danh từ. Nếu nó được xem là như sự tập hợp, thì thành phần cuối cùng của từ ghép đó sẽ sử dụng các biến tố cuối Số ít của danh từ Trung tánh, nếu không thì nó sẽ lấy các biến tố cuối Số nhiều của tánh nào mà nó phụ thuộc vào. Trước khi ghép  Từ ghép  Ý nghĩa tayo lokā  tilokaṃ  tam giới cattāri saccāni  catusaccaṃ  tứ đế nhưng tayo janā   ti-janā  ba người, tam nhân pañca khandhā  pañcakkhandhā  ngũ uẩn aṭṭha ariyā  aṭṭhāriyā  tám bậc Thánh Lưu ý: Âm cuối ‘s’ của catu(s) (4) bị lược bỏ hoặc nối với chữ  3 -0 's'  kế  tiếp,  hoặc  đồng  hóa  với  phụ  âm  sau:    catusaccaṃ,   IÀ B catussaccaṃ, catukkhattuṃ."
+    },
+    {
+      "ref": "§155",
+      "text": "Gốc động từ (căn từ) ở cuối từ ghép1. (a) Đôi khi, gốc động từ được để sau thành phần cuối của từ ghép. Nếu gốc động từ kết thúc bằng một phụ âm thì nguyên âm \"a\" được ghép vào cuối gốc đó. Trong một số dạng, nguyên âm gốc được tăng cường (chuyển thành trường âm)2. Lưu ý: Phụ âm cuối ‘n’ được lược bỏ khi chúng ghép lại. kamma(n) + √kar + a = kammakara, kammakāra (người làm công) pāṇa + √har + a = paṇahara                       (đoạt mạng, sát mạng) atta(n) + √bhar + a = attabhara (ngoại lệ ‘attambhara’) (tự cấp, tự cung tự cấp) (b) Các gốc động từ tận cùng i, ī, u hoặc ū giữ nguyên không thay đổi khi chúng là thành phần cuối cùng của từ ghép đó. māra +  √ji = māraji     (bậc chiến thắng Ma Vương) senā + √nī = senānī     (vị lãnh đạo đội quân) māra + abhibhū = mārābhibhū   (vị chinh phục Ma Vương) 1 Sự đa dạng của các hợp từ này thuộc nhóm các hợp từ gọi là hợp từ Xác định Phụ thuộc. Xem BÀI HỌC 29, Số 142. 2 ‘A’ chuyển thành ‘ā’, ‘i’ chuyển thành ‘e’, và ‘u’ chuyển thành ‘o’. Cái này được gọi là tăng cường (vuddhi) của nguyên âm trong Pāḷi. (c) The long ā of a root is shortened when it stands as the last member. majja + √pā = majjapa        (one who drinks liquor) - m of the root √gam is optionally dropped, otherwise it takes the suffix ‘-a’. pāraṃ + √gam = pāraga                   (gone to the further shore) ‑ Optionally the final ‘a’ of √ga becomes ū: pāra + √ga(m) = pāragū (one who is gone to the further shore) BUT, pubbaṃ + √gam = pubbaṅgama     (going ahead, prime‑mover) The root √ñā becomes √ñū. sabbaṃ +  √ñā  = sabbaññū     (all‑knowing) maggaṃ +  √ñā = maggaññū       (knower of the path) The root ‘√jan’ (to produce) loses final ‘n’ kamma (n) + √jan = kammaja     (produced by karma) (d)  The  verbal  derivatives  as  kāma,  kārin,  cārin,  dassin, vāsin, etc. stand as the last members. sukha-kāma      (one who desires comfort) pāpa-kārin       (one who commits evils) brahma-cārin    (one who lives higher life or a celibate life) dhamma-dassin     (one who sees dhamma) gāma-vāsin       (one who lives in a village) sacca-gavesin     (one who seeks after truth)"
+    },
+    {
+      "ref": "§156",
+      "text": "Adverbial  Compound:  Some  compounded  words  form adverbs.  The  member  is  either  a  prefix  or  an  indeclinable particle.  This  kind  of  compounded  word  is  always  put  in  the Neuter Accusative Singular1. adhi  + attan = ajjhatta, ajjhattaṃ  (within one’s own self) upa + nagara = upanagaraṃ   (near the city) yathā + kamma(n) = yathākamma, yathākammaṃ (according to the karma) yathā  + bhūta  = yathābhūtaṃ    (according to what has been) pati  + aha = paccaha, paccahaṃ (daily) 1 This kind is called ‘Adverbial Compound’ (c) Trường âm ā của gốc động từ biến thành đoản âm khi nằm cuối. majja + √pā = majjapa        (người uống rượu) -  m  của  gốc  động  từ  √gam  được  lược  bỏ  tùy  thích,  còn không nó sẽ lấy hậu tố ‘-a’. pāraṃ + √gam = pāraga                   (đã đến được bờ bên kia) ‑ Âm cuối ‘a’ của √ga tuỳ ý chuyển thành ū: pāra + √ga(m) = pāragū (vị đã đến được bờ bên kia) NHƯNG, pubbaṃ + √gam = pubbaṅgama     (việc đi đầu, người dẫn đầu) Gốc động từ √ñā chuyển thành √ñū. sabbaṃ +  √ñā  = sabbaññū     (toàn tri, toàn giác)  3 -0 maggaṃ +  √ñā = maggaññū           (bậc tri đạo, vị biết đạo lộ)   IÀ B Gốc động từ ‘√jan’ (sanh) bị lược bỏ ‘n’ kamma (n) + √jan = kammaja     (tạo nghiệp) (d) Chuyển hóa ngữ động từ như kāma, kārin, cārin, dassin, vāsin, v.v... đứng sau thành phần của từ ghép. sukha-kāma      (người muốn an lạc) pāpa-kārin       (người làm ác) brahma-cārin                          (vị hành phạm hạnh) dhamma-dassin     (người thấy pháp) gāma-vāsin       (người sống trong làng, dân làng) sacca-gavesin     (người tầm cầu chân lý)"
+    },
+    {
+      "ref": "§156",
+      "text": "Từ ghép Trạng từ: Vài từ ghép được thành lập từ các trạng từ. Thành phần đó là tiền tố hay mạo từ bất biến. Loại từ ghép này luôn được sử dụng danh từ Trung tính, Đối cách, Số ít1. adhi  + attan = ajjhatta, ajjhattaṃ  (bên trong chính ta, nội thân ) upa + nagara = upanagaraṃ   (gần kinh thành) yathā + kamma(n) = yathākamma, yathākammaṃ (theo nghiệp báo) yathā  + bhūta  = yathābhūtaṃ    (như nó đang là, như thật) pati  + aha = paccaha, paccahaṃ (hằng ngày) 1 Loại này được gọi là ‘Từ ghép trạng từ, hay trạng từ hợp từ’ yāva(d) + jīva   = yāvajjīva, yāvajīva, yāvajīvaṃ (as long as one lives) yāva(d) + attha = yāvadattha, yāvadatthaṃ (as much as one needs) anu + rūpa = anurūpa, anurūpaṃ  (according to the form, conformably)"
+    },
+    {
+      "ref": "§157",
+      "text": "yāva(d)  (up  to,  as  long  as,  until,  as  far  as).  This  particle governs Accusative or Ablative. E.g. yāva temāsaṃ           (as long as three months, for three months) yāva brahma-lokā   (as far as the world of Brahmas) yāva kesaggaṃ         (up to the tip of hair)"
+    },
+    {
+      "ref": "§158",
+      "text": "Clauses begining with ‘yāva’. When the particle ‘yāva’ begins one clause, the particle ‘tāva’ begins the next related clause or it may be understood. E.g. - Tāva ayyo āgametu yāva ayaṃ puriso pānīyaṃ pivissati. (may the gentleman wait until this man drinks some water)"
+    },
+    {
+      "ref": "§159",
+      "text": "-na as expletive. Sometimes the expletive -na is added to Gerund: ‑ katvāna (having done), ‑ gantvāna (having gone). -se  as  expletive.  The  expletive  -se  is  added  both  to substantives and sometimes to verbs also. E.g - Avihaṃ upapannā-se (they have been born into the realm Aviha) S I 60. - Tasmā evaṃ vadema-se (so let's say thus). D. Āṭānātiya sutta."
+    },
+    {
+      "ref": "§160",
+      "text": "Sama, sadisa and the like govern Instrumental Case. - Buddhena samo, Buddhena sadiso (similar to the Buddha)"
+    },
+    {
+      "ref": "§161",
+      "text": "Matta is compounded as the last member to give the sense ‘about’. - Sahassa-mattā janā (about 1000 men) yāva(d) + jīva     = yāvajjīva, yāvajīva, yāvajīvaṃ (dài như mạng sống) yāva(d) + attha = yāvadattha, yāvadatthaṃ (nhiều như nhu cầu) anu + rūpa        = anurūpa, anurūpaṃ  (theo sắc, một cách phù hợp)"
+    },
+    {
+      "ref": "§157",
+      "text": "yāva(d) (cho tới, lâu như, cho đến, xa như). Phân từ này dùng với Đối Cách hoặc Xuất Xứ Cách, ví dụ: yāva temāsaṃ          (dài như 3 tháng, trong 3 tháng) yāva brahma-lokā   (xa như cõi Phạm Thiên) yāva kesaggaṃ         (cho đến đỉnh tóc) -0 IÀ"
+    },
+    {
+      "ref": "§158",
+      "text": "Các mệnh đề bắt đầu bằng ‘yāva’.  B Khi mạo từ ‘yāva’ này bắt đầu một mệnh đề, mạo từ ‘tāva’ bắt đầu mệnh đề quan hệ kế tiếp, hay nó có thể được hiểu ngầm, ví dụ. - Tāva ayyo āgametu yāva ayaṃ puriso pānīyaṃ pivissati. (hãy để vị này đợi cho đến khi người đàn ông này uống nước)"
+    },
+    {
+      "ref": "§159",
+      "text": "Hậu tố -na. Đôi khi, hậu tố -na được thêm vào Danh động từ: ‑ katvāna (sau khi đã làm), ‑ gantvāna (sau khi đã đi). -  Hậu  tố  ‑se.  Hậu tố  -se  được  thêm  vào  cả  danh  từ,  và  thỉnh thoảng lẫn các động từ, ví dụ: - Avihaṃ upapannā-se (họ đã được sanh lên cõi Aviha) S I 60. - Tasmā evaṃ vadema-se (vì thế, hãy để chúng tôi nói như vậy). D. Āṭānātiya sutta."
+    },
+    {
+      "ref": "§160",
+      "text": "Sama, sadisa được dùng với Sử Dụng Cách. - Buddhena samo, Buddhena sadiso (tương tự như Đức Phật)"
+    },
+    {
+      "ref": "§161",
+      "text": "Matta được ghép với thành phần cuối để mang nghĩa ‘ khoảng chừng ‘. - Sahassa-mattā janā (khoảng 1000 người)"
+    },
+    {
+      "ref": "§162",
+      "text": "Euphonic combinations: (a)  When  two  dissimilar  vowels  meet,  the  preceding  one  is often dropped and the remaining consonant is combined with the succeeding vowel. E.g. yassa + ete     = yassete ekassa ca eko   = ekassa ceko catūhi apāyehi    = catūhapāyehi ca etaṃ       = cetaṃ saṅgāmaji uttamo   = saṅgāmajuttamo nisīdi ambavane    = nisīdambavane (b) Two similar vowels form into their corresponding long one. duve eva      = duveva, cha ca abhiṭhānāni  = cha cābhiṭhānāni na abhavissa   = nābhavissa (c) i of  iti after a vowel is often dropped and it is marked by an  apostrophe.  In  this  case  if  the  preceding  vowel  is  a short one it becomes long. E.g. pajahatha + iti   = pajahathā'ti (d) When two similar vowels meet, the first one is seldom dropped. E.g. hi idaṃ       = hidaṃ (e) Somtimes ‘y’ is augmented before a vowel. E.g. na + idaṃ     = nayidaṃ pari + esati     = pariyesati sa + eva     = sa yeva (f) In some words t is changed into dh. E.g. anto gata = antogadha (g) A consonant is reduplicated after a vowel. E.g. a + ñāta      = aññāta, na + pamajjati   = nappamajjati nāma + khandha   = nāmakkhandha rūpa + khandha   = rūpakkhandha citta khaṇa     = cittakkhaṇa vi pamutta     = vippamutta kāla pavedanā   = kālappavedanā"
+    },
+    {
+      "ref": "§162",
+      "text": "Sự kết hợp âm: (a) Khi hai nguyên âm khác nhau gặp nhau, nguyên âm đứng trước thường bị lược bỏ, và phụ âm còn lại được ghép với nguyên âm sau, ví dụ. yassa + ete     = yassete ekassa ca eko   = ekassa ceko catūhi apāyehi    = catūhapāyehi ca etaṃ       = cetaṃ saṅgāmaji uttamo   = saṅgāmajuttamo nisīdi ambavane    = nisīdambavane (b) Hai nguyên âm giống nhau chuyển thành trường nguyên âm. duve eva      = duveva, cha ca abhiṭhānāni  = cha cābhiṭhānāni na abhavissa   = nābhavissa  -0 IÀ B (c) i của iti sau một nguyên âm thường bị lược bỏ, và nó kết bởi dấu phẩy trên. Trong trường hợp này, nếu nguyên âm trước là đoản âm thì nó sẽ trở thành trường âm, ví dụ: pajahatha + iti   = pajahathā'ti (d) Khi  2  nguyên  âm  giống  nhau  gặp  nhau,  nguyên  âm  đầu hiếm khi bị lược bỏ, ví dụ: hi idaṃ       = hidaṃ (e) Đôi khi, phụ âm ‘y’ được chèn thêm trước một nguyên âm, ví dụ: na + idaṃ     = nayidaṃ pari + esati     = pariyesati sa + eva     = sa yeva (f) Ở vài âm t được đổi thành dh, ví dụ: anto gata = antogadha (g) Phụ âm được gấp đôi sau một nguyên âm, ví dụ: a + ñāta      = aññāta, na + pamajjati   = nappamajjati nāma + khandha   = nāmakkhandha rūpa + khandha   = rūpakkhandha citta khaṇa     = cittakkhaṇa vi pamutta     = vippamutta kāla pavedanā   = kālappavedanā VOCABULARY: Masculine Nouns samudaya, rise, cause of rising  rūpa-kalāpa, unit of matter atthagama, disappearance, subsiding  dāyaka, giver soka, sorrow  dāna-pati, bountiful person upāyāsa, despair  bhoga, wealth saṅgāmaji, conqueror of parideva, weeping the battle apāya, state of misery, the hell  jina, conqueror ābādha, illness, disease  pariggaha, possession, property, a wife khandha, aggregate, group  visaya, subject (of study) avasesa, remnant, remainder, the rest  hāsa, laugh rūpakkhandha, aggregate of dhamma, right means matter‑units mahā-dīpa, continent  māsa, month mahā-purisa, Great Being Neuter Nouns gatta, body, limb (of body). gattāni, pl. limbs (of body) lakkhaṇa, mark, characteristic  hutta, sacrifice, oblation domanassa, grief  amba-vana, mango grove pavedana, announcement, nissaraṇa, escape, release, going out of information āyu, life span  yavasa, fodder cittakkhaṇa, thought‑moment  supina, dream abhiṭṭhāna, deadly crime  muhutta, moment Feminine Nouns gati, course of life, destiny  paṭhavi, earth parisā, gathering, assembly, retinue  samā, year jāti, birth  pūjanā, offering, workship jarā, decay, old age  Sākiyānī, Sakyan lady seni, class or standard (in a school)  diṭṭhi, view, belief TỪ VỰNG: Danh từ Nam tánh samudaya, tập, khởi sanh, nhân sanh  rūpa-kalāpa, nhóm sắc atthagama, sự biến mất, sự dập tắt  dāyaka, người bố thí soka, sầu, sầu muộn  dāna-pati, thí chủ, đàn việt upāyāsa, bi (thảm), sự buồn rầu  bhoga, sự giàu có saṅgāmaji, người chiến parideva, sự than khóc, sầu bi, bi thắng ở chiến trường apāya, cõi khổ, địa ngục  jina, người chiến thắng ābādha, bệnh tật, ốm đau  pariggaha, sự sở hữu, của cải, vợ khandha, uẩn, nhóm  visaya, đề tài (nghiên cứu) avasesa, phần thừa, còn dư, phần còn lại  hāsa, cười dhamma, pháp, đúng   3-0 rūpakkhandha, sắc uẩn  3 phương cách   IÀ B mahā-dīpa, lục địa, đảo lớn  māsa, tháng mahā-purisa, bậc Đại Nhân Danh từ Trung tánh gatta, thân, chi (của thân). gattāni, sn. tứ chi (của thân) lakkhaṇa, tướng, dấu hiệu  hutta, sự hiến tế, đồ cúng domanassa, ưu, sự sầu muộn  amba-vana, rừng xoài pavedana, sự bố cáo, sự nissaraṇa, sự trốn thoát, việc thả, đi khỏi thông báo āyu, thọ mạng (sống lâu)  yavasa, cỏ khô (cho súc vật ăn) cittakkhaṇa, sát‑na tâm  supina, giấc mơ abhiṭṭhāna, trọng tội  muhutta, chốc, lát Danh từ Nữ tánh gati, cuộc đời, sanh thú   paṭhavi, địa (đại), đất parisā, sự tụ hội, hội chúng, đoàn tùy tùng  samā, năm jāti, sự sanh  pūjanā, sự cúng dường, sự đảnh lễ jarā, sự suy tàn, sự già   Sākiyānī, nữ Sākiyā seni, lớp hay trình độ (ở trường)  diṭṭhi, kiến, quan kiến, niềm tin Adjectives evarūpa, of this sort, such as this  ramma, beautiful, lovely patirūpa, proper, right, brahma-kappa, like Brahma god relevant, suitable ubhatomukha,  double‑mouthed, anatta, possessing no ego‑entity with mouths on both the sides yutta, consisting of sāmañña, general (governs Instr. Case) antogadha, included  abhabba, impossible, not able sama, equal, similar  ajjatana, of today, modern Indeclinables musā, falsehood, lie  paṭicca, because of, depending on bhiyyo, more kira (enclitic), 1. they say, one sakkā, is able  would think, 2. really, truly Past Participles ñāta (√ñā) known  bhūta (√bhū) become, been jāta (√jan) born  vidita (√vid) known diṭṭha (√dis) seen  kata (√kar) done sacchī-kata (sacchī  + √kar) realized, personally realized saṅkhata (saṃ   + √kar)       conditioned, constructed phassita (denom. fr. phassa)    touched, experienced vibhatta (vi + √bhaj)                 divided vippamutta (vi + pa + √muc) fully released laddha (√labh + ta; bht> ddh) received, obtained Verbs pajānāti (pa + √ñā), perfectly knows parimuccati (pari + √muc), is fully freed, is released vediyati (√vid), feels (a sensation), experiences yajati (√yaj),  makes a sacrifice, sacrifices, offers alms nimminati (ni + √mā), creates. Ger. nimminitvā Tính từ evarūpa, kiểu này, như cái này  ramma, đẹp, đáng yêu patirūpa, thích hợp, đúng, liên brahma-kappa, như Phạm Thiên quan, phù hợp anatta, vô ngã  ubhatomukha, hai lưỡi, hai lời. yutta, bao gồm sāmañña, chung chung, tổng quát (đi với sdc.) antogadha, bao gồm  abhabba, không thể ajjatana, ngày nay, tân thời, sama, bằng, giống như hiện đại Bất biến từ musā, sự nói dối, sự dối trá  paṭicca, bởi vì, do duyên  -03 IÀ B bhiyyo, hơn  kira (từ ghép), 1. họ nói rằng, người sakkā, có thể               ta nói rằng, 2. thực ra, thật sự Quá khứ Phân từ ñāta (√ñā) đã được biết  bhūta (√bhū) đã trở thành jāta (√jan) đã được sanh  vidita (√vid) đã được biết diṭṭha (√dis) đã được thấy  kata (√kar) đã được làm sacchī-kata (sacchī  + √kar)       tự ngộ, liễu ngộ, tự nghiệm saṅkhata (saṃ   + √kar)      đã đủ điều kiện, hữu vi, đã được tạo dựng phassita (đt.đd. từ phassa)      đã được xúc chạm, đã được kinh nghiệm vibhatta (vi + √bhaj)            đã được phân chia vippamutta (vi + pa + √muc) đã được giải thoát, đã giải thoát hoàn toàn laddha (√labh + ta; bht> ddh) đã được thọ lãnh, đã được chứng đắc Động từ pajānāti (pa + √ñā), liễu tri, hiểu thấu parimuccati (pari + √muc), giải thoát hoàn toàn, được thoát khỏi vediyati (√vid), cảm thọ, kinh nghiệm yajati (√yaj),  hy sinh, hiến tế, cúng tế, cúng dường nimminati (ni + √mā), hóa ra, tạo ra. dđt. nimminitvā Verbs (cont.) vadema        (shortened form of vadeyyāma) paññāyetha   (3rd pers. sing. attano-pada form of Optative of pañpayati) paññāyati (pa + √ñā),   is known, is allowed, happens, is discerned pajahati (pa + √hā),            gives up, dispells. pp. pahīna abhivaḍḍhati (abhi + √vaḍḍh), grows strongly parihāyati (pari + √hā),     declines, comes to ruin, decreases saṃvattati (saṃ + √vatt), 1. is conducive, 2. leads to pariyesati (pari + √is),       seeks, searches ḍayhati (√dah),                    it burns, is burnt jeti (√ji),                                 conquers, subdues vijjati (√vid),                        there is bhaṇati (√bhaṇ),                tells Special forms sabba-saṅgaha-vasena, sabbaso, altogether, totally EXERCISE 30 A. Translate into English:"
+    },
+    {
+      "ref": "§1",
+      "text": "Yassete honti gattesu mahāpurisa-lakkhaṇā. Duve'va tassa gatiyo, tatiyā hi na vijjati. Sn 1001"
+    },
+    {
+      "ref": "§2",
+      "text": "Sabhaggato  vā  parisaggato  vā,  ekassa  ceko  na  musā bhaṇeyya. Sn 397"
+    },
+    {
+      "ref": "§3",
+      "text": "Ye  hi  keci  bhikkhave  samaṇā  vā  brāhmaṇā  vā  imāsaṃ dvinnaṃ  diṭṭhīnaṃ  samudayañca  atthagamañca nappajānanti,  te  na  parimuccanti  jātiyā  jarāya  maraṇena sokehi paridevehi dukkhehi domanassehi upāyāsehi. M I 65."
+    },
+    {
+      "ref": "§4",
+      "text": "Catūhapāyehi  ca  vippamutto  cha  cābhiṭhānāni  abhabbo kātuṃ. Sn 231"
+    },
+    {
+      "ref": "§5",
+      "text": "Ahaṃ hi bho Gotama dāyako dānapati, dhammena bhoge pariyesāmi.  Dhammena  bhoge  pariyesitvā  dhamma- laddhehi bhogehi ekassa pi dadāmi, dvinnam pi dadāmi tinnam  pi  dadāmi,  catunnam  pi  dadāmi  pañcannam  pi dadāmi,  channam  pi  dadāmi,  sattannam  pi  dadāmi, aṭṭhannam pi dadāmi, navannam pi dadāmi, dasannam pi dadāmi,  vīsatiyā  pi  dadāmi,  timsāya  pi  dadāmi, cattārīsāya  pi  dadāmi,  paññāsāya  pi  dadāmi,  satassa  pi dadāmi, bhiyyo pi dadāmi. Sn 487 Động từ (tiếp) vadema         (hình thức rút gọn của vadeyyāma) paññāyetha       (ngôi 3, si. attano-pada hình thức Mong mỏi của pañpayati) paññāyati (pa + √ñā),      được biết, cho phép, xảy ra, được thấy rõ pajahati (pa + √hā),          từ bỏ, xua tan. qkpt. pahīna abhivaḍḍhati (abhi + √vaḍḍh), lớn mạnh, tăng trưởng parihāyati (pari + √hā),    suy  tàn, dẫn đến suy vong, tổn giảm saṃvattati (saṃ + √vatt), 1. có lợi cho, 2. dẫn đến, đưa đến pariyesati (pari + √is),        tìm kiếm, tầm cầu ḍayhati (√dah),                     bị cháy, bị thiêu rụi jeti (√ji),                                   chiến thắng, chế ngự vijjati (√vid),                          có, hiện hữu, tồn tại bhaṇati (√bhaṇ),                  nói, thuyết, đàm luận  33 -0 IÀ B Hình thức đặc biệt sabba-saṅgaha-vasena, sabbaso, tất cả, tất thảy, toàn bộ BÀI TẬP 30 A. Dịch sang tiếng Việt:"
+    },
+    {
+      "ref": "§1",
+      "text": "Yassete honti gattesu mahāpurisa-lakkhaṇā. Duve'va tassa gatiyo, tatiyā hi na vijjati. Sn 1001"
+    },
+    {
+      "ref": "§2",
+      "text": "Sabhaggato  vā  parisaggato  vā,  ekassa  ceko  na  musā bhaṇeyya. Sn 397"
+    },
+    {
+      "ref": "§3",
+      "text": "Ye  hi  keci  bhikkhave  samaṇā  vā  brāhmaṇā  vā  imāsaṃ dvinnaṃ  diṭṭhīnaṃ  samudayañca  atthagamañca nappajānanti,  te  na  parimuccanti  jātiyā  jarāya  maraṇena sokehi paridevehi dukkhehi domanassehi upāyāsehi. M I 65."
+    },
+    {
+      "ref": "§4",
+      "text": "Catūhapāyehi  ca  vippamutto  cha  cābhiṭhānāni  abhabbo kātuṃ. Sn 231"
+    },
+    {
+      "ref": "§5",
+      "text": "Ahaṃ hi bho Gotama dāyako dānapati, dhammena bhoge pariyesāmi.  Dhammena  bhoge  pariyesitvā  dhamma- laddhehi bhogehi ekassa pi dadāmi, dvinnam pi dadāmi tinnam  pi  dadāmi,  catunnam  pi  dadāmi  pañcannam  pi dadāmi,  channam  pi  dadāmi,  sattannam  pi  dadāmi, aṭṭhannam pi dadāmi, navannam pi dadāmi, dasannam pi dadāmi,  vīsatiyā  pi  dadāmi,  timsāya  pi  dadāmi, cattārīsāya  pi  dadāmi,  paññāsāya  pi  dadāmi,  satassa  pi dadāmi, bhiyyo pi dadāmi. Sn 487"
+    },
+    {
+      "ref": "§6",
+      "text": "Yo  sahassaṃ  sahassena  saṅgāme  mānuse  jīne.  Ekaṃ  ca jeyya attānaṃ sa ve saṅgāmajuttamo. Dh 103"
+    },
+    {
+      "ref": "§7",
+      "text": "Māse  māse  sahassena  yo  yajetha  sataṃ  samaṃ  Ekañca bhāvitattānaṃ  muhuttamapi  pūjaye.  Sā  yeva  pūjanā seyyā yaṃ ce vassa-sataṃ hutaṃ. Dh 106"
+    },
+    {
+      "ref": "§8",
+      "text": "Sahassakkhattuṃ  attānaṃ  nimminitvāna  Panthako Nisīdamba-vane ramme yāva kālappavedanā. Dh II 248"
+    },
+    {
+      "ref": "§9",
+      "text": "Yassa muhuttena sahassadhā loko saṃvidito, sa brahma- kappo. Th I 909"
+    },
+    {
+      "ref": "§10",
+      "text": "Tasmā evaṃ vadema se jinaṃ vandatha Gotamaṃ jinaṃ vandāma Gotamaṃ. D. Āṭānatiya-sutta"
+    },
+    {
+      "ref": "§11",
+      "text": "Bhante  ubhato-mukhaṃ  assaṃ  addasaṃ,  tassa  dvīsu passesu yavasaṃ denti. So dvīhi mukhehi khādati. Ayaṃ me pañcamo supino. J I 338"
+    },
+    {
+      "ref": "§12",
+      "text": "Ajjhosānaṃ paṭicca pariggaho. Ajjhosānañca hi Ānanda nābhavissa api nu kho pariggaho paññāyetha? D II 60."
+    },
+    {
+      "ref": "§13",
+      "text": "No  cetaṃ  bhikkhave  sakkā  abhavissa  akusalaṃ pajahituṃ, nāhaṃ evaṃ vadāmi \"Akusalaṃ bhikkhave pajahathā\"ti. A I 58"
+    },
+    {
+      "ref": "§14",
+      "text": "Mayā cetaṃ bhikkhave anaññātaṃ abhavissa adiṭṭhaṃ aviditaṃ  asacchīkataṃ,  aphassitaṃ,  paññāya, “Idhekaccassa  evarūpaṃ  sukhaṃ  vediyato  akusalā dhammā  abhivaḍḍhissanti,  kusalā  dhammā parihāyantī\"ti,  evamahaṃ  ajānanto  “evarūpaṃ dukkhaṃ  vedanaṃ  pajahathā”ti  vadeyyaṃ,  api  nu  me bhikkhave etaṃ paṭirūpaṃ abhavissa? M 475"
+    },
+    {
+      "ref": "§15",
+      "text": "Atthi bhikkhave ajātaṃ abhūtaṃ akataṃ sasaṅkhataṃ. No cetaṃ bhikhave abhavissa ajātaṃ abhūtaṃ akataṃ asaṅkhataṃ,  na  yidha  jātassa  bhūtassa  katassa saṅkhatassa nissaraṇaṃ paññāyetha. Ud 80"
+    },
+    {
+      "ref": "§16",
+      "text": "Rūpaṃ  bhikkhave    anattā,  rūpañca  hidaṃ  bhikkhave attā abhavissa na yidaṃ rūpaṃ ābādhāya saṃvatteyya. Vin. I 12"
+    },
+    {
+      "ref": "§6",
+      "text": "Yo  sahassaṃ  sahassena  saṅgāme  mānuse  jīne.  Ekaṃ  ca jeyya attānaṃ sa ve saṅgāmajuttamo. Dh 103"
+    },
+    {
+      "ref": "§7",
+      "text": "Māse  māse  sahassena  yo  yajetha  sataṃ  samaṃ  Ekañca bhāvitattānaṃ  muhuttamapi  pūjaye.  Sā  yeva  pūjanā seyyā yaṃ ce vassa-sataṃ hutaṃ. Dh 106"
+    },
+    {
+      "ref": "§8",
+      "text": "Sahassakkhattuṃ  attānaṃ  nimminitvāna  Panthako Nisīdamba-vane ramme yāva kālappavedanā. Dh II 248"
+    },
+    {
+      "ref": "§9",
+      "text": "Yassa muhuttena sahassadhā loko saṃvidito, sa brahma- kappo. Th I 909"
+    },
+    {
+      "ref": "§10",
+      "text": "Tasmā evaṃ vadema se jinaṃ vandatha Gotamaṃ jinaṃ vandāma Gotamaṃ. D. Āṭānatiya-sutta"
+    },
+    {
+      "ref": "§11",
+      "text": "Bhante  ubhato-mukhaṃ  assaṃ  addasaṃ,  tassa  dvīsu -0 passesu  yavasaṃ  denti.  So  dvīthi  mukhehi  khādati.  3 IÀ B Ayaṃ me pañcamo supino. J I 338"
+    },
+    {
+      "ref": "§12",
+      "text": "Ajjhosānaṃ paṭicca pariggaho. Ajjhosānañca hi Ānanda nābhavissa api nu kho pariggaho paññāyetha? D II 60."
+    },
+    {
+      "ref": "§13",
+      "text": "No  cetaṃ  bhikkhave  sakkā  abhavissa  akusalaṃ pajahituṃ, nāhaṃ evaṃ vadāmi \"Akusalaṃ bhikkhave pajahathā\"ti. A I 58"
+    },
+    {
+      "ref": "§14",
+      "text": "Mayā cetaṃ bhikkhave anaññātaṃ abhavissa adiṭṭhaṃ aviditaṃ  asacchīkataṃ,  aphassitaṃ,  paññāya, “Idhekaccassa  evarūpaṃ  sukhaṃ  vediyato  akusalā dhammā  abhivaḍḍhissanti,  kusalā  dhammā parihāyantī\"ti,  evamahaṃ  ajānanto  “evarūpaṃ dukkhaṃ  vedanaṃ  pajahathā”ti  vadeyyaṃ,  api  nu  me bhikkhave etaṃ paṭirūpaṃ abhavissa? M 475"
+    },
+    {
+      "ref": "§15",
+      "text": "Atthi bhikkhave ajātaṃ abhūtaṃ akataṃ sasaṅkhataṃ. No cetaṃ bhikhave abhavissa ajātaṃ abhūtaṃ akataṃ asaṅkhataṃ,  na  yidha  jātassa  bhūtassa  katassa saṅkhatassa nissaraṇaṃ paññāyetha. Ud 80"
+    },
+    {
+      "ref": "§16",
+      "text": "Rūpaṃ  bhikkhave    anattā,  rūpañca  hidaṃ  bhikkhave attā abhavissa na yidaṃ rūpaṃ ābādhāya saṃvatteyya. Vin. I 12 B. Translate into Pāḷi:"
+    },
+    {
+      "ref": "§1",
+      "text": "There  are  five  aggregates  of  existence,  of  which  four  are  called aggregates of mental states and the rest the aggregate of materiality."
+    },
+    {
+      "ref": "§2",
+      "text": "Ten beggars were standing at the gate of the guild‑master’s house."
+    },
+    {
+      "ref": "§3",
+      "text": "The earth consists of two parts of which one part is divided into  five  continents  and  the  rest  is  water,  which,  too,  is divided into five oceans."
+    },
+    {
+      "ref": "§4",
+      "text": "The Thera‑vāda‑dhamma is included in the three piṭakas (baskets), namely, Sutta‑piṭaka, Vinaya‑piṭaka and Abhidhamma‑ piṭaka."
+    },
+    {
+      "ref": "§5",
+      "text": "The  life‑span  of  a  unit  of  matter  is  the  same  as  that  of  17 thought‑moments."
+    },
+    {
+      "ref": "§6",
+      "text": "Generally, the life‑span of a man of today is 100 years. But it is heard that there are some yogis in Himalāya district who are about 300 years old."
+    },
+    {
+      "ref": "§7",
+      "text": "In that monastery there were 30 persons, 10 monks and 20 novices  in  those  days,  through  there  are  only  15  persons there today, of whom  5 are monks and 10 are novices."
+    },
+    {
+      "ref": "§8",
+      "text": "Together with Pajāpatī Gotamī, about 500 Sākyan ladies went to see the Lord who was then staying in the city Vesālī."
+    },
+    {
+      "ref": "§9",
+      "text": "There are 10 classes in the school, in which there are 100 girls and 200 boys who study subjects of different variety."
+    },
+    {
+      "ref": "§10",
+      "text": "When the house is being burnt with fire, what joy, what laugh and what music of them who dwell therein!"
+    },
+    {
+      "ref": "§11",
+      "text": "Had this king not killed his father the virtuous person, today itself he would attain to the fruition of the Stream‑winner."
+    },
+    {
+      "ref": "§12",
+      "text": "Had he not been lazy during his young days, he would have been the richest man in this village. B. Dịch sang tiếng Pāḷi:"
+    },
+    {
+      "ref": "§1",
+      "text": "Có năm uẩn (ngũ uẩn), trong bốn uẩn đó gọi là: ‘danh uẩn’, và uẩn kia là: ‘sắc uẩn’."
+    },
+    {
+      "ref": "§2",
+      "text": "Mười người hành khất(người ăn xin) đã đứng trước cửa nhà vị gia chủ."
+    },
+    {
+      "ref": "§3",
+      "text": "Đại lục (là được) gồm có 2 phần, một phần trong số đó được phân thành 5 đảo lớn (lục địa), và phần kia là nước được phân thành 5 đại dương."
+    },
+    {
+      "ref": "§4",
+      "text": "Giáo Pháp của Theravāda (là được) gồm có tam tạng là: ‘Kinh tạng, Luật tạng và Vi diệu tạng (Luận tạng)'."
+    },
+    {
+      "ref": "§5",
+      "text": "Tuổi thọ của một nhóm sắc là bằng với tuổi thọ của 17 sát‑na tâm (lộ trình tâm)."
+    },
+    {
+      "ref": "§6",
+      "text": "Nói chung, thọ mạng của con người hiện nay là 100 năm; thế  33 -0 nhưng nhiều người nói rằng: ‘Có vài vị yogi có tuổi thọ 300 ở   IÀ B trên núi Hy‑mã‑lạp."
+    },
+    {
+      "ref": "§7",
+      "text": "Tại ngôi  chùa đó, rằng: ‘Có 10 vị tỳ khưu, và 20 vị sa‑di’, tất cả đã là 30 người (vị), nhưng bây giờ chỉ còn 15 vị sống ở đó; trong số đó rằng: ‘Có 5 vị tỳ khưu, và 10 vị sa‑di’."
+    },
+    {
+      "ref": "§8",
+      "text": "Năm  trăm  (500)  người  nữ  của  tộc  Sākiya  (Sākya)  cùng  với Pajāpatī Gotamī đã đi đến để diện kiến Đức Thế Tôn lúc bấy giờ đang cư ngụ gần kinh thành Vesālī."
+    },
+    {
+      "ref": "§9",
+      "text": "Tại ngôi trường kia(giảng đường đọc sách), có 10 lớp, trong các số đó, có 100 em nữ(đứa bé gái), và 200 em nam; chúng đang học các môn học khác nhau."
+    },
+    {
+      "ref": "§10",
+      "text": "Khi ngôi nhà đang cháy bởi ngọn lửa, thì vui gì, thì cười gì, hát ca gì khi các người đang sống trong đó!"
+    },
+    {
+      "ref": "§11",
+      "text": "Nếu vị vua này của chúng ta không giết cha mình, là người có đức hạnh, thì chính ngày hôm nay ông đã chứng được quả vị Dự Lưu."
+    },
+    {
+      "ref": "§12",
+      "text": "Thời còn trẻ, nếu vị ấy là người không lười biếng, thì bây giờ vị ấy đã trở thành người giàu nhất trong ngôi làng này. LESSON 31 Causative"
+    },
+    {
+      "ref": "§163",
+      "text": "The causative base is formed by adding one of the four affixes -e, -aya, -āpe and -āpaya either to the root or to the present verbal  base.  The  causative  thus  formed  is  conjugated throughout all the tenses and moods. The roots and present verbal bases ending in ā and the roots of the 7th conjugation take the affixes -āpe and ‑āpaya. The other roots and verbal bases take all the four affixes. In causative verbs the radical vowel is strengthened optionally. To the causative bases the verbal terminations are added. Present 3rd Person Root  Causative base Singular dāpeti, dāpayati (he √dā (to give)  dāpe, dāpaya  causes another to give, he makes another give) hāpeti, hāpayati (he √hā (to give up)   hāpe, hāpaya makes another give up) √cur (to steal)  corāpe, corāpaya  corāpeti, corāpayati √dis (to expound)  desāpe, desāpaya  desāpeti, desāpayati kāre, kāraya  kāreti, kārayati √kar (to do) kārāpe, kārāpaya  kārāpeti, kārāpayati bhoje, bhojaya  bhojeti, bhojayati √bhuj (to eat) bhojāpe, bhojāpaya  bhojāpeti, bhojāpayati Exceptions: √ji (to conquer)  jāpe, jāpaya  jāpeti, jāpayati √ni (to lead)  nāpe, nāpaya  nāpeti, nāpayati adhi + √i (to study)  ajjhāpe, ajjhāpaya  ajjhāpeti, ajjhāpayati √pī (to satisfy)  pīṇe, pīṇaya  pīṇeti, pīṇayati"
+    }
+  ],
+  "tables": [],
+  "vocabulary": [],
+  "exercises": [],
+  "drills": [],
+  "answer_key": {
+    "lesson": 30,
+    "trang": 517
+  },
+  "needs_review": true
+}

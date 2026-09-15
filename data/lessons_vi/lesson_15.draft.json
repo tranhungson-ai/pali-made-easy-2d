@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "id": "lesson_15",
+  "number": 15,
+  "title_vi": "B. Dịch sang tiếng Pāḷi:",
+  "title_en": "",
+  "status": "draft",
+  "source": {
+    "pdf_pages": [
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124
+    ],
+    "kind": "vi_final"
+  },
+  "content_notes": [],
+  "grammar": [
+    {
+      "ref": "§1",
+      "text": "Chúng tôi (sau khi đã) rời khỏi làng cùng với những người hầu."
+    },
+    {
+      "ref": "§2",
+      "text": "Vị tỳ khưu (sau khi đã) rời khỏi tịnh xá, và đi đến ngôi làng.   -1"
+    },
+    {
+      "ref": "§3",
+      "text": "Bạn không thể thắng các kẻ thù bằng sân hận.    IÀ B"
+    },
+    {
+      "ref": "§4",
+      "text": "Người đó có thể thắng sân hận bằng không sân hận."
+    },
+    {
+      "ref": "§5",
+      "text": "Tôi thắng những người xấu bằng việc lành."
+    },
+    {
+      "ref": "§6",
+      "text": "Bạn (các bạn) trở về từ tịnh xá phải không?"
+    },
+    {
+      "ref": "§7",
+      "text": "(Các bạn) Đừng giao du với các bạn xấu ác."
+    },
+    {
+      "ref": "§8",
+      "text": "Tôi không muốn ở đây mà không có (thiếu) anh tôi."
+    },
+    {
+      "ref": "§9",
+      "text": "Họ là những người giàu, nhưng tôi là người đàn ông nghèo khổ."
+    },
+    {
+      "ref": "§10",
+      "text": "Chúng tôi đọc các bài học ở đây, nhưng các bạn đang chơi ở đó."
+    },
+    {
+      "ref": "§11",
+      "text": "Thiếu giáo Pháp (đạo đức), các bạn không thể sanh thiên (đi đến cõi trời)."
+    },
+    {
+      "ref": "§12",
+      "text": "Chúng ta không thể sống thiếu Phật, Pháp, Tăng. C. Chuyển tất cả những động từ ở phần A  và B  sang Thì Quá Khứ, Mệnh Lệnh Cách, Mong Mỏi Cách (khả năng) và Thì Tương Lai, và thành lập các câu. Sử dụng cả Danh Động Từ và Nguyên Thể. BÀI HỌC 15"
+    },
+    {
+      "ref": "§55",
+      "text": "Quá khứ Phân từ: Thông thường, khi thêm hậu tố ‘ta’ vào gốc hay căn của động từ sẽ hình thành quá khứ Phân từ. Thường thì ‘i’ được chèn vào giữa gốc hay căn và hậu tố ‘ta’ như sau: ‑ √pat + i + ta = patita (đã bị rơi, đã rơi), ‑ √des(e) + i + ta = desita (đã được thuyết giảng). Một gốc động từ tận cùng ‘d’, hay ‘r’ sử dụng hậu tố ‘na’. ‑ √bhid + na = bhinna (đã bị bể), ‑ √kir + na = kiṇṇa (đã được/bị rải rác). Nếu gốc động từ là nội động từ (không cần túc từ), quá khứ Phân từ của nó là chủ động, √bhū + ta = bhūta (đã trở thành, đã là), √pat + i + ta = patita (đã bị rơi, đã rơi). Khi thêm ‘-vant’ hay  ‘-āvin’ vào các hình thức này của Quá khứ Phân từ chủ động của bất kỳ động từ nào thì hình thành 'Tính từ Sở hữu' (xem BÀI HỌC 21). Nếu căn hay động từ là ngoại động từ (động từ cần túc từ) thì Quá khứ Phân từ của nó sẽ hình thành bằng cách thêm chữ tận cùng ‘ta’ hay ‘na’ thì trở thành bị động. ‑ √han + ta = hata (đã bị giết ), ‑ √dese + i + ta = desita (đã được thuyết giảng), ‑ √chid + na = chinna (đã bị cắt/ chặt). Quá khứ Phân từ Chủ động thống nhất với chủ ngữ hay tác nhân theo tánh, số và cách: rukkho patito (cây bị ngã, hay cây đổ)."
+    },
+    {
+      "ref": "§56",
+      "text": "A  Passive  Past  Participle  agrees  with  the  object  in  gender, number and case and its agent is placed in Instrumental Case. ‑ Migo diṭṭho purisena (the deer was seen by the man, the deer seen by the man). ‑ Vyādhena hataṃ migaṃ ahaṃ passāmi (I see the deer killed by the huntsman). ‘patito’ may be translated as ‘fallen’, ‘has fallen’ or had fallen’. Similarly ‘hato’ may be translated as ‘killed’, ‘has been killed’ or 'had been killed’."
+    },
+    {
+      "ref": "§57",
+      "text": "The Past Participles of some verbs will be given below: Root  Verb  Past Participle ā+√gam  āgacchati  āgata (come) apa+√gam  apagacchati  apagata (gone away) ā+√nī  āneti (brings, leads back)  ānīta (brought, led back) bhutta, bhuñjita √bhuj  bhuñjati (eats) (eaten, enjoyed) √bhū  bhavati (becomes)  bhūta (become, been) bhinna, bhindita √bhid  bhindati (breaks) (broken) √bhū  bhāveti (develops)  bhāvita (developed) baddha, bandhita √badh  bandhati (binds, ties) (bound, tied, arrested) √bhaj  bhajati (associates)  bhajita (associated) channa, chādita √chad  chādeti (covers) (covered) √chid  chindati (cuts)  chinna, chindita (cut off) √cor  coreti (steals)  corita (stolen) √cint  cinteti (thinks)  cintita (thought) carita, ciṇṇa √car  carati (walks, practises) (walked, practised) √ḍah  ḍahati (burns)  daḍḍha (burnt) daṭṭtha, ḍasita, √ḍas  ḍasati, daṃsati (bites) ḍaṃsita (bitten) √daṇḍ  daṇḍeti (punishes)  daṇḍita (punished) √dis  deseti (expounds)  desita (expounded) √dis (√pass)  passati (sees)  passita, diṭṭha (seen) gaṇhāti   gahita √gah (takes, receives, catches)  (taken, received, caught)"
+    },
+    {
+      "ref": "§56",
+      "text": "Quá khứ Phân từ Bị động thống nhất với vị ngữ (túc từ) theo tánh, số, cách và tác nhân của nó được đặt trong Sử Dụng Cách. ‑  Migo  diṭṭho  purisena  (con  nai  đã  được  nhìn  thấy  bởi  -1 người đàn ông, con nai được thấy bởi người đàn ông).    IÀ B ‑ Vyādhena hataṃ migaṃ ahaṃ passāmi (Tôi thấy con nai đã bị giết bởi người thợ săn). Từ ‘patito’ có thể dịch là ‘ đã bị rơi’, ‘vừa mới bị rơi’ hay  ‘đã vừa bị rơi’. Tương tự như vậy ‘hato’ có thể dịch là  ‘đã bị giết’, ‘vừa mới bị giết ’ hay ‘đã vừa bị giết ’."
+    },
+    {
+      "ref": "§57",
+      "text": "Một số động từ thuộc dạng Quá khứ Phân từ như sau: Gốc   Động từ  Quá khứ Phân từ ā+√gam  āgacchati (trở về, đi về)  āgata (đã được trở về) apa+√gam  apagacchati (rời khỏi)  apagata (đã được rời khỏi) ā+√nī  āneti (mang lại, dẫn về)  ānīta (đã được dẫn về) bhutta, bhuñjita √bhuj  bhuñjati (ăn) (đã được/bị ăn) √bhū  bhavati (là, trở thành)  bhūta (đã được trở thành) bhinna, bhindita (đã bị √bhid  bhindati (bể, vỡ) bể, đã bị vỡ) √bhū  bhāveti (tu tập, phát triển)  bhāvita (đã được tu tập) baddha, bandhita (đã bị √badh  bandhati (trói, buộc) trói, đã bị cột) √bhaj  bhajati (giao du, đi theo)  bhajita (đã giao du) channa, chādita (đã bị √chad  chādeti (che đậy, che giấu) che đậy, che giấu) √chid  chindati (cắt)  chinna, chindita (đã được /bị cắt) √cor  coreti (ăn trộm)  corita (đã bị trộm) √cint  cinteti (nghĩ)  cintita (đã được nghĩ) carita, ciṇṇa (đã được √car  carati (du hành, thực hành) thực hành, giao du) √ḍah  ḍahati (cháy)  daḍḍha (đã bị cháy) daṭṭtha, ḍasita, √ḍas  ḍasati, daṃsati (cắn) ḍaṃsita (đã bị cắn) √daṇḍ  daṇḍeti (phạt)  daṇḍita (đã bị phạt) √dis  deseti (thuyết)  desita (đã được thuyết) √dis (√pass)  passati (thấy)  passita, diṭṭha( đã được thấy) gaṇhāti (lấy, nhận, nắm   gahita (đã được nhận, √gah bắt, hiểu)           lấy, nắm bắt, hiểu) Root  Verb  Past Participle √gam  gacchati (goes)  gata (gone) √ghā  ghāyati (smells)  ghāyita (smelt) √hā  jahāti (gives up, abandons)  jahita (given up, abandoned) √har  harati (takes away, carries)  haṭa (taken away, carried) √han  hanti (kills)  hata (killed) √hū  hoti (is)  bhūta (been) √is  icchati (wishes)  iṭṭha, icchita (wished) √ñā  jānāti (knows)  ñāta, jānita (known) √jan  jāyati (is born)  jāta (born) √ji  jināti (conquers, defeats)  jita (conquered, defeated) √kar  karoti (does, makes, builds)  kata (done, made, built) kīta, kiṇita √kī  kiṇāti (buys, purchases) (bought, purchased) √kas  kasati (ploughs)  kasita, kaṭṭha (ploughed) √mar  marati, mīyati (dies)  mata (dead) muñcati, moceti   muñcita, mutta, mocita √muc (frees, saves, lets go)  (freed, saved, let go) muccati (becomes free, √muc  mutta (freed, released) is released) nikkhamati   nikkhanta nis+√kam (sets out, departs)  (set out, departed) √pac  pacati (cooks)  pacita, pakka (cooked) √pat  patati (falls)  patita (fallen) pāpuṇāti (reaches,  patta (reached, attained, pa+√ap attains, approaches)  approached) pajahāti (gives up,  pahīna, pajahita pa+√hā leaves behind)  (given up, dispelled) phusati (touches,   phusita, phuṭṭha √phus impinges)  (touched, impinged, affected) √pā  pivati (drinks)  pīta (drunk) paharita, pahaṭa pa+√har  paharati (beats, attacks) (beaten, attacked) √ruh  rūhati, rohati (grows up)  rūḷha (grown up) √si  sayati (lies down)  sayita (lain down) √su  suṇāti (hears, listens)  suta (heard, listened) √sād (√sāy)  sāyati (tastes)  sāyita (tasted) √ṭhā  tiṭṭhati (stands)  ṭhita (stood) Gốc   Động từ  Quá khứ Phân từ √gam  gacchati (đi đến)  gata (đã đi đến)  5 -1 √ghā  ghāyati (ngửi)  ghāyita (đã được ngửi)   IÀ B √hā  jahāti (từ bỏ)  jahita (đã được từ bỏ) √har  harati (mang đi)  haṭa (đã được/bị mang đi) √han  hanti (giết)  hata (đã được/bị giết) √hū  hoti (là, trở thành)  bhūta (đã được trở thành) √is  icchati (ước)  iṭṭha, icchita (đã ước) √ñā  jānāti (biết)  ñāta, jānita (đã được biết) √jan  jāyati (sanh)  jāta (đã được sanh) √ji  jināti (chiến thắng, đánh bại)  jita (đã được chiến thắng) √kar  karoti (làm, xây dựng.,kiến tạo)  kata (đã được làm, kiến tạo) √kī  kiṇāti (mua)  kīta, kiṇita  (đã được mua) √kas  kasati (cày)  kasita, kaṭṭha (đã được cày) √mar  marati, mīyati (chết)  mata (đã bị chết) muñcati, moceti   muñcita, mutta, mocita √muc (giải thoát, giải cứu, thả)  (đã được giải thoát, giải cứu, thả) muccati (tự do,  mutta (đã được giải √muc giải thoát)          thoát, đã tự do) nikkhamati   nikkhanta (đã được đi nis+√kam (đi ra khỏi, khởi hành)       ra khỏi, khởi hành) √pac  pacati (nấu)  pacita, pakka (đã được nấu) √pat  patati (rơi)  patita (đã bị rơi) pa+√ap  pāpuṇāti (đạt đến, đạt được, đến được)  patta (đã được đạt đến) pajahāti (từ bỏ, dứt  pahīna, pajahita (đã pa+√hā bỏ, bỏ lại phía sau)        được từ bỏ, dứt bỏ) phusita, phuṭṭha √phus  phusati (xúc chạm) (đã được xúc chạm) √pā  pivati (uống)  pīta (đã được uống) paharati (tấn công, trấn  paharita, pahaṭa (đã bị tấn pa+√har áp, đánh, đập, quất)  công, đánh, đập, quất) √ruh  rūhati, rohati (trưởng thành)  rūḷha (đã được trưởng thành) √si  sayati (ngủ)  sayita (đã được ngủ) √su  suṇāti (nghe)  suta (đã được nghe) √sād √sāy)  sāyati (nếm)  sāyita (đã được nếm) √ṭhā  tiṭṭhati (đứng)  ṭhita (đã được đứng) Root  Verb  Past Participle √tus  tussati (becomes glad)  tuṭṭha (that has become glad) ud+√gam  uggacchati (goes up, rises)  uggata (gone up, risen) ud+√ṭhā  uṭṭhāti (stands up, gets up)  uṭṭhita (stood up, got up) √vad  vadati (says)  vadita, udita (said) √vac  vacati (says)  vutta (said) √vap  vapati (sows)  vutta, vapita (sown) √vaṇṇ  vaṇṇeti (describes, praises)  vaṇṇita (described, praised) √vas  vasati (stays, dwells)  vasita, vuttha (stayed, dwelt)"
+    },
+    {
+      "ref": "§58",
+      "text": "Some model sentences: (a) ‑ Puriso āgato (the man came, the man has come, the man had come). - āgato puriso (the man that came, that has come or that had come), ◈ here ‘āgato’ is adjective qualifying ‘puriso’. - rukkho patito (the tree fell, the tree has fallen, the tree had fallen). - patito rukkho (the fallen tree). In these sentences ‘āgato’ and ‘patito’ are Active Past Participles. - Sūdena odano pacito, sūdena pacito odano (rice was cooked, has been cooked or had been cooked by the cook, the rice cooked by the cook). -  rukkhā  chinnā  purisehi,  purisehi  chinnā  rukkhā, purisehi rukkhā chinnā (the trees were, have been or had been cut down by men. or trees cut down by men). - gāmamhā āgataṃ purisaṃ na passāmi (I do not see the man that has come from the village). - Buddhena desitaṃ dhammaṃ uggaṇhāma (we learn the Dhamma expounded by the Buddha). - So vihāramhā idhāgato idāni tahiṃ sayati (he,  having  come  here  from  the  monastery,  now  lies  down there, he came from the monastery and now lies down there). (b)  Thus the Past Participle acts the parts of the past tense, the present  perfect  tense,  the  past  perfect  tense,  the  gerund and also the adjective. Note: that it is declined like a noun (ending in ‘a’). Gốc Đt.  Động từ  Quá khứ Phân từ √tus  tussati (vui mừng, hân hoan)  tuṭṭha (đã được hân hoan)  5 -1 ud+√gam  uggacchati (đi lên, nổi lên)  uggata (đã được đi lên)  1 IÀ B ud+√ṭhā  uṭṭhāti (đứng lên, thức dậy)  uṭṭhita (đã được đứng lên) √vad  vadati (nói, thuyết)  vadita, udita (đã được nói) √vac  vacati (nói, thuyết)  vutta (đã được nói) √vap  vapati (gieo trồng)  vutta, vapita (đã được gieo) √vaṇṇ  vaṇṇeti (diễn tả, tán dương)  vaṇṇita (đã được tán dương) √vas  vasati (ở, trú, cư ngụ)  vasita, vuttha (đã được ở)"
+    },
+    {
+      "ref": "§58",
+      "text": "Một vài câu mẫu: (a) ‑ Puriso āgato (Người đàn ông đã được đến/ đã vừa đến/ đã vừa đến rồi). - āgato puriso (người đàn ông mà đã đến, mà vừa đến, mà đã vừa đến), ◈ ‘āgato’ ở đây là tính từ bổ nghĩa cho ‘puriso’. - rukkho patito (cái cây đã đổ, cái cây vừa đổ, cái cây đã vừa đổ rồi). - patito rukkho (cái cây đổ). ◈ Trong các câu này,  ‘āgato’ và ‘patito’ là Quá khứ Phân từ Chủ động. - Sūdena odano pacito, sūdena pacito odano (cơm đã được nấu, vừa được nấu, đã được nấu rồi bởi người đầu bếp). -  rukkhā  chinnā  purisehi,  purisehi  chinnā  rukkhā, purisehi rukkhā chinnā (những cái cây đã bị chặt, vừa được chặt, hay đã vừa chặt rồi bởi những người đàn ông) - gāmamhā āgataṃ purisaṃ na passāmi (Tôi không thấy người đàn ông từ làng trở về). - Buddhena desitaṃ dhammaṃ uggaṇhāma (Chúng tôi học giáo pháp đã được thuyết bởi Đức Phật). - So vihāramhā idhāgato idāni tahiṃ sayati [Từ tịnh xá đến đây, bây giờ anh ấy ngủ ở đó / anh ấy đã đi về đây từ tịnh xá, và bây giờ ngủ ở đó]. (b) Như vậy, Quá khứ Phân từ thể hiện như một phần của thì quá khứ, thì hiện tại hoàn thành, thì quá khứ hoàn thành, danh động từ, và cả tính từ. Lưu ý: Quá khứ Phân từ được chia biến cách giống một danh từ (tận cùng ‘a’). VOCABULARY: - putta (son) - pāṇātipāta (killing) - ari (enemy) - ahesuṃ (were) - atīva (very much, extremely) - viramati (abstains), pp. virata - patta (bowl) - hattha (hand) - asi (sword) EXERCISE 15 A. Translate into English:"
+    },
+    {
+      "ref": "§1",
+      "text": "Ahaṃ hiyyo gāmamhā idhāgato."
+    },
+    {
+      "ref": "§2",
+      "text": "Puriso rukkhamhā patitvā mataṃ puttaṃ disvā rodi."
+    },
+    {
+      "ref": "§3",
+      "text": "Senāpatinā arīhi muñcitaṃ bhātikaṃ disvā gahapati atīva tuṭṭho ahosi."
+    },
+    {
+      "ref": "§4",
+      "text": "Suriyo uggato hoti, tumhe pana idāni pi sayatha."
+    },
+    {
+      "ref": "§5",
+      "text": "Therena anusiṭṭhā manussā pāṇātipātā viratā ahesuṃ."
+    },
+    {
+      "ref": "§6",
+      "text": "Te dhammaṃ caritvā saggaṃ gatā."
+    },
+    {
+      "ref": "§7",
+      "text": "Kuhiṃ ṭhito tvaṃ gehaṃ āgataṃ coraṃ passi?"
+    },
+    {
+      "ref": "§8",
+      "text": "Patto hatthamhā patito bhinno ahosi."
+    },
+    {
+      "ref": "§9",
+      "text": "Senāninā asinā pahaṭā arayo patitā matā."
+    },
+    {
+      "ref": "§10",
+      "text": "Buddho bhikkhūhi ca upāsakehi ca vandito pūjito ca āsi. B.  Translate  into  Pāḷi  (words  in  italics  are  to  be  translated  using Past Participles):"
+    },
+    {
+      "ref": "§1",
+      "text": "The rice cooked by the cook was eaten by the servants."
+    },
+    {
+      "ref": "§2",
+      "text": "We saw fallen tree."
+    },
+    {
+      "ref": "§3",
+      "text": "Where is the man that has come here?"
+    },
+    {
+      "ref": "§4",
+      "text": "The boy ran from here and fell down there."
+    },
+    {
+      "ref": "§5",
+      "text": "Where has he come from?"
+    },
+    {
+      "ref": "§6",
+      "text": "I saw a deer that had been bitten by a snake and had died."
+    },
+    {
+      "ref": "§7",
+      "text": "The man seeing (having seen) his son returned from the village became happy (glad)."
+    },
+    {
+      "ref": "§8",
+      "text": "The house built by the carpenter was bought by the householder."
+    },
+    {
+      "ref": "§9",
+      "text": "The trees cut by the servants fell down."
+    },
+    {
+      "ref": "§10",
+      "text": "The men who went to the monastery saw the Thera and bowed down."
+    },
+    {
+      "ref": "§11",
+      "text": "Where have those men come from? TỪ VỰNG: - putta (đứa con trai) - pāṇātipāta (giết, sát sanh)  -11 IÀ - ari (kẻ thù)    B - ahesuṃ (là, qk., sn.) - atīva (rất nhiều, cực kỳ) - viramati (tiết chế, thu thúc), qkpt. virata - patta (bình bát) - hattha (bàn tay) - asi (thanh gươm) BÀI TẬP 15 A. Dịch sang tiếng Việt:"
+    },
+    {
+      "ref": "§1",
+      "text": "Ahaṃ hiyyo gāmamhā idhāgato."
+    },
+    {
+      "ref": "§2",
+      "text": "Puriso rukkhamhā patitvā mataṃ puttaṃ disvā rodi."
+    },
+    {
+      "ref": "§3",
+      "text": "Senāpatinā arīhi muñcitaṃ bhātikaṃ disvā gahapati atīva tuṭṭho ahosi."
+    },
+    {
+      "ref": "§4",
+      "text": "Suriyo uggato hoti, tumhe pana idāni pi sayatha."
+    },
+    {
+      "ref": "§5",
+      "text": "Therena anusiṭṭhā manussā pāṇātipātā viratā ahesuṃ."
+    },
+    {
+      "ref": "§6",
+      "text": "Te dhammaṃ caritvā saggaṃ gatā."
+    },
+    {
+      "ref": "§7",
+      "text": "Kuhiṃ ṭhito tvaṃ gehaṃ āgataṃ coraṃ passi?"
+    },
+    {
+      "ref": "§8",
+      "text": "Patto hatthamhā patito bhinno ahosi."
+    },
+    {
+      "ref": "§9",
+      "text": "Senāninā asinā pahaṭā arayo patitā matā."
+    },
+    {
+      "ref": "§10",
+      "text": "Buddho bhikkhūhi ca upāsakehi ca vandito pūjito ca āsi. B.  Dịch  sang  tiếng  Pāḷi (những từ được  in nghiêng cần được dịch sang Quá khứ Phân từ):"
+    },
+    {
+      "ref": "§1",
+      "text": "Cơm, đã được nấu bởi người đầu bếp, đã ăn bởi các người hầu."
+    },
+    {
+      "ref": "§2",
+      "text": "Chúng tôi đã nhìn thấy cái cây đã bị đổ gãy."
+    },
+    {
+      "ref": "§3",
+      "text": "Người đàn ông (đã) vừa đến đây đâu rồi?"
+    },
+    {
+      "ref": "§4",
+      "text": "Đứa bé trai đã chạy từ đây, và đã rơi xuống đó."
+    },
+    {
+      "ref": "§5",
+      "text": "Anh ấy mới từ đâu đến? (Anh ấy là người từ đâu đến?)"
+    },
+    {
+      "ref": "§6",
+      "text": "Tôi nhìn thấy con nai đã bị cắn bởi con rắn, và đã vừa chết rồi."
+    },
+    {
+      "ref": "§7",
+      "text": "Người đàn ông khi nhìn thấy đứa con trai trở về từ nhà từ làng đã rất vui mừng."
+    },
+    {
+      "ref": "§8",
+      "text": "Ngôi nhà, đã được làm bởi người thợ mộc, đã được mua bởi người gia chủ."
+    },
+    {
+      "ref": "§9",
+      "text": "Những cái cây, đã bị chặt bởi các người hầu, đã ngã xuống."
+    },
+    {
+      "ref": "§10",
+      "text": "Những người  đàn ông  đã  được  đi đến  tịnh xá, nhìn thấy vị trưởng lão, và đảnh lễ."
+    },
+    {
+      "ref": "§11",
+      "text": "Những người đó đã vừa đến từ đâu? LESSON 16 Dative and Genitive Cases"
+    },
+    {
+      "ref": "§59",
+      "text": "In Dative Singular the final a of the noun‑stem is changed into āya and assa as well, thus building two forms: - Buddhāya, Buddhassa (to / for the Buddha). To stems ending in i, ī, u and ū, -no as well as -ssa are added. Stem  Dative Singular muni  munino, munissa (to / for the sage) senānī  senānino, senānissa (to / for the general) garu  garuno, garussa (to / for the preceptor) vidū  viduno, vidussa (to / for the wise man) go  gavassa, gāvassa (to / for the ox) In  Genitive  Singular  only  -ssa  is  added  to  the  final  a.  The  Genitive Singular forms of other nouns are as the same as the Dative Singulars. Stem  Genitive Singular Buddha  Buddhassa (of the Buddha, the Buddha’s) muni  munino, munissa (of the sage, the sage’s) senānī  senānino, senānissa (of the general, the general’s) garu  garuno, garussa (of the preceptor, the preceptor’s) vidū  viduno, vidussa (of the wise man, the wise man’s) The anomalous noun 'go' has two forms as gavassa, gāvassa. Dative and Genitive Plurals To form the Dative and Genitive Plurals -naṃ is added to all these noun‑stems and before this ending the final vowel of all the nouns becomes long. Noun‑stem  Dative and Genitive Plurals Buddha  Buddhānaṃ (to / for the Buddhas, of the Buddhas) muni  munīnaṃ (to / for the sages, of the sages) senānī senānīnaṃ (to / for the generals, of the generals) garu  garūnaṃ  (to / for the preceptors, of the preceptors) vidū  vidūnaṃ (to / for the wise men, of the wise men) go  gavaṃ, gunnaṃ, gonaṃ (to / for the oxen, of the oxen) Note: The special Dative Singular form of nouns ending in ‘a’ like Buddha is ‘Buddhāya’."
+    }
+  ],
+  "tables": [],
+  "vocabulary": [],
+  "exercises": [],
+  "drills": [],
+  "answer_key": {
+    "lesson": 14,
+    "trang": 461
+  },
+  "needs_review": true
+}

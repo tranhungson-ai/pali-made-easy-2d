@@ -1,0 +1,321 @@
+{
+  "schema_version": 1,
+  "id": "lesson_31",
+  "number": 31,
+  "title_vi": "BÀI HỌC 31",
+  "title_en": "",
+  "status": "draft",
+  "source": {
+    "pdf_pages": [
+      307,
+      308,
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      315,
+      316,
+      317,
+      318,
+      319,
+      320,
+      321,
+      322
+    ],
+    "kind": "vi_final"
+  },
+  "content_notes": [],
+  "grammar": [
+    {
+      "ref": "§163",
+      "text": "Căn động từ sai khiến được hình thành bằng cách thêm một trong bốn phụ tố -e, -aya, -āpe và -āpaya vào gốc động từ hay vào căn động từ hiện tại. Dạng sai khiến khi hình thành như vậy được chia tất cả các thì và cách. Các gốc động từ và căn động từ hiện tại tận cùng bằng ā, và các gốc của đệ thất (7) động từ sử dụng các phụ tố -āpe và -āpaya. Các gốc động từ và căn động từ còn lại sử dụng cả bốn phụ tố trên. Trong động từ sai khiến, nguyên âm gốc được chuyển thành trường âm tùy ý. Đối với các căn động từ sai khiến, các biến tố động từ được thêm vào.   -0 IÀ B Căn động từ Gốc động từ  Hiện tại, Ngôi 3, Số ít sai khiến dāpeti, dāpayati √dā (cho, bố thí, dāpe, dāpaya  (khiến / bảo người khác cúng dường) cho, bố thí, cúng dường) hāpeti, hāpayati (khiến / √hā (từ bỏ)   hāpe, hāpaya bảo người khác từ bỏ) √cur (trộm, ăn cắp)  corāpe, corāpaya  corāpeti, corāpayati √dis (thuyết)  desāpe, desāpaya  desāpeti, desāpayati kāre, kāraya  kāreti, kārayati √kar (làm) kārāpe, kārāpaya  kārāpeti, kārāpayati bhoje, bhojaya  bhojeti, bhojayati √bhuj (ăn) bhojāpe, bhojāpaya  bhojāpeti, bhojāpayati Ngoại lệ: √ji (chiến thắng)  jāpe, jāpaya  jāpeti, jāpayati √ni (dẫn dắt)  nāpe, nāpaya  nāpeti, nāpayati adhi + √i (học)  ajjhāpe, ajjhāpaya  ajjhāpeti, ajjhāpayati √pī (vui vẻ, hài lòng)  pīṇe, pīṇaya  pīṇeti, pīṇayati"
+    },
+    {
+      "ref": "§164",
+      "text": "When a causative affix is added to a root of an intransitive verb, it becomes transitive. Causative Root  Present 3rd Person Singular base √pat (to fall)  pāre   pāteti (causes to fall, fells) √has (to laugh)  hāse  hāseti (makes another laugh) √bhū (to become)  bhāve  bhāveti (makes become, develops)"
+    },
+    {
+      "ref": "§165",
+      "text": "By  adding  the  suffixes  tvā,  etc.  to  the  causative  base,  their gerunds and other verbal forms are construed. Present tense  dāpeti   (causes to give) Imperative  dāpetu   (may he cause to give) Optative  dāpeyya   (he should cause to give) Aorist  (a)dāpesi, dāpayi (caused to give) Past indefinite  adāpayā   (caused to give) Future  dāpessati   (he will cause to give) Conditional  adāpessa   (he caused to give) Present Participle  dāpayant, dāpayamāna (causing to give) Past Participle  dāpita, dāpitavant, dāpitāvin (caused to give) Gerund  dāpetvā   (having caused to give) Infinitive  dāpetuṃ   (to cause to give)"
+    },
+    {
+      "ref": "§166",
+      "text": "The causative form of a transitive verb admits two objects. E.g. - Suppavāsā taṃ dārakaṃ Bhagavataṃ vandāpeti (The lady Suppavāsā caused that child to bow down to the Lord). Ud 17. Sometimes the agent that has caused to do the action is placed in the Instrumental Case. E.g. -  Brāhmaṇo  uṇhodakaṃ  kājaṃ  purisena  gāhāpetvā phāṇitassa ca puṭaṃ āyasmato Upavānassa pādāsi (The  brahmin  made  a  man  take  hot  water  on  a carrying‑pole and offered a basket of molasses to the venerable Upavāna). S I 175."
+    },
+    {
+      "ref": "§164",
+      "text": "Khi một phụ tố sai khiến được thêm vào gốc của nội động từ, nó sẽ trở thành ngoại động từ. Căn động Gốc động từ  Hiện tại, Ngôi 3, Số ít từ sai khiến √pat (rơi, té, ngã)  pāre   pāteti (khiến / làm cho rơi, té, ngã) √has (cười)  hāse      hāseti (khiến / làm cho người khác cười) √bhū (là, trở thành)  bhāve  bhāveti (khiến / làm cho trở thành, tu tập)"
+    },
+    {
+      "ref": "§165",
+      "text": "Bằng việc thêm vào hậu tố tvā, v.v… vào căn động từ sai khiến, danh động từ của chúng, và các dạng động từ khác là được phối hợp. Thì hiện tại  dāpeti   (khiến / bảo cho, bố thí, cúng) Mệnh lệnh cách  dāpetu   (hãy khiến / bảo cho, bố thí, cúng)  -0 IÀ Mong mỏi cách  dāpeyya   (nên khiến / bảo cho, bố thí, cúng)  B Thì quá khứ  (a)dāpesi, dāpayi (đã khiến / bảo cho, bố thí) Bất định khứ  adāpayā   (đã khiến / bảo cho, bố thí, cúng) Thì tương lai  dāpessati   (sẽ khiến / bảo cho, bố thí, cúng) Điều kiện (nếu)  adāpessa   (nếu … khiến / bảo cho, bố thí, cúng) Hiện tại Phân từ  dāpayant, dāpayamāna (khi đang … khiến / bảo cho) Quá khứ Phân từ  dāpita, dāpitavant, dāpitāvin (đã được …khiến cho) Danh động từ  dāpetvā   (sau khi khiến / bảo cho, bố thí) Nguyên thể  dāpetuṃ   (để khiến / bảo cho, bố thí, cúng)"
+    },
+    {
+      "ref": "§166",
+      "text": "Hình thức sai khiến của ngoại động từ chấp nhận hai vị ngữ (đối cách). Ví dụ: - Suppavāsā taṃ dārakaṃ Bhagavataṃ vandāpeti (Nàng Suppavāsā đã bảo đứa bé trai đảnh lễ Đức Thế Tôn). Ud 17. Đôi khi, tác nhân sai khiến làm hành động đó được sử dụng bằng Sử Dụng Cách. Ví dụ: -  Brāhmaṇo  uṇhodakaṃ  kājaṃ  purisena  gāhāpetvā phāṇitassa ca puṭaṃ āyasmato Upavānassa pādāsi (Người  Bà‑la‑môn  đã  bảo  người  đàn  ông  lấy  nước nóng  từ  gánh  nướcđòn gánh,  và  cúng  dường  hũ  đường mật đến tôn giả Upavāna). S I 175."
+    },
+    {
+      "ref": "§167",
+      "text": "Double Accusatives: Some verbs admit two objects. Some of them are given below. √duh   (to milk)  √bhikkh (to beg food) √vah    (to carry, bear away)  √yāc         (to beg) √sās   (to instruct)  √har         (to take away) √rudh (to obstruct, [besiege; imprison])  √nī (to lead) Examples: - Khīranikā dhenuṃ khīraṃ duhanti (the dairy folk draw milk from the cow). (S I 174) - Pañhaṃ taṃ samaṇa pucchissāmi (Friar, I will ask you a question). (S I 214) - Puriso gāviṃ gāmaṃ nayati (the man takes the cow to the village). Denominatives"
+    },
+    {
+      "ref": "§168",
+      "text": "Some verbs are formed by adding affixes and verbal terminations to nouns, adjectives, indeclinables and onomatopoeic words. Substantive  affix  Verb sārajja   (shyness)  a  sārajjati      (he is shy) phassati      (he touches), phassa   (contact)  a pp. phassita āhāra     (food)  e, aya  āhāreti, āhārayati (he eats) mutta     (urine)  e, aya  omutteti, omuttayati (he passes urine) sukha    sukheti, sukhayati (he makes e, aya (happiness)                                     another happy) kiṅkina (tinkling sound)  āya  kiṅkināyati (it tinkles) cicciṭa    (noise cit)  āya  cicciṭāyati (it makes the noise ‘ciccit’) kukkucca (remorse,   kukkuccāyati (he feels remorse, āya worry, restlessness)          he doubts) ciṅgula   (windmill)  āya  ciṅgulāyati            (it revolves) cira         (long time)  āya  cirāyati                     (he delays) piya        (dear)  āya  piyāyati             (he holds dear) putta      (child)  iya  puttiyati      (he desires a child) patiseniyati (sends army against sena       (army)  iya the enemy, fights) daḷha     (firm)  ya  daḷhayati       (it becomes firm) namo(namas) (bow)  ya  namassati(namasyati) (he bows down) kaṇḍu (scratching)  ya  kaṇḍūyati, kaṇḍūvati (he scratches, itches)"
+    },
+    {
+      "ref": "§167",
+      "text": "Gấp đôi Đối Cách: Vài động từ chấp nhận 2 vị ngữ (đối cách). Một số trong số chúng được liệt kê dưới đây. √duh (vắt sữa)  √bhikkh (xin ăn, khất thực) √vah (mang, mang đi)  √yāc         (xin) √sās  (hướng dẫn, chỉ dạy)  √har         (mang đi, lấy đi) √rudh (ngăn cản, cản trở, [bao vây, bỏ tù])  √nī (dẫn dắt) Ví dụ: - Khīranikā dhenuṃ khīraṃ duhanti (những người vắt bò lấy sữa từ con bò cái). (S I 174) - Pañhaṃ taṃ samaṇa pucchissāmi (thưa Sa‑môn, con sẽ hỏi câu hỏi đó). (S I 214) - Puriso gāviṃ gāmaṃ nayati (người đàn ông dẫn con bò cái về làng). Chỉ Định Theo Tên  33 -0"
+    },
+    {
+      "ref": "§168",
+      "text": "Vài động từ được hình thành bằng cách thêm các phụ tố, biến tố   IÀB của động từ vào các danh từ, tính từ, bất biến từ, và từ tượng thanh. Từ nguyên  Phụ tố  Động từ sārajja   (sự thẹn thùng)  a  sārajjati      (e thẹn) phassati      (xúc chạm), phassa   (sự xúc chạm)  a qkpt. phassita āhāra     (vật thực)  e, aya  āhāreti, āhārayati (ăn, dùng) mutta     (nước tiểu)  e, aya  omutteti, omuttayati (đi tiểu) sukheti, sukhayati (làm / khiến sukha   (hạnh phúc)  e, aya cho người khác hạnh phúc) kiṅkina (tiếng leng keng)  āya  kiṅkināyati (kêu leng keng) cicciṭa    (tiếng xì xì)  āya  cicciṭāyati (nghe / kêu ‘xì xì’) kukkuccāyati (cảm thấy hối quá kukkucca (hối, hối quá)  āya [bồn chồn, do dự], hoài nghi) ciṅgula   (cối xay gió)  āya  ciṅgulāyati (quay tròn) cira         (dài lâu)  āya  cirāyati        (chậm trễ, trì hoãn) piya        (yêu mến)  āya  piyāyati       (thân thiện, yêu mến) putta   (con trai, con cái)  iya  puttiyati      (muốn có con) patiseniyati (gởi đạo quân chống sena       (đạo quân)  iya lại kẻ thù, tiến đánh) daḷha    (vững chắc)  ya  daḷhayati       (trở nên chắc chắn) namo(namas) (sự cúi lạy)  ya  namassati(namasyati) (cúi lạy, kính lễ) kaṇḍu (vết xước, sự gãi)  ya  kaṇḍūyati, kaṇḍūvati (cào, gãi, ngứa)"
+    },
+    {
+      "ref": "§169",
+      "text": "Desideratives: The  desideratives  are  few.  They  are  formed  from  roots  by adding affixes kha, cha and sa. The root is reduplicated. Root  affix  Verb √tij (to endure)  kha  titikkhati (he endures) √bhuj (to eat)  kha  bubhukkhati (he desires to eat i.e. is hungry) jīghacchati (he desires to eat). √ghas (to eat)  cha The reduplicated  ‘ga' becomes ‘ji’. √kit (to cure)  cha  tikicchati(cikicchati) (he treats with medicine) √su (to hear)  sa  sussūsati (he desires to hear) √man (to think)  sa  vīmaṃsati(mīmaṃsati) (he ponders over)"
+    },
+    {
+      "ref": "§170",
+      "text": "Intensives: The affix ‘a’ or ‘ya’ is added to a monosyllabic root to form the Intensive base. The root is reduplicated.  The rule for assimilation given in a previous lesson should be applied here too. Root  affix  Verb √lap (to talk)  ya  lālappati (talks incessantly) √kam (to go)  a  caṅkamati (walks up and down) √cal (to shake)  a  cañcalati(calcalati) (trembles) Compound verbs"
+    },
+    {
+      "ref": "§171",
+      "text": "Some verbs are compounded with nouns, adjectives or indeclinables. An ‘ī’ is inserted (most often) between the substantive and the verb. nouns, adj. or ind.  Compound verbs sīta           (cold)  sītībhavati       (it becomes cold, becomes cool) kabala     (lump)  kabalīkaroti                                (he lumps) uttāna      (manifest)  uttānībhavati        (it becomes manifest) eka            (one)  ekībhavati                                (he is alone) āvī              (evident)  āvībhavati                       (becomes evident) pātu(r)     (evident)  pātubhavati                             (he appears) antara      (inner)  antaradhāyati                   (he disappears)"
+    },
+    {
+      "ref": "§172",
+      "text": "So (he, that one), eso (this one) are shortened to sa and esa most often. - sa evamāha (so evaṃ āha), - esa deva (eso deva)"
+    },
+    {
+      "ref": "§173",
+      "text": "Āha is the perfect verb‑form of the root √ah. But in Pāḷi it is used to express the sense ‘said’. Its Plurals are āhu and āhaṃsu."
+    },
+    {
+      "ref": "§169",
+      "text": "Mong mỏi: Các  dạng  mong  mỏi  là  ít.  Chúng  được  thành  lập  từ  các  gốc động từ bằng cách thêm các phụ tố  kha, cha và sa. Gốc động từ đó được lặp lại. Gốc động từ  Phụ tố  Động từ √tij (chịu đựng)  kha  titikkhati (chịu đựng) √bhuj (ăn)  kha  bubhukkhati (muốn ăn, tức là: đói, đang đói) jīghacchati (muốn ăn). √ghas (ăn)  cha Việc lặp lại  ‘ga' trở thành ‘ji’. √kit (chữa trị)  cha  tikicchati(cikicchati) (chữa trị bằng thuốc men) √su (nghe)  sa  sussūsati (muốn nghe) √man (suy nghĩ)  sa  vīmaṃsati(mīmaṃsati) (cân nhắc, thẩm sát)"
+    },
+    {
+      "ref": "§170",
+      "text": "Cường độ: Phụ tố ‘a’ hay ‘ya’ được thêm vào gốc động từ đơn âm tiết để tạo thành căn Cường độ. Gốc động từ được lặp lại. Quy luật đồng hóa  3 -0 âm được nói ở bài trước cũng nên được áp dụng ở đây.   IÀ B Gốc động từ  Phụ tố  Động từ √lap (nói)  ya  lālappati (nói huyên thuyên) √kam (đi)  a  caṅkamati (đi lên đi xuống, thiền hành) √cal (lắc)  a  cañcalati(calcalati) (run rẩy) Động từ ghép"
+    },
+    {
+      "ref": "§171",
+      "text": "Vài động từ được ghép với các danh từ, tính từ, hoặc bất biến từ. Nguyên âm 'ī' thường được chèn giữa danh từ và động từ đó. danh từ, tt. hay bbt.  Động từ ghép sīta           (lạnh)  sītībhavati         (trở nên lạnh, mát lạnh) kabala     (gộp lại)  kabalīkaroti      (gộp lại) uttāna       (minh bạch)  uttānībhavati      (trở nên minh bạch, rõ ràng) eka            (một)  ekībhavati              (ở một mình, có một mình) āvī               (hiển nhiên)  āvībhavati           (trở nên rõ ràng, minh bạch) pātu(r)     (rõ ràng)  pātubhavati       ( xuất hiện) antara      (bên trong)   antaradhāyat i   (biến mất)"
+    },
+    {
+      "ref": "§172",
+      "text": "So (anh ấy, cái đó), eso (cái này) thường được rút ngắn thành sa và esa. - sa evamāha (so evaṃ āha), - esa deva (eso deva)"
+    },
+    {
+      "ref": "§173",
+      "text": "Āha là dạng động từ (quá khứ) hoàn thành của gốc √ah. Nhưng trong Pāḷi, nó được sử dụng để diễn tả ý nghĩa 'đã nói'. Số nhiều của nó là āhu và āhaṃsu. VOCABULARY: Masculine Nouns visāṇa,                       horn  sesa, what remains, residue tapoda,            hot spring  vāda, disputation, argument sappurisa,      good man  bhoga,         wealth, property mātā-pitaro (compound), dāra,             wife mother and father dāsa,             serf, servant  kamma-kara, workman porisa,         person who serves  mitta,            friend amacca,      companion  puñja,           heap, pile mahāsatta, great being  mahā-jana, people himavanta, himalaya district  dhamma-guṇa, virtue pabbhāra, mountain cave, mountain naraka,       deep pit side, mountain slope rājānubhāva, majesty / glory Kāsi-rājan, the king of Kāsis of a king ānubhāva, majesty, glory, saṅghārāma, monastery splender, pomp Feminine Nouns piṭṭhi,         back (of body)  sussusā, desire to listen to saññā,        perception  vedanā, feeling sīvathikā, cemetery  purāṇa-dutiyikā, former wife bāhā, hand  devī,     queen isi-pabbajjā, entering the Order of ascetics Neuter Nouns mitta, friend  aṅguli-patodaka, nudging with fingers havya, oblation  dhūmāyitatta, becoming smoky, clouding over, obscuration sīsa, head   pārivattaka, exchanged robe rajja, kingdom, kingship   timirāyitta, becoming dark, darkness, gloom santhāgāra, council hall   hirañña-suvaṇṇa, bullion and gold yāna, carriage, vehicle  nava-kamma, repairing, new understanding pariyosāna, end  giri-dugga, mountain difficult of access dugga, impassable, fortress TỪ VỰNG: Danh từ Nam tánh visāṇa, sừng  sesa, còn sót lại, phần dư ra tapoda, suối nước nóng  vāda, sự tranh luận, sự tranh cãi sappurisa, thiện nam tử  bhoga, tài sản, của cải mātā-pitaro (từ ghép), dāra, người vợ cha mẹ dāsa, người hầu nam  kamma-kara, người làm công porisa, người phục dịch  mitta, bạn bè, người bạn amacca, người bạn, người đồng hành  puñja, đống, chồng mahāsatta, đại chúng sanh  mahā-jana, người himavanta, núi Hy‑mã‑lạp  dhamma-guṇa, đức hạnh (ân đức Pháp) pabbhāra, hang núi, dốc núi,   33 naraka, hố sâu  -0 sườn núi   IÀ B rājānubhāva, sự uy nghi / Kāsi-rājan, vua của dân chúng Kāsi huy hoàng của một vị vua ānubhāva, uy nghi, vinh quang, saṅghārāma, tịnh xá, Tăng xá lộng lẫy, tráng lệ Danh từ Nữ tánh piṭṭhi,       lưng (của cơ thể)  sussusā, muốn lắng nghe saññā,       tưởng  vedanā, thọ, cảm giác sīvathikā, nghĩa địa, bãi tha ma  purāṇa-dutiyikā, người vợ trước bāhā,         bàn tay  devī,       hoàng hậu isi-pabbajjā, gia nhập đời sống ẩn sĩ Danh từ Trung tánh mitta, người bạn  aṅguli-patodaka, thọc lét bằng ngón tay havya, sự hiến cúng  dhūmāyitatta, việc đầy khói sīsa, cái đầu   pārivattaka, việc trao đổi y rajja, vương quốc, vương quyền    timirāyitta, u ám, bóng tối santhāgāra, hội trường  hirañña-suvaṇṇa, vàng và tiền yāna, xe, xe cộ, xe ngựa  nava-kamma, việc sửa chữa, việc làm mới pariyosāna, chấm dứt  giri-dugga, ngọn núi khó leo dugga, không thể vượt qua, pháo đài Adjectives ekacīvara, single‑robed,   vipubbaka-jāta, festering, decomposing under‑robe paritta, little, tiny, limited  ekāha-mata, dead for one day ulāra, great, much, noble  evamdhamma, of this nature pubba, pus, suppuration  yutta, endowed with, proper, yoked tīha-mata, three days dead  dvīha-mata, two days dead ramanīya, beautiful  Āḷavika, living in Āḷavī country vinīlaka, discoloured  anusuyyaka, not envious, not jealous suduttara, very difficult to get out of uddhumātaka, swollen / cross over / pass over /escape bhadra, lofty, excellent   aneka-tala, many palm trees deep sattarasa-vaggiya, belong to the group of seventeen etamanatīto, not passed over this nature evambhāvin, becoming thus in nature, of similar nature brahmaloka-parāyaṇa, destined for the heaven of the higher gods chabbaggiya (cha-vaggiya) belonging to the group of the six Verbs and Participles pavisati (pa + √vis), enters, goes in                              pp. pavittha sandhūpāyati (denom. fr. saṃ + √dhūp), causes thick smoke to rise up sampadhūpāyati, causes thick smoke to rise up still more, sends forth steam (smokes, steams) parisiñcati (pari + √sic), bathes, sprinkles all over            pp. parisitta paccuttarati (pati + ut + √tar), comes back out of the water, emerges pubbāpayati (denom. fr. pubba), brings back to the former condition, dries, dries the body after bath nipādeti (causative fr. nipajjati), causes to lie down, or sleep (rest) parāmasati (parā + √mas), trokes, touches, rubs,    pp. parāmaṭṭha gaṇhāti (√gah), takes, holds of, seizes, comprehends,       ger. gahetvā pavesayati (caus. fr. pa + √vis), causes to enter, puts in bhedeti (√bhid), breaks down, (causes to break, divide or disunite) nirodhati (denom. fr. nirodha), ceases, annihilates, destroys pasaṃsati (pa + √saṃs), praises, commends            pp. pasattha chaḍḍeti (√chaḍḍ), throws aside, abandons; rejects; leaves upasaṃharati (upa + saṃ + √har), compares, collects, concentrates paṭicchādeti (pati + √chad), covers, hides Tính từ ekacīvara, đơn y, y nội  vipubbaka-jāta, mưng mủ, phân hủy paritta, ít ỏi, nhỏ, giới hạn  ekāha-mata, chết trong một ngày ulāra, vĩ đại, nhiều, cao quý  evamdhamma, bản chất là như vậy pubba, có mưng mủ   yutta, liên hệ, thích hợp, ách (trói buộc) tīha-mata, chết trong ba ngày  dvīha-mata, chết trong hai ngày ramanīya, đẹp, vui thích  Āḷavika, (người) sống ở thành Āḷavī vinīlaka, xanh đen, tím tái  anusuyyaka, không ganh tị uddhumātaka, đã bị   suduttara, rất khó ra khỏi / băng qua trương lên                        / vượt qua / thoát khỏi bhadra, cao quý, ưu tú  aneka-tala, nhiều cây cọ sattarasa-vaggiya, thuộc nhóm 17 etamanatīto, không vượt khỏi tánh chất ấy  3 -0 evambhāvin, bản tánh là như vậy, trở thành như vậy, sẽ như vậy   IÀ B brahmaloka-parāyaṇa, hướng đến cõi Phạm Thiên chabbaggiya (cha-vaggiya) thuộc nhóm sáu Động từ và Phân từ pavisati (pa + √vis), đi vào, gia nhập                        qkpt. pavittha sandhūpāyati (đt.đd. từ saṃ + √dhūp), khiến khói dày bốc lên sampadhūpāyati, làm cho khói dày bốc lên nhiều hơn, phóng ra hơi nước (xông khói, bốc hơi) parisiñcati (pari + √sic), tắm, tưới, rải khắp         qkpt. parisitta paccuttarati (pati + ut + √tar), lên khỏi (nước), nổi lên pubbāpayati (đt.đd. từ pubba), trở về trạng thái ban đầu (khôi phục), làm khô, lau khô thân sau khi tắm nipādeti (sai khiến của nipajjati), làm cho nằm xuống, hay ngủ (nghỉ ngơi) parāmasati (parā + √mas), vuốt ve, xúc chạm, cọ xát        qkpt. parāmaṭṭha gaṇhāti (√gah), lấy, giữ, hiểu, nắm bắt                       dđt. gahetvā pavesayati (skh. từ pa + √vis), làm cho đi vào, đặt vào bhedeti (√bhid), bẻ gãy, (làm cho tan rã, chia rẽ, hay bất hoà) nirodhati (đt.đd. từ nirodha), đoạn tận, diệt tận, chấm dứt pasaṃsati (pa + √saṃs), tán thán, ca ngợi             qkpt. pasattha chaḍḍeti (√chaḍḍ), vứt đi, bỏ đi, từ chối, rời bỏ, quăng upasaṃharati (upa + saṃ + √har), so sánh, thu thập, định tâm paṭicchādeti (pati + √chad), che đậy, cất giấu Verbs and Participles (cont.) āmanteti (ā+ mant), addresses, calls for (invites, summons) sodhāpeti (caus. fr. sodheti), causes to clean, or correct eti (ā + √i), comes paricāreti (caus. fr. paricarati), gratifies senses, amuses oneself abhirūhati (abhi + √ruh), ascends, mounts, gets into a vehicle āgañchi, same as āgacchi paṭipajjati (paṭi + √pad), manages, goes along, practices, travels māpeti (√mā), builds, makes, constructs ahosi (aorist 3rd pers. sing. of √bhū), was samanusāsati (saṃ + anu + √sās), instructs, directs, exhorts nāmari (na + amari, aor.), not died sussūsati (des. fr. √su), desires to listen to,                  prest part. sussūsant ramati, is delighted in, enjoys, finds amusement in,         pp. rata pāteti (caus. fr. patati), fells, causes to fall, throws off,  pp. pātita yojāpeti (caus. fr. yojeti), causes to yoke (tie), gets harnessed uyyāti (ud + √yā), sets out, gets out, go away Indeclinables seyyathāpi (taṃ-yathā-api), such as, as if, just like pi, api, and, also, too EXERCISE 31 A. Translate into English:"
+    },
+    {
+      "ref": "§1",
+      "text": "So  miga-visāṇena  piṭṭhiṃ  kaṇḍūvamāno  santhāgāraṃ pavisati. M I 344"
+    },
+    {
+      "ref": "§2",
+      "text": "Bhikkhū  kukkuccāyantā  bhikkhunīnaṃ  pārivattakaṃ  na denti. Vin IV 60"
+    },
+    {
+      "ref": "§3",
+      "text": "Tena  kho  pana  samayena  dhūmāyitattaṃ  timirāyitattaṃ gacchateva. S I 122"
+    },
+    {
+      "ref": "§4",
+      "text": "So  havya-seso  udake  pakkhitto  cicciṭāyati  ciṭiciṭāyati sandhūpāyati sampadhūpāyati. S I 169"
+    },
+    {
+      "ref": "§5",
+      "text": "Putto me Buddha-seṭṭhassa dhammaṃ suddhaṃ piyāyati.  S  I 210"
+    },
+    {
+      "ref": "§6",
+      "text": "Sussūsā(ya) labhate paññaṃ. S 1214"
+    },
+    {
+      "ref": "§7",
+      "text": "Āyasmā Samiddhi Tapode gattāni parisiñcitvā paccuttaritvā ekacīvaro aṭṭhāsi gattāni pubbāpayamāno. S I 8 Động từ và Phân từ (tiếp) āmanteti (ā+ mant), nói, gọi (mời, thỉnh, triệu hồi) sodhāpeti (skh. fr. sodheti), làm cho sạch sẽ, hay đúng đắn eti (ā + √i), lại, trở lại paricāreti (skh. từ paricarati), thỏa mãn (các giác quan), tự tiêu khiển abhirūhati (abhi + √ruh), leo lên, trèo lên, cưỡi lên, bước vào (xe) āgañchi, giống như āgacchi paṭipajjati (paṭi + √pad), thu xếp, cai quản, đi theo, thực hành, du hành māpeti (√mā), xây dựng, kiến tạo ahosi (quá khứ, 3., si. của √bhū), đã là, đã trở thành samanusāsati (saṃ + anu + √sās), hướng dẫn, chỉ dẫn, giáo huấn nāmari (na + amari, qk.), không chết, bất tử sussūsati (đt.mm. từ √su), muốn lắng nghe,              htpt. sussūsant  3 -0 ramati, vui thích, hân hoan, tìm niềm vui trong,            qkpt. rata   IÀ B pāteti (skh. fr. patati), té ngã, làm cho ngã, ném đi,     qkpt. pātita yojāpeti (skh. fr. yojeti), làm cho trói buộc, bị trói buộc uyyāti (ud + √yā), lên đường, khởi hành, ra ngoài, đi khỏi Bất biến từ seyyathāpi (taṃ-yathā-api), như là, cũng như, như thể pi, api, và, cũng, cũng vậy BÀI TẬP 31 A. Dịch sang tiếng Việt:"
+    },
+    {
+      "ref": "§1",
+      "text": "So  miga-visāṇena  piṭṭhiṃ  kaṇḍūvamāno  santhāgāraṃ pavisati. M I 344"
+    },
+    {
+      "ref": "§2",
+      "text": "Bhikkhū  kukkuccāyantā  bhikkhunīnaṃ  pārivattakaṃ  na denti. Vin IV 60"
+    },
+    {
+      "ref": "§3",
+      "text": "Tena  kho  pana  samayena  dhūmāyitattaṃ  timirāyitattaṃ gacchateva. S I 122"
+    },
+    {
+      "ref": "§4",
+      "text": "So  havya-seso  udake  pakkhitto  cicciṭāyati  ciṭiciṭāyati sandhūpāyati sampadhūpāyati. S I 169"
+    },
+    {
+      "ref": "§5",
+      "text": "Putto me Buddha-seṭṭhassa dhammaṃ suddhaṃ piyāyati.  S  I 210"
+    },
+    {
+      "ref": "§6",
+      "text": "Sussūsā(ya) labhate paññaṃ. S 1214"
+    },
+    {
+      "ref": "§7",
+      "text": "Āyasmā Samiddhi Tapode gattāni parisiñcitvā paccuttaritvā ekacīvaro aṭṭhāsi gattāni pubbāpayamāno. S I 8"
+    },
+    {
+      "ref": "§8",
+      "text": "Abhedi kāyo nirodhi saññā, vedanā sītī-bhaviṃsu sabbā. Ud 93"
+    },
+    {
+      "ref": "§9",
+      "text": "Vādaṃ hi eke paṭiseniyanti, na te pasaṃsāma parittapaññe. Sn 398"
+    },
+    {
+      "ref": "§10",
+      "text": "Sappuriso  kho  mahārāja  ulāre  bhoge  labhitvā  attānaṃ sukheti  pīṇeti,  mātā-pitaro  sukheti  pīṇeti,  putta-dāre sukheti  pīṇeti,  dāsa-kammakara-porise  sukheti  pīṇeti, mittāmacce sukheti pīṇeti. S. I 90"
+    },
+    {
+      "ref": "§11",
+      "text": "Puna  ca  paraṃ  bhikkhave  bhikkhu  seyyathā  pi  passeyya sarīraṃ  sīvathikāya  chaḍḍitaṃ  ekāha-mataṃ  vā  dvītha- mataṃ  vā  tīha-mataṃ  vā  uddhumātakaṃ  vinīlakaṃ vipubbaka-jātaṃ, so imameva kāyaṃ upasaṃharati “Ayam pi kho kāyo evaṃ-dhammo evambhāvī etamanatīto”ti. M. I 58"
+    },
+    {
+      "ref": "§12",
+      "text": "Tena kho pana samayena Āḷavikā bhikkhū nava-kammaṃ karontā rukkhaṃ chindanti pi chindāpenti pi. Vin IV 34"
+    },
+    {
+      "ref": "§13",
+      "text": "Te  bhikkhū  āyasmantaṃ  Sāgataṃ  ārāmaṃ  netvā  yena Bhagavā tena sīsaṃ katvā nipādesuṃ. Vin. IV 110"
+    },
+    {
+      "ref": "§14",
+      "text": "Tena kho pana samayena chabbaggiyā  bhikkhū sattarasa- vaggiye bhikkhū aṅguli-patodakena hāsesuṃ. Vin. IV 110"
+    },
+    {
+      "ref": "§15",
+      "text": "Atha  kho  āyasmato  Raṭṭhapālassa  pitā  mahantaṃ  hirañña- suvaṇṇassa  puñjaṃ  kārāpetvā  kilañjehi  paṭicchādāpetvā āyasmato Raṭṭhapālassa purāṇa-dutiyikaṃ āmantesi. M. II 63"
+    },
+    {
+      "ref": "§16",
+      "text": "Kiṃ  bhante  thero  kārāpeti  “Pabbhāraṃ  mahārāja sodhāpemi\". Vin. I 207"
+    },
+    {
+      "ref": "§17",
+      "text": "Ehi tvaṃ Raṭṭhapāla, bhuñja ca piva ca paricārehi ca. M. II 56"
+    },
+    {
+      "ref": "§18",
+      "text": "Atha  kho,  Ānanda,  Kikī  Kāsi-rājā  bhadrāni  bhadrāni yānāni yojāpetvā bhadraṃ yānaṃ abhirūhitvā Bārāṇasiṃ uyyāsi mahatā rājānubhāvena. M. II 49"
+    },
+    {
+      "ref": "§19",
+      "text": "Bhagavā tattha āgañchi, sīsaṃ mayhaṃ parāmasi, Bāhāya maṃ gahetvāna saṅghārāmaṃ pavesayī. Apa 723"
+    },
+    {
+      "ref": "§20",
+      "text": "Mahāsatto  deviyā  dhammaṃ  desetvā,  amacce sannipātetvā,  \"Bho  amaccā  tumhe  rajjaṃ  paṭipajjatha, ahaṃ  pabbajissāmī”ti  vatvā,  mahājanassa  rodantassa paridevantassa  uṭṭhāya  himavantaṃ  gantvā,  ramaṇīye padese  assamaṃ  māpetvā  isi-pabbajjaṃ  pabbajitvā  āyu- pariyosāne brahmaloka-parāyaṇo ahosi. J. IV 11"
+    },
+    {
+      "ref": "§21",
+      "text": "Te  maṃ  dhamma-guṇe  yuttaṃ  sussūsaṃ  anusuyyakaṃ samaṇā samanusāsanti isī dhamma-guṇe ratā. J.IV 134"
+    },
+    {
+      "ref": "§22",
+      "text": "Aneka-tāle  narake  gambhīre  ca  suduttare,  Pātito  giri- duggasmiṃ kena tvaṃ tattha nāmari. J.IV 195"
+    },
+    {
+      "ref": "§8",
+      "text": "Abhedi kāyo nirodhi saññā, vedanā sītī-bhaviṃsu sabbā. Ud 93"
+    },
+    {
+      "ref": "§9",
+      "text": "Vādaṃ hi eke paṭiseniyanti, na te pasaṃsāma parittapaññe. Sn 398"
+    },
+    {
+      "ref": "§10",
+      "text": "Sappuriso  kho  mahārāja  ulāre  bhoge  labhitvā  attānaṃ sukheti  pīṇeti,  mātā-pitaro  sukheti  pīṇeti,  putta-dāre sukheti  pīṇeti,  dāsa-kammakara-porise  sukheti  pīṇeti, mittāmacce sukheti pīṇeti. S. I 90"
+    },
+    {
+      "ref": "§11",
+      "text": "Puna  ca  paraṃ  bhikkhave  bhikkhu  seyyathā  pi  passeyya sarīraṃ  sīvathikāya  chaḍḍitaṃ  ekāha-mataṃ  vā  dvītha- mataṃ  vā  tīha-mataṃ  vā  uddhumātakaṃ  vinīlakaṃ vipubbaka-jātaṃ, so imameva kāyaṃ upasaṃharati “Ayam pi kho kāyo evaṃ-dhammo evambhāvī etamanatīto”ti. M. I 58"
+    },
+    {
+      "ref": "§12",
+      "text": "Tena kho pana samayena Āḷavikā bhikkhū nava-kammaṃ karontā rukkhaṃ chindanti pi chindāpenti pi. Vin IV 34"
+    },
+    {
+      "ref": "§13",
+      "text": "Te  bhikkhū  āyasmantaṃ  Sāgataṃ  ārāmaṃ  netvā  yena Bhagavā tena sīsaṃ katvā nipādesuṃ. Vin. IV 110  3 -0"
+    },
+    {
+      "ref": "§14",
+      "text": "Tena kho pana samayena chabbaggiyā  bhikkhū sattarasa- 3 IÀ B vaggiye bhikkhū aṅguli-patodakena hāsesuṃ. Vin. IV 110"
+    },
+    {
+      "ref": "§15",
+      "text": "Atha  kho  āyasmato  Raṭṭhapālassa  pitā  mahantaṃ  hirañña- suvaṇṇassa  puñjaṃ  kārāpetvā  kilañjehi  paṭicchādāpetvā āyasmato Raṭṭhapālassa purāṇa-dutiyikaṃ āmantesi. M. II 63"
+    },
+    {
+      "ref": "§16",
+      "text": "Kiṃ  bhante  thero  kārāpeti  “Pabbhāraṃ  mahārāja sodhāpemi\". Vin. I 207"
+    },
+    {
+      "ref": "§17",
+      "text": "Ehi tvaṃ Raṭṭhapāla, bhuñja ca piva ca paricārehi ca. M. II 56"
+    },
+    {
+      "ref": "§18",
+      "text": "Atha  kho,  Ānanda,  Kikī  Kāsi-rājā  bhadrāni  bhadrāni yānāni yojāpetvā bhadraṃ yānaṃ abhirūhitvā Bārāṇasiṃ uyyāsi mahatā rājānubhāvena. M. II 49"
+    },
+    {
+      "ref": "§19",
+      "text": "Bhagavā tattha āgañchi, sīsaṃ mayhaṃ parāmasi, Bāhāya maṃ gahetvāna saṅghārāmaṃ pavesayī. Apa 723"
+    },
+    {
+      "ref": "§20",
+      "text": "Mahāsatto  deviyā  dhammaṃ  desetvā,  amacce sannipātetvā,  \"Bho  amaccā  tumhe  rajjaṃ  paṭipajjatha, ahaṃ  pabbajissāmī”ti  vatvā,  mahājanassa  rodantassa paridevantassa  uṭṭhāya  himavantaṃ  gantvā,  ramaṇīye padese  assamaṃ  māpetvā  isi-pabbajjaṃ  pabbajitvā  āyu- pariyosāne brahmaloka-parāyaṇo ahosi. J. IV 11"
+    },
+    {
+      "ref": "§21",
+      "text": "Te  maṃ  dhamma-guṇe  yuttaṃ  sussūsaṃ  anusuyyakaṃ samaṇā samanusāsanti isī dhamma-guṇe ratā. J.IV 134"
+    },
+    {
+      "ref": "§22",
+      "text": "Aneka-tāle  narake  gambhīre  ca  suduttare,  Pātito  giri- duggasmiṃ kena tvaṃ tattha nāmari. J.IV 195 LESSON 32 Verbal Terminations"
+    },
+    {
+      "ref": "§174",
+      "text": "In Pāḷi language there are two sets of verbal terminations, namely, Parassa-pada (Active voice), and Attano-pada (Reflexive voice). As regards their meaning there is no distinction at all. Up  to  this  lesson  only  the  Parassa-pada  forms  have been  given.  They  are  met  with  both  in  prose  and  verse. Attano-pada forms are mostly seen in verses. Both kinds will be given below."
+    },
+    {
+      "ref": "§1",
+      "text": "Present Tense (Vattamānā Vibhatti) Parassa‑pada (Active voice)  Attano‑pada (Reflexive voice) Singular  Plural  Singular  Plural 1 mi  ma  e  mhe 2 si  tha  se  vhe 3 ti  anti  te  ante"
+    },
+    {
+      "ref": "§2",
+      "text": "Future Tense (Anāgata Vibhatti) Parassa‑pada (Active voice)  Attano‑pada (Reflexive voice) Singular  Plural  Singular  Plural 1 ssāmi  ssāma  ssaṃ  ssāmhe 2 ssasi  ssatha  ssase  ssavhe 3 ssati  ssanti  ssate  ssante"
+    },
+    {
+      "ref": "§3",
+      "text": "Imperative Mood (Pañcamī Vibhatti) Parassa‑pada (Active voice)  Attano‑pada (Reflexive voice) Singular  Plural  Singular  Plural 1 mi  ma  e  āmase 2 hi  tha  ssu  vho 3 tu  antu  taṃ  antaṃ"
+    },
+    {
+      "ref": "§4",
+      "text": "Optative Mood (Sattamī Vibhatti) Parassa‑pada (Active voice)  Attano‑pada (Reflective voice) Singular  Plural  Singular  Plural 1 eyyāmi (emi)  eyyāma (ema)  eyyaṃ  eyyāmhe 2 eyyāsi (esi)  eyyātha (etha)  etho  eyyavho 3 eyya (e)  eyyuṃ  etha  eraṃ"
+    }
+  ],
+  "tables": [],
+  "vocabulary": [],
+  "exercises": [],
+  "drills": [],
+  "answer_key": {
+    "lesson": 31,
+    "trang": 523
+  },
+  "needs_review": true
+}

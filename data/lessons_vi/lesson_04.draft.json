@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "id": "lesson_04",
+  "number": 4,
+  "title_vi": "BBài Giải 4, tr.439  1",
+  "title_en": "",
+  "status": "draft",
+  "source": {
+    "pdf_pages": [
+      59,
+      60
+    ],
+    "kind": "vi_final"
+  },
+  "content_notes": [],
+  "grammar": [
+    {
+      "ref": "§17",
+      "text": "Đại từ Nhân xưng cùng với động từ: Số ít  Số nhiều Ngôi  (1)  ahaṃ asmi Tôi là  mayaṃ asma (amha) Chúng tôi là Ngôi  (2)  tvaṃ asi Bạn là  tumhe attha Các bạn là Ngôi  (3)  so atthi Anh ấy là (có)  te santi   Họ là (có) Đại từ Nhân xưng cùng với động từ: Số ít  Số nhiều Ngôi  (1)  ahaṃ dhāvāmi tôi chạy  mayaṃ dhāvāma chúng tôi chạy Ngôi  (2)  tvaṃ dhāvasi bạn chạy  tumhe dhāvatha các bạn chạy Ngôi  (3)  so dhāvati  anh ấy chạy  te dhāvanti     họ chạy TỪ VỰNG: vasati   (anh ấy) ở, sống, cự ngụ  ghāyati  (anh ấy) ngửi kasati   (anh ấy) cày  sāyati   (anh ấy) nếm eti   (anh ấy) đi lại  phusati  (anh ấy) xúc chạm vapati   (anh ấy) gieo  cinteti   (anh ấy) suy nghĩ jināti   (anh ấy) chiến thắng, chinh phục  suṇāti  (anh ấy) nghe, lắng nghe bhāveti (anh ấy) tu tập, phát triển  tanoti   (anh ấy) truyền bá BÀI TẬP 4 A. Dịch sang tiếng Việt:"
+    },
+    {
+      "ref": "§1",
+      "text": "So kasati.  2. Mayaṃ sayāma."
+    },
+    {
+      "ref": "§3",
+      "text": "Ahaṃ phusāmi.   4. Te vapanti."
+    },
+    {
+      "ref": "§5",
+      "text": "Tumhe passatha.   6. So passati."
+    },
+    {
+      "ref": "§7",
+      "text": "Ahaṃ cintemi.   8. Tumhe ghāyatha."
+    },
+    {
+      "ref": "§9",
+      "text": "Te brūvanti.   10. So hanti."
+    },
+    {
+      "ref": "§11",
+      "text": "Mayaṃ ema.   12. Tumhe etha. B. Translate into Pāḷi:"
+    },
+    {
+      "ref": "§1",
+      "text": "You come (sg.).   2. I smell."
+    },
+    {
+      "ref": "§3",
+      "text": "He sows.   4. We think."
+    },
+    {
+      "ref": "§5",
+      "text": "You heap up (sg.).  6. They are sowing."
+    },
+    {
+      "ref": "§7",
+      "text": "We see.   8. You hear  (sg., pl.)."
+    },
+    {
+      "ref": "§9",
+      "text": "I am.   10. They kill. LESSON 5 Future Tense Singular  Plural 1st pers.  -(i)ssāmi  -(i)ssāma 2nd pers.  -(i)ssasi  -(i)ssatha 3rd pers.  -(i)ssati  -(i)ssanti Root: √dhāv (to run), base: dhāva 1st pers.  Ahaṃ dhāvissāmi  Mayaṃ dhāvissāma I shall run             We shall run 2nd pers.  Tvaṃ dhāvissasi  Tumhe dhāvissatha You will run            You will run 3rd pers.  So dhāvissati  Te dhāvissanti He will run         They will run Root: √kī, base: kiṇā 1st pers . Ahaṃ kiṇissāmi  Mayaṃ kiṇissāma I shall purchase    We shall purchase 2nd pers . Tvaṃ kiṇissasi  Tumhe kiṇissatha You will purchase    You will purchase 3rd pers . So kiṇissati  Te kiṇissanti He will purchase    They will purchase Root: √dis, base: dese 1st pers.  Ahaṃ desessāmi  Mayaṃ desessāma I shall expound    We shall expound 2nd pers. Tvaṃ desessasi Tumhe desessatha You will expound    You will expound 3rd pers.  So desessati  Te desessanti He will expound    They will expound"
+    }
+  ],
+  "tables": [],
+  "vocabulary": [],
+  "exercises": [],
+  "drills": [],
+  "answer_key": {
+    "lesson": 4,
+    "trang": 439
+  },
+  "needs_review": true
+}

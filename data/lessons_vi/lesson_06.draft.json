@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "id": "lesson_06",
+  "number": 6,
+  "title_vi": "-1",
+  "title_en": "",
+  "status": "draft",
+  "source": {
+    "pdf_pages": [
+      65,
+      66,
+      67,
+      68,
+      69,
+      70
+    ],
+    "kind": "vi_final"
+  },
+  "content_notes": [],
+  "grammar": [
+    {
+      "ref": "§18",
+      "text": "An Imperative verb in Pāḷi expresses a supplication, a blessing, a command, a gentle advice or even a curse. Thus, ‑ dhāvāmi may mean ‘I may run’, ‘May I run’, or ‘Let me run’. - Dhāvāma may mean ‘We may run’, ‘May we run’, or ‘Let us run’. - Dhāva, dhāvāhi, may mean ‘Run!’, ‘You may run’, ‘May you run’, or ‘Let you run’. - Dhāvatha may mean ‘Run!’, ‘You may run’, or ’Let you run’. - Dhāvatu may mean ‘He may run’, ‘May he run’, or ‘Let him run’. - Dhāvantu may mean ‘They may run’, ‘May they run’, or ’Let them run’."
+    },
+    {
+      "ref": "§19",
+      "text": "Before the termination -hi the final a of the base is lengthened as dhāvāhi. Optionally the termination -hi is dropped after the base ending in a or ā and the basic ā is shortened: dhāvāhi ‑> dhāva, kiṇāhi, kiṇa."
+    },
+    {
+      "ref": "§20",
+      "text": "The  particle  ‘mā’  standing  before  Imperative,  expresses  a prohibition; mā gaccha (don’t go!)"
+    },
+    {
+      "ref": "§21",
+      "text": "Some adverbs: Demonstrative  Relative  Interrogative atra, ettha, idha, iha  yatra, yattha  kutra, kattha tatra, tattha, tahiṃ   yahiṃ  kuhiṃ, kahaṃ ato, ito, tato  yato  kuto -1 IÀ B Gốc: √kī, căn từ: kiṇā Ngôi 1  kiṇāmi        Tôi có thể mua!  kiṇāma Chúng tôi có thể mua! Hãy để tôi mua!                     Hãy để chúng tôi mua! Ngôi 2 kiṇa, kiṇāhi Bạn có thể mua!   kiṇātha  Các bạn có thể mua! Bạn hãy mua!                      Các bạn hãy mua! Ngôi 3  kiṇātu   Anh ấy có thể mua!   kiṇantu        Họ có thể mua! Hãy để anh ấy mua!                        Hãy để họ mua ! Root: √as Ngôi 1  asmi, amhi Tôi có thể là!   asma, amha Chúng tôi có Hãy để tôi là!  thể là! Hãy để chúng tôi là! Ngôi 2  āhi               Bạn có thể là!   attha       C  ác bạn có thể là! Bạn hãy là!                         Các bạn hãy là! Ngôi 3  atthu      Anh ấy có thể là!   santu             H  ọ có thể là! Hãy để anh ấy là!                            Hãy để họ là!"
+    },
+    {
+      "ref": "§18",
+      "text": "Một động từ Mệnh lệnh trong tiếng Pāḷi diễn tả một lời thỉnh cầu,  một  lời  phúc  chúc,  một  mệnh  lệnh,  một  lời  khuyên  nhẹ nhàng hoặc thậm chí là một lời nguyền rủa. Do vậy, ‑ dhāvāmi có ý nghĩa: ‘Tôi có thể chạy’, ‘Mong cho tôi chạy’, hay ‘Hãy để tôi chạy’. -  Dhāvāma  có  ý  nghĩa:  ‘Chúng  tôi  có  thể  chạy,  ‘Mong  cho chúng tôi chạy’, hay ‘Hãy để chúng tôi chạy’. - Dhāva, dhāvāhi, có thể nghĩa: ‘(Bạn) Chạy đi!’, ‘Bạn có thể chạy’, ‘Mong cho bạn chạy’, hay ‘Hãy để bạn chạy’. - Dhāvatha có ý nghĩa: ‘(Các bạn) Chạy đi!’, ‘Các bạn có thể chạy’, hay 'Hãy để các bạn chạy’. - Dhāvatu có ý nghĩa: ‘Anh ấy có thể chạy’, ‘Mong cho anh ấy chạy’, hay ‘Hãy để anh ấy chạy’. - Dhāvantu có ý nghĩa: ‘Họ có thể chạy’, ‘Mong cho họ chạy’, hay 'Hãy để họ chạy’."
+    },
+    {
+      "ref": "§19",
+      "text": "Trước biến tố -hi thì nguyên âm a của căn từ biến thành trường âm như dhāvāhi. Hơn nữa, biến tố -hi được lược bỏ nếu căn từ tận cùng bằng a hay ā và căn từ ā biến thành đoản âm: dhāvāhi ‑> dhāva, kiṇāhi, kiṇa."
+    },
+    {
+      "ref": "§20",
+      "text": "Mạo từ ‘mā’ đứng trước Mệnh lệnh cách để diễn tả sự cấm đoán; mā gaccha (không được đi!)"
+    },
+    {
+      "ref": "§21",
+      "text": "Vài trạng từ: Trạng từ Chỉ định  Trạng từ Quan hệ  Trạng từ Nghi vấn atra, ettha, idha, iha  yatra, yattha  kutra, kattha tatra, tattha, tahiṃ   yahiṃ  kuhiṃ, kahaṃ ato, ito, tato  yato  kuto MEANINGS: -  atra, ettha, idha, iha:  .... (here) -  tatra, tattha, tahiṃ:  ...... (there,  [tatra:  in  that  case;  in  that regard; in this matter; in this connection]) -  ato, ito:  ................................. (from here) -  tato:  ........................................ (from there, from that, therefore) -  yatra, yattha, yahiṃ:  .... (where, where ever) -  yato:  ....................................... (from where, from what, wherefore) -  kutra, kattha, kuhiṃ, kahaṃ: (where?) -  kuto:  ...................................... (from where? from what?) ◈ Generally an adverb stands before a verb: Ahaṃ atra vasāmi (I live here). Ahaṃ ito gacchāmi (I go from here)."
+    },
+    {
+      "ref": "§22",
+      "text": "A relative adverb makes the sentence a relative one: Yatra so vasati, tatra ahaṃ gacchāmi (I go there where he lives). An interrogative adverb makes the sentence a question: kutra gacchasi (where do you go?  where  are  you  going?),  kuto  āgacchasi  (where  do  you  come from? where are you coming from?). EXERCISE 6 A. Translate into English:"
+    },
+    {
+      "ref": "§1",
+      "text": "So idha vasatu.   2. Te tatra gacchantu."
+    },
+    {
+      "ref": "§3",
+      "text": "Tumhe idha mā nisīdatha.   4. Mayaṃ tato kiṇāma."
+    },
+    {
+      "ref": "§5",
+      "text": "Kutra tumhe vasatha?"
+    },
+    {
+      "ref": "§6",
+      "text": "Yato te āgacchanti, ahaṃ tatra gacchissāmi."
+    },
+    {
+      "ref": "§7",
+      "text": "Yatra te vasanti mayaṃ tato āgacchāma."
+    },
+    {
+      "ref": "§8",
+      "text": "Mayaṃ ito kuhiṃ gacchissāma?"
+    },
+    {
+      "ref": "§9",
+      "text": "Te tatra tanontu."
+    },
+    {
+      "ref": "§10",
+      "text": "Mayaṃ jānāma."
+    },
+    {
+      "ref": "§11",
+      "text": "Yatra te vasanti tatra tumhe desetha."
+    },
+    {
+      "ref": "§12",
+      "text": "Tvaṃ mā desehi.   13. Te bhāventu."
+    },
+    {
+      "ref": "§14",
+      "text": "Kuhiṃ te corenti?   15. Te jinantu. B. Translate into Pāḷi:"
+    },
+    {
+      "ref": "§1",
+      "text": "Let them come here.   2. Where are they dwelling?"
+    },
+    {
+      "ref": "§3",
+      "text": "You may know. (sg., pl.)  4. May you conquer. (sg., pl.)"
+    },
+    {
+      "ref": "§5",
+      "text": "I am going where they are.   6. Where is he?"
+    },
+    {
+      "ref": "§7",
+      "text": "Let us buy therefrom.   8. We hear therefrom."
+    },
+    {
+      "ref": "§9",
+      "text": "Don’t kill there.   10. Let them come therefrom. -1 IÀ B Ý NGHĨA: -  atra, ettha, idha, iha: ..... (ở đây) -  tatra, tattha, tahiṃ: ........ (ở đó, [tatra: trong trường hợp đó; về mặt đó; trong vấn đề này; trong mối liên hệ này]) -  ato, ito:  ................................. (từ đây) -  tato:  ........................................ (từ đó, từ cái kia, do vậy) -  yatra, yattha, yahiṃ: ..... (ở đâu, ở nơi nào) -  yato:  ....................................... (từ đâu, từ cái gì, vì thế) -  kutra, kattha, kuhiṃ, kahaṃ: (ở đâu?) -  kuto:  ...................................... (từ đâu? từ cái gì?) ◈ Thông thường trạng từ đứng trước động từ: Ahaṃ atra vasāmi (Tôi sống ở đây). Ahaṃ ito gacchāmi (Tôi đi từ đây)."
+    },
+    {
+      "ref": "§22",
+      "text": "Trạng từ quan hệ làm cho câu trở thành câu có quan hệ: Yatra so vasati, tatra ahaṃ gacchāmi (Anh ấy sống nơi nào thì tôi đi đến nơi đó). Trạng từ nghi vấn làm cho câu trở thành một câu hỏi:  kutra  gacchasi  (bạn  đi  đến  đâu?  bạn  đang  đi  đến  đâu?), kuto āgacchasi (bạn từ đâu đến? bạn đang từ đâu đến?). BÀI TẬP 6 A. Dịch sang tiếng Việt:"
+    },
+    {
+      "ref": "§1",
+      "text": "So idha vasatu.   2. Te tatra gacchantu."
+    },
+    {
+      "ref": "§3",
+      "text": "Tumhe idha mā nisīdatha.   4. Mayaṃ tato kiṇāma."
+    },
+    {
+      "ref": "§5",
+      "text": "Kutra tumhe vasatha?"
+    },
+    {
+      "ref": "§6",
+      "text": "Yato te āgacchanti, ahaṃ tatra gacchissāmi."
+    },
+    {
+      "ref": "§7",
+      "text": "Yatra te vasanti mayaṃ tato āgacchāma."
+    },
+    {
+      "ref": "§8",
+      "text": "Mayaṃ ito kuhiṃ gacchissāma?"
+    },
+    {
+      "ref": "§9",
+      "text": "Te tatra tanontu."
+    },
+    {
+      "ref": "§10",
+      "text": "Mayaṃ jānāma."
+    },
+    {
+      "ref": "§11",
+      "text": "Yatra te vasanti tatra tumhe desetha."
+    },
+    {
+      "ref": "§12",
+      "text": "Tvaṃ mā desehi.   13. Te bhāventu."
+    },
+    {
+      "ref": "§14",
+      "text": "Kuhiṃ te corenti?   15. Te jinantu. B. Dịch sang tiếng Pāḷi:"
+    },
+    {
+      "ref": "§1",
+      "text": "Hãy để họ lại (đi về, trở về) đây.   2. Họ đang sống ở đâu?"
+    },
+    {
+      "ref": "§3",
+      "text": "Bạn (các bạn) có thể biết.  4. Mong bạn (các bạn) chiến thắng."
+    },
+    {
+      "ref": "§5",
+      "text": "Tôi đang đi đến nơi họ ở đó.   6. Anh ấy là (ở) đâu?"
+    },
+    {
+      "ref": "§7",
+      "text": "Chúng ta hãy mua từ đó.   8. Chúng tôi nghe từ đó."
+    },
+    {
+      "ref": "§9",
+      "text": "Đừng giết ở đó.   10. Hãy để họ trở về từ đó. LESSON 7 Optative Mood (Sattamī) Verbal Terminations Singular  Plural 1st pers.  eyyāmi, (emi)  eyyāma, (ema) 2nd pers.  eyyāsi, (esi)  eyyātha, (etha) 3rd pers.  eyya, (e)  eyyuṃ Root: √dhāv, base: dhāva 1st pers.  dhāveyyāmi, dhāvemi  dhāveyyāma, dhāvema I may/might/should/would run!  we may/might/should/would run! 2nd pers.  dhāveyyāsi, dhāvesi  dhāveyyātha, dhāvetha you may/might/should/would run!  you may/might/should/would run! 3rd pers.  dhāveyya, dhāve  dhāveyyuṃ he may/might/should/would run! they may/might/should/would run! Root: √kī, base: kiṇā: kiṇeyyāmi, kiṇeyyāma, etc. Root: √dis, base: dese: deseyyāmi, deseyyāma, etc. Root: √kar, base: karo: kareyyāmi, kareyyāma, etc. Root: √han, base: hana: haneyyāmi, haneyyāma, etc. Anomalous forms of the root ‘√as’ (verb: atthi) 1st pers.  siyaṃ, assaṃ  assāma I may/might/should/would be!  we may/might/should/would be! 2nd pers.  siyā, assa  assatha you may/might/should/would be!  you may/might/should/would be! 3rd pers.  siyā, assa  siyuṃ, assu, siyaṃsu he may/might/should/would be!  they may/might/should/would be! Root: √kar 1st pers.  kareyyāmi, kayirāmi  kareyyāma, kayirāma I may/might/should/would do!  we may/might/should/would do! 2nd pers.  kareyyāsi, kayirāsi  kareyyātha, kayirātha you may/might/should/would do!  you may/might/should/would do! 3rd pers.  kareyya, kayirā, kare  kareyyuṃ, kayiruṃ he may/might/should/would do!  they may/might/should/would do!"
+    }
+  ],
+  "tables": [],
+  "vocabulary": [],
+  "exercises": [],
+  "drills": [],
+  "answer_key": {
+    "lesson": 6,
+    "trang": 443
+  },
+  "needs_review": true
+}
