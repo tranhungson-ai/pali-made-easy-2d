@@ -43,7 +43,9 @@ static func generate_for_lesson(lesson: Dictionary) -> Array:
 
 static func _from_vocab(v: Dictionary, tag: String) -> Array:
 	var pali := String(v.get("pali", "")).strip_edges()
-	var en := String(v.get("en", "")).strip_edges()
+	var en := String(v.get("vi", "")).strip_edges()
+	if en == "":
+		en = String(v.get("en", "")).strip_edges()
 	var vi := String(v.get("vi", "")).strip_edges()
 	if pali == "" or (en == "" and vi == ""):
 		return []

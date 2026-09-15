@@ -161,7 +161,10 @@ func _show_recall() -> void:
 		return
 	var v: Dictionary = _items[_index]
 	# Ask from the meaning; the Pali is the answer.
-	_prompt.text = "%s → ?" % String(v.get("en", ""))
+		# Vietnamese-first gloss: show the book's Vietnamese meaning when present,
+	# English only as fallback.
+	var vi := String(v.get("vi", ""))
+	_prompt.text = "%s → ?" % (vi if vi != "" else String(v.get("en", "")))
 	_input.text = ""
 	_input.grab_focus()
 	_refresh_progress()
@@ -241,7 +244,8 @@ func _start_match() -> void:
 	meanings.reverse()
 	for v in meanings:
 		var b := Button.new()
-		b.text = String(v.get("en", ""))
+		var vvi := String(v.get("vi", ""))
+		b.text = vvi if vvi != "" else String(v.get("en", ""))
 		b.set_meta("vid", String(v.get("id", "")))
 		b.pressed.connect(_on_right_pressed.bind(b))
 		right.add_child(b)
