@@ -1,0 +1,132 @@
+# AGENT JOURNAL — Pali Made Easy (bàn giao cho AI agent kế tiếp)
+
+> Cập nhật: 2026-09-15 (HEAD `1bf926d`). Đọc file này trước khi làm bất kỳ việc gì —
+> nó là hợp đồng hiện trạng + quy tắc bắt buộc. Văn phong Việt trộn thuật ngữ Anh là chủ đích.
+
+## 1. Dự án là gì
+
+**Pali Made Easy** — game 2D Godot 4.7.2 học tiếng Pali cho người Việt, world mở
+(Sāvatthī), drills spaced-repetition (Leitner), phi thương mại cá nhân.
+UI 100% tiếng Việt. Repo: `D:\Project\Godot-Game` (git `main`, private GitHub
+`tranhungson-ai/pali-made-easy`).
+
+## 2. Stack live (đã deploy, đã verify)
+
+| Thành phần | URL / nơi |
+|---|---|
+| Frontend (Godot web export, threads) | **https://pali-made-easy.vercel.app** |
+| Backend (Node/TS, Cloud Run) | https://pali-api-742310641350.asia-southeast1.run.app |
+| GCP project | `pali-made-easy` (billing `01CFA4-7354E0-BEC73A`, region asia-southeast1, Firestore (default)) |
+| GitHub | `tranhungson-ai/pali-made-easy` (PRIVATE) |
+| Nguồn nội dung | `tools/pali_extract/source/pali_du_hoc_final.pdf` (bản FINAL Việt 771tr, đã decode) |
+
+## 3. Đã hoàn thành (theo thứ tự thời gian)
+
+1. **Vòng kiểm chứng hera** (live-editor bridge): tạo node → chạy → verify → dọn.
+   Skill: `.agents/skills/hera-godot/`. Editor phải do NGƯỜI mở (`Open-Project.cmd`).
+2. **Deploy hạ tầng**: web export threads + COOP/COEP trên Vercel; backend Cloud Run +
+   Firestore; Google Sign-In. Chi tiết deploy xem §6.
+3. **Nội dung**: pipeline tiếng Việt — `decode_vi.py` (font Cambria subset thiếu
+   ToUnicode → giải mã bằng glyph-ID map font hệ thống, 771 trang đọc được 100%),
+   `build_lessons_vi.py` → draft 36 bài (`data/lessons_vi/`), thiết kế lộ trình
+   `data/lessons_vi/PROGRAM.md`. **READY 12 bài (0–10)**:
+   - Bài 0 GIỚI THIỆU (mẫu tự/phát âm, PDF 45–49, luôn mở)
+   - Bài 1–5: nâng nguồn FINAL (`source.kind: "vi_final"`, text_vi nguyên văn sách)
+   - Bài 6–10: curated bởi agy worker, đáp án **key_status "book"** nguyên văn từ
+     phần Bài Giải (PDF 485–494)
+   - Validator: `python tools/pali_extract/validate_content.py --lessons 0 … 10`
+4. **Tính năng game**: giao diện trang đầu parchment/lotus/spine ngũ sắc (mẫu:
+   `design/menu_mock.html`, đã duyệt; vẽ procedural trong `scripts/ui/menu_art.gd`);
+   **Esc** → lưu + sync leaderboard rồi về menu; công đức **tổng chỉ cộng dồn**
+   (dâng phước ghi sổ `spent`, dư = total − spent; leaderboard = lifetime);
+   lặp drill thưởng ×0.8ⁿ⁻¹ (save **schema v2**, `completed_drills` bool→số lần);
+   leaderboard hiện **email đầy đủ**; drill **tiếng Việt trước** (answer_vi/
+   given_vi/vi-gloss) + nhận **đồng nghĩa đại từ** (`grading.gd
+   GLOSS_SYNONYM_GROUPS`).
+5. **Chấm điểm LLM**: khi chấm cục bộ sai + đã đăng nhập + kind ∈
+   {translate_pali_to_en, translate_en_to_pali, answer_in_pali, vocab_recall} →
+   `POST /grade` → `{verdict, accuracy 0–1, feedback VN}` → phước theo
+   `compute_reward(accuracy)`. Chuỗi failover: **deepseek-v4.1-flash** (OpenCode GO,
+   base `https://opencode.ai/zen/go/v1`) → **qwen3.8-flash** (token-plan Aliyun) →
+   giữ chấm cục bộ. Key chỉ nằm trong Cloud Run env, KHÔNG trong repo/web.
+
+## 4. Cấu trúc repo quan trọng
+
+```
+scenes/            Boot.tscn (main), ui/MainMenu.tscn + Journal, world/World,
+                   drills/DrillHost + 4 drill, tests/QaProbe
+scripts/autoload/  ContentDB (MIN_LESSON 0, MAX 20), SaveSystem (schema v2,
+                   user://save_v1.json), GameState (punna/srs/Esc), CloudSync
+                   (local-first, API base web = Cloud Run URL)
+scripts/ui/        main_menu.gd, menu_art.gd, journal.gd
+scripts/systems/   grading.gd (local + LLM payload/merge), punna.gd, exercise_gen.gd
+backend/           Express TS: /health, /auth/verify, /auth/code, /save, /leaderboard, /grade
+data/lessons/      lesson_NN.json READY (game chỉ đọc sẵn .json; .draft bị bỏ qua)
+data/raw_vi/       pages.jsonl — toàn sách FINAL decoded (771 trang)
+tools/pali_extract/  extract.py (bản Anh), decode_vi.py, build_lessons_vi.py,
+                     validate_content.py, SCHEMA.md
+design/            menu_mock.html (bản nháp giao diện đã duyệt)
+deploy/README.md   checklist human-gated từng bước
+```
+
+## 5. Quy tắc BẮT BUỘC (gotchas cấm quên)
+
+1. **Patch GDScript bằng python phải binary-mode** (`"rb"`/`"wb"`) — CR lẻ làm
+   script **chết muộn** (màn mầu khi vào bài học; boot không bắt được vì drill
+   nạp muộn). Bắt lỗi bằng `--write-movie` chạy thẳng scene.
+2. `hera script validate` / `--check-only --script` **mù autoload** — gate thật =
+   boot headless (`--quit-after 40`) + chạy scene trực tiếp.
+3. Export web: cần editor **đóng**; thư mục đích tồn tại sẵn; đối số là ĐƯỜNG DẪN
+   FILE (`build/web/index.html`); `exclude_filter` đã loại `backend/*`,
+   `build/*`…; `build/.gdignore` chống import churn; **copy `vercel.json` vào
+   `build/web/` trước mỗi deploy**; sau export: `cd build/web && vercel deploy
+   --prod --yes`.
+4. Deploy backend: `gcloud run deploy pali-api --source backend --region
+   asia-southeast1 --project pali-made-easy --set-env-vars "…"` (envs: CORS_ORIGIN,
+   GOOGLE_CLIENT_ID/SECRET/REDIRECT_URI, GRADE_LLM_MODEL/API_KEY, GRADE_LLM_FALLBACK_*).
+   Key Qwen lấy `QWEN_API_KEY` từ `D:/Project/notebooklm-debate/.env`; key OpenCode
+   GO từ `C:/Users/VAN_BEAN/.zcode/v2/config.json` (provider "OpenCode GO").
+   **Key không bao giờ commit vào repo.**
+5. Hera: `hera game` cần `--pid <pid>` khi game đã đổi scene khỏi scene gốc;
+   save scene NGAY sau mỗi batch mutation (editor từng crash mất thay đổi);
+   không bao giờ tự mở editor.
+6. agy fast lane (`/plan-to-agy`): pin `--model gemini-3.8-flash-high`; `--yolo`
+   cho task chạy build/test; `--timeout` dùng Go duration (`45m`); timeout cut →
+   resume `--conversation <id>`; envelope có thể `status:ERROR` dù
+   `structured_output.outcome:DONE` — **phán quyết theo structured_output**, rồi
+   verify độc lập gates.
+7. **Thói quen: commit + push sau MỌI đợt thay đổi** (yêu cầu của chủ dự án).
+8. **MỤC 5 KHÔNG tự triển khai**: mở rộng thành phố/địa điểm mới + bài 11–36 cần
+   trình thiết kế (thành phố nào theo kinh điển — ví dụ Rājagaha/Vesālī, địa
+   điểm, điều kiện unlock, gắn cụm bài nào) và **chờ chủ dự án duyệt**.
+
+## 6. Lệnh thường dùng
+
+```bash
+# boot kiểm chứng (0 lỗi = gate)
+"D:/Project/tools/godot/Godot_v4.7.2-stable_win64_console.exe" --headless --path "D:/Project/Godot-Game" --quit-after 40
+# chấm nội dung
+python tools/pali_extract/validate_content.py --lessons 0 1 2 3 4 5
+# deploy web (editor đóng)
+... --export-release "Web" "D:/Project/Godot-Game/build/web/index.html"
+cp vercel.json build/web/vercel.json && cd build/web && vercel deploy --prod --yes
+# deploy backend
+gcloud run deploy pali-api --source backend --region asia-southeast1 --project pali-made-easy --set-env-vars "..."
+```
+
+## 7. Việc kế tiếp (priority order)
+
+1. **Mục 5 (CHỜ DUYỆT)** — thiết kế mở rộng world: thành phố mới (đề xuất
+   Rājagaha — gắn bài 11–20 phụ âm/cách; Vesālī — 21–30 đại từ/thì), địa điểm
+   học, điều kiện unlock theo bài hoàn thành, placement trong `world.gd`/
+   `place_art.gd` procedural; trình duyệt → dispatch agy curation 5 bài/lần theo
+   `AGY_PLAN_CURATE_06_10.md` làm template.
+2. Curation tiếp tục các cụm 5 bài (11–15, 16–20, 21–25, … 36) cùng quy trình.
+3. Backlog nhỏ: desktop sign-in (Google loopback flow) — hiện desktop dùng save
+   cục bộ; `HINDSIGHT_API_URL` đã áp cho fix uv-flash (hiệu lực phiên ZCode kế).
+
+## 8. Liên hệ trạng thái
+
+- Hindsight: initiative `kp-cb4103113cdb492d9c4d8e8d2c4a52b3` + memory file
+  `pali-made-easy-web-deployment.md` (auto-memory) — luôn cập nhật sau đợt việc.
+- Mọi quyết định mới → cập nhật cả hai + commit file này.
