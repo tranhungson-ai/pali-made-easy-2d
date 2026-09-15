@@ -313,4 +313,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	# Esc anywhere returns to the main menu (ui_cancel is the built-in
 	# Escape action registered by the engine).
 	if event.is_action_pressed("ui_cancel"):
+		# Persist and sync before leaving: Esc always banks the session's
+		# learning results to the local save and the leaderboard.
+		save_progress()
 		get_tree().change_scene_to_file("res://scenes/ui/MainMenu.tscn")
