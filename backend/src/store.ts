@@ -25,7 +25,8 @@ export interface PlayerRecord {
 
 export async function upsertSave(
   uid: string,
-  payload: Record<string, unknown>
+  payload: Record<string, unknown>,
+  email: string = '',
 ): Promise<{ uid: string; updated_at: string }> {
   const store = getStore();
   const now = new Date().toISOString();
@@ -50,6 +51,7 @@ export async function upsertSave(
   const record: PlayerRecord = {
     ...payload,
     uid,
+    email,
     updated_at: now,
     punna_total: punnaTotal,
     lessons_completed: lessonsCompleted,
@@ -77,6 +79,7 @@ export async function getLeaderboard(top: number = 20): Promise<Array<Record<str
     const data = doc.data() as Record<string, unknown>;
     players.push({
       uid: doc.id,
+      email: typeof data.email === 'string' ? data.email : '',
       punna_total: typeof data.punna_total === 'number' ? data.punna_total : 0,
       lessons_completed: typeof data.lessons_completed === 'number' ? data.lessons_completed : 0,
       updated_at: data.updated_at,

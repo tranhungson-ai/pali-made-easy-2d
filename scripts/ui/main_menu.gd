@@ -173,9 +173,12 @@ func _on_leaderboard_loaded(entries: Array) -> void:
 	var lines: Array[String] = []
 	for i in mini(entries.size(), 5):
 		var e: Dictionary = entries[i]
+		var who := String(e.get("email", ""))
+		if who.is_empty():
+			who = String(e.get("uid", "?")).substr(0, 8)
 		lines.append("%d. %s — %d công đức, %d bài" % [
 			i + 1,
-			String(e.get("uid", "?")).substr(0, 8),
+			who,
 			int(e.get("punna_total", 0)),
 			int(e.get("lessons_completed", 0)),
 		])

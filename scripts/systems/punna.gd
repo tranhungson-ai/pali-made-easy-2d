@@ -44,14 +44,20 @@ func _init() -> void:
 
 
 ## Merit for finishing one drill. `accuracy` is 0.0-1.0.
-func compute_reward(accuracy: float, first_time: bool = false, streak: int = 0) -> int:
+## `times_done` counts how many times this drill has been completed
+## including this run (1 = first).  A repeat awards 20% less than the
+## previous run, so merit decays as 0.8^(times-1); lesson completion
+## counts never increase on repeats (the lesson set is idempotent).
+func compute_reward(accuracy: float, first_time: bool = false, streak: int = 0, times_done: int = 1) -> int:
 	var acc := clampf(accuracy, 0.0, 1.0)
 	var amount := BASE_REWARD
 	amount += int(round(ACCURACY_BONUS * acc))
 	if first_time:
 		amount += FIRST_TIME_BONUS
 	amount += mini(streak, STREAK_CAP) * STREAK_STEP
-	return amount
+	if times_done > 1:
+		amount = int(round(amount * pow(0.8, float(times_done - 1))))
+	return maxi(amount, 0)
 
 
 ## Add merit. Returns the amount actually added (always >= 0).

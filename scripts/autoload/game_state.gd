@@ -102,9 +102,10 @@ func register_drill_result(drill_id: String, correct: int, total: int,
 		source: String = Punna.SOURCE_BHAVANA) -> Dictionary:
 	var accuracy := 0.0 if total <= 0 else float(correct) / float(total)
 	var first_time := not completed_drills.has(drill_id)
-	var amount: int = punna.compute_reward(accuracy, first_time, streak)
+	var times_done := int(completed_drills.get(drill_id, false)) + 1
+	var amount: int = punna.compute_reward(accuracy, first_time, streak, times_done)
 	var awarded := award_punna(amount, source)
-	completed_drills[drill_id] = true
+	completed_drills[drill_id] = times_done
 	last_drill_id = drill_id
 	return {
 		"drill_id": drill_id,
@@ -269,7 +270,10 @@ func from_dict(data: Dictionary) -> void:
 	var raw_lessons: Dictionary = data.get("completed_lessons", {})
 	for k in raw_lessons:
 		completed_lessons[int(k)] = bool(raw_lessons[k])
-	completed_drills = (data.get("completed_drills", {}) as Dictionary).duplicate()
+	completed_drills = {}
+	for k in (data.get("completed_drills", {}) as Dictionary):
+		var v: Variant = data["completed_drills"][k]
+		completed_drills[k] = maxi(int(v) if typeof(v) != TYPE_BOOL else (1 if bool(v) else 0), 1 if bool(v) else int(v))
 	srs = (data.get("srs", {}) as Dictionary).duplicate(true)
 	recent_ids = (data.get("recent_ids", {}) as Dictionary).duplicate()
 	current_region = String(data.get("current_region", DEFAULT_REGION))

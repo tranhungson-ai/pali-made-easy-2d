@@ -11,7 +11,7 @@ extends Node
 
 const SAVE_PATH := "user://save_v1.json"
 const TMP_PATH := "user://save_v1.json.tmp"
-const SCHEMA_VERSION := 1
+const SCHEMA_VERSION := 2
 
 signal saved()
 signal load_failed(reason: String)
@@ -100,4 +100,8 @@ func _migrate(data: Dictionary, from_version: int) -> Dictionary:
 	# structurally yet; keeping the hook makes the next migration safe.
 	if from_version < 1:
 		data["schema_version"] = 1
+	if from_version < 2:
+		# completed_drills: bool "done" -> repeat count (true == 1); further
+		# coercion happens in GameState.from_dict.
+		data["schema_version"] = 2
 	return data

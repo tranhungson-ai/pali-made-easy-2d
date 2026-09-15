@@ -45,7 +45,7 @@ router.post('/auth/code', async (req: Request, res: Response): Promise<void> => 
 router.post('/save', requireAuth, async (req: AuthRequest, res: Response): Promise<void> => {
   try {
     const payload = (req.body && typeof req.body === 'object') ? req.body : {};
-    const result = await upsertSave(req.user!.uid, payload as Record<string, unknown>);
+    const result = await upsertSave(req.user!.uid, payload as Record<string, unknown>, req.user?.email ?? '');
     res.json(result);
   } catch (error) {
     res.status(500).json({ error: 'Failed to persist save document' });
