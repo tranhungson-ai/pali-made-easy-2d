@@ -8,7 +8,9 @@ extends Node
 ## skipped, and the rest of the content still loads.
 
 const LESSON_DIR := "res://data/lessons"
-const MIN_LESSON := 1
+## Lesson 0 is GIỚI THIỆU (the book's introduction: alphabet, pronunciation,
+## terminology) and is always unlocked for new players.
+const MIN_LESSON := 0
 const MAX_LESSON := 20
 
 ## Builds the extra questions for a lesson from its vocabulary and tables.

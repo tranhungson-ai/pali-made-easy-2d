@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Pali Made Easy — nháp thiết kế trang đầu</title>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,600;1,400&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#E4C9A6; --surface:#FDF7F0; --surface-2:#EDDCC8;
+    --ink:#2A1C12; --ink-soft:#6E5039; --ink-faint:#97745C;
+    --line:#E2CBB2; --line-strong:#CBA987; --kim:#C08A2E; --son:#B03A22;
+    --serif:"Literata",Georgia,serif; --sans:"Be Vietnam Pro",system-ui,sans-serif;
+  }
+  body{margin:0;background:var(--ground);min-height:100vh;position:relative;
+       font-family:var(--sans);color:var(--ink);overflow:hidden}
+  .frame{position:fixed;inset:10px;border:1.5px solid var(--line);pointer-events:none}
+  .flag{position:fixed;left:0;top:8%;bottom:8%;width:12px;display:flex;flex-direction:column}
+  .flag i{flex:1}
+  .flag i:nth-child(1){background:#3D7BD9}.flag i:nth-child(2){background:#F5C518}
+  .flag i:nth-child(2){background:#B02440}.flag i:nth-child(4){background:#FFFFFF}
+  .flag i:nth-child(5){background:#F08A3C}
+  .bloom{position:fixed;opacity:.75;width:280px}
+  .bloom.left{left:36px;bottom:-24px}.bloom.right{right:40px;bottom:-24px}
+  .petal{fill:none;stroke:#D9A94E;stroke-width:2}
+  .heart{fill:none;stroke:#C98A4B;opacity:.75}
+  .water{fill:none;stroke:#C08A2E;opacity:.4;stroke-width:1.4}
+  .center{position:fixed;left:0;right:0;top:34%;text-align:center}
+  h1{font-family:var(--serif);font-weight:600;font-size:46px;margin:0 0 10px}
+  .sub{color:var(--ink-soft);font-weight:600;font-size:17px}
+  .pali{font-family:var(--serif);font-style:italic;font-size:20px;margin:14px 0 6px}
+  .status{color:var(--ink-faint);font-size:14px;margin-bottom:26px}
+  .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btns button{font-family:var(--sans);font-weight:600;font-size:16px;color:var(--ink);
+    background:var(--surface);border:1.5px solid var(--line-strong);border-radius:12px;
+    padding:9px 18px;cursor:pointer}
+  .btns button:hover{border-color:var(--kim)}
+  .btns button:disabled{opacity:.5;cursor:default}
+  .note{position:fixed;bottom:16px;left:0;right:0;text-align:center;color:var(--ink-faint);font-size:12px}
+</style>
+</head>
+<body>
+  <div class="frame"></div>
+  <div class="flag"><i></i><i></i><i></i><i></i><i></i></div>
+  <svg class="bloom left" viewBox="-178 -186 356 278">
+    <g class="petal-g">
+      <path class="petal" d="M0,0 C 26,-52 26,-118 0,-168 C -26,-118 -26,-52 0,0 Z"/>
+      <path class="petal" transform="rotate(-30)" d="M0,0 C 26,-52 26,-118 0,-168 C -26,-118 -26,-52 0,0 Z"/>
+      <path class="petal" transform="rotate(30)" d="M0,0 C 26,-52 26,-118 0,-168 C -26,-118 -26,-52 0,0 Z"/>
+      <path class="petal" transform="rotate(-58)" d="M0,0 C 26,-52 26,-118 0,-168 C -26,-118 -26,-52 0,0 Z"/>
+      <path class="petal" transform="rotate(58)" d="M0,0 C 26,-52 26,-118 0,-168 C -26,-118 -26,-52 0,0 Z"/>
+    </g>
+    <g class="heart-g" transform="scale(0.56)">
+      <path class="heart" d="M0,0 C 26,-52 26,-118 0,-168 C -26,-118 -26,-52 0,0 Z"/>
+      <path class="heart" transform="rotate(-32)" d="M0,0 C 26,-52 26,-118 0,-168 C -26,-118 -26,-52 0,0 Z"/>
+      <path class="heart" transform="rotate(32)" d="M0,0 C 26,-52 26,-118 0,-168 C -26,-118 -26,-52 0,0 Z"/>
+    </g>
+    <path class="petal heart-line" style="fill:none;stroke:#C08A2E;opacity:.4" d="M-150,26 C -96,10 -40,14 0,44 C 40,14 96,10 150,26"/>
+    <path class="petal heart-line" style="fill:none;stroke:#C08A2E;opacity:.4" d="M-118,60 C -74,46 -30,50 0,72 C 30,50 74,46 118,60"/>
+  </svg>
+  <svg class="bloom right" viewBox="-178 -186 356 278"><use href="#lotus"/></svg>
+  <svg width="0" height="0"><defs><g id="lotus">
+    <g>
+      <path class="petal" d="M0,0 C 26,-52 26,-118 0,-168 C -26,-118 -26,-52 0,0 Z"/>
+      <path class="petal" transform="rotate(-30)" d="M0,0 C 26,-52 26,-118 0,-168 C -26,-118 -26,-52 0,0 Z"/>
+      <path class="petal" transform="rotate(30)" d="M0,0 C 26,-52 26,-118 0,-168 C -26,-118 -26,-52 0,0 Z"/>
+      <path class="petal" transform="rotate(-58)" d="M0,0 C 26,-52 26,-118 0,-168 C -26,-118 -26,-52 0,0 Z"/>
+      <path class="petal" transform="rotate(58)" d="M0,0 C 26,-52 26,-118 0,-168 C -26,-118 -26,-52 0,0 Z"/>
+    </g>
+    <g transform="scale(0.56)">
+      <path class="heart" d="M0,0 C 26,-52 26,-118 0,-168 C -26,-118 -26,-52 0,0 Z"/>
+      <path class="heart" transform="rotate(-32)" d="M0,0 C 26,-52 26,-118 0,-168 C -26,-118 -26,-52 0,0 Z"/>
+      <path class="heart" transform="rotate(32)" d="M0,0 C 26,-52 26,-118 0,-168 C -26,-118 -26,-52 0,0 Z"/>
+    </g>
+    <path class="heart-line" style="fill:none;stroke:#C08A2E;opacity:.4" d="M-150,26 C -96,10 -40,14 0,44 C 40,14 96,10 150,26"/>
+    <path class="heart-line" style="fill:none;stroke:#C08A2E;opacity:.4" d="M-118,60 C -74,46 -30,50 0,72 C 30,50 74,46 118,60"/>
+  </g></defs></svg>
+  <div class="center">
+    <h1>Pali Made Easy</h1>
+    <div class="sub">Hành trình học Pali</div>
+    <div class="pali">Namo tassa Bhagavato Arahato Sammāsambuddhassa</div>
+    <div class="status">10 bài học sẵn sàng · 261 bài tập có đáp án</div>
+    <div class="btns">
+      <button>Bắt đầu</button><button disabled>Tiếp tục</button><button>Nhật ký</button>
+      <button>Bảng xếp hạng</button><button>Đăng nhập Google</button><button>Thoát</button>
+    </div>
+  </div>
+  <div class="note">NHÁP THIẾT KẾ — duyệt trước khi triển khai lên Godot/web. Ghi chú chỉnh sửa vào ô "Other" khi trả lời.</div>
+</body>
+</html>

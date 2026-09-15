@@ -3,16 +3,19 @@
   "id": "lesson_05",
   "number": 5,
   "title_en": "Future Tense",
-  "title_vi": "Thì tương lai",
+  "title_vi": "Thì Tương Lai",
   "status": "ready",
   "source": {
     "pdf_pages": [
-      18,
-      19,
-      20
-    ]
+      60,
+      61,
+      62,
+      63
+    ],
+    "kind": "vi_final"
   },
   "content_notes": [
+    "Nguồn được nâng cấp lên bản FINAL (Pāḷi Dễ Học, các trang PDF 60–63 / trang sách 18–21), song ngữ đối chiếu.",
     "Lesson 5 contains no numbered (§) paragraphs - §18 begins in Lesson 6 - so the grammar refs in this file are local refs (L5.1, L5.2, L5.3).",
     "The Future Tense table of terminations is printed on PDF page 18; the five conjugations on pages 19-20.",
     "For the root han this lesson gives only the root (Root: han); its base hana was supplied in Lesson 3 (§16).",
@@ -21,8 +24,8 @@
   "grammar": [
     {
       "ref": "L5.1",
-      "text_en": "The Future Tense is formed by adding the future terminations to the verbal base. The terminations are: 1st person -(i)ssāmi (singular) / -(i)ssāma (plural); 2nd person -(i)ssasi / -(i)ssatha; 3rd person -(i)ssati / -(i)ssanti. The bracketed (i) appears with a base ending in a consonant (han -> hanissāmi); after a base ending in a vowel the termination is added directly (dhāva -> dhāvissāmi, karo -> karissāmi).",
-      "text_vi": "Thì tương lai được thành lập bằng cách thêm các đuôi tương lai vào căn động từ (verbal base). Các đuôi là: ngôi 1 -(i)ssāmi (số ít) / -(i)ssāma (số nhiều); ngôi 2 -(i)ssasi / -(i)ssatha; ngôi 3 -(i)ssati / -(i)ssanti. Nguyên âm (i) trong ngoặc xuất hiện khi căn tận cùng bằng phụ âm (han -> hanissāmi); sau căn tận cùng bằng nguyên âm thì thêm đuôi trực tiếp (dhāva -> dhāvissāmi, karo -> karissāmi).",
+      "text_en": "Future Tense terminations:\nSingular Plural\n1st pers. -(i)ssāmi -(i)ssāma\n2nd pers. -(i)ssasi -(i)ssatha\n3rd pers. -(i)ssati -(i)ssanti",
+      "text_vi": "Biến tố Thì Tương Lai:\nSố ít Số nhiều\nNgôi (1) -(i)ssāmi -(i)ssāma\nNgôi (2) -(i)ssasi -(i)ssatha\nNgôi (3) -(i)ssati -(i)ssanti",
       "examples": [
         {
           "pali": "Ahaṃ dhāvissāmi",
@@ -42,14 +45,14 @@
         {
           "pali": "So karissati",
           "en": "He will make",
-          "vi": "Ông ấy sẽ làm"
+          "vi": "Anh ấy sẽ làm"
         }
       ]
     },
     {
       "ref": "L5.2",
-      "text_en": "The book conjugates five roots in the Future Tense: dhāv (to run), base dhāva; kī (to purchase), base kiṇā; dis (to expound), base dese; kar (to do, make, work), base karo; and han (to kill, to hurt), whose base hana was given in Lesson 3. Bases ending in ā, e or o lose that final vowel before the termination -issati/-issāmi (kiṇā -> kiṇissāmi, dese -> desessāmi, karo -> karissāmi) but keep their -e- in the 2nd and 3rd persons (desessasi, desessati).",
-      "text_vi": "Sách chia năm căn động từ ở thì tương lai: dhāv (chạy), căn dhāva; kī (mua), căn kiṇā; dis (giảng giải), căn dese; kar (làm, chế tác), căn karo; và han (giết, làm hại), căn hana đã học ở Bài 3. Căn tận cùng bằng ā, e hay o mất nguyên âm cuối trước đuôi -issati/-issāmi (kiṇā -> kiṇissāmi, dese -> desessāmi, karo -> karissāmi) nhưng giữ nguyên -e- ở ngôi 2 và ngôi 3 (desessasi, desessati).",
+      "text_en": "Conjugation of verbal roots in the Future Tense:\nRoot: √dhāv (to run), base: dhāva\nRoot: √kī, base: kiṇā\nRoot: √dis, base: dese\nRoot: √kar, base: karo\nRoot: √han",
+      "text_vi": "Cách chia các gốc động từ ở Thì Tương Lai:\nGốc: √dhāv (chạy), căn từ: dhāva\nGốc: √kī, căn từ: kiṇā\nGốc: √dis, căn từ: dese\nGốc: √kar, căn từ: karo\nGốc: √han",
       "examples": [
         {
           "pali": "Ahaṃ kiṇissāmi",
@@ -59,7 +62,7 @@
         {
           "pali": "Ahaṃ desessāmi",
           "en": "I shall expound",
-          "vi": "Tôi sẽ giảng giải"
+          "vi": "Tôi sẽ thuyết"
         },
         {
           "pali": "Ahaṃ karissāmi",
@@ -75,8 +78,8 @@
     },
     {
       "ref": "L5.3",
-      "text_en": "Note: the verb atthi (he is) has not got its own Future. The Future forms of bhavati, that is, bhavissati, etc., play the part of its future forms.",
-      "text_vi": "Ghi chú: động từ atthi (nó là, có) không có thì tương lai riêng. Các hình thức tương lai của bhavati, tức bhavissati, v.v., đóng vai trò tương lai của atthi.",
+      "text_en": "Note: The verb atthi (he is) has not got its own Future. The Future forms of bhavati, that is, bhavissati, etc., play the part of its future forms.",
+      "text_vi": "Lưu ý: Động từ atthi (anh ấy là) không có hình thức Tương lai. Hình thức Tương lai của bhavati, đó là, bhavissati, v.v..., đóng vai trò như hình thức Tương lai của động từ atthi.",
       "examples": [
         {
           "pali": "bhavissati",
@@ -86,7 +89,7 @@
         {
           "pali": "atthi",
           "en": "(he) is (there)",
-          "vi": "là, có"
+          "vi": "anh ấy là"
         }
       ]
     }

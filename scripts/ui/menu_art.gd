@@ -1,17 +1,18 @@
 extends Control
 
-## Decorative front-page backdrop, after the notebooklm-debate design:
-## parchment ground, two lotus blooms, and the five-colour Buddhist-flag spine.
+## Front-page backdrop, after the notebooklm-debate design, "trang nghiêm":
+## terracotta ground, two SYMMETRIC subdued lotus blooms, and the Buddhist
+## five-colour flag strip flush against the left edge.
 
-const GROUND := Color("#F6E7D7")
+const GROUND := Color("#E4C9A6")          ## đất nung
 const KIM := Color("#C08A2E")
 const SON := Color("#B03A22")
 const VO_TRUNG := Color("#FFF6E8")
 const LINE := Color("#E2CBB2")
 
 const FLAG_COLORS: Array[Color] = [
-	Color("#1F4E8C"), Color("#D9A521"), Color("#B02440"),
-	Color("#FFFFFF"), Color("#C25C1C"),
+	Color("#3D7BD9"), Color("#F5C518"), Color("#E0445C"),
+	Color("#FFFFFF"), Color("#F08A3C"),
 ]
 
 var _petal := PackedVector2Array()
@@ -26,16 +27,12 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	# The control lays out a frame or two after _ready; keep redrawing until
-	# the rect is real so the art never renders with a stale size.
 	if _frames_left > 0:
 		_frames_left -= 1
 		queue_redraw()
 
 
 func _build_petal() -> PackedVector2Array:
-	# The front page's petal path: origin -> tip (0,-168), control points
-	# (±26,-52) / (±26,-118); sample both halves into a closed lens.
 	var pts := PackedVector2Array()
 	var steps := 14
 	for i in range(steps + 1):
@@ -57,32 +54,32 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, r.size), GROUND)
 	draw_rect(Rect2(Vector2(10, 10), r.size - Vector2(20, 20)), LINE, false, 1.5)
 
-	var spine_x := r.size.x * 0.5
-	var sy := r.size.y * 0.10
+	# Dải cờ ngũ sắc — sát mép trái, trải từ trên xuống (trang nghiêm).
+	var fh := r.size.y * 0.15
 	for i in FLAG_COLORS.size():
-		draw_rect(Rect2(spine_x - 5.0, sy + i * 36.0, 10.0, 26.0), FLAG_COLORS[i])
+		draw_rect(Rect2(0.0, r.size.y * 0.08 + i * fh, 12.0, fh), FLAG_COLORS[i])
 
-	_lotus(Vector2(r.size.x * 0.12, r.size.y * 0.62), 1.0)
-	_lotus(Vector2(r.size.x * 0.88, r.size.y * 0.30), 0.8)
+	# Hoa sen đối xứng hai bên, hoạ tiết chìm (mờ, trang nhã).
+	_lotus(Vector2(r.size.x * 0.115, r.size.y * 0.96), 0.9, 1.0)
+	_lotus(Vector2(r.size.x * 0.885, r.size.y * 0.96), 0.9, -1.0)
 
 
-func _lotus(origin: Vector2, s: float) -> void:
+func _lotus(origin: Vector2, s: float, flip: float) -> void:
+	var veil := Color(VO_TRUNG, 0.0)
+	var kim_soft := Color(KIM, 0.55)
+	var son_soft := Color('#C98A4B', 0.75)
 	for rot in [-58.0, -30.0, 30.0, 58.0, 0.0]:
-		draw_set_transform_matrix(Transform2D(deg_to_rad(rot), Vector2(s, s), 0.0, origin))
-		draw_colored_polygon(_petal, VO_TRUNG)
-		draw_polyline(_petal + PackedVector2Array([_petal[0]]), KIM, 1.6)
-	# heart of the bloom, tighter petals in son red
-	var t2 := Transform2D(0.0, Vector2(s * 0.56, s * 0.56), 0.0, origin)
-	draw_set_transform_matrix(t2)
+		draw_set_transform_matrix(Transform2D(deg_to_rad(rot), Vector2(s * flip, s), 0.0, origin))
+		draw_colored_polygon(_petal, veil)
+		draw_polyline(_petal + PackedVector2Array([_petal[0]]), Color("#D9A94E"), 2.0)
 	for rot in [-32.0, 32.0, 0.0]:
-		draw_set_transform_matrix(Transform2D(deg_to_rad(rot), Vector2(s * 0.56, s * 0.56), 0.0, origin))
-		draw_colored_polygon(_petal, SON)
+		draw_set_transform_matrix(Transform2D(deg_to_rad(rot), Vector2(s * 0.56 * flip, s * 0.56), 0.0, origin))
+		draw_colored_polygon(_petal, son_soft)
 	draw_set_transform_matrix(Transform2D())
-	# water arcs under the bloom
 	for dy in [30.0, 58.0]:
 		var pts := PackedVector2Array()
 		for i in range(25):
 			var t := float(i) / 24.0
-			var x := -150.0 + 300.0 * t
-			pts.append(origin + Vector2(x * s, dy * s + sin(t * PI) * -12.0 * s))
-		draw_polyline(pts, Color(KIM, 0.55), 1.6)
+			pts.append(origin + Vector2(-150.0 * s * flip + 300.0 * s * t * flip,
+					dy * s + sin(t * PI) * -12.0 * s))
+		draw_polyline(pts, Color(KIM, 0.4), 1.4)

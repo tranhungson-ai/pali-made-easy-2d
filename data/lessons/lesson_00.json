@@ -1,0 +1,356 @@
+{
+  "schema_version": 1,
+  "id": "lesson_00",
+  "number": 0,
+  "title_en": "Introduction — Alphabet and Parts of Speech",
+  "title_vi": "GIỚI THIỆU — Mẫu tự và thuật ngữ",
+  "status": "ready",
+  "source": {
+    "pdf_pages": [45, 46, 47, 48, 49],
+    "kind": "vi_final"
+  },
+  "content_notes": [
+    "GIỚI THIỆU (Bài 0) được biên soạn từ ấn bản FINAL (Pāḷi Dễ Học, các trang PDF 45–49 / trang sách 3–7).",
+    "Sách không có phần Bài Giải cho phần Giới Thiệu; tất cả bài tập do ban biên soạn thiết kế và đặt key_status = \"authored\".",
+    "Mục tiêu bài tập và luyện tập: nhận diện các nguyên âm, phụ âm có dấu phụ (diacritics), nhóm phát âm và các từ vựng mẫu đầu tiên."
+  ],
+  "tables": [
+    {
+      "id": "vowels",
+      "caption_vi": "Bảng nguyên âm Pāḷi (8 nguyên âm)",
+      "columns": ["Nguyên âm", "Đoản / Trường âm", "Phát âm tiếng Việt"],
+      "rows": [
+        ["a", "Đoản âm", "như ả trong cả"],
+        ["ā", "Trường âm", "như a trong ca"],
+        ["i", "Đoản âm", "như ỉ trong kỉ"],
+        ["ī", "Trường âm", "như i trong ki"],
+        ["u", "Đoản âm", "như ủ trong củ"],
+        ["ū", "Trường âm", "như u trong chu"],
+        ["e", "Đoản / Trường âm", "ngắn (như ết) trước hai phụ âm; dài (như ê) trước đơn âm hoặc cuối từ"],
+        ["o", "Đoản / Trường âm", "ngắn (như ốt) trước hai phụ âm; dài (như ô) trước đơn âm hoặc cuối từ"]
+      ]
+    },
+    {
+      "id": "consonants",
+      "caption_vi": "Bảng phân nhóm phụ âm Pāḷi theo vị trí phát âm (33 phụ âm)",
+      "columns": ["Nhóm vị trí phát âm", "Phụ âm", "Tên tiếng Anh"],
+      "rows": [
+        ["Âm Cổ Họng", "k, kh, g, gh, ṅ", "Gutturals"],
+        ["Âm Vòm Họng", "c, ch, j, jh, ñ", "Palatals"],
+        ["Âm Uốn Lưỡi", "ṭ, ṭh, ḍ, ḍh, ṇ", "Linguals"],
+        ["Âm Răng", "t, th, d, dh, n", "Dentals"],
+        ["Âm Bặm Môi", "p, ph, b, bh, m", "Labials"],
+        ["Bán Nguyên Âm", "y, v, r, l", "Semivowels"],
+        ["Âm Răng (có gió)", "s", "Sibilant"],
+        ["Âm Bật Hơi", "h", "Aspirate"],
+        ["Âm Cong Lưỡi", "ḷ", "Lingual"],
+        ["Âm Mũi", "ṃ", "Nasal"]
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "ref": "§1",
+      "text_en": "1. There are 41 letters: 8 vowels and 33 consonants.\nVowels: a ā i ī u ū e o\nConsonants:\nGutturals: k kh g gh ṅ\nPalatals: c ch j jh ñ\nLinguals: ṭ ṭh ḍ ḍh ṇ\nDentals: t th d dh n\nLabials: p ph b bh m\nSemivowels: y v r l\nSibilant: s\nAspirate: h\nLingual: ḷ\nNasal: ṃ",
+      "text_vi": "1. Gồm có 42 chữ cái: 8 nguyên âm và 33 phụ âm..\nNguyên âm: a ā i ī u ū e o\nPhụ âm:\nÂm Cổ Họng: k kh g gh ṅ\nÂm Vòm Họng: c ch j jh ñ\nÂm Uốn Lưỡi: ṭ ṭh ḍ ḍh ṇ\nÂm Răng: t th d dh n\nÂm Bặm Môi: p ph b bh m\nBán Nguyên Âm: y v r l\nÂm Răng (có gió): s\nÂm Bật Hơi: h\nÂm Cong Lưỡi: ḷ\nÂm Mũi: ṃ",
+      "examples": [
+        { "pali": "a", "en": "pronounced like u in us", "vi": "được phát âm như ả trong cả" },
+        { "pali": "ā", "en": "pronounced like a in art", "vi": "được phát âm như a trong ca" },
+        { "pali": "i", "en": "pronounced like i in is", "vi": "được phát âm như ỉ trong kỉ" },
+        { "pali": "ī", "en": "pronounced like ee in eel", "vi": "được phát âm như i trong ki" },
+        { "pali": "u", "en": "pronounced like u in put", "vi": "được phát âm như ủ trong củ" },
+        { "pali": "ū", "en": "pronounced like oo in boon", "vi": "được phát âm như u trong chu" }
+      ]
+    },
+    {
+      "ref": "§2",
+      "text_en": "2. Pronunciation of Consonants:\nk, j, n, p, b, m, y, v, r, l are pronounced like the same in English.\ng is pronounced as g in get. E.g. gacchati\nc is pronounced as ch in church. E.g. carati\nṭ is pronounced as t in tin. E.g. vaṭṭati\nḍ is pronounced as d in dim. E.g. uḍḍeti\nt is pronounced as th in thatch. E.g. tarati\nd is pronounced as th in the. E.g. dadāti\nḷ is pronounced as l in Wilhelm. E.g. virūḷha\nṅ is pronounced as n in sink. E.g. saṅgha\nñ is pronounced as gn in signora. E.g. ñāyati\nṇ is pronounced as n in wind. E.g. karaṇa\nṃ is pronounced as ng in sing. E.g. saṃharati\nWhen k, g, c, j, ṭ, ḍ, t, d, p and b are followed by h to form the aspirated consonants as kh, gh, ch, th, etc., they are somewhat heavily pronounced, e.g. khayo, ghāṇaṃ, chāyā, jhānaṃ, ṭhānaṃ, vaḍḍhati, santharati, phalaṃ, bhamati.",
+      "text_vi": "2. Phát âm các phụ âm:\nk, j, n, p, b, m, y, v, r, l là những phụ âm được phát âm như sau.\ng được phát âm như g trong gả như gacchati\nc được phát âm như ch trong chả như carati\nṭ được phát âm như t trong tả (nặng) như vaṭṭati\nḍ được phát âm như d trong đả (nặng) như uḍḍeti\nt được phát âm như th trong tả như tarati\nd được phát âm như th trong đả như dadāti\nḷ được phát âm như l trong lả (nặng) như virūḷha\nṅ được phát âm như n trong nả như saṅgha\nñ được phát âm như nh trong nhả như ñāyati\nṇ được phát âm như n trong nả (mũi) như karaṇa\nṃ được phát âm như ng trong ăng như saṃharati\nKhi k, g, c, j, ṭ, ḍ, t, d, p và b theo sau phụ âm h để thành lập phụ âm bật hơi như kh, gh, ch, th, v.v... Chúng được phát âm nặng và gió bật mạnh ra, ví dụ: khayo (khả-giô), ghāṇaṃ (gờha-năng), chāyā (cha-gia), jhānaṃ (chsa-năng), ṭhānaṃ (tha-năng), vaḍḍhati (vát-đờhả-tỉ), santharati (xan-thả-rả-tỉ), phalaṃ (phả-lăng), bhamati (bờhả-mà tỉ).",
+      "examples": [
+        { "pali": "gacchati", "en": "(he) goes", "vi": "(anh ấy) đi đến" },
+        { "pali": "carati", "en": "(he) walks", "vi": "(anh ấy) đi, bộ hành" },
+        { "pali": "tarati", "en": "(he) crosses", "vi": "(anh ấy) vượt qua" },
+        { "pali": "dadāti", "en": "(he) gives", "vi": "(anh ấy) cho" },
+        { "pali": "jhānaṃ", "en": "meditation", "vi": "thiền định" },
+        { "pali": "phalaṃ", "en": "fruit", "vi": "quả" }
+      ]
+    },
+    {
+      "ref": "§3",
+      "text_en": "3. Parts of Speech:\nAll declined words such as Nouns, Pronouns, Adjectives and declinable Participles are summed up under the term ‘Nāma’.\nVerbs come under the term ‘Ākhyāta’.\nAll Prepositions, Conjunctions, Adverbs (Indeclinable) and Interjections come under the term ‘Nipāta’ (Indeclinables).\nPrefixes are Upasaggas.",
+      "text_vi": "3. Các Thuật Ngữ:\nNhững từ được chia biến cách như các Danh từ, Đại từ, Tính từ, và Mạo từ bất biến có thuật ngữ chung là ‘Nāma’ (Danh từ).\nCác động từ có thuật ngữ là ‘Ākhyāta’.\nTất cả các Giới từ, Liên từ, Trạng từ (bất biến) và Thán từ đều thuộc thuật ngữ ‘Nipāta’ (Bất biến từ).\nCác tiền tố được gọi là Upasagga.",
+      "examples": [
+        { "pali": "nāma", "en": "Noun (declined words)", "vi": "Danh từ (các từ biến cách)" },
+        { "pali": "ākhyāta", "en": "Verb", "vi": "Động từ" },
+        { "pali": "nipāta", "en": "Indeclinables", "vi": "Bất biến từ" },
+        { "pali": "upasagga", "en": "Prefixes", "vi": "Tiền tố" }
+      ]
+    },
+    {
+      "ref": "§4",
+      "text_en": "4. Stems:\nStems are crude forms to which Case‑endings are added. Some Stems end in vowels and others in consonants.",
+      "text_vi": "4. Căn Từ (Gốc Từ, Căn Tố):\nCác căn từ là hình thức ban đầu khi chưa chia biến cách. Vài căn từ tận cùng bằng các nguyên âm hay phụ âm.",
+      "examples": []
+    },
+    {
+      "ref": "§5",
+      "text_en": "5. Genders: There are three Genders of substantives, namely Masculine, Feminine and Neuter. Generally Nouns that express male beings are regarded as nouns in Masculine Gender, and those that express female beings are Nouns of Feminine Gender. Most nouns that express neither male nor female beings are called Nouns of Neuter Gender. But some words like ‘mātugāma’ which means ‘a woman’ are declined as a noun of Masculine Gender. The noun ‘devatā’ (deity or angel) is a Feminine Noun in spite of the fact that it represents heavenly beings or spirits both male and female. Actually the Gender in Pāḷi Grammar is rather a grammatical gender.",
+      "text_vi": "5. Tánh: Gồm có ba tánh, đó là Nam tánh, Nữ tánh và Trung tánh. Thông thường, những Danh từ nào diễn tả giới tính nam thì được xem là danh từ thuộc Nam tánh, và những danh từ nào diễn tả giới tính nữ thì được xem là danh từ thuộc Nữ tánh. Còn các Danh từ không diễn tả giới tính nam hay nữ đều được xem là Danh từ Trung tánh. Nhưng một số từ như ‘mātugāma’ nghĩa là ‘người phụ nữ’ lại được chia biến cách như danh từ Nam tánh. Danh từ 'devatā' (vị thiên) là danh từ Nữ tánh mặc dù các vị thiên có cả giới tính nam và nữ. Thật ra, Giới tánh trong Ngữ pháp Pāḷi chỉ mang tính ngữ pháp nhiều hơn.",
+      "examples": [
+        { "pali": "mātugāma", "en": "woman (declined as masculine)", "vi": "người phụ nữ (chia như danh từ Nam tánh)" },
+        { "pali": "devatā", "en": "deity (feminine noun)", "vi": "vị thiên (danh từ Nữ tánh)" }
+      ]
+    },
+    {
+      "ref": "§6",
+      "text_en": "6. Cases: Nouns or declinable words are declined in seven cases as, Nominative, Vocative, Accusative, Instrumental, Ablative, Dative, Genitive, and Locative. Just as in Latin and Greek, in Pāḷi, Case‑endings are added to Nouns (declinable words).",
+      "text_vi": "6. Biến Cách: Các Danh từ (hay những từ có thể chia) được chia theo tám biến cách sau: Chủ Cách, Hô Cách, Đối Cách, Sử Dụng Cách, Xuất Xứ Cách, Chỉ Định Cách, Sở Thuộc Cách, và Định Sở Cách. Cũng như trong Latin và Hy Lạp, các biến cách cũng được thêm vào các Danh từ (từ có thể chia biến cách).",
+      "examples": []
+    },
+    {
+      "ref": "§7",
+      "text_en": "7. Verbs: Verbs are formed from verbal roots by adding conjugational terminations. There are seven Conjugations, six Tenses and three Moods.",
+      "text_vi": "7. Động Từ: Các động từ được hình thành từ căn động từ bằng cách chia các biến cách. Có bảy dạng động từ tướng, sáu thì (quá khứ, ...), ba ngôi (ngôi thứ nhất, ...), ba thể (thể bị động, ...), 3 cách (mệnh lệnh cách, mong mỏi cách, điều kiện cách), ...",
+      "examples": []
+    },
+    {
+      "ref": "§8",
+      "text_en": "8. Tenses: Present Tense, Aorist (past) Tense, Imperfect Past, Perfect Past, Future Tense and Conditional Tense. Moods: Imperative, Optative and Conditional.",
+      "text_vi": "8. Thì: Thì Hiện tại, Thì Quá khứ, Bất Thành Khứ, Hoàn Thành Khứ, Thì Tương Lai và Thì Điều Kiện. CÁCH: Mệnh Lệnh Cách, Mong Mỏi Cách và Điều Kiện Cách.",
+      "examples": []
+    },
+    {
+      "ref": "§9",
+      "text_en": "9. Persons: Persons are three as First Person, Second Person and Third Person.",
+      "text_vi": "9. Ngôi: Gồm có ba ngôi là Ngôi thứ nhất, Ngôi thứ nhì và Ngôi thứ ba.",
+      "examples": []
+    },
+    {
+      "ref": "§10",
+      "text_en": "10. Numbers: Numbers are two as Singular Number and Plural Number.",
+      "text_vi": "10. Số: Số gồm có hai là Số ít và Số nhiều.",
+      "examples": []
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "v_l0_buddho",
+      "pali": "buddho",
+      "en": "the Buddha",
+      "vi": "Đức Phật",
+      "pos": "noun",
+      "tags": ["proper", "masculine"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l0_gacchati",
+      "pali": "gacchati",
+      "en": "(he) goes",
+      "vi": "đi đến",
+      "pos": "verb",
+      "tags": ["present", "3sg"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l0_carati",
+      "pali": "carati",
+      "en": "(he) walks",
+      "vi": "bộ hành, đi",
+      "pos": "verb",
+      "tags": ["present", "3sg"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l0_tarati",
+      "pali": "tarati",
+      "en": "(he) crosses",
+      "vi": "vượt qua",
+      "pos": "verb",
+      "tags": ["present", "3sg"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l0_dadati",
+      "pali": "dadāti",
+      "en": "(he) gives",
+      "vi": "cho, bố thí",
+      "pos": "verb",
+      "tags": ["present", "3sg"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l0_evam",
+      "pali": "evaṃ",
+      "en": "thus, so",
+      "vi": "như vậy",
+      "pos": "adv",
+      "tags": ["indeclinable"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l0_devata",
+      "pali": "devatā",
+      "en": "deity, angel",
+      "vi": "vị thiên, chư thiên",
+      "pos": "noun",
+      "tags": ["feminine"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l0_matugama",
+      "pali": "mātugāma",
+      "en": "woman",
+      "vi": "người phụ nữ",
+      "pos": "noun",
+      "tags": ["masculine"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l0_jhanam",
+      "pali": "jhānaṃ",
+      "en": "meditation, absorption",
+      "vi": "thiền định",
+      "pos": "noun",
+      "tags": ["neuter"],
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l0_phalam",
+      "pali": "phalaṃ",
+      "en": "fruit",
+      "vi": "quả, trái cây",
+      "pos": "noun",
+      "tags": ["neuter"],
+      "source_verbatim": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "e_l0_1",
+      "part": "a",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Viết chữ cái Pāḷi tương ứng cho âm uốn lưỡi (lingua / retroflex) t:",
+      "given_en": "lingual / retroflex t",
+      "given_vi": "phụ âm uốn lưỡi t",
+      "accepted_pali": ["ṭ"],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l0_2",
+      "part": "a",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Viết chữ cái Pāḷi tương ứng cho âm vòm họng (palatal) n:",
+      "given_en": "palatal n",
+      "given_vi": "phụ âm vòm họng n",
+      "accepted_pali": ["ñ"],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l0_3",
+      "part": "a",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Viết chữ cái Pāḷi tương ứng cho âm uốn lưỡi (lingual / retroflex) n:",
+      "given_en": "lingual / retroflex n",
+      "given_vi": "phụ âm uốn lưỡi n",
+      "accepted_pali": ["ṇ"],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l0_4",
+      "part": "a",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Viết chữ cái Pāḷi tương ứng cho âm cổ họng (guttural) n:",
+      "given_en": "guttural n",
+      "given_vi": "phụ âm cổ họng n",
+      "accepted_pali": ["ṅ"],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l0_5",
+      "part": "a",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Viết chữ cái Pāḷi tương ứng cho âm mũi (nasal / niggahīta) m:",
+      "given_en": "nasal m (niggahīta)",
+      "given_vi": "âm mũi m (niggahīta)",
+      "accepted_pali": ["ṃ"],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l0_6",
+      "part": "a",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Viết trường âm (nguyên âm dài) tương ứng của nguyên âm a:",
+      "given_en": "long a",
+      "given_vi": "nguyên âm dài a",
+      "accepted_pali": ["ā"],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l0_7",
+      "part": "a",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Viết trường âm (nguyên âm dài) tương ứng của nguyên âm i:",
+      "given_en": "long i",
+      "given_vi": "nguyên âm dài i",
+      "accepted_pali": ["ī"],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l0_8",
+      "part": "a",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Viết trường âm (nguyên âm dài) tương ứng của nguyên âm u:",
+      "given_en": "long u",
+      "given_vi": "nguyên âm dài u",
+      "accepted_pali": ["ū"],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l0_9",
+      "part": "a",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Viết từ Pāḷi có nghĩa là 'đi đến' (ngôi thứ ba số ít thì hiện tại):",
+      "given_en": "(He) goes.",
+      "given_vi": "(Anh ấy) đi đến.",
+      "accepted_pali": ["Gacchati.", "gacchati"],
+      "key_status": "authored"
+    },
+    {
+      "id": "e_l0_10",
+      "part": "a",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Viết từ Pāḷi có nghĩa là 'cho, tặng' (ngôi thứ ba số ít thì hiện tại):",
+      "given_en": "(He) gives.",
+      "given_vi": "(Anh ấy) cho.",
+      "accepted_pali": ["Dadāti.", "dadāti"],
+      "key_status": "authored"
+    }
+  ],
+  "drills": [
+    {
+      "id": "d_l0_terms",
+      "kind": "table_fill",
+      "source": "table:consonants"
+    },
+    {
+      "id": "d_l0_vowels",
+      "kind": "table_fill",
+      "source": "table:vowels"
+    },
+    {
+      "id": "d_l0_match",
+      "kind": "vocab_match",
+      "pairs": 6
+    },
+    {
+      "id": "d_l0_recall",
+      "kind": "vocab_recall",
+      "direction": "en_to_pali"
+    },
+    {
+      "id": "d_l0_memory",
+      "kind": "memory_hide",
+      "text": "Namo tassa Bhagavato Arahato Sammāsambuddhassa"
+    }
+  ]
+}

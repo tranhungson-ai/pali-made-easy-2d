@@ -3,15 +3,19 @@
   "id": "lesson_04",
   "number": 4,
   "title_en": "Personal Pronouns (their nominative forms) / Singular Plural",
-  "title_vi": "Đại từ nhân xưng (dạng chủ cách) / Số ít và số nhiều",
+  "title_vi": "Đại Từ Nhân Xưng (Chủ cách, chủ ngữ)",
   "status": "ready",
   "source": {
     "pdf_pages": [
-      17,
-      18
-    ]
+      58,
+      59,
+      60,
+      61
+    ],
+    "kind": "vi_final"
   },
   "content_notes": [
+    "Nguồn được nâng cấp lên bản FINAL (Pāḷi Dễ Học, các trang PDF 58–61 / trang sách 16–19), song ngữ đối chiếu.",
     "The book prints no answer keys. Every key in this file is authored by the curator and marked key_status = authored.",
     "The Vocabulary section of Lesson 4 lists twelve verbs: vasati, kasati, eti, vapati, jināti, bhāveti, ghāyati, sāyati, phusati, cinteti, suṇāti, tanoti. The two-column layout of the printed page interleaves them; they are de-interleaved here.",
     "Exercise (a) item 2 (Mayaṃ sayāma) uses sayati 'lies down' and items 5-6 (passatha / passati) use passati 'sees'. Neither verb is in this lesson's Vocabulary list - they come from Lesson 1 (sayati '(He) lies down') and from the book's later root/vocabulary list (dis, pass 'to see').",
@@ -22,41 +26,41 @@
   "grammar": [
     {
       "ref": "§17",
-      "text_en": "Personal pronouns have distinct singular and plural forms in the nominative (subject) case. 1st person: ahaṃ (I), mayaṃ / amhe (We). 2nd person: tvaṃ (You), tumhe (You). 3rd person: so (He), te (They).",
-      "text_vi": "Đại từ nhân xưng ở chủ cách (nominative) có dạng số ít và số nhiều riêng. Ngôi thứ nhất: ahaṃ (tôi), mayaṃ / amhe (chúng tôi). Ngôi thứ hai: tvaṃ (bạn), tumhe (các bạn). Ngôi thứ ba: so (ông ấy), te (họ).",
+      "text_en": "Personal Pronouns (their nominative forms)\nSingular Plural\n1st pers. ahaṃ (I) mayaṃ, amhe (We)\n2nd pers. tvaṃ (You) tumhe (You)\n3rd pers. so (He) te (They)",
+      "text_vi": "Đại Từ Nhân Xưng (Chủ Cách, chủ ngữ)\nSố ít Số nhiều\nNgôi (1) ahaṃ (tôi) mayaṃ, amhe (chúng tôi)\nNgôi (2) tvaṃ (bạn) tumhe (các bạn)\nNgôi (3) so (anh ấy) te (họ)",
       "examples": [
         { "pali": "ahaṃ", "en": "I", "vi": "tôi" },
         { "pali": "mayaṃ", "en": "We", "vi": "chúng tôi" },
         { "pali": "amhe", "en": "We", "vi": "chúng tôi (dạng khác của mayaṃ)" },
         { "pali": "tvaṃ", "en": "You", "vi": "bạn" },
         { "pali": "tumhe", "en": "You", "vi": "các bạn" },
-        { "pali": "so", "en": "He", "vi": "ông ấy" },
+        { "pali": "so", "en": "He", "vi": "anh ấy" },
         { "pali": "te", "en": "They", "vi": "họ" }
       ]
     },
     {
-      "ref": "§17",
-      "text_en": "Personal pronouns with the verb 'to be' (root as): ahaṃ asmi (I am), mayaṃ asma (amha) (We are); tvaṃ asi (You are), tumhe attha (You are); so atthi (He is / there is), te santi (They are / there are).",
-      "text_vi": "Đại từ nhân xưng đi với động từ 'to be' (căn as): ahaṃ asmi (tôi là), mayaṃ asma (amha) (chúng tôi là); tvaṃ asi (bạn là), tumhe attha (các bạn là); so atthi (ông ấy là / có), te santi (họ là / có).",
+      "ref": "§17 (với 'as')",
+      "text_en": "17. Personal Pronouns with verbs:\nSingular Plural\n1st pers. ahaṃ asmi I am  mayaṃ asma (amha) We are\n2nd pers. tvaṃ asi You are  tumhe attha You are\n3rd pers. so atthi He is (there) te santi They are (there)",
+      "text_vi": "17. Đại từ Nhân xưng với các động từ:\nSố ít Số nhiều\nNgôi (1) ahaṃ asmi Tôi là  mayaṃ asma (amha) Chúng tôi là\nNgôi (2) tvaṃ asi Bạn là  tumhe attha Các bạn là\nNgôi (3) so atthi Anh ấy là (ở đó) te santi Họ là (ở đó)",
       "examples": [
         { "pali": "ahaṃ asmi", "en": "I am", "vi": "tôi là" },
         { "pali": "mayaṃ asma", "en": "We are", "vi": "chúng tôi là" },
         { "pali": "tvaṃ asi", "en": "You are", "vi": "bạn là" },
         { "pali": "tumhe attha", "en": "You are", "vi": "các bạn là" },
-        { "pali": "so atthi", "en": "He is (there)", "vi": "ông ấy là / có" },
-        { "pali": "te santi", "en": "They are (there)", "vi": "họ là / có" }
+        { "pali": "so atthi", "en": "He is (there)", "vi": "anh ấy là (ở đó)" },
+        { "pali": "te santi", "en": "They are (there)", "vi": "họ là (ở đó)" }
       ]
     },
     {
-      "ref": "§17",
-      "text_en": "Personal pronouns with a present-tense verb (dhāvati, 'he runs'): ahaṃ dhāvāmi / mayaṃ dhāvāma, tvaṃ dhāvasi / tumhe dhāvatha, so dhāvati / te dhāvanti. The subject pronoun may be left out, because the verbal termination already shows the person and the number.",
-      "text_vi": "Đại từ nhân xưng đi với động từ thì hiện tại (dhāvati, 'ông ấy chạy'): ahaṃ dhāvāmi / mayaṃ dhāvāma, tvaṃ dhāvasi / tumhe dhāvatha, so dhāvati / te dhāvanti. Có thể lược bỏ đại từ chủ ngữ, vì đuôi động từ đã chỉ rõ ngôi và số.",
+      "ref": "§17 (với 'dhāv')",
+      "text_en": "Singular Plural\n1st pers. ahaṃ dhāvāmi I run  mayaṃ dhāvāma We run\n2nd pers. tvaṃ dhāvasi You run  tumhe dhāvatha You run\n3rd pers. so dhāvati He runs  te dhāvanti They run",
+      "text_vi": "Số ít Số nhiều\nNgôi (1) ahaṃ dhāvāmi Tôi chạy  mayaṃ dhāvāma Chúng tôi chạy\nNgôi (2) tvaṃ dhāvasi Bạn chạy  tumhe dhāvatha Các bạn chạy\nNgôi (3) so dhāvati Anh ấy chạy  te dhāvanti Họ chạy",
       "examples": [
         { "pali": "ahaṃ dhāvāmi", "en": "I run", "vi": "tôi chạy" },
         { "pali": "mayaṃ dhāvāma", "en": "We run", "vi": "chúng tôi chạy" },
         { "pali": "tvaṃ dhāvasi", "en": "You run", "vi": "bạn chạy" },
         { "pali": "tumhe dhāvatha", "en": "You run", "vi": "các bạn chạy" },
-        { "pali": "so dhāvati", "en": "He runs", "vi": "ông ấy chạy" },
+        { "pali": "so dhāvati", "en": "He runs", "vi": "anh ấy chạy" },
         { "pali": "te dhāvanti", "en": "They run", "vi": "họ chạy" }
       ]
     }

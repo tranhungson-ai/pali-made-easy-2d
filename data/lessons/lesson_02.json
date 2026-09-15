@@ -3,12 +3,20 @@
   "id": "lesson_02",
   "number": 2,
   "title_en": "Verbs — Bases Ending in ā / e / o (Present Tense)",
-  "title_vi": "Động từ — Căn (base) tận cùng bằng ā / e / o (thì hiện tại)",
+  "title_vi": "Động từ. Thì Hiện Tại (căn động từ tận cùng bằng ā, e và o)",
   "status": "ready",
   "source": {
-    "pdf_pages": [15, 16]
+    "pdf_pages": [
+      52,
+      53,
+      54,
+      55
+    ],
+    "kind": "vi_final"
   },
   "content_notes": [
+    "Nguồn được nâng cấp lên bản FINAL (Pāḷi Dễ Học, các trang PDF 52–55 / trang sách 10–13), song ngữ đối chiếu.",
+    "Mục §15 (finding the base) là ghi chú sư phạm bổ sung về quy tắc tách căn từ dạng ngôi 3 số ít, được giữ nguyên để hỗ trợ người học.",
     "The book prints no answer keys. Every key in this file is authored by us and marked key_status: \"authored\".",
     "Book errata (p.15): the root dis table prints '3rd pers,' with a comma instead of a full stop. The forms deseti / desenti are unaffected.",
     "Both pāpuṇāti and pappoti are glossed '(He) approaches'; pāpuṇāti also means 'attains'. Both are accepted for 'They are approaching.' in exercise (c) item 2.",
@@ -19,11 +27,11 @@
   "grammar": [
     {
       "ref": "§15",
-      "text_en": "Some verbal bases end in 'ā', some in 'e' and some in 'o'. Their Present forms are given below. The terminations are the same as in Lesson 1 (-mi / -ma, -si / -tha, -ti / -(a)nti); only the final vowel of the base differs.",
-      "text_vi": "Một số căn động từ (verbal base) tận cùng bằng 'ā', một số bằng 'e' và một số bằng 'o'. Dạng hiện tại của chúng được trình bày dưới đây. Các đuôi động từ vẫn giống như ở Bài 1 (-mi / -ma, -si / -tha, -ti / -(a)nti); chỉ có nguyên âm cuối của căn là khác nhau.",
+      "text_en": "Some verbal bases end in ‘ā’, some in ‘e’ and some in ‘o’. Their Present forms are given below.",
+      "text_vi": "Vài căn động từ tận cùng bằng ‘ā’, vài căn bằng ‘e’, và vài căn bằng ‘o’. Hình thức thì Hiện tại được chia như sau:",
       "examples": [
         { "pali": "kiṇāmi", "en": "(I) purchase", "vi": "(tôi) mua" },
-        { "pali": "desema", "en": "(We) expound", "vi": "(chúng tôi) giảng giải" },
+        { "pali": "desema", "en": "(We) expound", "vi": "(chúng tôi) thuyết" },
         { "pali": "karonti", "en": "(They) make", "vi": "(họ) làm" }
       ]
     },
@@ -32,8 +40,8 @@
       "text_en": "The verbal base is obtained by dropping the third person singular termination '-ti': kiṇāti gives kiṇā, deseti gives dese, karoti gives karo. The base then takes the Present terminations. A base ending in 'ā' keeps its long 'ā' before -mi, -ma, -si, -tha, but shortens it before -nti (kiṇāmi, kiṇāma, kiṇāsi, kiṇātha, kiṇāti, kiṇanti).",
       "text_vi": "Căn động từ có được bằng cách bỏ đuôi '-ti' của ngôi thứ ba số ít: kiṇāti cho ta kiṇā, deseti cho ta dese, karoti cho ta karo. Căn ấy nhận các đuôi thì hiện tại. Căn tận cùng bằng 'ā' giữ nguyên 'ā' dài trước -mi, -ma, -si, -tha, nhưng rút ngắn lại trước -nti (kiṇāmi, kiṇāma, kiṇāsi, kiṇātha, kiṇāti, kiṇanti).",
       "examples": [
-        { "pali": "kiṇāti", "en": "(He) purchases", "vi": "(ông ấy) mua" },
-        { "pali": "deseti", "en": "(He) expounds", "vi": "(ông ấy) giảng giải" },
+        { "pali": "kiṇāti", "en": "(He) purchases", "vi": "(anh ấy) mua" },
+        { "pali": "deseti", "en": "(He) expounds", "vi": "(anh ấy) thuyết" },
         { "pali": "karomi", "en": "(I) make", "vi": "(tôi) làm" }
       ]
     }

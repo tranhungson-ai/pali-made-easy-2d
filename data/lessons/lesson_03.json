@@ -3,15 +3,18 @@
   "id": "lesson_03",
   "number": 3,
   "title_en": "Some Defective and Anomalous Verbs",
-  "title_vi": "Một số động từ khuyết thiếu và bất quy tắc",
+  "title_vi": "Vài Động từ khiếm khuyết và bất quy tắc",
   "status": "ready",
   "source": {
     "pdf_pages": [
-      16,
-      17
-    ]
+      56,
+      57
+    ],
+    "kind": "vi_final"
   },
   "content_notes": [
+    "Nguồn được nâng cấp lên bản FINAL (Pāḷi Dễ Học, các trang PDF 56–57 / trang sách 14–15), song ngữ đối chiếu.",
+    "Mục §11–§12 là ghi chú sư phạm ôn tập về lược bỏ đại từ chủ ngữ và thì hiện tại nhấn mạnh.",
     "The book prints no answer keys; every key in this file is authored by us and marked key_status: \"authored\".",
     "Lesson 3 has no separate vocabulary list. The new words are the anomalous forms printed in §16 (roots as, brū, han); suṇāti, cināti, dhāvati, karoti, tanoti and āgacchati are reused from Lessons 1–2 in exercise (a) and are listed in vocabulary with the tag 'review'.",
     "At the third person singular of root han the book prints both hanati and hanti; both are correct and both are accepted. hanti is the shorter anomalous form.",
@@ -21,8 +24,8 @@
   "grammar": [
     {
       "ref": "§16",
-      "text_en": "Some Defective and Anomalous Verbs. Besides the regular bases in -a, -ā, -e, -o, the book gives three roots whose present forms must simply be learnt: as (to be), brū (to say) and han (to kill, to hurt), the last of these having the base hana.",
-      "text_vi": "Một số động từ khuyết thiếu và bất quy tắc. Ngoài các căn thông thường tận cùng bằng -a, -ā, -e, -o, sách đưa ra ba gốc mà các dạng hiện tại phải học thuộc lòng: as (là, tồn tại), brū (nói) và han (giết, làm hại) — gốc han có căn là hana.",
+      "text_en": "16. Some Defective and Anomalous Verbs:",
+      "text_vi": "16. Vài Động từ Khiếm khuyết và Bất quy tắc:",
       "examples": [
         {
           "pali": "asmi",
@@ -43,8 +46,8 @@
     },
     {
       "ref": "§16a",
-      "text_en": "Root as (to be). 1st person: asmi, amhi (I) am / asma, amha (We) are. 2nd person: asi (You) are / attha (You) are. 3rd person: atthi (He) is (there) / santi (They) are (there). Each of the first two persons has two alternative singular or plural forms.",
-      "text_vi": "Gốc as (là, tồn tại). Ngôi 1: asmi, amhi (tôi) là / asma, amha (chúng tôi) là. Ngôi 2: asi (bạn) là / attha (các bạn) là. Ngôi 3: atthi (ông ấy) là, có, ở đó / santi (họ) là, có, ở đó. Hai ngôi đầu đều có hai dạng thay thế cho nhau.",
+      "text_en": "Root: √as (to be)\n1st pers. asmi, amhi (I) am / asma, amha (We) are\n2nd pers. asi (You) are / attha (You) are\n3rd pers. atthi (He) is (there) / santi (They) are (there)",
+      "text_vi": "Gốc: √as (là, trở thành)\nNgôi (1) asmi, amhi (tôi) là / asma, amha (chúng tôi) là\nNgôi (2) asi (bạn) là / attha (các bạn) là\nNgôi (3) atthi (anh ấy) là (ở đó) / santi (họ) là (ở đó)",
       "examples": [
         {
           "pali": "asmi",
@@ -69,19 +72,19 @@
         {
           "pali": "atthi",
           "en": "He is (there)",
-          "vi": "ông ấy có, ở đó"
+          "vi": "anh ấy là (ở đó)"
         },
         {
           "pali": "santi",
           "en": "They are (there)",
-          "vi": "họ có, ở đó"
+          "vi": "họ là (ở đó)"
         }
       ]
     },
     {
       "ref": "§16b",
-      "text_en": "Root brū (to say). 1st person: brūmi (I) say / brūma (We) say. 2nd person: brūsi (You) say / brūtha (You) say. 3rd person: brūti (He) says / brūvanti (They) say. Note the third person plural brūvanti with a v, not brūnti.",
-      "text_vi": "Gốc brū (nói). Ngôi 1: brūmi (tôi) nói / brūma (chúng tôi) nói. Ngôi 2: brūsi (bạn) nói / brūtha (các bạn) nói. Ngôi 3: brūti (ông ấy) nói / brūvanti (họ) nói. Chú ý ngôi 3 số nhiều là brūvanti có v, không phải brūnti.",
+      "text_en": "Root: √brū (to say)\n1st pers. brūmi (I) say / brūma (We) say\n2nd pers. brūsi (You) say / brūtha (You) say\n3rd pers. brūti (He) says / brūvanti (They) say",
+      "text_vi": "Gốc: √brū (nói)\nNgôi (1) brūmi (tôi) nói / brūma (chúng tôi) nói\nNgôi (2) brūsi (bạn) nói / brūtha (các bạn) nói\nNgôi (3) brūti (anh ấy) nói / brūvanti (họ) nói",
       "examples": [
         {
           "pali": "brūma",
@@ -91,7 +94,7 @@
         {
           "pali": "brūti",
           "en": "He says",
-          "vi": "ông ấy nói"
+          "vi": "anh ấy nói"
         },
         {
           "pali": "brūvanti",
@@ -102,8 +105,8 @@
     },
     {
       "ref": "§16c",
-      "text_en": "Root han (to kill, to hurt), base hana. 1st person: hanāmi (I) kill / hanāma (We) kill. 2nd person: hanasi (You) kill / hanatha (You) kill. 3rd person: hanati, hanti (He) kills / hananti (They) kill. The book allows both hanati (regular, from the base hana) and the shorter hanti for the third person singular.",
-      "text_vi": "Gốc han (giết, làm hại), căn là hana. Ngôi 1: hanāmi (tôi) giết / hanāma (chúng tôi) giết. Ngôi 2: hanasi (bạn) giết / hanatha (các bạn) giết. Ngôi 3: hanati, hanti (ông ấy) giết / hananti (họ) giết. Sách cho phép dùng cả hanati (đúng quy tắc, từ căn hana) lẫn dạng ngắn hanti ở ngôi 3 số ít.",
+      "text_en": "Root: √han (to kill, to hurt), base: hana\n1st pers. hanāmi (I) kill / hanāma (We) kill\n2nd pers. hanasi (You) kill / hanatha (You) kill\n3rd pers. hanati, hanti (He) kills / hananti (They) kill",
+      "text_vi": "Gốc: √han (giết, tổn thương), căn từ: hana\nNgôi (1) hanāmi (tôi) giết / hanāma (chúng tôi) giết\nNgôi (2) hanasi (bạn) giết / hanatha (các bạn) giết\nNgôi (3) hanati, hanti (anh ấy) giết / hananti (họ) giết",
       "examples": [
         {
           "pali": "hanasi",
@@ -113,12 +116,12 @@
         {
           "pali": "hanati",
           "en": "He kills",
-          "vi": "ông ấy giết"
+          "vi": "anh ấy giết"
         },
         {
           "pali": "hanti",
           "en": "He kills",
-          "vi": "ông ấy giết"
+          "vi": "anh ấy giết"
         },
         {
           "pali": "hananti",

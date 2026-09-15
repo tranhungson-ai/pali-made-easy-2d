@@ -196,7 +196,7 @@ def validate_lesson(path: str) -> tuple[list[str], list[str]]:
         issues.append("source.pdf_pages is empty")
     kind = str(L["source"].get("kind", "en_original"))
     if kind == "vi_final":
-        lo, hi = 51, 476
+        lo, hi = 45, 476   # 45 = GIỚI THIỆU (Bài 0), 51 = Bài 1, ... 476 hết bài
     else:
         lo, hi = 11, 62
     for p in pages:
