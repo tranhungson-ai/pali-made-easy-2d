@@ -53,6 +53,9 @@ var pending_lesson: int = 0
 func _ready() -> void:
 	punna = Punna.new()
 	InputSetup.ensure_actions()
+	# Push the current save once the player signs in, so the leaderboard
+	# reflects them right away.
+	CloudSync.signed_in.connect(_on_cloud_signed_in)
 
 
 # ------------------------------------------------------------------- merit
@@ -281,7 +284,14 @@ func from_dict(data: Dictionary) -> void:
 
 
 func save_progress() -> bool:
-	return SaveSystem.save_game(to_dict())
+	var ok := SaveSystem.save_game(to_dict())
+	if ok and CloudSync.is_authenticated():
+		CloudSync.push_save(to_dict())
+	return ok
+
+
+func _on_cloud_signed_in(_uid: String) -> void:
+	CloudSync.push_save(to_dict())
 
 
 func load_progress() -> bool:
