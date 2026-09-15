@@ -174,12 +174,44 @@ static func grade(exercise: Dictionary, input: String) -> Dictionary:
 
 ## Shared comparison used by every kind: exact match wins, a marks-only
 ## difference is "almost", anything else is "wrong".
+## Vietnamese glosses are phrased freely: Pali person endings do not encode
+## gender, so "ông ấy đi" / "anh ấy đi" / "nó đi" are all correct renderings
+## of gacchati.  Expand the accepted strings with pronoun-equivalents so any
+## natural phrasing scores as correct.
+const GLOSS_SYNONYM_GROUPS := [
+	["ông ấy", "ông ta", "anh ấy", "anh ta", "cô ấy", "cô ta", "bà ấy", "nó", "hắn", "y"],
+	["tôi", "mình", "tôi đây", "con"],
+	["chúng tôi", "chúng ta", "chúng mình"],
+	["họ", "các ông ấy", "các anh ấy", "chúng nó", "chúng"],
+]
+
+
+static func _gloss_variants(text: String) -> Array:
+	var variants: Array = [text]
+	var lower := text.to_lower()
+	for group in GLOSS_SYNONYM_GROUPS:
+		for phrase in group:
+			if text.to_lower().contains(phrase):
+				for other in group:
+					if other != phrase:
+						var v := text.replace(phrase, other)
+						if not variants.has(v):
+							variants.append(v)
+	return variants
+
+
+
 static func _verdict_for(input: String, accepted: Array, primary: String = "") -> Dictionary:
 	var exp := primary
 	if exp == "" and accepted.size() > 0:
 		exp = String(accepted[0])
 
-	if matches_any(input, accepted):
+	var expanded: Array = accepted.duplicate()
+	for a in accepted:
+		for v in _gloss_variants(String(a)):
+			if not expanded.has(v):
+				expanded.append(v)
+	if matches_any(input, expanded):
 		return _result(VERDICT_CORRECT, PackedStringArray(), accepted, exp)
 
 	var twin := mark_twin(input, accepted)
