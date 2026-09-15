@@ -1,0 +1,667 @@
+{
+  "schema_version": 1,
+  "id": "lesson_08",
+  "number": 8,
+  "title_en": "Past Tense (Aorist) (Ajjatanī); Particle mā",
+  "title_vi": "Thì Quá Khứ (Ajjatanī) [20-22]; mạo từ mā",
+  "status": "ready",
+  "source": {
+    "pdf_pages": [
+      75,
+      76,
+      77,
+      78
+    ],
+    "kind": "vi_final"
+  },
+  "content_notes": [
+    "Answer keys are taken verbatim from BÀI GIẢI 8 (PDF page 489, Vietnamese) and ANSWER 8 (PDF page 488, English).",
+    "Exercise A (12 items) and Exercise B (10 items) are fully keyed with key_status='book'."
+  ],
+  "grammar": [
+    {
+      "ref": "§20-21",
+      "text_en": "Past Tense (Aorist) (Ajjatanī), Definite Past. ‘a’ is prefixed to the verbs of Past Tense. But optionally it may be dropped, e.g. dhāviṃ, kiṇiṃ, desesiṃ, kariṃ, haniṃ, etc., instead of adhāviṃ, akiṇiṃ, adesesiṃ, akariṃ, and ahaniṃ respectively.",
+      "text_vi": "Thì Quá Khứ (Ajjatanī, Xác Định Khứ). ‘a’ được đặt trước các động từ ở Thì Quá Khứ. Nhưng cũng tùy, đôi khi nó có thể bị lược bỏ đi, ví dụ: dhāviṃ, kiṇiṃ, desesiṃ, kariṃ, haniṃ, v.v..., thay vì như adhāviṃ, akiṇiṃ, adesesiṃ, akariṃ, và ahaniṃ.",
+      "examples": [
+        {
+          "pali": "adhāviṃ",
+          "en": "I ran",
+          "vi": "tôi đã chạy"
+        },
+        {
+          "pali": "dhāviṃ",
+          "en": "I ran (without prefix a-)",
+          "vi": "tôi đã chạy (lược bỏ tiền tố a-)"
+        },
+        {
+          "pali": "adhāvi",
+          "en": "he ran",
+          "vi": "anh ấy đã chạy"
+        }
+      ]
+    },
+    {
+      "ref": "§22",
+      "text_en": "The particle ‘mā’ stands before Aorist verbs to express a prohibition as: mā āgacchi (Don’t come), mā gacchi (Don’t go), mā kari (Don’t do, Don’t make).",
+      "text_vi": "Mạo từ ‘mā’ đứng trước động từ Thì Quá Khứ để diễn tả sự cấm đoán, như: mā āgacchi (Đừng lại), mā gacchi (Đừng đi), mā kari (Đừng làm, đừng tạo).",
+      "examples": [
+        {
+          "pali": "mā āgacchi",
+          "en": "Don't come",
+          "vi": "Đừng lại"
+        },
+        {
+          "pali": "mā gacchi",
+          "en": "Don't go",
+          "vi": "Đừng đi"
+        },
+        {
+          "pali": "mā kari",
+          "en": "Don't do",
+          "vi": "Đừng làm"
+        }
+      ]
+    },
+    {
+      "ref": "§22b",
+      "text_en": "Time adverbs: idāni (now), tadā (at that time, then), yadā (whenever, when), kadā (when?).",
+      "text_vi": "Trạng từ thời gian: idāni (bây giờ), tadā (khi đó, rồi), yadā (bất cứ khi nào, khi), kadā (khi nào?).",
+      "examples": [
+        {
+          "pali": "idāni",
+          "en": "now",
+          "vi": "bây giờ"
+        },
+        {
+          "pali": "tadā",
+          "en": "at that time, then",
+          "vi": "khi đó, rồi"
+        },
+        {
+          "pali": "yadā",
+          "en": "whenever, when",
+          "vi": "khi, bất cứ khi nào"
+        },
+        {
+          "pali": "kadā",
+          "en": "when?",
+          "vi": "khi nào?"
+        }
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table_l8_terms",
+      "caption_vi": "Biến tố Thì Quá Khứ (Ajjatanī)",
+      "columns": [
+        "Ngôi",
+        "Số ít",
+        "Số nhiều"
+      ],
+      "rows": [
+        [
+          "Ngôi thứ nhất (1st)",
+          "-iṃ",
+          "-(i)mhā, (i)mha"
+        ],
+        [
+          "Ngôi thứ hai (2nd)",
+          "-o, -i",
+          "-(i)ttha"
+        ],
+        [
+          "Ngôi thứ ba (3rd)",
+          "-i",
+          "-(i)ṃsu, -uṃ"
+        ]
+      ]
+    },
+    {
+      "id": "table_l8_dhav",
+      "caption_vi": "Biến cách Thì Quá Khứ: Gốc √dhāv (chạy)",
+      "columns": [
+        "Ngôi",
+        "Số ít",
+        "Số nhiều"
+      ],
+      "rows": [
+        [
+          "Ngôi 1",
+          "adhāviṃ (tôi đã chạy)",
+          "adhāvimhā (chúng tôi đã chạy)"
+        ],
+        [
+          "Ngôi 2",
+          "adhāvo, adhāvi (bạn đã chạy)",
+          "adhāvittha (các bạn đã chạy)"
+        ],
+        [
+          "Ngôi 3",
+          "adhāvi (anh ấy đã chạy)",
+          "adhāviṃsu, adhāvuṃ (họ đã chạy)"
+        ]
+      ]
+    },
+    {
+      "id": "table_l8_as",
+      "caption_vi": "Dạng bất quy tắc của gốc ‘√as’ trong thì quá khứ",
+      "columns": [
+        "Ngôi",
+        "Số ít",
+        "Số nhiều"
+      ],
+      "rows": [
+        [
+          "Ngôi 1",
+          "āsiṃ (tôi đã là/ở)",
+          "āsimhā (chúng tôi đã là/ở)"
+        ],
+        [
+          "Ngôi 2",
+          "āsi (bạn đã là/ở)",
+          "āsittha (các bạn đã là/ở)"
+        ],
+        [
+          "Ngôi 3",
+          "āsi (anh ấy đã là/ở)",
+          "āsuṃ (họ đã là/ở)"
+        ]
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "v_l8_idani",
+      "pali": "idāni",
+      "en": "now",
+      "vi": "bây giờ",
+      "pos": "adv",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l8_tada",
+      "pali": "tadā",
+      "en": "at that time, then",
+      "vi": "khi đó, lúc đó",
+      "pos": "adv",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l8_yada",
+      "pali": "yadā",
+      "en": "whenever, when",
+      "vi": "khi, vào lúc",
+      "pos": "adv",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l8_kada",
+      "pali": "kadā",
+      "en": "when?",
+      "vi": "khi nào?",
+      "pos": "adv",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l8_adhavim",
+      "pali": "adhāviṃ",
+      "en": "I ran",
+      "vi": "tôi đã chạy",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l8_akinim",
+      "pali": "akiṇiṃ",
+      "en": "I bought",
+      "vi": "tôi đã mua",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l8_adesesim",
+      "pali": "adesesiṃ",
+      "en": "I expounded",
+      "vi": "tôi đã thuyết",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l8_akarim",
+      "pali": "akariṃ",
+      "en": "I did, worked",
+      "vi": "tôi đã làm",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l8_ahanim",
+      "pali": "ahaniṃ",
+      "en": "I killed",
+      "vi": "tôi đã giết",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l8_asim",
+      "pali": "āsiṃ",
+      "en": "I was",
+      "vi": "tôi đã là, có mặt",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l8_asimha",
+      "pali": "āsimhā",
+      "en": "we were",
+      "vi": "chúng tôi đã là, có mặt",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l8_avadim",
+      "pali": "avadiṃ",
+      "en": "I said",
+      "vi": "tôi đã nói",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l8_ajanim",
+      "pali": "ajāniṃ",
+      "en": "I knew",
+      "vi": "tôi đã biết",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l8_jinittha",
+      "pali": "jinittha",
+      "en": "you (pl.) conquered",
+      "vi": "các bạn đã chiến thắng",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l8_desesum",
+      "pali": "desesuṃ",
+      "en": "they expounded",
+      "vi": "họ đã thuyết",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l8_gacchimsu",
+      "pali": "gacchiṃsu",
+      "en": "they went",
+      "vi": "họ đã đi",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l8_vasim",
+      "pali": "vasiṃ",
+      "en": "I stayed, lived",
+      "vi": "tôi đã ở",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l8_kinimha",
+      "pali": "kiṇimhā",
+      "en": "we bought",
+      "vi": "chúng tôi đã mua",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l8_hanimsu",
+      "pali": "haniṃsu",
+      "en": "they killed",
+      "vi": "họ đã giết",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l8_vasittha",
+      "pali": "vasittha",
+      "en": "you (pl.) stayed",
+      "vi": "các bạn đã ở",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l8_karimsu",
+      "pali": "kariṃsu",
+      "en": "they did",
+      "vi": "họ đã làm",
+      "pos": "verb",
+      "source_verbatim": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "e_l8_a_1",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Ahaṃ tatra vasiṃ.",
+      "answer_en": "I stayed there.",
+      "answer_vi": "Tôi đã ở đó.",
+      "accepted_en": [
+        "I stayed there.",
+        "I lived there.",
+        "I dwelt there."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l8_a_2",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Te kadā tatra gacchiṃsu?",
+      "answer_en": "When did they go there?",
+      "answer_vi": "Họ đã đến đó khi nào?",
+      "accepted_en": [
+        "When did they go there?"
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l8_a_3",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Yadā tvaṃ tato āgacchi, tadā mayaṃ atra āsimhā.",
+      "answer_en": "We were here when you came here.",
+      "answer_vi": "Chúng tôi đã có mặt (là) ở đây khi bạn đến.",
+      "accepted_en": [
+        "We were here when you came here.",
+        "When you came from there, then we were here."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l8_a_4",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Tumhe kadā jinittha?",
+      "answer_en": "When did you win (conquer)?",
+      "answer_vi": "Các bạn đã chiến thắng khi nào?",
+      "accepted_en": [
+        "When did you win?",
+        "When did you conquer?"
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l8_a_5",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Mayaṃ idāni kiṇimhā.",
+      "answer_en": "Now we bought.",
+      "answer_vi": "Bây giờ chúng tôi đã mua.",
+      "accepted_en": [
+        "Now we bought."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l8_a_6",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Yato ahaṃ ajāniṃ tato avadiṃ.",
+      "answer_en": "I said (so) as I knew (lit. because I knew, therefore I said).",
+      "answer_vi": "Tôi đã biết bất cứ điều gì, tôi đã nói vậy (bởi vì tôi đã biết, nên tôi đã nói).",
+      "accepted_en": [
+        "I said so as I knew.",
+        "Because I knew, therefore I said."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l8_a_7",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Te tahiṃ desesuṃ.",
+      "answer_en": "They expounded (taught) there.",
+      "answer_vi": "Họ đã thuyết ở đó.",
+      "accepted_en": [
+        "They expounded there.",
+        "They taught there."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l8_a_8",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Ahaṃ tadā idha āsiṃ.",
+      "answer_en": "At that time (then) I was here.",
+      "answer_vi": "Khi đó, tôi có mặt ở đây.",
+      "accepted_en": [
+        "At that time I was here.",
+        "Then I was here."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l8_a_9",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Yadi evaṃ siyā, ahaṃ idha āgaccheyyāmi.",
+      "answer_en": "If it be so, I would (should) come here.",
+      "answer_vi": "Nếu việc đã như vậy, tôi sẽ trở về đây.",
+      "accepted_en": [
+        "If it be so, I would come here.",
+        "If it be so, I should come here."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l8_a_10",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Kadā te tatra haniṃsu?",
+      "answer_en": "When did they kill there?",
+      "answer_vi": "Họ đã giết ở đó khi nào?",
+      "accepted_en": [
+        "When did they kill there?"
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l8_a_11",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Tumhe mā idha vasittha.",
+      "answer_en": "Don't stay here (you)!",
+      "answer_vi": "(Các bạn) Đừng ở đây!",
+      "accepted_en": [
+        "Don't stay here!",
+        "Do not stay here!"
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l8_a_12",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Mā te evaṃ kariṃsu.",
+      "answer_en": "May they not do thus. (They should not do thus).",
+      "answer_vi": "Mong họ không làm như vậy. (Họ không nên làm như vậy).",
+      "accepted_en": [
+        "May they not do thus.",
+        "They should not do thus."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l8_b_1",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "They went there.",
+      "given_vi": "Họ đã đi đến đó.",
+      "accepted_pali": [
+        "Te tatra gacchiṃsu.",
+        "Tatra gacchiṃsu."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l8_b_2",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "We dwelt here.",
+      "given_vi": "Chúng tôi đã ở đây.",
+      "accepted_pali": [
+        "Mayaṃ idha vasimhā.",
+        "Idha vasimhā."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l8_b_3",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "When did you come from there?",
+      "given_vi": "Từ nơi đó, bạn đã trở về khi nào?",
+      "accepted_pali": [
+        "Kadā tvaṃ tato āgacchi?",
+        "Kadā tumhe tato āgacchittha?"
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l8_b_4",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "Then you were there.",
+      "given_vi": "Rồi bạn ở (là) đó.",
+      "accepted_pali": [
+        "Tadā tvaṃ tatra āsi.",
+        "Tadā tatra āsi."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l8_b_5",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "We went there when you were here.",
+      "given_vi": "Cho tới khi nào bạn đã ở đó, cho đến khi ấy chúng tôi đã đi đến đó.",
+      "accepted_pali": [
+        "Yadā tvaṃ atra āsi tadā mayaṃ tatra gacchimhā."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l8_b_6",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "How did you know?",
+      "given_vi": "Bạn đã biết thế nào?",
+      "accepted_pali": [
+        "Kathaṃ tvaṃ ajāni?",
+        "Kathaṃ ajāni?"
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l8_b_7",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "Where did you purchase?",
+      "given_vi": "Bạn đã mua ở đâu?",
+      "accepted_pali": [
+        "Kuhiṃ tumhe kiṇittha?",
+        "Kuhiṃ tvaṃ kiṇi?"
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l8_b_8",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "When did you plough?",
+      "given_vi": "Bạn đã cày khi nào?",
+      "accepted_pali": [
+        "Kadā tvaṃ kasi?",
+        "Kadā tumhe kasittha?"
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l8_b_9",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "When I touched, (then) I knew.",
+      "given_vi": "Cho đến khi nào có sự xúc chạm, tôi đã biết cho đến khi ấy.",
+      "accepted_pali": [
+        "Yadā ahaṃ phusiṃ tadā ajāniṃ."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l8_b_10",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "We thought when we heard.",
+      "given_vi": "Cho đến khi nào còn có sự lắng nghe, cho đến khi ấy chúng tôi đã suy nghĩ.",
+      "accepted_pali": [
+        "Yadā mayaṃ suṇimhā tadā cintayimhā.",
+        "Yadā mayaṃ assosumhā tadā cintayimhā."
+      ],
+      "key_status": "book"
+    }
+  ],
+  "drills": [
+    {
+      "id": "d_l8_terms",
+      "kind": "table_fill",
+      "source": "table:table_l8_terms"
+    },
+    {
+      "id": "d_l8_dhav",
+      "kind": "table_fill",
+      "source": "table:table_l8_dhav"
+    },
+    {
+      "id": "d_l8_match",
+      "kind": "vocab_match",
+      "pairs": 6
+    },
+    {
+      "id": "d_l8_recall",
+      "kind": "vocab_recall",
+      "direction": "en_to_pali"
+    },
+    {
+      "id": "d_l8_memory",
+      "kind": "memory_hide",
+      "text": "adhāviṃ adhāvimhā adhāvo adhāvi adhāvittha adhāviṃsu"
+    }
+  ]
+}

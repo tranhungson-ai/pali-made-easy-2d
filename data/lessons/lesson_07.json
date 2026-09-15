@@ -1,0 +1,691 @@
+{
+  "schema_version": 1,
+  "id": "lesson_07",
+  "number": 7,
+  "title_en": "Optative Mood (Sattamī): Root √as; Particles sace, yadi [23].",
+  "title_vi": "Mong Mỏi Cách (Sattamī): √as; sace, yadi [23]",
+  "status": "ready",
+  "source": {
+    "pdf_pages": [
+      71,
+      72,
+      73,
+      74
+    ],
+    "kind": "vi_final"
+  },
+  "content_notes": [
+    "Answer keys are taken verbatim from BÀI GIẢI 7 (PDF page 487, Vietnamese) and ANSWER 7 (PDF page 486, English).",
+    "Exercise A (12 items) and Exercise B (12 items) are fully keyed with key_status='book'."
+  ],
+  "grammar": [
+    {
+      "ref": "§23",
+      "text_en": "The optative verbs are used to express a supposition, doubt, possibility, mild command, request invitation, courteous question, and also a prayer. These verbs may be translated into English by using the auxiliary verbs ‘may, might, should’ or ‘would’. Thus “so dhāveyya” means ‘He may run. He might run. He should run’ or ‘He would run’.",
+      "text_vi": "Những động từ mong mỏi hay khả năng thường sử dụng để diễn tả một sự giả định (điều kiện), sự nghi ngờ, khả năng, mệnh lệnh nhẹ nhàng, lời thỉnh cầu, câu hỏi lịch sự và cả lời mong cầu. Những động từ này có thể được dịch sang tiếng Việt bằng cách sử dụng các trợ động từ như ‘có thể, có lẽ, nên’ hay ‘sẽ’. Do vậy “so dhāveyya” có nghĩa ‘Anh ấy có thể chạy. Anh ấy có lẽ chạy. Anh ấy nên chạy’ hay ‘Anh ấy sẽ chạy’.",
+      "examples": [
+        {
+          "pali": "dhāveyyāmi",
+          "en": "I may/might/should/would run!",
+          "vi": "tôi có thể/có lẽ/nên/sẽ chạy!"
+        },
+        {
+          "pali": "dhāveyya",
+          "en": "he may/might/should/would run!",
+          "vi": "anh ấy có thể/có lẽ/nên/sẽ chạy!"
+        },
+        {
+          "pali": "dhāveyyuṃ",
+          "en": "they may/might/should/would run!",
+          "vi": "họ có thể/có lẽ/nên/sẽ chạy!"
+        }
+      ]
+    },
+    {
+      "ref": "§23b",
+      "text_en": "sace (if), yadi (if). These particles begin a sentence when it expresses a supposition: sace (yadi) so gaccheyya, if he would go, if he should go.",
+      "text_vi": "sace (nếu), yadi (nếu). Hai mạo từ này bắt đầu một câu khi nó diễn tả một sự giả định (điều kiện): sace (yadi) so gaccheyya, nếu anh ấy đi, nếu vị ấy đi.",
+      "examples": [
+        {
+          "pali": "sace (yadi) so gaccheyya",
+          "en": "if he would go, if he should go",
+          "vi": "nếu anh ấy đi, nếu vị ấy đi"
+        }
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table_l7_terms",
+      "caption_vi": "Biến tố Mong Mỏi Cách (Sattamī)",
+      "columns": [
+        "Ngôi",
+        "Số ít",
+        "Số nhiều"
+      ],
+      "rows": [
+        [
+          "Ngôi thứ nhất (1st)",
+          "eyyāmi, (emi)",
+          "eyyāma, (ema)"
+        ],
+        [
+          "Ngôi thứ hai (2nd)",
+          "eyyāsi, (esi)",
+          "eyyātha, (etha)"
+        ],
+        [
+          "Ngôi thứ ba (3rd)",
+          "eyya, (e)",
+          "eyyuṃ"
+        ]
+      ]
+    },
+    {
+      "id": "table_l7_dhav",
+      "caption_vi": "Biến cách Mong Mỏi: Gốc √dhāv (chạy)",
+      "columns": [
+        "Ngôi",
+        "Số ít",
+        "Số nhiều"
+      ],
+      "rows": [
+        [
+          "Ngôi 1",
+          "dhāveyyāmi, dhāvemi",
+          "dhāveyyāma, dhāvema"
+        ],
+        [
+          "Ngôi 2",
+          "dhāveyyāsi, dhāvesi",
+          "dhāveyyātha, dhāvetha"
+        ],
+        [
+          "Ngôi 3",
+          "dhāveyya, dhāve",
+          "dhāveyyuṃ"
+        ]
+      ]
+    },
+    {
+      "id": "table_l7_as",
+      "caption_vi": "Dạng bất quy tắc của gốc ‘√as’ (động từ: atthi)",
+      "columns": [
+        "Ngôi",
+        "Số ít",
+        "Số nhiều"
+      ],
+      "rows": [
+        [
+          "Ngôi 1",
+          "siyaṃ, assaṃ",
+          "assāma"
+        ],
+        [
+          "Ngôi 2",
+          "siyā, assa",
+          "assatha"
+        ],
+        [
+          "Ngôi 3",
+          "siyā, assa",
+          "siyuṃ, assu, siyaṃsu"
+        ]
+      ]
+    },
+    {
+      "id": "table_l7_kar",
+      "caption_vi": "Biến cách Mong Mỏi: Gốc √kar (làm)",
+      "columns": [
+        "Ngôi",
+        "Số ít",
+        "Số nhiều"
+      ],
+      "rows": [
+        [
+          "Ngôi 1",
+          "kareyyāmi, kayirāmi",
+          "kareyyāma, kayirāma"
+        ],
+        [
+          "Ngôi 2",
+          "kareyyāsi, kayirāsi",
+          "kareyyātha, kayirātha"
+        ],
+        [
+          "Ngôi 3",
+          "kareyya, kayirā, kare",
+          "kareyyuṃ, kayiruṃ"
+        ]
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "v_l7_ittham",
+      "pali": "itthaṃ",
+      "en": "thus, in this way",
+      "vi": "do vậy, theo cách này",
+      "pos": "adv",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l7_evam",
+      "pali": "evaṃ",
+      "en": "thus, in this way",
+      "vi": "cái này, điều này, như vậy",
+      "pos": "adv",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l7_tatha",
+      "pali": "tathā",
+      "en": "so, in that way",
+      "vi": "vì vậy, theo cách kia",
+      "pos": "adv",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l7_na",
+      "pali": "na",
+      "en": "not",
+      "vi": "không",
+      "pos": "particle",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l7_yatha",
+      "pali": "yathā",
+      "en": "in whatever way, as",
+      "vi": "bằng mọi cách, như là",
+      "pos": "adv",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l7_katham",
+      "pali": "kathaṃ",
+      "en": "how, in what way?",
+      "vi": "thế nào, bằng cách gì?",
+      "pos": "adv",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l7_sace",
+      "pali": "sace",
+      "en": "if",
+      "vi": "nếu",
+      "pos": "particle",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l7_yadi",
+      "pali": "yadi",
+      "en": "if",
+      "vi": "nếu",
+      "pos": "particle",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l7_sakkoti",
+      "pali": "sakkoti",
+      "en": "he is able, can",
+      "vi": "anh ấy có thể",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l7_kaseyya",
+      "pali": "kaseyya",
+      "en": "he should/may plough",
+      "vi": "anh ấy nên cày",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l7_vapeyyatha",
+      "pali": "vapeyyātha",
+      "en": "you should sow",
+      "vi": "các bạn nên gieo giống",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l7_passeyyama",
+      "pali": "passeyyāma",
+      "en": "we should see",
+      "vi": "chúng ta nên thấy",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l7_sayeyyum",
+      "pali": "sayeyyuṃ",
+      "en": "they should lie down",
+      "vi": "họ nên nằm xuống",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l7_phuseyyami",
+      "pali": "phuseyyāmi",
+      "en": "I should touch",
+      "vi": "tôi nên xúc chạm",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l7_cinteyyasi",
+      "pali": "cinteyyāsi",
+      "en": "you should think",
+      "vi": "bạn nên suy nghĩ",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l7_cineyyami",
+      "pali": "cineyyāmi",
+      "en": "I should heap up",
+      "vi": "tôi nên chất đống",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l7_gaccheyyama",
+      "pali": "gaccheyyāma",
+      "en": "we should go",
+      "vi": "chúng ta nên đi",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l7_papuneyyatha",
+      "pali": "pāpuneyyātha",
+      "en": "you should approach",
+      "vi": "các bạn nên đến gần",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l7_kayirasi",
+      "pali": "kayirāsi",
+      "en": "you should do",
+      "vi": "bạn nên làm",
+      "pos": "verb",
+      "source_verbatim": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "e_l7_a_1",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "So tatra kaseyya.",
+      "answer_en": "He should (may, might, would) plough there.",
+      "answer_vi": "Anh ấy nên (có thể, có lẽ, sẽ) cày ở đó.",
+      "accepted_en": [
+        "He should plough there.",
+        "He may plough there.",
+        "He might plough there.",
+        "He would plough there."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l7_a_2",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Tumhe idha vapeyyātha.",
+      "answer_en": "You should (may, might, would) sow here.",
+      "answer_vi": "Các bạn nên (có thể, có lẽ, sẽ) gieo giống ở đây.",
+      "accepted_en": [
+        "You should sow here.",
+        "You may sow here.",
+        "You might sow here.",
+        "You would sow here."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l7_a_3",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Mayaṃ passeyyāma.",
+      "answer_en": "We should (may, might, would) see.",
+      "answer_vi": "Chúng ta nên (có thể, có lẽ, sẽ) thấy.",
+      "accepted_en": [
+        "We should see.",
+        "We may see.",
+        "We might see.",
+        "We would see."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l7_a_4",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Te tahiṃ sayeyyuṃ.",
+      "answer_en": "They should (may, might, would) lie down there.",
+      "answer_vi": "Họ nên (có thể, có lẽ, sẽ) nằm xuống ở đó.",
+      "accepted_en": [
+        "They should lie down there.",
+        "They may lie down there.",
+        "They might lie down there.",
+        "They would lie down there."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l7_a_5",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Ahaṃ phuseyyāmi.",
+      "answer_en": "I should (may, might, would) touch.",
+      "answer_vi": "Tôi nên (có thể, có lẽ, sẽ) xúc chạm.",
+      "accepted_en": [
+        "I should touch.",
+        "I may touch.",
+        "I might touch.",
+        "I would touch."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l7_a_6",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Tvaṃ cinteyyāsi.",
+      "answer_en": "You should (may, might, would) think.",
+      "answer_vi": "Bạn nên (có thể, có lẽ, sẽ) suy nghĩ.",
+      "accepted_en": [
+        "You should think.",
+        "You may think.",
+        "You might think.",
+        "You would think."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l7_a_7",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Mayaṃ tahiṃ gaccheyyāma.",
+      "answer_en": "We should (may, might, would) go there.",
+      "answer_vi": "Chúng ta nên (có thể, có lẽ, sẽ) đi đến đó.",
+      "accepted_en": [
+        "We should go there.",
+        "We may go there.",
+        "We might go there.",
+        "We would go there."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l7_a_8",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Ahaṃ cineyyāmi.",
+      "answer_en": "I should (may, might, would) heap up.",
+      "answer_vi": "Tôi nên (có thể, có lẽ, sẽ) chất đống.",
+      "accepted_en": [
+        "I should heap up.",
+        "I may heap up.",
+        "I might heap up.",
+        "I would heap up."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l7_a_9",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Kuto te āgaccheyyuṃ?",
+      "answer_en": "Where should (may, might, would) they come from?",
+      "answer_vi": "Họ nên (có thể, có lẽ, sẽ) trở về từ đâu?",
+      "accepted_en": [
+        "Where should they come from?",
+        "Where may they come from?",
+        "Where might they come from?"
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l7_a_10",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Kutra mayaṃ vaseyyāma?",
+      "answer_en": "Where should (may, might, would) we dwell (stay)?",
+      "answer_vi": "Chúng ta nên (có thể, có lẽ, sẽ) ở đâu?",
+      "accepted_en": [
+        "Where should we dwell?",
+        "Where should we stay?",
+        "Where may we dwell?"
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l7_a_11",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Yatra te vaseyyuṃ mayaṃ tatra gaccheyyāma.",
+      "answer_en": "We should (may, might, would) go there where they would live.",
+      "answer_vi": "Chúng ta nên (có thể, có lẽ, sẽ) đi đến đó nơi họ sống.",
+      "accepted_en": [
+        "We should go there where they would live.",
+        "We would go there where they live."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l7_a_12",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Yahiṃ te nisīdeyyuṃ tato tumhe apagaccheyyātha.",
+      "answer_en": "You should (may, might, would) go away from there where they would sit down.",
+      "answer_vi": "Các bạn nên (có thể, có lẽ, sẽ) rời khỏi đó nơi họ ngồi xuống.",
+      "accepted_en": [
+        "You should go away from there where they would sit down.",
+        "You should leave there where they sit."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l7_b_1",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "I should stay here.",
+      "given_vi": "Tôi nên sống ở đây.",
+      "accepted_pali": [
+        "Ahaṃ idha vaseyyāmi.",
+        "Idha vaseyyāmi."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l7_b_2",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "They would go away from here.",
+      "given_vi": "Họ nên đi khỏi từ đây.",
+      "accepted_pali": [
+        "Te ito apagaccheyyuṃ.",
+        "Ito apagaccheyyuṃ."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l7_b_3",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "Where should they run?",
+      "given_vi": "Họ nên chạy đi đâu?",
+      "accepted_pali": [
+        "Kuhiṃ te dhāveyyuṃ?",
+        "Kutra te dhāveyyuṃ?",
+        "Kattha te dhāveyyuṃ?"
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l7_b_4",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "They might conquer there.",
+      "given_vi": "Họ có lẽ chiến thắng ở đó.",
+      "accepted_pali": [
+        "Te tatra jineyyuṃ.",
+        "Tatra jineyyuṃ."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l7_b_5",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "You should know (pl.).",
+      "given_vi": "Các bạn nên biết.",
+      "accepted_pali": [
+        "Tumhe jāneyyātha.",
+        "Jāneyyātha."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l7_b_6",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "They would conquer.",
+      "given_vi": "Họ sẽ chiến thắng.",
+      "accepted_pali": [
+        "Te jineyyuṃ.",
+        "Jineyyuṃ."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l7_b_7",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "Where should we purchase from?",
+      "given_vi": "Chúng ta nên mua từ đâu?",
+      "accepted_pali": [
+        "Kuto mayaṃ kiṇeyyāma?",
+        "Kuto kiṇeyyāma?"
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l7_b_8",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "You should approach there.",
+      "given_vi": "Các bạn nên đến gần đó.",
+      "accepted_pali": [
+        "Tumhe tahiṃ pāpuneyyātha.",
+        "Tumhe tatra pappeyyātha.",
+        "Tahiṃ pāpuneyyātha."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l7_b_9",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "How should they conquer?",
+      "given_vi": "Họ nên chiến thắng thế nào?",
+      "accepted_pali": [
+        "Kathaṃ te jineyyuṃ?",
+        "Kathaṃ jineyyuṃ?"
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l7_b_10",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "You should work in this way (sg.).",
+      "given_vi": "Bạn nên làm bằng cách này.",
+      "accepted_pali": [
+        "Itthaṃ tvaṃ kayirāsi.",
+        "Evaṃ tvaṃ kayirāsi.",
+        "Itthaṃ tvaṃ kareyyāsi.",
+        "Evaṃ tvaṃ kareyyāsi."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l7_b_11",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "You may do as I do (sg.).",
+      "given_vi": "Bạn có thể làm như tôi làm.",
+      "accepted_pali": [
+        "Yathā ahaṃ karomi tathā tvaṃ kareyyāsi."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l7_b_12",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "You should expound (sg.).",
+      "given_vi": "Bạn nên thuyết.",
+      "accepted_pali": [
+        "Tvaṃ deseyyāsi.",
+        "Deseyyāsi."
+      ],
+      "key_status": "book"
+    }
+  ],
+  "drills": [
+    {
+      "id": "d_l7_terms",
+      "kind": "table_fill",
+      "source": "table:table_l7_terms"
+    },
+    {
+      "id": "d_l7_dhav",
+      "kind": "table_fill",
+      "source": "table:table_l7_dhav"
+    },
+    {
+      "id": "d_l7_match",
+      "kind": "vocab_match",
+      "pairs": 6
+    },
+    {
+      "id": "d_l7_recall",
+      "kind": "vocab_recall",
+      "direction": "en_to_pali"
+    },
+    {
+      "id": "d_l7_memory",
+      "kind": "memory_hide",
+      "text": "dhāveyyāmi dhāvemi dhāveyyāma dhāvema dhāveyyāsi dhāvesi"
+    }
+  ]
+}

@@ -1,0 +1,611 @@
+{
+  "schema_version": 1,
+  "id": "lesson_10",
+  "number": 10,
+  "title_en": "Noun: Masculine ending in a, i, ī, u and o (Nominative Forms) [24-29]",
+  "title_vi": "Danh từ Nam tánh tận cùng a, i, ī, u, o (Chủ Cách) [24-29]",
+  "status": "ready",
+  "source": {
+    "pdf_pages": [
+      87,
+      88,
+      89,
+      90
+    ],
+    "kind": "vi_final"
+  },
+  "content_notes": [
+    "Answer keys are taken verbatim from BÀI GIẢI 10 (PDF page 493, Vietnamese) and ANSWER 10 (PDF page 492, English).",
+    "Exercise A (17 items) are fully keyed with key_status='book'."
+  ],
+  "grammar": [
+    {
+      "ref": "§24-25",
+      "text_en": "24. Nouns are declined in three genders, two numbers and eight cases. Three genders: Masculine, Feminine and Neuter. Two numbers: Singular and Plural. Eight cases: Nominative, Vocative, Accusative, Instrumental, Ablative, Dative, Genitive and Locative. 25. Nouns are divided into two groups with reference to their endings: some ending in vowels and others ending in consonants.",
+      "text_vi": "24. Danh từ được chia thành ba tánh, hai số và tám biến cách. Ba tánh: nam tánh, nữ tánh và trung tánh. Hai số: Số ít và Số nhiều. Tám biến cách: Chủ Cách, Hô Cách, Đối Cách, Sử Dụng Cách, Xuất Xứ Cách, Chỉ Định Cách, Sở Thuộc Cách, và Định Sở Cách. 25. Danh từ được chia thành hai nhóm tùy theo sự tận cùng của nó: một số tận cùng bằng nguyên âm và một số tận cùng bằng phụ âm.",
+      "examples": [
+        {
+          "pali": "Buddha",
+          "en": "Buddha (masculine noun ending in a)",
+          "vi": "Đức Phật (danh từ nam tánh tận cùng a)"
+        },
+        {
+          "pali": "muni",
+          "en": "sage (masculine noun ending in i)",
+          "vi": "vị ẩn sĩ (danh từ nam tánh tận cùng i)"
+        }
+      ]
+    },
+    {
+      "ref": "§26-27",
+      "text_en": "26. Masculine nouns: some Masculine nouns end in ‘a’, some in ‘i’, some in ‘ī’, some in ‘u’ and others in ‘ū’, and some end in ‘o’. These are the Masculine nouns ending in vowels. 27. ‘Buddha’ is a Masculine noun ending in ‘a’, ‘muni’ ending in ‘i’, ‘senānī’ ending in ‘ī’, ‘garu’ ending in ‘u’, ‘vidū’ ending in ‘ū’ and the anomalous noun ‘go’ ending in ‘o’.",
+      "text_vi": "26. Danh từ Nam tánh: vài danh từ Nam tánh tận cùng bằng ‘a’, tận cùng bằng ‘i’, tận cùng bằng ‘ī’ và tận cùng bằng ‘ū’ và vài danh từ tận cùng bằng ‘o’. Những danh từ Nam tánh này tận cùng bằng các nguyên âm. 27. ‘Buddha’ là danh từ Nam tánh tận cùng bằng ‘a’, ‘muni’ tận cùng bằng ‘i’. ‘senānī’ tận cùng bằng ‘ī’, ‘garu’ tận cùng bằng ‘u’, ‘vidū’ tận cùng bằng ‘ū’, và danh từ bất quy tắc ‘go’ tận cùng bằng ‘o’.",
+      "examples": [
+        {
+          "pali": "senānī",
+          "en": "general (ending in ī)",
+          "vi": "vị tướng quân (tận cùng ī)"
+        },
+        {
+          "pali": "garu",
+          "en": "preceptor (ending in u)",
+          "vi": "thầy giáo (tận cùng u)"
+        },
+        {
+          "pali": "vidū",
+          "en": "wise man (ending in ū)",
+          "vi": "người sáng suốt (tận cùng ū)"
+        },
+        {
+          "pali": "go",
+          "en": "ox (ending in o)",
+          "vi": "con bò đực (tận cùng o)"
+        }
+      ]
+    },
+    {
+      "ref": "§28",
+      "text_en": "28. Nominative Case: In Nominative Singular the final ‘a’ of the noun-stem becomes ‘o’, the final ‘i, ī, u, ū’ or ‘o’ remains unchanged. E.g. Buddha -> Buddho, muni -> muni, senānī -> senānī, garu -> garu, vidū -> vidū, go -> go.",
+      "text_vi": "28. Chủ Cách: Chủ Cách, Số ít của danh từ Nam tánh tận cùng bằng ‘a’ trở thành ‘o’, còn danh từ Nam tánh tận cùng ‘i, ī, u, ū’ hay ‘o’ thì không thay đổi. Ví dụ: Buddha -> Buddho, muni -> muni, senānī -> senānī, garu -> garu, vidū -> vidū, go -> go.",
+      "examples": [
+        {
+          "pali": "Buddho",
+          "en": "a Buddha or the Buddha",
+          "vi": "Đức Phật (Chủ Cách, Số ít)"
+        },
+        {
+          "pali": "muni",
+          "en": "a sage or the sage",
+          "vi": "vị ẩn sĩ (Chủ Cách, Số ít)"
+        },
+        {
+          "pali": "go",
+          "en": "an ox or the ox",
+          "vi": "con bò đực (Chủ Cách, Số ít)"
+        }
+      ]
+    },
+    {
+      "ref": "§29",
+      "text_en": "29. In Nominative Plural: the final a becomes ā; the final i becomes ī or ayo; the final u becomes ū or avo; the final ī becomes ī or ino; the final ū becomes ū or uno; the final o becomes āvo. E.g. Buddha -> Buddhā; muni -> munī, munayo; garu -> garū, garavo; senānī -> senānī, senānino; vidū -> vidū, viduno; go -> gāvo.",
+      "text_vi": "29. Chủ Cách, Số nhiều: tận cùng bằng a trở thành ā; tận cùng bằng i trở thành ī / ayo; tận cùng bằng u trở thành ū / avo; tận cùng bằng ī trở thành ī / ino; tận cùng bằng ū trở thành ū / uno; tận cùng bằng o trở thành āvo. Ví dụ: Buddha -> Buddhā; muni -> munī, munayo; garu -> garū, garavo; senānī -> senānī, senānino; vidū -> vidū, viduno; go -> gāvo.",
+      "examples": [
+        {
+          "pali": "Buddhā",
+          "en": "Buddhas, the Buddhas",
+          "vi": "những vị Phật, chư Phật (Số nhiều)"
+        },
+        {
+          "pali": "munayo",
+          "en": "sages, the sages",
+          "vi": "các vị ẩn sĩ (Số nhiều)"
+        },
+        {
+          "pali": "gāvo",
+          "en": "oxen, the oxen",
+          "vi": "các con bò đực (Số nhiều)"
+        }
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table_l10_nom_sg",
+      "caption_vi": "Chủ Cách Số Ít của Danh từ Nam tánh tận cùng bằng nguyên âm",
+      "columns": [
+        "Danh từ gốc (Stem)",
+        "Đuôi (Ending)",
+        "Chủ Cách Số Ít (Nom. Sg.)",
+        "Ý nghĩa"
+      ],
+      "rows": [
+        [
+          "Buddha",
+          "-a",
+          "Buddho",
+          "Đức Phật"
+        ],
+        [
+          "muni",
+          "-i",
+          "muni",
+          "vị ẩn sĩ"
+        ],
+        [
+          "senānī",
+          "-ī",
+          "senānī",
+          "vị tướng quân"
+        ],
+        [
+          "garu",
+          "-u",
+          "garu",
+          "vị thầy giáo"
+        ],
+        [
+          "vidū",
+          "-ū",
+          "vidū",
+          "bậc trí, người sáng suốt"
+        ],
+        [
+          "go",
+          "-o",
+          "go",
+          "con bò đực"
+        ]
+      ]
+    },
+    {
+      "id": "table_l10_nom_pl",
+      "caption_vi": "Chủ Cách Số Nhiều của Danh từ Nam tánh tận cùng bằng nguyên âm",
+      "columns": [
+        "Danh từ gốc (Stem)",
+        "Biến đổi đuôi",
+        "Chủ Cách Số Nhiều (Nom. Pl.)",
+        "Ý nghĩa"
+      ],
+      "rows": [
+        [
+          "Buddha",
+          "-a -> -ā",
+          "Buddhā",
+          "những vị Phật, chư Phật"
+        ],
+        [
+          "muni",
+          "-i -> -ī, -ayo",
+          "munī, munayo",
+          "các vị ẩn sĩ"
+        ],
+        [
+          "senānī",
+          "-ī -> -ī, -ino",
+          "senānī, senānino",
+          "các vị tướng quân"
+        ],
+        [
+          "garu",
+          "-u -> -ū, -avo",
+          "garū, garavo",
+          "các vị thầy giáo"
+        ],
+        [
+          "vidū",
+          "-ū -> -ū, -uno",
+          "vidū, viduno",
+          "các bậc trí"
+        ],
+        [
+          "go",
+          "-o -> -āvo",
+          "gāvo",
+          "các con bò đực"
+        ]
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "v_l10_buddha",
+      "pali": "Buddha",
+      "en": "Buddha",
+      "vi": "Đức Phật",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l10_muni",
+      "pali": "muni",
+      "en": "sage",
+      "vi": "vị ẩn sĩ",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l10_senani",
+      "pali": "senānī",
+      "en": "general of the army",
+      "vi": "vị tướng quân",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l10_garu",
+      "pali": "garu",
+      "en": "preceptor, teacher",
+      "vi": "thầy giáo, vị thầy",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l10_vidu",
+      "pali": "vidū",
+      "en": "wise man, knower",
+      "vi": "người sáng suốt, bậc trí",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l10_go",
+      "pali": "go",
+      "en": "ox",
+      "vi": "con bò đực",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l10_vanija",
+      "pali": "vāṇija",
+      "en": "merchant",
+      "vi": "thương gia",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l10_naga",
+      "pali": "nāga",
+      "en": "cobra, elephant",
+      "vi": "con rắn hổ mang, con voi",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l10_setu",
+      "pali": "setu",
+      "en": "bridge",
+      "vi": "cây cầu",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l10_suriyo",
+      "pali": "suriyo",
+      "en": "sun",
+      "vi": "mặt trời",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l10_isi",
+      "pali": "isi",
+      "en": "seer, sage",
+      "vi": "vị đạo sĩ",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l10_ucchu",
+      "pali": "ucchu",
+      "en": "sugar cane",
+      "vi": "cây mía",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l10_miga",
+      "pali": "miga",
+      "en": "deer, beast",
+      "vi": "con nai, con thú",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l10_aggi",
+      "pali": "aggi",
+      "en": "fire",
+      "vi": "ngọn lửa",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l10_velu",
+      "pali": "veḷu",
+      "en": "bamboo",
+      "vi": "cây tre",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l10_suda",
+      "pali": "sūda",
+      "en": "cook",
+      "vi": "người đầu bếp",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l10_ravi",
+      "pali": "ravi",
+      "en": "sun",
+      "vi": "mặt trời",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l10_maccu",
+      "pali": "maccu",
+      "en": "death",
+      "vi": "sự chết",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l10_manussa",
+      "pali": "manussa",
+      "en": "man, human being",
+      "vi": "người đàn ông, loài người",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l10_ahi",
+      "pali": "ahi",
+      "en": "snake",
+      "vi": "con rắn",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l10_sabbannu",
+      "pali": "sabbaññū",
+      "en": "the Omniscient One, the Buddha",
+      "vi": "bậc Toàn Giác, Đức Phật",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l10_alagaddo",
+      "pali": "alagaddo",
+      "en": "snake",
+      "vi": "con rắn",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l10_gahapati",
+      "pali": "gahapati",
+      "en": "householder",
+      "vi": "vị gia chủ",
+      "pos": "noun",
+      "source_verbatim": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "e_l10_a_1",
+      "part": "a",
+      "kind": "decline",
+      "prompt_vi": "Viết dạng Chủ cách (Nominative), Số ít và Số nhiều của danh từ sau:",
+      "given": "vāṇija",
+      "gloss_en": "merchant",
+      "gloss_vi": "vị thương gia",
+      "answer": "Vāṇijo / Vāṇijā",
+      "key_status": "book"
+    },
+    {
+      "id": "e_l10_a_2",
+      "part": "a",
+      "kind": "decline",
+      "prompt_vi": "Viết dạng Chủ cách (Nominative), Số ít và Số nhiều của danh từ sau:",
+      "given": "nāga",
+      "gloss_en": "cobra, elephant",
+      "gloss_vi": "con rắn hổ mang, con voi",
+      "answer": "nāgo / nāgā",
+      "key_status": "book"
+    },
+    {
+      "id": "e_l10_a_3",
+      "part": "a",
+      "kind": "decline",
+      "prompt_vi": "Viết dạng Chủ cách (Nominative), Số ít và Số nhiều của danh từ sau:",
+      "given": "setu",
+      "gloss_en": "bridge",
+      "gloss_vi": "cây cầu",
+      "answer": "setu, setū / setavo",
+      "key_status": "book"
+    },
+    {
+      "id": "e_l10_a_4",
+      "part": "a",
+      "kind": "decline",
+      "prompt_vi": "Viết dạng Chủ cách (Nominative), Số ít và Số nhiều của danh từ sau:",
+      "given": "suriyo",
+      "gloss_en": "sun",
+      "gloss_vi": "mặt trời",
+      "answer": "suriyo / suriyā",
+      "key_status": "book"
+    },
+    {
+      "id": "e_l10_a_5",
+      "part": "a",
+      "kind": "decline",
+      "prompt_vi": "Viết dạng Chủ cách (Nominative), Số ít và Số nhiều của danh từ sau:",
+      "given": "isi",
+      "gloss_en": "seer, sage",
+      "gloss_vi": "vị đạo sĩ",
+      "answer": "isi, isī / isayo",
+      "key_status": "book"
+    },
+    {
+      "id": "e_l10_a_6",
+      "part": "a",
+      "kind": "decline",
+      "prompt_vi": "Viết dạng Chủ cách (Nominative), Số ít và Số nhiều của danh từ sau:",
+      "given": "ucchu",
+      "gloss_en": "sugar cane",
+      "gloss_vi": "cây mía",
+      "answer": "ucchu, ucchū / ucchavo",
+      "key_status": "book"
+    },
+    {
+      "id": "e_l10_a_7",
+      "part": "a",
+      "kind": "decline",
+      "prompt_vi": "Viết dạng Chủ cách (Nominative), Số ít và Số nhiều của danh từ sau:",
+      "given": "miga",
+      "gloss_en": "deer, beast",
+      "gloss_vi": "con nai, con thú",
+      "answer": "migo / migā",
+      "key_status": "book"
+    },
+    {
+      "id": "e_l10_a_8",
+      "part": "a",
+      "kind": "decline",
+      "prompt_vi": "Viết dạng Chủ cách (Nominative), Số ít và Số nhiều của danh từ sau:",
+      "given": "aggi",
+      "gloss_en": "fire",
+      "gloss_vi": "ngọn lửa",
+      "answer": "aggi, aggī / aggayo",
+      "key_status": "book"
+    },
+    {
+      "id": "e_l10_a_9",
+      "part": "a",
+      "kind": "decline",
+      "prompt_vi": "Viết dạng Chủ cách (Nominative), Số ít và Số nhiều của danh từ sau:",
+      "given": "veḷu",
+      "gloss_en": "bamboo",
+      "gloss_vi": "cây tre",
+      "answer": "veḷu, veḷū / veḷavo",
+      "key_status": "book"
+    },
+    {
+      "id": "e_l10_a_10",
+      "part": "a",
+      "kind": "decline",
+      "prompt_vi": "Viết dạng Chủ cách (Nominative), Số ít và Số nhiều của danh từ sau:",
+      "given": "sūda",
+      "gloss_en": "cook",
+      "gloss_vi": "người đầu bếp",
+      "answer": "sūdo / sūdā",
+      "key_status": "book"
+    },
+    {
+      "id": "e_l10_a_11",
+      "part": "a",
+      "kind": "decline",
+      "prompt_vi": "Viết dạng Chủ cách (Nominative), Số ít và Số nhiều của danh từ sau:",
+      "given": "ravi",
+      "gloss_en": "sun",
+      "gloss_vi": "mặt trời",
+      "answer": "ravi, ravī / ravayo",
+      "key_status": "book"
+    },
+    {
+      "id": "e_l10_a_12",
+      "part": "a",
+      "kind": "decline",
+      "prompt_vi": "Viết dạng Chủ cách (Nominative), Số ít và Số nhiều của danh từ sau:",
+      "given": "maccu",
+      "gloss_en": "death",
+      "gloss_vi": "sự chết",
+      "answer": "maccu, maccū / maccavo",
+      "key_status": "book"
+    },
+    {
+      "id": "e_l10_a_13",
+      "part": "a",
+      "kind": "decline",
+      "prompt_vi": "Viết dạng Chủ cách (Nominative), Số ít và Số nhiều của danh từ sau:",
+      "given": "manussa",
+      "gloss_en": "man",
+      "gloss_vi": "người đàn ông",
+      "answer": "manusso / manussā",
+      "key_status": "book"
+    },
+    {
+      "id": "e_l10_a_14",
+      "part": "a",
+      "kind": "decline",
+      "prompt_vi": "Viết dạng Chủ cách (Nominative), Số ít và Số nhiều của danh từ sau:",
+      "given": "ahi",
+      "gloss_en": "snake",
+      "gloss_vi": "con rắn",
+      "answer": "ahi, ahī / ahayo",
+      "key_status": "book"
+    },
+    {
+      "id": "e_l10_a_15",
+      "part": "a",
+      "kind": "decline",
+      "prompt_vi": "Viết dạng Chủ cách (Nominative), Số ít và Số nhiều của danh từ sau:",
+      "given": "sabbaññū",
+      "gloss_en": "the Omniscient One, the Buddha",
+      "gloss_vi": "bậc Toàn Giác, Đức Phật",
+      "answer": "sabbaññū, sabbaññū / sabbaññuno",
+      "key_status": "book"
+    },
+    {
+      "id": "e_l10_a_16",
+      "part": "a",
+      "kind": "decline",
+      "prompt_vi": "Viết dạng Chủ cách (Nominative), Số ít và Số nhiều của danh từ sau:",
+      "given": "alagaddo",
+      "gloss_en": "snake",
+      "gloss_vi": "con rắn",
+      "answer": "alagaddo / alagaddā",
+      "key_status": "book"
+    },
+    {
+      "id": "e_l10_a_17",
+      "part": "a",
+      "kind": "decline",
+      "prompt_vi": "Viết dạng Chủ cách (Nominative), Số ít và Số nhiều của danh từ sau:",
+      "given": "gahapati",
+      "gloss_en": "householder",
+      "gloss_vi": "vị gia chủ",
+      "answer": "gahapati, gahapatī / gahapatayo",
+      "key_status": "book"
+    }
+  ],
+  "drills": [
+    {
+      "id": "d_l10_sg",
+      "kind": "table_fill",
+      "source": "table:table_l10_nom_sg"
+    },
+    {
+      "id": "d_l10_pl",
+      "kind": "table_fill",
+      "source": "table:table_l10_nom_pl"
+    },
+    {
+      "id": "d_l10_match",
+      "kind": "vocab_match",
+      "pairs": 6
+    },
+    {
+      "id": "d_l10_recall",
+      "kind": "vocab_recall",
+      "direction": "en_to_pali"
+    },
+    {
+      "id": "d_l10_memory",
+      "kind": "memory_hide",
+      "text": "Buddho Buddhā muni munī garu garū vidū viduno"
+    }
+  ]
+}

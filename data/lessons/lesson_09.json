@@ -1,0 +1,835 @@
+{
+  "schema_version": 1,
+  "id": "lesson_09",
+  "number": 9,
+  "title_en": "Negation. Interrogation; Gerund; Infinitive; Gerunds with Prefixes",
+  "title_vi": "Phủ định. Nghi vấn; Danh động từ; Động từ Nguyên thể…",
+  "status": "ready",
+  "source": {
+    "pdf_pages": [
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86
+    ],
+    "kind": "vi_final"
+  },
+  "content_notes": [
+    "Answer keys are taken verbatim from BÀI GIẢI 9 (PDF pages 491-493, Vietnamese) and ANSWER 9 (PDF pages 490-492, English).",
+    "Exercise A (15 items) and Exercise B (15 items) are fully keyed with key_status='book'."
+  ],
+  "grammar": [
+    {
+      "ref": "§Negation",
+      "text_en": "Negation: To express negation, the particle ‘na’ is placed before a verb, e.g. na gacchati (he does not go).",
+      "text_vi": "Phủ định: Để diễn tả sự phủ định, mạo từ ‘na’ được đặt trước một động từ, ví dụ: na gacchati (anh ấy không đi).",
+      "examples": [
+        {
+          "pali": "na gacchati",
+          "en": "he does not go",
+          "vi": "anh ấy không đi"
+        }
+      ]
+    },
+    {
+      "ref": "§Question",
+      "text_en": "Question: A question begins with ‘api’, ‘api nu’ or ‘kiṃ’. ‘kiṃ’ may be placed even at the end of a sentence, e.g. api gacchasi? api nu gacchasi? kiṃ gacchasi? or: gacchasi kiṃ? (Do you go?).",
+      "text_vi": "Nghi vấn: Một câu hỏi bắt đầu bằng ‘api’, ‘api nu’, hay ‘kiṃ’. ‘kiṃ’ có thể được đặt cuối câu, ví dụ: api gacchasi? api nu gacchasi? kiṃ gacchasi? hay: gacchasi kiṃ? (Bạn có đi không?).",
+      "examples": [
+        {
+          "pali": "api gacchasi?",
+          "en": "Do you go?",
+          "vi": "Bạn có đi không?"
+        },
+        {
+          "pali": "kiṃ gacchasi?",
+          "en": "Do you go?",
+          "vi": "Bạn có đi không?"
+        }
+      ]
+    },
+    {
+      "ref": "§Gerund",
+      "text_en": "Gerund ‘(i)tvā’: A Gerund in Pāḷi expresses such statements as ‘having gone’ or ‘after going’, e.g. So tatra gantvā idha āgacchati (he, having gone there, comes back here). In these sentences gantvā is the gerund (of gacchati).",
+      "text_vi": "Danh Động Từ ‘(i)tvā’: Danh động từ trong Pāḷi diễn tả một sự trình bày như ‘sau khi đi’ hay ‘sau khi đã đi’, ví dụ: So tatra gantvā idha āgacchati (anh ấy, sau khi [đã] đi đến đó, thì đi trở về lại đây). Trong các câu này, gantvā là danh động từ (của gacchati).",
+      "examples": [
+        {
+          "pali": "So tatra gantvā idha āgacchati",
+          "en": "having gone there, he comes back here",
+          "vi": "sau khi đi đến đó, anh ấy trở về lại đây"
+        },
+        {
+          "pali": "gantvā",
+          "en": "having gone",
+          "vi": "sau khi đi"
+        }
+      ]
+    },
+    {
+      "ref": "§Infinitive",
+      "text_en": "Infinitive (of purpose) ‘(i)tuṃ’: So idha vasituṃ icchati (he wishes, likes, hopes to stay here). Here ‘vasituṃ’ is the infinitive of vasati. Generally the Infinitive stands before the finite verb or predicative participle.",
+      "text_vi": "Động Từ Nguyên Thể ‘(i)tuṃ’: So idha vasituṃ icchati (anh ấy muốn/thích ở đây). Ở đây ‘vasituṃ’ là động từ nguyên thể của vasati. Thông thường động từ nguyên thể đứng trước động từ có biến tố hay phân từ vị ngữ.",
+      "examples": [
+        {
+          "pali": "So idha vasituṃ icchati",
+          "en": "he wishes to stay here",
+          "vi": "anh ấy muốn ở đây"
+        },
+        {
+          "pali": "vasituṃ",
+          "en": "to stay, to dwell",
+          "vi": "để ở, để sống"
+        }
+      ]
+    },
+    {
+      "ref": "§Gerund_Notes",
+      "text_en": "Note 1: Sometimes the suffix ‘-na’ is added to Gerunds as: vasitvāna, gantvāna. Note 2: When a prefix is added, the suffix ‘-ya’ might be added to the verb instead of ‘-(i)tvā’ as: āgantvā / āgamma, nisīditvā / nisajja, uṭṭhahitvā / uṭṭhāya.",
+      "text_vi": "Lưu ý 1: Thỉnh thoảng hậu tố ‘-na’ được thêm vào Danh động từ, như: vasitvāna, gantvāna. Lưu ý 2: Khi một tiền tố được thêm vào, hậu tố ‘-ya’ có thể được thêm vào động từ thay cho ‘-(i)tvā’, như: āgantvā / āgamma, nisīditvā / nisajja, uṭṭhahitvā / uṭṭhāya.",
+      "examples": [
+        {
+          "pali": "vasitvāna",
+          "en": "having stayed",
+          "vi": "sau khi đã ở"
+        },
+        {
+          "pali": "āgamma",
+          "en": "having come",
+          "vi": "sau khi đến"
+        },
+        {
+          "pali": "uṭṭhāya",
+          "en": "having got up",
+          "vi": "sau khi đứng dậy"
+        }
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table_l9_gerund_inf_1",
+      "caption_vi": "Căn, Động từ hiện tại, Danh động từ, Động từ nguyên thể (Phần 1)",
+      "columns": [
+        "Gốc / Căn từ",
+        "Hiện tại (Present)",
+        "Danh động từ (Gerund)",
+        "Nguyên thể (Infinitive)"
+      ],
+      "rows": [
+        [
+          "√vas (ở)",
+          "vasati",
+          "vasitvā",
+          "vasituṃ"
+        ],
+        [
+          "√gam (đi)",
+          "gacchati",
+          "gantvā",
+          "gantuṃ"
+        ],
+        [
+          "√ṭhā (đứng)",
+          "tiṭṭhati",
+          "ṭhatvā",
+          "ṭhātuṃ"
+        ],
+        [
+          "ud+√ṭhā (đứng dậy)",
+          "uṭṭhahati",
+          "uṭṭhahitvā, uṭṭhāya",
+          "uṭṭhahituṃ, uṭṭhātuṃ"
+        ],
+        [
+          "ni+√sad (ngồi)",
+          "nisīdati",
+          "nisīditvā, nisajja",
+          "nisīdituṃ"
+        ],
+        [
+          "ā+√gam (đến)",
+          "āgacchati",
+          "āgantvā, āgamma",
+          "āgantuṃ"
+        ],
+        [
+          "√si (nằm)",
+          "sayati",
+          "sayitvā",
+          "sayituṃ"
+        ]
+      ]
+    },
+    {
+      "id": "table_l9_gerund_inf_2",
+      "caption_vi": "Căn, Động từ hiện tại, Danh động từ, Động từ nguyên thể (Phần 2)",
+      "columns": [
+        "Gốc / Căn từ",
+        "Hiện tại (Present)",
+        "Danh động từ (Gerund)",
+        "Nguyên thể (Infinitive)"
+      ],
+      "rows": [
+        [
+          "√ñā (biết)",
+          "jānāti",
+          "jānitvā, ñatvā",
+          "jānituṃ, ñātuṃ"
+        ],
+        [
+          "√ji (thắng)",
+          "jināti",
+          "jinitvā, jetvā",
+          "jinituṃ, jetuṃ"
+        ],
+        [
+          "√su (nghe)",
+          "suṇāti",
+          "suṇitvā, sutvā",
+          "suṇituṃ, sotuṃ"
+        ],
+        [
+          "√cur (trộm)",
+          "coreti",
+          "coretvā",
+          "coretuṃ"
+        ],
+        [
+          "√bhuj (ăn)",
+          "bhuñjati",
+          "bhuñjitvā, bhutvā",
+          "bhuñjituṃ, bhotuṃ"
+        ],
+        [
+          "√pac (nấu)",
+          "pacati",
+          "pacitvā",
+          "pacituṃ"
+        ],
+        [
+          "√pā (uống)",
+          "pivati",
+          "pivitvā",
+          "pātuṃ, pivituṃ"
+        ]
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "v_l9_na",
+      "pali": "na",
+      "en": "not",
+      "vi": "không",
+      "pos": "particle",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l9_kim",
+      "pali": "kiṃ",
+      "en": "what? / question particle",
+      "vi": "cái gì? / câu hỏi",
+      "pos": "particle",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l9_api",
+      "pali": "api",
+      "en": "question particle / also",
+      "vi": "hư từ nghi vấn / cũng",
+      "pos": "particle",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l9_gantva",
+      "pali": "gantvā",
+      "en": "having gone",
+      "vi": "sau khi đi",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l9_vasitum",
+      "pali": "vasituṃ",
+      "en": "to stay, to dwell",
+      "vi": "để ở",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l9_ajja",
+      "pali": "ajja",
+      "en": "today",
+      "vi": "hôm nay",
+      "pos": "adv",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l9_suve",
+      "pali": "suve",
+      "en": "tomorrow",
+      "vi": "ngày mai",
+      "pos": "adv",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l9_ama",
+      "pali": "āma",
+      "en": "yes",
+      "vi": "vâng, phải",
+      "pos": "particle",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l9_bhunjati",
+      "pali": "bhuñjati",
+      "en": "he eats",
+      "vi": "anh ấy ăn",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l9_bhutva",
+      "pali": "bhutvā",
+      "en": "having eaten",
+      "vi": "sau khi ăn",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l9_sayitva",
+      "pali": "sayitvā",
+      "en": "having slept, lain down",
+      "vi": "sau khi nằm",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l9_kasitva",
+      "pali": "kasitvā",
+      "en": "having ploughed",
+      "vi": "sau khi cày",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l9_coretva",
+      "pali": "coretvā",
+      "en": "having stolen",
+      "vi": "sau khi trộm",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l9_pacitva",
+      "pali": "pacitvā",
+      "en": "having cooked",
+      "vi": "sau khi nấu",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l9_pivitva",
+      "pali": "pivitvā",
+      "en": "having drunk",
+      "vi": "sau khi uống",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l9_nisiditva",
+      "pali": "nisīditvā",
+      "en": "having sat down",
+      "vi": "sau khi ngồi",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l9_utthati",
+      "pali": "uṭṭhāti",
+      "en": "he gets up",
+      "vi": "anh ấy đứng dậy",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l9_dandayissami",
+      "pali": "daṇḍayissāmi",
+      "en": "I will punish",
+      "vi": "tôi sẽ phạt",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l9_sakkoti",
+      "pali": "sakkoti",
+      "en": "he is able, can",
+      "vi": "anh ấy có thể",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l9_sakkunissama",
+      "pali": "sakkuṇissāma",
+      "en": "we will be able",
+      "vi": "chúng tôi sẽ có thể",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l9_sakkomi",
+      "pali": "sakkomi",
+      "en": "I can, am able",
+      "vi": "tôi có thể",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l9_passitum",
+      "pali": "passituṃ",
+      "en": "to see",
+      "vi": "để thấy",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l9_jetum",
+      "pali": "jetuṃ",
+      "en": "to conquer",
+      "vi": "để chiến thắng",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l9_ketum",
+      "pali": "ketuṃ",
+      "en": "to buy",
+      "vi": "để mua",
+      "pos": "verb",
+      "source_verbatim": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "e_l9_a_1",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "So tatra nisīditvā (nisajja) tato uṭṭhāti.",
+      "answer_en": "He sits there and gets up. (Having sat there, he gets up from there).",
+      "answer_vi": "Anh ấy ngồi ở đó, và đứng dậy từ đó. (Sau khi ngồi ở đó, từ đó anh ấy đứng dậy).",
+      "accepted_en": [
+        "He sits there and gets up.",
+        "Having sat there, he gets up from there."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l9_a_2",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Mayaṃ ajja idha vasitvā suve tahiṃ gacchissāma.",
+      "answer_en": "Today we stay here and will go there tomorrow.",
+      "answer_vi": "Hôm nay, chúng tôi ở đây, và sẽ đi đến đó vào ngày mai.",
+      "accepted_en": [
+        "Today we stay here and will go there tomorrow.",
+        "We stay here today and will go there tomorrow."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l9_a_3",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Ahaṃ bhuñjitvā sayituṃ na icchāmi.",
+      "answer_en": "I do not like to lie down after eating.",
+      "answer_vi": "Tôi không thích nằm sau khi ăn. (Tôi ăn xong thì không thích nằm).",
+      "accepted_en": [
+        "I do not like to lie down after eating.",
+        "I don't like to lie down after eating."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l9_a_4",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Kadā tvaṃ desetuṃ tatra gacchissasi?",
+      "answer_en": "When are you going to expound there?",
+      "answer_vi": "Khi nào bạn sẽ đi đến đó để thuyết giảng?",
+      "accepted_en": [
+        "When are you going to expound there?",
+        "When will you go there to expound?"
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l9_a_5",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Tvaṃ āgantvā idha vasāhi.",
+      "answer_en": "Come and stay here.",
+      "answer_vi": "(Bạn) Hãy đến và ở đây! (Sau khi đến, bạn hãy ở đây!).",
+      "accepted_en": [
+        "Come and stay here.",
+        "Having come, stay here."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l9_a_6",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Te kasitvā bhuñjituṃ idha āgacchiṃsu.",
+      "answer_en": "They ploughed and came to eat here.",
+      "answer_vi": "Họ cày và đi về đây để ăn (Sau khi cày, họ đã trở về đây để ăn).",
+      "accepted_en": [
+        "They ploughed and came to eat here.",
+        "After ploughing, they came to eat here."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l9_a_7",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Mayaṃ idāni atra bhutvā vapituṃ tahiṃ gacchissāma.",
+      "answer_en": "Now, we will eat here and go there to sow.",
+      "answer_vi": "Bây giờ, chúng tôi sẽ ăn ở đây, và đi đến nơi đó để gieo hạt.",
+      "accepted_en": [
+        "Now, we will eat here and go there to sow.",
+        "Now we shall eat here and go there to sow."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l9_a_8",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Te atra coretvā ito dhāvitvā tatra pāpuṇiṃsu.",
+      "answer_en": "They stole here, ran from here and reached there.",
+      "answer_vi": "Họ đã trộm ở đây, chạy từ đó, và đến được đây.",
+      "accepted_en": [
+        "They stole here, ran from here and reached there."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l9_a_9",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "So vikkiṇituṃ ito gantvā, tato kiṇitvā idha āgacchi.",
+      "answer_en": "He went from here to sell, and after purchasing from there, came here.",
+      "answer_vi": "Anh ấy đã đi từ đây để bán, và sau khi mua từ đó, đã đi về đây.",
+      "accepted_en": [
+        "He went from here to sell, and after purchasing from there, came here."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l9_a_10",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Sace so coretvā idha āgaccheyya, ahaṃ daṇḍayissāmi.",
+      "answer_en": "If he steals and comes here, I will punish (him).",
+      "answer_vi": "Nếu sau khi ăn trộm, nó có thể về đây, tôi sẽ trừng phạt.",
+      "accepted_en": [
+        "If he steals and comes here, I will punish him.",
+        "If he comes here after stealing, I will punish him."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l9_a_11",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Sace tumhe tato āgamma idha vaseyyātha, mayaṃ tatra gantvā vasituṃ sakkuṇissāma.",
+      "answer_en": "If you come from there and stay here, we would be able to go from here and dwell there.",
+      "answer_vi": "Nếu các bạn từ đó đến ở đây, chúng tôi có thể đi đến đó để ở.",
+      "accepted_en": [
+        "If you come from there and stay here, we would be able to go from here and dwell there."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l9_a_12",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Sace tvaṃ tattha gantvā deseyyāsi, mayaṃ sotuṃ tahiṃ gacchissāma.",
+      "answer_en": "If you go there and teach, we shall go there to hear.",
+      "answer_vi": "Nếu bạn đến đó thuyết giảng, chúng tôi sẽ đi đến đó để nghe.",
+      "accepted_en": [
+        "If you go there and teach, we shall go there to hear.",
+        "If you go there and expound, we will go there to hear."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l9_a_13",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Yadi sā desetuṃ sakkuṇeyya, suve idha āgaccheyya.",
+      "answer_en": "If she can teach, she will come here tomorrow.",
+      "answer_vi": "Nếu nàng có thể thuyết giảng, ngày mai nàng sẽ đến đây.",
+      "accepted_en": [
+        "If she can teach, she will come here tomorrow.",
+        "If she could teach, she would come here tomorrow."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l9_a_14",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Tumhe atra āgantvā pacitvā bhuñjitvā ajja idha sayitvā suve tattha gaccheyyātha.",
+      "answer_en": "You may come here today, cook, eat and lie down here, and then go over there tomorrow.",
+      "answer_vi": "Hôm nay các bạn có thể đến đây, nấu, ăn và nằm nghỉ ở đây, rồi ngày mai hãy đi đến đó.",
+      "accepted_en": [
+        "You may come here today, cook, eat and lie down here, and then go over there tomorrow."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l9_a_15",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Tumhe idha nisīditvā mā rodittha, tatra gacchatha, gantvā bhutvā sayatha.",
+      "answer_en": "Don’t sit here and cry, go there, eat and lie down.",
+      "answer_vi": "Các bạn đừng ngồi đây khóc, hãy đi đến đó, đến nơi ăn và nằm nghỉ.",
+      "accepted_en": [
+        "Don’t sit here and cry, go there, eat and lie down.",
+        "Do not sit here and cry, go there, eat and lie down."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l9_b_1",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "If you like to live here, come and stay.",
+      "given_vi": "Nếu bạn thích ở đây, hãy đến và ở lại.",
+      "accepted_pali": [
+        "Sace tvaṃ idha vasituṃ iccheyyāsi, āgantvā idha vasāhi.",
+        "Sace tvaṃ idha vasituṃ iccheyyāsi, āgantvā idha vaseyyāsi."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l9_b_2",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "I wish to go there and expound.",
+      "given_vi": "Sau khi đi đến đó, tôi muốn thuyết giảng.",
+      "accepted_pali": [
+        "Ahaṃ tatra gantvā desetuṃ icchāmi."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l9_b_3",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "We do not go there to buy.",
+      "given_vi": "Chúng tôi không đi đến đó để mua.",
+      "accepted_pali": [
+        "Mayaṃ ketuṃ tahiṃ na gacchāma."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l9_b_4",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "They come here and cook and go, and you eat and drink and lie down.",
+      "given_vi": "Họ lại đây, nấu và đi, và bạn có thể ăn, uống và nằm.",
+      "accepted_pali": [
+        "Te idha āgantvā pacitvā gacchanti, tvaṃ bhuñjitvā pivitvā sayasi."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l9_b_5",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "After ploughing there, they came here.",
+      "given_vi": "Sau khi cày ở đó, họ đã đi về đây.",
+      "accepted_pali": [
+        "Te tahiṃ kasitvā atra āgacchiṃsu."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l9_b_6",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "We do not like to kill.",
+      "given_vi": "Chúng tôi không muốn sát hại.",
+      "accepted_pali": [
+        "Mayaṃ hantuṃ na icchāma."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l9_b_7",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "Yes, I know, you like to steal.",
+      "given_vi": "Vâng, tôi biết, bạn muốn trộm cắp.",
+      "accepted_pali": [
+        "Āma, ahaṃ jānāmi, tvaṃ coretuṃ icchasi."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l9_b_8",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "If he wishes to go there, let him go.",
+      "given_vi": "Nếu anh ấy muốn đi đến đó, hãy để anh ấy đi.",
+      "accepted_pali": [
+        "Yadi so tatra gantuṃ iccheyya, gacchatu."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l9_b_9",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "They wanted to reach there.",
+      "given_vi": "Họ đã muốn đạt đến đó.",
+      "accepted_pali": [
+        "Te tatra pāpuṇituṃ icchiṃsu."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l9_b_10",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "If you go there and teach (expound), they would listen.",
+      "given_vi": "Sau khi đi đến đó, nếu bạn thuyết giảng, họ sẽ (có thể, có lẽ) lắng nghe.",
+      "accepted_pali": [
+        "Yadi tvaṃ tatra gantvā deseyyāsi te suṇeyyuṃ."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l9_b_11",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "Where will you stay there, after going from here?",
+      "given_vi": "Bạn sẽ ở đâu sau khi đi khỏi đây?",
+      "accepted_pali": [
+        "Tvaṃ ito gantvā tatra kuhiṃ vasissasi?"
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l9_b_12",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "If you like, stay here.",
+      "given_vi": "Nếu bạn thích thì ở đây.",
+      "accepted_pali": [
+        "Sace tvaṃ iccheyyāsi idha vasa.",
+        "Sace tvaṃ iccheyyāsi idha vasāhi.",
+        "Sace tvaṃ iccheyyāsi idha vaseyyāsi."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l9_b_13",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "Do you like to cook?",
+      "given_vi": "Bạn có muốn nấu ăn không? Tại sao bạn muốn nấu ăn?",
+      "accepted_pali": [
+        "Kiṃ tvaṃ pacituṃ icchasi?"
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l9_b_14",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "He cannot conquer.",
+      "given_vi": "Anh ấy không thể thắng.",
+      "accepted_pali": [
+        "So jetuṃ na sakkunāti.",
+        "So jetuṃ na sakkoti."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l9_b_15",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "I can see (I am able to see).",
+      "given_vi": "Tôi có thể thấy.",
+      "accepted_pali": [
+        "Ahaṃ passituṃ sakkomi."
+      ],
+      "key_status": "book"
+    }
+  ],
+  "drills": [
+    {
+      "id": "d_l9_table1",
+      "kind": "table_fill",
+      "source": "table:table_l9_gerund_inf_1"
+    },
+    {
+      "id": "d_l9_table2",
+      "kind": "table_fill",
+      "source": "table:table_l9_gerund_inf_2"
+    },
+    {
+      "id": "d_l9_match",
+      "kind": "vocab_match",
+      "pairs": 6
+    },
+    {
+      "id": "d_l9_recall",
+      "kind": "vocab_recall",
+      "direction": "en_to_pali"
+    },
+    {
+      "id": "d_l9_memory",
+      "kind": "memory_hide",
+      "text": "gantvā gantuṃ vasitvā vasituṃ bhuñjitvā bhuñjituṃ"
+    }
+  ]
+}

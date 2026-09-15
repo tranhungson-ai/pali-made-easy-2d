@@ -36,7 +36,7 @@ EXERCISE_KINDS = {
     "translate_en_to_pali", "identify_case", "answer_in_pali",
 }
 DRILL_KINDS = {"table_fill", "vocab_match", "vocab_recall", "memory_hide", "translate"}
-KEY_STATUS = {"authored", "pending"}
+KEY_STATUS = {"authored", "pending", "book"}
 
 # letters the book actually uses, plus punctuation that appears in Pali lines
 PALI_LETTERS = set("aāiīuūeo" "kghcjṭḍṇtdnpbmyvrlsṃṅñḷ" "AĀIĪUŪEOKGHCCJṬḌTDNPBMYVRLSṂÑḶ")
@@ -83,14 +83,29 @@ def load_raw_blob() -> str:
     return "".join(parts)
 
 
-# Diacritic-exact, separator-free, lowercased source text.
+VI_RAW_PATH = os.path.join(PROJECT_ROOT, "data", "raw_vi", "pages.jsonl")
+
+
+def load_raw_vi_blob() -> str:
+    """Whole decoded FINAL edition (decode_vi.py output), lessons + answers."""
+    if not os.path.isfile(VI_RAW_PATH):
+        return ""
+    parts = []
+    with open(VI_RAW_PATH, encoding="utf-8") as fh:
+        for line in fh:
+            rec = json.loads(line)
+            parts.append(rec.get("text", ""))
+    return "".join(parts)
+
+
+# Diacritic-exact, separator-free, lowercased source text (English original +
+# decoded FINAL Vietnamese edition — the same book, two extractions).
 RAW_BLOB = ""
-# The source's individual words, for the lost-diacritic heuristic.
 RAW_WORDS: set[str] = set()
 
 
 def init_blob() -> None:
-    """Build the comparison corpus from data/raw.
+    """Build the comparison corpus from both source extractions.
 
     RAW_BLOB  : diacritic-exact and separator-free.  A source-derived string
                 must appear here exactly, diacritics included.
@@ -99,9 +114,9 @@ def init_blob() -> None:
                 twin in the book.
     """
     global RAW_BLOB, RAW_WORDS
-    raw = unicodedata.normalize("NFC", load_raw_blob())
-    RAW_BLOB = pali_letters_only(raw)
-    RAW_WORDS = {m.group(0).lower() for m in _WORD_RE.finditer(raw)}
+    combined = unicodedata.normalize("NFC", load_raw_blob() + "\n" + load_raw_vi_blob())
+    RAW_BLOB = pali_letters_only(combined)
+    RAW_WORDS = {m.group(0).lower() for m in _WORD_RE.finditer(combined)}
 
 
 def in_source(text: str) -> bool:
@@ -179,9 +194,14 @@ def validate_lesson(path: str) -> tuple[list[str], list[str]]:
     pages = L["source"].get("pdf_pages", [])
     if not pages:
         issues.append("source.pdf_pages is empty")
+    kind = str(L["source"].get("kind", "en_original"))
+    if kind == "vi_final":
+        lo, hi = 51, 476
+    else:
+        lo, hi = 11, 62
     for p in pages:
-        if not (11 <= p <= 62):
-            issues.append(f"pdf_page {p} outside the text range 11-62")
+        if not (lo <= p <= hi):
+            issues.append(f"pdf_page {p} outside the {kind} text range {lo}-{hi}")
 
     # ---- grammar ----
     for g in L["grammar"]:

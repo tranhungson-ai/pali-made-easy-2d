@@ -1,0 +1,867 @@
+{
+  "schema_version": 1,
+  "id": "lesson_06",
+  "number": 6,
+  "title_en": "Imperative Mood (Pañcamī) [18]; use of particle mā [19]; Pronominal Adverbs as atra [21], etc.; Interrogative Adverbs [22]",
+  "title_vi": "Mệnh Lệnh Cách (Pañcamī) [18]; mạo từ mā [19]",
+  "status": "ready",
+  "source": {
+    "pdf_pages": [
+      65,
+      66,
+      67,
+      68,
+      69,
+      70
+    ],
+    "kind": "vi_final"
+  },
+  "content_notes": [
+    "Answer keys are taken verbatim from BÀI GIẢI 6 (PDF page 485, Vietnamese) and ANSWER 6 (PDF page 484, English).",
+    "Exercise A (15 items) and Exercise B (10 items) are fully keyed with key_status='book'."
+  ],
+  "grammar": [
+    {
+      "ref": "§18",
+      "text_en": "An Imperative verb in Pāḷi expresses a supplication, a blessing, a command, a gentle advice or even a curse. Thus, - dhāvāmi may mean ‘I may run’, ‘May I run’, or ‘Let me run’. - Dhāvāma may mean ‘We may run’, ‘May we run’, or ‘Let us run’. - Dhāva, dhāvāhi, may mean ‘Run!’, ‘You may run’, ‘May you run’, or ‘Let you run’. - Dhāvatha may mean ‘Run!’, ‘You may run’, or ‘Let you run’. - Dhāvatu may mean ‘He may run’, ‘May he run’, or ‘Let him run’. - Dhāvantu may mean ‘They may run’, ‘May they run’, or ‘Let them run’.",
+      "text_vi": "Một động từ Mệnh lệnh trong tiếng Pāḷi diễn tả một lời thỉnh cầu, một lời phúc chúc, một mệnh lệnh, một lời khuyên nhẹ nhàng hoặc thậm chí là một lời nguyền rủa. Do vậy, - dhāvāmi có ý nghĩa: ‘Tôi có thể chạy’, ‘Mong cho tôi chạy’, hay ‘Hãy để tôi chạy’. - Dhāvāma có ý nghĩa: ‘Chúng tôi có thể chạy’, ‘Mong cho chúng tôi chạy’, hay ‘Hãy để chúng tôi chạy’. - Dhāva, dhāvāhi, có thể nghĩa: ‘(Bạn) Chạy đi!’, ‘Bạn có thể chạy’, ‘Mong cho bạn chạy’, hay ‘Hãy để bạn chạy’. - Dhāvatha có ý nghĩa: ‘(Các bạn) Chạy đi!’, ‘Các bạn có thể chạy’, hay ‘Hãy để các bạn chạy’. - Dhāvatu có ý nghĩa: ‘Anh ấy có thể chạy’, ‘Mong cho anh ấy chạy’, hay ‘Hãy để anh ấy chạy’. - Dhāvantu có ý nghĩa: ‘Họ có thể chạy’, ‘Mong cho họ chạy’, hay ‘Hãy để họ chạy’.",
+      "examples": [
+        {
+          "pali": "dhāvāmi",
+          "en": "I may run, let me run",
+          "vi": "tôi có thể chạy, hãy để tôi chạy"
+        },
+        {
+          "pali": "dhāva",
+          "en": "run!",
+          "vi": "chạy đi!"
+        },
+        {
+          "pali": "dhāvatu",
+          "en": "he may run, let him run",
+          "vi": "anh ấy có thể chạy, hãy để anh ấy chạy"
+        }
+      ]
+    },
+    {
+      "ref": "§19",
+      "text_en": "Before the termination -hi the final a of the base is lengthened as dhāvāhi. Optionally the termination -hi is dropped after the base ending in a or ā and the basic ā is shortened: dhāvāhi -> dhāva, kiṇāhi, kiṇa.",
+      "text_vi": "Trước biến tố -hi thì nguyên âm a của căn từ biến thành trường âm như dhāvāhi. Hơn nữa, biến tố -hi được lược bỏ nếu căn từ tận cùng bằng a hay ā và căn từ ā biến thành đoản âm: dhāvāhi -> dhāva, kiṇāhi, kiṇa.",
+      "examples": [
+        {
+          "pali": "dhāvāhi",
+          "en": "run! (final a lengthened before -hi)",
+          "vi": "hãy chạy! (nguyên âm a kéo dài trước -hi)"
+        },
+        {
+          "pali": "kiṇa",
+          "en": "buy! (termination -hi dropped)",
+          "vi": "hãy mua! (lược bỏ biến tố -hi)"
+        }
+      ]
+    },
+    {
+      "ref": "§20",
+      "text_en": "The particle ‘mā’ standing before Imperative, expresses a prohibition; mā gaccha (don't go!).",
+      "text_vi": "Mạo từ ‘mā’ đứng trước Mệnh lệnh cách để diễn tả sự cấm đoán; mā gaccha (không được đi!).",
+      "examples": [
+        {
+          "pali": "mā gaccha",
+          "en": "don't go!",
+          "vi": "không được đi!"
+        }
+      ]
+    },
+    {
+      "ref": "§21",
+      "text_en": "Some adverbs: Demonstrative, Relative, Interrogative. Generally an adverb stands before a verb: Ahaṃ atra vasāmi (I live here). Ahaṃ ito gacchāmi (I go from here).",
+      "text_vi": "Vài trạng từ: Trạng từ Chỉ định, Trạng từ Quan hệ, Trạng từ Nghi vấn. Thông thường trạng từ đứng trước động từ: Ahaṃ atra vasāmi (Tôi sống ở đây). Ahaṃ ito gacchāmi (Tôi đi từ đây).",
+      "examples": [
+        {
+          "pali": "Ahaṃ atra vasāmi",
+          "en": "I live here.",
+          "vi": "Tôi sống ở đây."
+        },
+        {
+          "pali": "Ahaṃ ito gacchāmi",
+          "en": "I go from here.",
+          "vi": "Tôi đi từ đây."
+        }
+      ]
+    },
+    {
+      "ref": "§22",
+      "text_en": "A relative adverb makes the sentence a relative one: Yatra so vasati, tatra ahaṃ gacchāmi (I go there where he lives). An interrogative adverb makes the sentence a question: kutra gacchasi (where do you go?), kuto āgacchasi (where do you come from?).",
+      "text_vi": "Trạng từ quan hệ làm cho câu trở thành câu có quan hệ: Yatra so vasati, tatra ahaṃ gacchāmi (Anh ấy sống nơi nào thì tôi đi đến nơi đó). Trạng từ nghi vấn làm cho câu trở thành một câu hỏi: kutra gacchasi (bạn đi đến đâu?), kuto āgacchasi (bạn từ đâu đến?).",
+      "examples": [
+        {
+          "pali": "Yatra so vasati, tatra ahaṃ gacchāmi",
+          "en": "I go there where he lives.",
+          "vi": "Anh ấy sống nơi nào thì tôi đi đến nơi đó."
+        },
+        {
+          "pali": "kutra gacchasi",
+          "en": "where do you go?",
+          "vi": "bạn đi đến đâu?"
+        }
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table_l6_terms",
+      "caption_vi": "Biến tố Mệnh Lệnh Cách (Pañcamī)",
+      "columns": [
+        "Ngôi",
+        "Số ít",
+        "Số nhiều"
+      ],
+      "rows": [
+        [
+          "Ngôi thứ nhất (1st)",
+          "-mi",
+          "-ma"
+        ],
+        [
+          "Ngôi thứ hai (2nd)",
+          "-hi",
+          "-tha"
+        ],
+        [
+          "Ngôi thứ ba (3rd)",
+          "-tu",
+          "-(a)ntu"
+        ]
+      ]
+    },
+    {
+      "id": "table_l6_dhav",
+      "caption_vi": "Biến cách Mệnh Lệnh: Gốc √dhāv (chạy)",
+      "columns": [
+        "Ngôi",
+        "Số ít",
+        "Số nhiều"
+      ],
+      "rows": [
+        [
+          "Ngôi 1",
+          "dhāvāmi (tôi có thể chạy!)",
+          "dhāvāma (chúng tôi có thể chạy!)"
+        ],
+        [
+          "Ngôi 2",
+          "dhāva, dhāvāhi (bạn hãy chạy!)",
+          "dhāvatha (các bạn hãy chạy!)"
+        ],
+        [
+          "Ngôi 3",
+          "dhāvatu (anh ấy có thể chạy!)",
+          "dhāvantu (họ có thể chạy!)"
+        ]
+      ]
+    },
+    {
+      "id": "table_l6_ki",
+      "caption_vi": "Biến cách Mệnh Lệnh: Gốc √kī (mua)",
+      "columns": [
+        "Ngôi",
+        "Số ít",
+        "Số nhiều"
+      ],
+      "rows": [
+        [
+          "Ngôi 1",
+          "kiṇāmi (tôi có thể mua!)",
+          "kiṇāma (chúng tôi có thể mua!)"
+        ],
+        [
+          "Ngôi 2",
+          "kiṇa, kiṇāhi (bạn hãy mua!)",
+          "kiṇātha (các bạn hãy mua!)"
+        ],
+        [
+          "Ngôi 3",
+          "kiṇātu (anh ấy có thể mua!)",
+          "kiṇantu (họ có thể mua!)"
+        ]
+      ]
+    },
+    {
+      "id": "table_l6_as",
+      "caption_vi": "Biến cách Mệnh Lệnh: Gốc √as (là, có mặt)",
+      "columns": [
+        "Ngôi",
+        "Số ít",
+        "Số nhiều"
+      ],
+      "rows": [
+        [
+          "Ngôi 1",
+          "asmi, amhi (tôi có thể là!)",
+          "asma, amha (chúng tôi có thể là!)"
+        ],
+        [
+          "Ngôi 2",
+          "āhi (bạn hãy là!)",
+          "attha (các bạn hãy là!)"
+        ],
+        [
+          "Ngôi 3",
+          "atthu (anh ấy có thể là!)",
+          "santu (họ có thể là!)"
+        ]
+      ]
+    },
+    {
+      "id": "table_l6_adverbs",
+      "caption_vi": "Bảng các trạng từ: Chỉ định, Quan hệ, Nghi vấn",
+      "columns": [
+        "Trạng từ Chỉ định",
+        "Trạng từ Quan hệ",
+        "Trạng từ Nghi vấn"
+      ],
+      "rows": [
+        [
+          "atra, ettha, idha, iha (ở đây)",
+          "yatra, yattha (nơi nào)",
+          "kutra, kattha (ở đâu?)"
+        ],
+        [
+          "tatra, tattha, tahiṃ (ở đó)",
+          "yahiṃ (nơi nào)",
+          "kuhiṃ, kahaṃ (ở đâu?)"
+        ],
+        [
+          "ato, ito, tato (từ đây / từ đó)",
+          "yato (từ đâu / vì thế)",
+          "kuto (từ đâu?)"
+        ]
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "v_l6_atra",
+      "pali": "atra",
+      "en": "here",
+      "vi": "ở đây",
+      "pos": "adv",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l6_ettha",
+      "pali": "ettha",
+      "en": "here",
+      "vi": "ở đây",
+      "pos": "adv",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l6_idha",
+      "pali": "idha",
+      "en": "here",
+      "vi": "ở đây",
+      "pos": "adv",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l6_iha",
+      "pali": "iha",
+      "en": "here",
+      "vi": "ở đây",
+      "pos": "adv",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l6_tatra",
+      "pali": "tatra",
+      "en": "there",
+      "vi": "ở đó",
+      "pos": "adv",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l6_tattha",
+      "pali": "tattha",
+      "en": "there",
+      "vi": "ở đó",
+      "pos": "adv",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l6_tahim",
+      "pali": "tahiṃ",
+      "en": "there",
+      "vi": "ở đó",
+      "pos": "adv",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l6_ato",
+      "pali": "ato",
+      "en": "from here",
+      "vi": "từ đây",
+      "pos": "adv",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l6_ito",
+      "pali": "ito",
+      "en": "from here",
+      "vi": "từ đây",
+      "pos": "adv",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l6_tato",
+      "pali": "tato",
+      "en": "from there, therefrom, therefore",
+      "vi": "từ đó, do vậy",
+      "pos": "adv",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l6_yatra",
+      "pali": "yatra",
+      "en": "where, wherever",
+      "vi": "ở đâu, ở nơi nào",
+      "pos": "adv",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l6_yattha",
+      "pali": "yattha",
+      "en": "where, wherever",
+      "vi": "ở đâu, ở nơi nào",
+      "pos": "adv",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l6_yahim",
+      "pali": "yahiṃ",
+      "en": "where, wherever",
+      "vi": "ở đâu, ở nơi nào",
+      "pos": "adv",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l6_yato",
+      "pali": "yato",
+      "en": "from where, wherefore",
+      "vi": "từ đâu, từ nơi nào",
+      "pos": "adv",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l6_kutra",
+      "pali": "kutra",
+      "en": "where?",
+      "vi": "ở đâu?",
+      "pos": "adv",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l6_kattha",
+      "pali": "kattha",
+      "en": "where?",
+      "vi": "ở đâu?",
+      "pos": "adv",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l6_kuhim",
+      "pali": "kuhiṃ",
+      "en": "where?",
+      "vi": "ở đâu?",
+      "pos": "adv",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l6_kaham",
+      "pali": "kahaṃ",
+      "en": "where?",
+      "vi": "ở đâu?",
+      "pos": "adv",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l6_kuto",
+      "pali": "kuto",
+      "en": "from where?",
+      "vi": "từ đâu?",
+      "pos": "adv",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l6_ma",
+      "pali": "mā",
+      "en": "do not, not (prohibitive)",
+      "vi": "đừng, chớ, không được",
+      "pos": "particle",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l6_kina",
+      "pali": "kiṇa",
+      "en": "buy! (imperative 2sg)",
+      "vi": "hãy mua!",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l6_kinatu",
+      "pali": "kiṇātu",
+      "en": "let him buy!",
+      "vi": "hãy để anh ấy mua!",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l6_atthu",
+      "pali": "atthu",
+      "en": "may it be! let it be!",
+      "vi": "hãy là! mong là!",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l6_santu",
+      "pali": "santu",
+      "en": "let them be!",
+      "vi": "hãy để họ là!",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l6_tanontu",
+      "pali": "tanontu",
+      "en": "let them spread!",
+      "vi": "hãy để họ truyền bá!",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l6_corenti",
+      "pali": "corenti",
+      "en": "they steal, plunder",
+      "vi": "họ ăn trộm",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l6_jinantu",
+      "pali": "jinantu",
+      "en": "let them conquer!",
+      "vi": "hãy để họ chiến thắng!",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l6_bhaventu",
+      "pali": "bhāventu",
+      "en": "let them develop, meditate!",
+      "vi": "hãy để họ tu tập, tu thiền!",
+      "pos": "verb",
+      "source_verbatim": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "e_l6_a_1",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "So idha vasatu.",
+      "answer_en": "May he stay here; he may stay here; let him stay here.",
+      "answer_vi": "Mong anh ấy ở đây; anh ấy có thể ở đây, hãy để anh ấy ở đây.",
+      "accepted_en": [
+        "May he stay here.",
+        "He may stay here.",
+        "Let him stay here.",
+        "May he live here.",
+        "He may live here.",
+        "Let him live here."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l6_a_2",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Te tatra gacchantu.",
+      "answer_en": "May they go there; they may go there; let them go there.",
+      "answer_vi": "Mong cho họ đến đó; họ có thể đến đó; hãy để họ đến đó.",
+      "accepted_en": [
+        "May they go there.",
+        "They may go there.",
+        "Let them go there."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l6_a_3",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Tumhe idha mā nisīdatha.",
+      "answer_en": "Don't sit here; you may not sit here.",
+      "answer_vi": "Không được ngồi ở đây; các bạn không thể ngồi đây.",
+      "accepted_en": [
+        "Don't sit here.",
+        "You may not sit here.",
+        "Do not sit here."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l6_a_4",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Mayaṃ tato kiṇāma.",
+      "answer_en": "We may buy from there; let us buy from there.",
+      "answer_vi": "Chúng ta có thể mua từ đó; chúng ta hãy mua từ đó.",
+      "accepted_en": [
+        "We may buy from there.",
+        "Let us buy from there.",
+        "We can buy from there."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l6_a_5",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Kutra tumhe vasatha?",
+      "answer_en": "Where do you live? Where are you living?",
+      "answer_vi": "Các bạn sống ở đâu? Các bạn đang sống ở đâu?",
+      "accepted_en": [
+        "Where do you live?",
+        "Where are you living?",
+        "Where do you stay?",
+        "Where are you staying?"
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l6_a_6",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Yato te āgacchanti, ahaṃ tatra gacchissāmi.",
+      "answer_en": "I will go there where they come from.",
+      "answer_vi": "Họ về từ nơi đâu, thì tôi sẽ đi đến nơi đó.",
+      "accepted_en": [
+        "I will go there where they come from.",
+        "I shall go there where they come from."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l6_a_7",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Yatra te vasanti mayaṃ tato āgacchāma.",
+      "answer_en": "We are coming from there where they stay.",
+      "answer_vi": "Họ sống tại nơi nào, chúng tôi đi lại chính nơi đó.",
+      "accepted_en": [
+        "We are coming from there where they stay.",
+        "We come from there where they live."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l6_a_8",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Mayaṃ ito kuhiṃ gacchissāma?",
+      "answer_en": "Where shall we go from here?",
+      "answer_vi": "Từ đây, chúng ta sẽ đi đâu?",
+      "accepted_en": [
+        "Where shall we go from here?",
+        "Where will we go from here?"
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l6_a_9",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Te tatra tanontu.",
+      "answer_en": "May they spread there; let them spread there.",
+      "answer_vi": "Mong cho họ truyền bá ở đó; hãy để họ truyền bá ở đó.",
+      "accepted_en": [
+        "May they spread there.",
+        "Let them spread there."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l6_a_10",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Mayaṃ jānāma.",
+      "answer_en": "We know.",
+      "answer_vi": "Chúng tôi biết.",
+      "accepted_en": [
+        "We know."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l6_a_11",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Yatra te vasanti tatra tumhe desetha.",
+      "answer_en": "You may teach there where they stay.",
+      "answer_vi": "Các bạn có thể dạy ở đó nơi họ sống.",
+      "accepted_en": [
+        "You may teach there where they stay.",
+        "You may expound there where they live."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l6_a_12",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Tvaṃ mā desehi.",
+      "answer_en": "Don't expound.",
+      "answer_vi": "(Bạn) Đừng thuyết!",
+      "accepted_en": [
+        "Don't expound.",
+        "Do not expound.",
+        "Don't teach."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l6_a_13",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Te bhāventu.",
+      "answer_en": "Let them develop, may they develop; may they meditate.",
+      "answer_vi": "Hãy để họ tu tập, mong cho họ tu tập, mong cho họ tu thiền.",
+      "accepted_en": [
+        "Let them develop.",
+        "May they develop.",
+        "May they meditate.",
+        "Let them meditate."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l6_a_14",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Kuhiṃ te corenti?",
+      "answer_en": "Where do they steal (plunder)?",
+      "answer_vi": "Họ ăn trộm ở đâu?",
+      "accepted_en": [
+        "Where do they steal?",
+        "Where do they plunder?"
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l6_a_15",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "prompt_vi": "Dịch sang tiếng Việt (hoặc tiếng Anh).",
+      "given": "Te jinantu.",
+      "answer_en": "May they conquer, let them conquer.",
+      "answer_vi": "Mong cho họ chiến thắng, họ hãy chiến thắng.",
+      "accepted_en": [
+        "May they conquer.",
+        "Let them conquer."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l6_b_1",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "Let them come here.",
+      "given_vi": "Hãy để họ lại (đi về, trở về) đây.",
+      "accepted_pali": [
+        "Te idha āgacchantu.",
+        "Te atra āgacchantu.",
+        "Te ettha āgacchantu.",
+        "Te idha entu.",
+        "Idha āgacchantu."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l6_b_2",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "Where are they dwelling?",
+      "given_vi": "Họ đang sống ở đâu?",
+      "accepted_pali": [
+        "Kuhiṃ te vasanti?",
+        "Kutra te vasanti?",
+        "Kattha te vasanti?"
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l6_b_3",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "You may know.",
+      "given_vi": "Bạn (các bạn) có thể biết.",
+      "accepted_pali": [
+        "Tvaṃ jāna.",
+        "Tvaṃ jānāhi.",
+        "Tumhe jānātha.",
+        "Jāna.",
+        "Jānāhi.",
+        "Jānātha."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l6_b_4",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "May you conquer.",
+      "given_vi": "Mong bạn (các bạn) chiến thắng.",
+      "accepted_pali": [
+        "Tvaṃ jināhi.",
+        "Tumhe jinātha.",
+        "Jināhi.",
+        "Jinātha."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l6_b_5",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "I am going where they are.",
+      "given_vi": "Tôi đang đi đến nơi họ ở đó.",
+      "accepted_pali": [
+        "Yattha te santi tattha ahaṃ gacchāmi.",
+        "Yattha te vasanti tattha ahaṃ gacchāmi.",
+        "Yahiṃ te santi tattha ahaṃ gacchāmi.",
+        "Yahiṃ te vasanti tattha ahaṃ gacchāmi.",
+        "Yattha te santi tatra ahaṃ gacchāmi.",
+        "Yattha te vasanti tatra ahaṃ gacchāmi."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l6_b_6",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "Where is he?",
+      "given_vi": "Anh ấy là (ở) đâu?",
+      "accepted_pali": [
+        "So kuhiṃ atthi?",
+        "So kuhiṃ hoti?",
+        "So kutra atthi?",
+        "So kattha atthi?"
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l6_b_7",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "Let us buy therefrom.",
+      "given_vi": "Chúng ta hãy mua từ đó.",
+      "accepted_pali": [
+        "Mayaṃ tato kiṇāma.",
+        "Tato kiṇāma."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l6_b_8",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "We hear therefrom.",
+      "given_vi": "Chúng tôi nghe từ đó.",
+      "accepted_pali": [
+        "Mayaṃ tato suṇāma.",
+        "Tato suṇāma."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l6_b_9",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "Don’t kill there.",
+      "given_vi": "Đừng giết ở đó.",
+      "accepted_pali": [
+        "Tatra mā hana.",
+        "Tatra mā hanāhi.",
+        "Tattha mā hana.",
+        "Tahiṃ mā hana."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l6_b_10",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "prompt_vi": "Dịch sang tiếng Pāḷi.",
+      "given_en": "Let them come therefrom.",
+      "given_vi": "Hãy để họ trở về từ đó.",
+      "accepted_pali": [
+        "Te tato āgacchantu.",
+        "Te tato entu.",
+        "Tato āgacchantu."
+      ],
+      "key_status": "book"
+    }
+  ],
+  "drills": [
+    {
+      "id": "d_l6_terms",
+      "kind": "table_fill",
+      "source": "table:table_l6_terms"
+    },
+    {
+      "id": "d_l6_adverbs",
+      "kind": "table_fill",
+      "source": "table:table_l6_adverbs"
+    },
+    {
+      "id": "d_l6_match",
+      "kind": "vocab_match",
+      "pairs": 6
+    },
+    {
+      "id": "d_l6_recall",
+      "kind": "vocab_recall",
+      "direction": "en_to_pali"
+    },
+    {
+      "id": "d_l6_memory",
+      "kind": "memory_hide",
+      "text": "dhāvāmi dhāvāma dhāva dhāvatha dhāvatu dhāvantu"
+    }
+  ]
+}
