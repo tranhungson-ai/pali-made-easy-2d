@@ -76,14 +76,29 @@ func can_afford(amount: int) -> bool:
 	return amount >= 0 and total >= amount
 
 
-## Spend merit (unlocking a gate, buying a hint). Returns false if too expensive.
+## Dedicating merit (dâng phước lên bảo tháp, unlocking a gate, buying a
+## hint) records it as spent but NEVER lowers `total`: the total is the
+## lifetime merit the leaderboard counts and it only ever grows.
+## The spendable balance is `total - spent`.
+var spent := 0
+
+
+## Dedicates merit. Returns false when the remaining balance is too small.
 func spend(amount: int) -> bool:
-	if amount < 0 or total < amount:
+	if amount < 0 or total - spent < amount:
 		return false
-	total -= amount
-	# Spending does not reduce the per-source ledger: the ledger records the
-	# merit that was *made*, which is what the journal reports.
+	spent += amount
+	# Neither `total` nor the per-source ledger changes: the ledger records
+	# the merit that was *made*, and the leaderboard counts the lifetime sum.
 	return true
+
+
+func spent_total() -> int:
+	return spent
+
+
+func available() -> int:
+	return total - spent
 
 
 func titre() -> String:
@@ -100,11 +115,12 @@ func titre() -> String:
 
 
 func to_dict() -> Dictionary:
-	return {"total": total, "by_source": by_source.duplicate()}
+	return {"total": total, "spent": spent, "by_source": by_source.duplicate()}
 
 
 func from_dict(data: Dictionary) -> void:
 	total = int(data.get("total", 0))
+	spent = int(data.get("spent", 0))
 	var src: Dictionary = data.get("by_source", {})
 	for s in SOURCES:
 		by_source[s] = int(src.get(s, 0))

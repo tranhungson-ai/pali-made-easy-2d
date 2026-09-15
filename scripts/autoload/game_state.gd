@@ -71,7 +71,7 @@ func award_punna(amount: int, source: String) -> int:
 func spend_punna(amount: int) -> bool:
 	var ok: bool = punna.spend(amount)
 	if ok:
-		punna_changed.emit(punna.total, -amount, "")
+		punna_changed.emit(punna.total, -amount, "dedicated")
 		progress_changed.emit()
 	return ok
 
