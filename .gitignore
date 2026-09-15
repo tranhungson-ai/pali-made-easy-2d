@@ -12,3 +12,4 @@ backend/dist/
 .zcode/
 # Copyrighted source material - never upload
 tools/pali_extract/source/*.pdf
+.tmp_shots/
