@@ -78,32 +78,25 @@ export function parseGradeResponse(content: string): GradeResult | null {
   return { verdict, accuracy, feedback };
 }
 
-export async function gradeWithLLM(req: GradeRequest): Promise<GradeResult | null> {
-  const apiKey = process.env.GRADE_LLM_API_KEY;
-  if (!apiKey) {
-    return null;
-  }
-
-  const apiBase = (process.env.GRADE_LLM_API_BASE || 'https://opencode.ai/zen/go/v1').replace(/\/+$/, '');
+// Calls one OpenAI-compatible provider and grades the answer. Returns null
+// on any failure (caller falls back to the next provider or local grading).
+async function callProvider(apiBase: string, apiKey: string, model: string, req: GradeRequest): Promise<GradeResult | null> {
   const url = `${apiBase}/chat/completions`;
-
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), 20000);
-
   try {
     const response = await fetch(url, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${apiKey}`,
-      },
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
       body: JSON.stringify({
-        model: 'deepseek-v4.1-flash',
+        model,
         messages: [
           { role: 'system', content: SYSTEM_PROMPT },
           {
             role: 'user',
-            content: `Đề bài: ${req.prompt}\nĐáp án chuẩn: ${JSON.stringify(req.expected)}\nCâu trả lời của học viên: ${req.given}`,
+            content: `Đề bài: ${req.prompt}
+Đáp án chuẩn: ${JSON.stringify(req.expected)}
+Câu trả lời của học viên: ${req.given}`,
           },
         ],
         temperature: 0.2,
@@ -111,22 +104,42 @@ export async function gradeWithLLM(req: GradeRequest): Promise<GradeResult | nul
       }),
       signal: controller.signal,
     });
-
     if (!response.ok) {
       return null;
     }
-
     const data = (await response.json()) as Record<string, unknown>;
     const choices = data.choices as Array<{ message?: { content?: string } }> | undefined;
     const content = choices?.[0]?.message?.content;
     if (!content || typeof content !== 'string') {
       return null;
     }
-
     return parseGradeResponse(content);
   } catch {
     return null;
   } finally {
     clearTimeout(timeoutId);
   }
+}
+
+// Failover chain: primary = deepseek-v4.1-flash (OpenCode GO); fallback =
+// Qwen 3.8 flash (token-plan) configured via GRADE_LLM_FALLBACK_* envs.
+// null from every provider = caller serves its local verdict (503 contract).
+export async function gradeWithLLM(req: GradeRequest): Promise<GradeResult | null> {
+  const apiKey = process.env.GRADE_LLM_API_KEY;
+  if (apiKey) {
+    const apiBase = (process.env.GRADE_LLM_API_BASE || 'https://opencode.ai/zen/go/v1').replace(/\/+$/, '');
+    const model = process.env.GRADE_LLM_MODEL || 'deepseek-v4.1-flash';
+    const result = await callProvider(apiBase, apiKey, model, req);
+    if (result) {
+      return result;
+    }
+  }
+
+  const fallbackKey = process.env.GRADE_LLM_FALLBACK_API_KEY;
+  if (fallbackKey) {
+    const fallbackBase = (process.env.GRADE_LLM_FALLBACK_API_BASE || 'https://token-plan.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1').replace(/\/+$/, '');
+    const fallbackModel = process.env.GRADE_LLM_FALLBACK_MODEL || 'qwen3.8-flash';
+    return callProvider(fallbackBase, fallbackKey, fallbackModel, req);
+  }
+  return null;
 }
