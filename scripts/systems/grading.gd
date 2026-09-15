@@ -149,9 +149,15 @@ static func grade(exercise: Dictionary, input: String) -> Dictionary:
 				var s := String(a).strip_edges()
 				if s != "" and not accepted.has(s):
 					accepted.append(s)
-		var primary := String(exercise.get("answer_en", "")).strip_edges()
+		# The primary answer the drill reveals is the Vietnamese one; the
+		# English renderings stay in the accepted set as lenient extras.
+		var primary := String(exercise.get("answer_vi", "")).strip_edges()
+		if primary == "":
+			primary = String(exercise.get("answer_en", "")).strip_edges()
 		if primary != "" and not accepted.has(primary):
 			accepted.insert(0, primary)
+		if not accepted.has(String(exercise.get("answer_en", ""))) and String(exercise.get("answer_en", "")) != "":
+			accepted.append(String(exercise.get("answer_en", "")).strip_edges())
 		if accepted.is_empty():
 			return _no_key()
 		# Neither language carries diacritics, so a marks-only verdict cannot arise.

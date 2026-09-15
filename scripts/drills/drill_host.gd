@@ -206,11 +206,11 @@ func _stimulus_for(e: Dictionary) -> String:
 		"translate_pali_to_en":
 			return String(e.get("given", ""))
 		"translate_en_to_pali":
-			var en := String(e.get("given_en", ""))
+			# Vietnamese-first prompt: the player translates a Vietnamese
+			# sentence into Pali. English shows only when the book gives no
+			# Vietnamese wording for this item.
 			var vi := String(e.get("given_vi", ""))
-			if vi != "" and en != "":
-				return "%s  ·  %s" % [en, vi]
-			return vi if vi != "" else en
+			return vi if vi != "" else String(e.get("given_en", ""))
 		"table_cell":
 			return String(e.get("given", ""))
 	return String(e.get("given", ""))
