@@ -59,6 +59,12 @@ func _ready() -> void:
 
 	_refresh()
 	_apply_style()
+	if OS.has_feature("web"):
+		var code := str(JavaScriptBridge.eval("new URLSearchParams(location.search).get('code') || ''", true))
+		if code != "":
+			JavaScriptBridge.eval("history.replaceState({}, '', location.pathname)", true)
+			$Center/VBox/Status.text = "Đang xác thực Google…"
+			CloudSync.sign_in_with_auth_code(code)
 
 
 func _apply_style() -> void:
@@ -185,13 +191,9 @@ func _on_login() -> void:
 		$Center/VBox/Status.text = "Đã đăng nhập: %s" % CloudSync.get_uid().substr(0, 8)
 		return
 	if OS.has_feature("web"):
-		# Google Identity Services lives in the page shell (head_include);
-		# poll for the credential it leaves on window.__pali_token.
-		_sign_in_requested = true
-		JavaScriptBridge.eval("window.__pali_show_gis()", true)
-		# One Tap prompt() uses the FedCM/iframe path which hangs when third-party
-		# cookies are blocked; the rendered button uses a popup instead.
-		$Center/VBox/Status.text = "Chọn tài khoản Google trên khung đăng nhập…"
+		# Top-level OAuth redirect: no iframe, no FedCM, no popup dependency.
+		$Center/VBox/Status.text = "Đang mở trang đăng nhập Google…"
+		JavaScriptBridge.eval("window.__pali_start_oauth()", true)
 		return
 	$Center/VBox/Status.text = "Đăng nhập Google: cần cấu hình OAuth trên bản web — xem deploy/README.md"
 

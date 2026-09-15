@@ -290,3 +290,37 @@ func fetch_leaderboard(top: int = 20) -> void:
 	if err != OK:
 		http.queue_free()
 		leaderboard_failed.emit("không gửi được yêu cầu: %s" % error_string(err))
+
+
+## OAuth authorization-code sign-in (web redirect flow): sends the code from
+## the Google redirect back to the backend, which swaps it for an id_token.
+func sign_in_with_auth_code(code: String) -> void:
+	sync_state_changed.emit("syncing")
+	var http := HTTPRequest.new()
+	add_child(http)
+	http.request_completed.connect(
+		func(result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
+			http.queue_free()
+			if result != HTTPRequest.RESULT_SUCCESS or response_code != 200:
+				push_warning("CloudSync: auth code exchange failed (%d)" % response_code)
+				sync_state_changed.emit("error")
+				return
+			var parsed: Variant = JSON.parse_string(body.get_string_from_utf8())
+			if typeof(parsed) != TYPE_DICTIONARY:
+				sync_state_changed.emit("error")
+				return
+			var data: Dictionary = parsed
+			_current_id_token = String(data.get("id_token", ""))
+			_current_uid = String(data.get("uid", ""))
+			if _current_uid.is_empty() or _current_id_token.is_empty():
+				sync_state_changed.emit("error")
+				return
+			signed_in.emit(_current_uid)
+			sync_state_changed.emit("synced")
+	)
+	var payload := JSON.stringify({"code": code})
+	var headers := PackedStringArray(["Content-Type: application/json", "Accept: application/json"])
+	var err := http.request(_api_base + "/auth/code", headers, HTTPClient.METHOD_POST, payload)
+	if err != OK:
+		http.queue_free()
+		sync_state_changed.emit("error")

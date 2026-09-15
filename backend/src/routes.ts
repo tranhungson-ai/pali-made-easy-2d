@@ -1,5 +1,5 @@
 import { Router, Request, Response } from 'express';
-import { requireAuth, AuthRequest } from './auth.js';
+import { requireAuth, AuthRequest, verifyGoogleIdToken } from './auth.js';
 import { upsertSave, getSave, getLeaderboard } from './store.js';
 
 export const router = Router();
@@ -14,6 +14,32 @@ router.all('/auth/verify', requireAuth, (req: AuthRequest, res: Response) => {
     email: req.user?.email,
     name: req.user?.name,
   });
+});
+
+
+// OAuth authorization-code exchange (Plan B): the game navigates to Google,
+// comes back with ?code=..., and the backend swaps it for an id_token using
+// the client secret. No iframe, no FedCM, no popup dependency.
+router.post('/auth/code', async (req: Request, res: Response): Promise<void> => {
+  const code = String((req.body as Record<string, unknown>)?.code ?? '');
+  const cid = process.env.GOOGLE_CLIENT_ID;
+  const secret = process.env.GOOGLE_CLIENT_SECRET;
+  const redirectUri = process.env.GOOGLE_REDIRECT_URI ?? 'https://pali-made-easy.vercel.app/';
+  if (!code) { res.status(400).json({ error: 'missing code' }); return; }
+  if (!cid || !secret) { res.status(500).json({ error: 'server oauth not configured' }); return; }
+  const r = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ code, client_id: cid, client_secret: secret, redirect_uri: redirectUri, grant_type: 'authorization_code' }),
+  });
+  const tok = (await r.json()) as Record<string, unknown>;
+  if (!r.ok || typeof tok.id_token !== 'string') {
+    res.status(401).json({ error: 'code exchange failed' });
+    return;
+  }
+  const user = await verifyGoogleIdToken(tok.id_token);
+  if (!user) { res.status(401).json({ error: 'invalid id token' }); return; }
+  res.json({ uid: user.uid, email: user.email, name: user.name, id_token: tok.id_token });
 });
 
 router.post('/save', requireAuth, async (req: AuthRequest, res: Response): Promise<void> => {
