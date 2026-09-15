@@ -13,6 +13,10 @@ const PALI_SAMPLE := "Namo tassa Bhagavato Arahato Sammāsambuddhassa"
 
 const WORLD_SCENE := "res://scenes/world/World.tscn"
 
+## Set while the player is inside the web Google sign-in flow; _process polls
+## the page shell for the credential.
+var _sign_in_requested := false
+
 
 func _ready() -> void:
 	var vbox := $Center/VBox
@@ -103,10 +107,26 @@ func _on_leaderboard_failed(reason: String) -> void:
 func _on_login() -> void:
 	if CloudSync.is_authenticated():
 		$Center/VBox/Status.text = "Đã đăng nhập: %s" % CloudSync.get_uid().substr(0, 8)
-	else:
-		# Real sign-in needs the Google Identity Services shell wired into the
-		# web export (see deploy/README.md).  Say so instead of doing nothing.
-		$Center/VBox/Status.text = "Đăng nhập Google: cần cấu hình OAuth trên bản web — xem deploy/README.md"
+		return
+	if OS.has_feature("web"):
+		# Google Identity Services lives in the page shell (head_include);
+		# poll for the credential it leaves on window.__pali_token.
+		_sign_in_requested = true
+		JavaScriptBridge.eval("window.__pali_show_gis()", true)
+		JavaScriptBridge.eval("google.accounts.id.prompt()", true)
+		$Center/VBox/Status.text = "Chọn tài khoản Google trên khung đăng nhập…"
+		return
+	$Center/VBox/Status.text = "Đăng nhập Google: cần cấu hình OAuth trên bản web — xem deploy/README.md"
+
+
+func _process(_delta: float) -> void:
+	if not _sign_in_requested:
+		return
+	var token: String = str(JavaScriptBridge.eval("window.__pali_token || ''", true))
+	if token != "":
+		_sign_in_requested = false
+		JavaScriptBridge.eval("window.__pali_token = ''; window.__pali_hide_gis()", true)
+		CloudSync.sign_in_with_id_token(token)
 
 
 func _on_sync_state_changed(state: String) -> void:

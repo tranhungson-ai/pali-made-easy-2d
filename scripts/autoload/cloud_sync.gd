@@ -29,6 +29,10 @@ func _ready() -> void:
 	var env_base := OS.get_environment("PALI_API_BASE").strip_edges()
 	if not env_base.is_empty():
 		_api_base = env_base.rstrip("/")
+	elif OS.has_feature("web"):
+		# Web builds cannot read environment variables; the live stack URL is
+		# baked in. Desktop keeps the local backend unless PALI_API_BASE is set.
+		_api_base = "https://pali-api-742310641350.asia-southeast1.run.app".rstrip("/")
 	sync_state_changed.emit("offline")
 
 
