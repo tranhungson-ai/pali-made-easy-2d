@@ -190,7 +190,7 @@ D:\Project\
 ├── Godot-Game\
 │   ├── project.godot
 │   ├── addons\hera_agent_godot\
-│   ├── scenes\Main.tscn
+│   ├── scenes\boot\Boot.tscn
 │   ├── scripts\main.gd
 │   └── .agents\skills\
 │       ├── hera-godot\
