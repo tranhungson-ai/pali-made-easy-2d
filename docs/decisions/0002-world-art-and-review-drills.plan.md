@@ -78,6 +78,12 @@ force-push, stash, reset, clean, hay sửa bất cứ gì ngoài scope.
 
 Ba task, chạy tuần tự; mỗi task một implementer mới.
 
+`scripts/tests/qa_probe.gd` được cả ba task sửa, mỗi task một vùng: task 1
+thêm `qa_art()`, task 2 thêm case chấm và đếm theo kind, task 3 thêm
+`qa_world()`. Vì các task chạy tuần tự và mỗi task commit trước khi task sau
+bắt đầu, không có hai implementer cùng giữ file này tại một thời điểm — đây
+là lý do file dùng chung vẫn nằm trong scope thay vì bị cấm.
+
 ### 1. Nhân vật, NPC và công trình theo tỉ lệ người
 
 **Behaviour.** Người chơi cao 80 px với cà sa (`antaravāsaka` + `uttarāsaṅga`
@@ -95,7 +101,8 @@ người. Thêm `PlaceArt.tint: Color` để chở màu y; dáng chọn bằng `
 `_tree()` hiện có. Bảo Tháp và nhà vẽ theo cùng lối `draw_rect` /
 `draw_colored_polygon` đang dùng — không kéo asset ngoài vào.
 
-**Files.** `scripts/world/player.gd`, `scripts/world/place_art.gd`.
+**Files.** `scripts/world/player.gd`, `scripts/world/place_art.gd`,
+`scripts/tests/qa_probe.gd` (thêm `qa_art()` và flag `qa_ok_art`).
 
 **Focused verification.** Probe đọc hằng số kích thước mới; ảnh chụp world
 để người đọc phán hình dáng.
