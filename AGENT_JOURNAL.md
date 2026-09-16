@@ -1,6 +1,6 @@
 # AGENT JOURNAL — Pali Made Easy (bàn giao cho AI agent kế tiếp)
 
-> Cập nhật: 2026-09-15 (HEAD `1bf926d`). Đọc file này trước khi làm bất kỳ việc gì —
+> Cập nhật: 2026-09-16 (HEAD `0ab6d29`). Đọc file này trước khi làm bất kỳ việc gì —
 > nó là hợp đồng hiện trạng + quy tắc bắt buộc. Văn phong Việt trộn thuật ngữ Anh là chủ đích.
 
 ## 1. Dự án là gì
@@ -58,6 +58,20 @@ UI 100% tiếng Việt. Repo: `D:\Project\Godot-Game` (git `main`, private GitHu
    - Tách biệt vai trò font: `ROLE_PALI` (Literata Italic/SemiBold với fallback `pali_font.tres`), `ROLE_UI` (Be Vietnam Pro), `ROLE_DISPLAY` (Literata SemiBold), giải quyết triệt để vấn đề tofu box tiếng Pali.
    - Sửa tương phản đạt chuẩn WCAG AA (≥ 4.5:1 chữ thường, ≥ 3:1 chữ lớn) trên nền parchment sáng `#F6E7D7` và tối `#1A110C`: dùng `ink` và `ink_soft` cho chữ, `nila` cho phản hồi "gần đúng" và ô khuyết bảng chia, `bad` cho lỗi/báo sai, `ok` cho đúng; giữ `kim` cho viền/focus/trang trí.
    - Gộp danh sách màu cờ Phật giáo về một nguồn `FLAG_TOKEN_KEYS` duy nhất tra cứu trực tiếp qua palette active.
+   - Chốt nhánh bằng `c35aeea`, đã merge vào `main` qua PR #2 (merge commit `0ab6d29`):
+     - `qa_probe.gd` thêm `qa_palettes()` — probe tương phản WCAG AA (≥ 4.5:1 chữ
+       thường, ≥ 3:1 chữ lớn) cho 7 cặp màu trên **cả hai** palette, kèm assert
+       light/dark phải khác nhau ở `ground`/`surface`/`ink`/`ink_soft`; expose
+       `qa_ok_palettes` + `qa_palettes_report`.
+     - Token hoá hoa sen: thêm `lotus_heart`/`lotus_petal` vào cả hai palette,
+       `menu_art.gd` hết hardcode `#C98A4B`/`#D9A94E`.
+     - Placeholder `ink_faint` → `ink_soft` ở `drill_host.gd` + 4 drill + label
+       Status của menu (đủ tương phản).
+
+8. **Pin dely đổi sang `claude` (2026-09-16):** khối managed trong `AGENTS.md` chuyển
+   review phase từ `omp` (`cline-pass/cline-free/deepseek-v4.1-flash`) sang
+   `claude` / `default` / `max`; implement vẫn `agy` / `gemini-3.8-flash-high` / high.
+   Thêm `CLAUDE.md` chỉ chứa `@AGENTS.md` để Claude Code nạp cùng nội dung.
 
 ## 4. Cấu trúc repo quan trọng
 
@@ -109,6 +123,10 @@ deploy/README.md   checklist human-gated từng bước
    trình thiết kế (thành phố nào theo kinh điển — ví dụ Rājagaha/Vesālī, địa
    điểm, điều kiện unlock, gắn cụm bài nào) và **chờ chủ dự án duyệt**.
 9. **Giới hạn `ContentDB.MAX_LESSON` = 20 (chưa sửa):** `data/lessons_vi/` có draft đến bài 36 và roadmap làm đến 36. Khi promote bài 21+ vào `data/lessons/`, `validate_shape` sẽ từ chối (`number out of range`) do hằng số `MAX_LESSON = 20`. Cần điều chỉnh `MAX_LESSON` khi mở rộng vượt bài 20.
+10. **File `.uid` của Godot phải commit cùng script mới.** Repo đang track 75 file
+    `.uid`; `scripts/ui/design_tokens.gd.uid` từng bị bỏ sót khỏi nhánh
+    design-system-v2 và chỉ được thêm sau (`0ab6d29`). Thấy `.uid` untracked trong
+    `git status` là thiếu sót cần bù, không phải rác.
 
 ## 6. Lệnh thường dùng
 
@@ -137,6 +155,10 @@ gcloud run deploy pali-api --source backend --region asia-southeast1 --project p
 
 ## 8. Liên hệ trạng thái
 
-- Hindsight: initiative `kp-cb4103113cdb492d9c4d8e8d2c4a52b3` + memory file
-  `pali-made-easy-web-deployment.md` (auto-memory) — luôn cập nhật sau đợt việc.
+- Hindsight: initiative `kp-cb4103113cdb492d9c4d8e8d2c4a52b3` — "Pali Made Easy web
+  deployment (Vercel + Cloud Run)", còn sống (verify 2026-09-16).
+- Auto-memory Claude Code:
+  `C:\Users\VAN_BEAN\.claude\projects\D--Project-Godot-Game\memory\` (index `MEMORY.md`).
+  File `pali-made-easy-web-deployment.md` mà bản nhật ký trước nhắc **không còn tồn
+  tại** ở bất kỳ đâu — trạng thái deploy nay nằm ở §2 và §6 của file này.
 - Mọi quyết định mới → cập nhật cả hai + commit file này.
