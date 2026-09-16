@@ -194,8 +194,17 @@ không còn hợp lý ở sân mới, đặt lại theo cụm chức năng (khu 
 chợ phía đông, rừng phía nam), không giữ nguyên toạ độ cũ.
 
 **Files.** `scripts/world/world.gd`, `scripts/tests/qa_probe.gd` (phần
-world), `AGENT_JOURNAL.md`, và `scripts/world/player.gd` — **chỉ dòng
-`cam.zoom`**.
+world), `AGENT_JOURNAL.md`, `scripts/world/player.gd` — **chỉ dòng
+`cam.zoom`**, `scripts/autoload/game_state.gd`, và `scripts/drills/drill_host.gd`
+— **chỉ phần đọc `kind_filter`**.
+
+Vế thứ hai là chỗ hở phân công thứ ba: `kind_filter` là một `@export` của
+`DrillHost` (`drill_host.gd:23`) mà không scene nào set, và `world.gd` mở
+`DrillHost` bằng `change_scene_to_file` nên không có đường truyền tham số.
+Trạm `cloze` cần một đường: `GameState` mang nó qua `pending_kind_filter`
+(cùng lối với `pending_lesson` sẵn có) và `DrillHost` đọc nó lúc `_ready`,
+rơi về giá trị export khi rỗng. Hai file đó vào scope task 3 chỉ vì đường
+truyền này; hành vi drill hiện có không đổi.
 
 Camera zoom là chỗ hở phân công phát hiện lúc dispatch: contract nói zoom
 1.3 nhưng nó nằm trong `player.gd`, file task 1 đã accepted, và task 1 không
