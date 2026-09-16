@@ -493,12 +493,30 @@ func qa_pool() -> Dictionary:
 
 	# 1. Inspect form_choice items directly and independently of the generator:
 	#    - Rejects answers from Lesson 0 (alphabet/phonetics, no paradigm forms)
-	#    - Rejects answers/choices containing Vietnamese characters or tone marks
+	#    - Rejects answers/choices containing Vietnamese characters or tone marks (in the form part)
 	#    - Rejects answers/choices with English grammar labels or question marks
 	#    - Rejects self-revealing items (row label / stem matches answer)
+	#    - Verifies all paradigm tables with form columns contribute exercises
 	const VIETNAMESE_PROBE_CHARS := "đĐáàảãạắằẳẵặấầẩẫậéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ"
 	const ENGLISH_LABELS := ["gutturals", "palatals", "cerebrals", "dentals", "labials"]
 
+	var fc_tables_expected := 0
+	for num in ContentDB.ready_numbers:
+		var lesson: Dictionary = ContentDB.get_lesson(num)
+		for t in lesson.get("tables", []):
+			var cols: Array = t.get("columns", [])
+			var rows: Array = t.get("rows", [])
+			if cols.size() < 2 or rows.is_empty():
+				continue
+			var has_form_col := false
+			for j in range(1, cols.size()):
+				if ExerciseGen._is_form_header(String(cols[j])):
+					has_form_col = true
+					break
+			if has_form_col:
+				fc_tables_expected += 1
+
+	var fc_contributing_tables := {}
 	var fc_meaning_leak := 0
 	var fc_l0_count := 0
 	var cloze_dup_words := 0
@@ -506,7 +524,12 @@ func qa_pool() -> Dictionary:
 		for e in ContentDB.get_exercise_pool(num):
 			var k := String(e.get("kind", ""))
 			if k == "form_choice":
+				var tid := String(e.get("table_id", ""))
+				if tid != "":
+					fc_contributing_tables[tid] = true
+
 				var ans := String(e.get("answer", "")).strip_edges().to_lower()
+				var form_part := ans.split(" (")[0].strip_edges()
 				var is_leak := false
 
 				if num == 0:
@@ -515,19 +538,19 @@ func qa_pool() -> Dictionary:
 
 				if not is_leak:
 					for i in VIETNAMESE_PROBE_CHARS.length():
-						if ans.contains(VIETNAMESE_PROBE_CHARS[i]):
+						if form_part.contains(VIETNAMESE_PROBE_CHARS[i]):
 							is_leak = true
 							break
 
 				if not is_leak:
-					if ans.contains("?") or ENGLISH_LABELS.has(ans):
+					if form_part.contains("?") or ENGLISH_LABELS.has(form_part):
 						is_leak = true
 
 				if not is_leak:
 					var given_str := String(e.get("given", ""))
 					var row_label := given_str.split(" · ")[0].strip_edges().to_lower() if given_str.contains(" · ") else ""
 					if row_label != "":
-						for part in ans.split(","):
+						for part in form_part.split(","):
 							if part.strip_edges().to_lower() == row_label:
 								is_leak = true
 								break
@@ -536,11 +559,12 @@ func qa_pool() -> Dictionary:
 					var choices: Array = e.get("choices", [])
 					for c in choices:
 						var c_str := String(c).strip_edges().to_lower()
-						if c_str.contains("?") or ENGLISH_LABELS.has(c_str):
+						var c_form := c_str.split(" (")[0].strip_edges()
+						if c_form.contains("?") or ENGLISH_LABELS.has(c_form):
 							is_leak = true
 							break
 						for i in VIETNAMESE_PROBE_CHARS.length():
-							if c_str.contains(VIETNAMESE_PROBE_CHARS[i]):
+							if c_form.contains(VIETNAMESE_PROBE_CHARS[i]):
 								is_leak = true
 								break
 						if is_leak:
@@ -579,6 +603,13 @@ func qa_pool() -> Dictionary:
 		if not wo_deterministic:
 			break
 
+	var target_5 := ["table_l6_dhav", "table_l6_as", "table_l6_ki", "table_l8_dhav", "table_l8_as"]
+	var target_5_ok := true
+	for t_id in target_5:
+		if not fc_contributing_tables.has(t_id):
+			target_5_ok = false
+			break
+
 	return {
 		"per_lesson": str(per_lesson),
 		"total_pool": total_pool,
@@ -599,6 +630,11 @@ func qa_pool() -> Dictionary:
 		"cloze_min_ok": cloze_count >= 20,
 		"word_order_min_ok": wo_count >= 20,
 		"form_choice_min_ok": fc_count >= 20,
+		"form_choice_exact_ok": fc_count == 224,
+		"fc_tables_expected": fc_tables_expected,
+		"fc_tables_contributing": fc_contributing_tables.size(),
+		"fc_all_tables_contribute": fc_contributing_tables.size() == fc_tables_expected,
+		"fc_target_5_ok": target_5_ok,
 		"fc_meaning_leak": fc_meaning_leak,
 		"fc_l0_count": fc_l0_count,
 		"fc_l0_ok": fc_l0_count == 0,
@@ -853,6 +889,9 @@ func qa_run_pool() -> bool:
 			and bool(p["cloze_min_ok"]) \
 			and bool(p["word_order_min_ok"]) \
 			and bool(p["form_choice_min_ok"]) \
+			and bool(p["form_choice_exact_ok"]) \
+			and bool(p["fc_all_tables_contribute"]) \
+			and bool(p["fc_target_5_ok"]) \
 			and int(p["fc_meaning_leak"]) == 0 \
 			and int(p["fc_l0_count"]) == 0 \
 			and int(p["cloze_dup_words"]) == 0 \

@@ -181,7 +181,8 @@ static func _from_table_form_choice(t: Dictionary, tag: String) -> Array:
 
 			# Reject items that reveal their own answer in the row label (e.g. stem equals inflected form)
 			var is_self_revealing := false
-			for part in ans.split(","):
+			var form_part := ans.split(" (")[0].strip_edges()
+			for part in form_part.split(","):
 				if part.strip_edges().to_lower() == row_lower:
 					is_self_revealing = true
 					break
@@ -442,11 +443,15 @@ static func _is_form_header(header: String) -> bool:
 
 static func _is_pali_form_cell(cell: String) -> bool:
 	var s := cell.strip_edges()
-	if s == "" or s.length() > 35:
+	if s == "":
+		return false
+	# Validate the form part before " (" that opens a gloss
+	var form_part := s.split(" (")[0].strip_edges()
+	if form_part == "":
 		return false
 	for ch in VIETNAMESE_SPECIFIC_CHARS:
-		if s.contains(ch):
+		if form_part.contains(ch):
 			return false
-	if s.contains("?") or s.contains("/"):
+	if form_part.contains("?") or form_part.contains("/"):
 		return false
 	return true
