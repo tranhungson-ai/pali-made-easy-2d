@@ -4,16 +4,7 @@ extends Control
 ## terracotta ground, two SYMMETRIC subdued lotus blooms, and the Buddhist
 ## five-colour flag strip flush against the left edge.
 
-const GROUND := Color("#E4C9A6")          ## đất nung
-const KIM := Color("#C08A2E")
-const SON := Color("#B03A22")
-const VO_TRUNG := Color("#FFF6E8")
-const LINE := Color("#E2CBB2")
-
-const FLAG_COLORS: Array[Color] = [
-	Color("#3D7BD9"), Color("#F5C518"), Color("#E0445C"),
-	Color("#FFFFFF"), Color("#F08A3C"),
-]
+const DesignTokens := preload("res://scripts/ui/design_tokens.gd")
 
 var _petal := PackedVector2Array()
 var _frames_left := 120
@@ -51,13 +42,14 @@ func _cubic(p0: Vector2, c1: Vector2, c2: Vector2, p1: Vector2, t: float) -> Vec
 
 func _draw() -> void:
 	var r := get_rect()
-	draw_rect(Rect2(Vector2.ZERO, r.size), GROUND)
-	draw_rect(Rect2(Vector2(10, 10), r.size - Vector2(20, 20)), LINE, false, 1.5)
+	draw_rect(Rect2(Vector2.ZERO, r.size), DesignTokens.get_color("ground"))
+	draw_rect(Rect2(Vector2(10, 10), r.size - Vector2(20, 20)), DesignTokens.get_color("line"), false, 1.5)
 
 	# Dải cờ ngũ sắc — sát mép trái, trải từ trên xuống (trang nghiêm).
+	var flag_colors := DesignTokens.get_flag_colors()
 	var fh := r.size.y * 0.15
-	for i in FLAG_COLORS.size():
-		draw_rect(Rect2(0.0, r.size.y * 0.08 + i * fh, 12.0, fh), FLAG_COLORS[i])
+	for i in flag_colors.size():
+		draw_rect(Rect2(0.0, r.size.y * 0.08 + i * fh, 12.0, fh), flag_colors[i])
 
 	# Hoa sen đối xứng hai bên, hoạ tiết chìm (mờ, trang nhã).
 	_lotus(Vector2(r.size.x * 0.115, r.size.y * 0.96), 0.9, 1.0)
@@ -65,8 +57,9 @@ func _draw() -> void:
 
 
 func _lotus(origin: Vector2, s: float, flip: float) -> void:
-	var veil := Color(VO_TRUNG, 0.0)
-	var kim_soft := Color(KIM, 0.55)
+	var veil := Color(DesignTokens.get_color("vo_trung"), 0.0)
+	var kim := DesignTokens.get_color("kim")
+	var kim_soft := Color(kim, 0.55)
 	var son_soft := Color('#C98A4B', 0.75)
 	for rot in [-58.0, -30.0, 30.0, 58.0, 0.0]:
 		draw_set_transform_matrix(Transform2D(deg_to_rad(rot), Vector2(s * flip, s), 0.0, origin))
@@ -82,4 +75,4 @@ func _lotus(origin: Vector2, s: float, flip: float) -> void:
 			var t := float(i) / 24.0
 			pts.append(origin + Vector2(-150.0 * s * flip + 300.0 * s * t * flip,
 					dy * s + sin(t * PI) * -12.0 * s))
-		draw_polyline(pts, Color(KIM, 0.4), 1.4)
+		draw_polyline(pts, Color(kim, 0.4), 1.4)

@@ -9,6 +9,7 @@ extends Control
 
 const Strings := preload("res://scripts/l10n/strings_vi.gd")
 const Punna := preload("res://scripts/systems/punna.gd")
+const DesignTokens := preload("res://scripts/ui/design_tokens.gd")
 
 const WORLD_SCENE := "res://scenes/world/World.tscn"
 
@@ -24,7 +25,7 @@ func _build_ui() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 
 	var bg := ColorRect.new()
-	bg.color = Color(0.09, 0.10, 0.13)
+	bg.color = DesignTokens.get_color("ground")
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 
@@ -42,7 +43,9 @@ func _build_ui() -> void:
 
 	var title := Label.new()
 	title.text = "Nhật ký"
+	title.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_DISPLAY))
 	title.add_theme_font_size_override("font_size", 30)
+	title.add_theme_color_override("font_color", DesignTokens.get_color("ink"))
 	col.add_child(title)
 
 	var scroll := ScrollContainer.new()
@@ -57,21 +60,25 @@ func _build_ui() -> void:
 	var back := Button.new()
 	back.text = Strings.t(Strings.BACK)
 	back.pressed.connect(_on_back)
+	DesignTokens.apply_button_style(back)
 	col.add_child(back)
 
 
 func _heading(text: String) -> void:
 	var l := Label.new()
 	l.text = text
+	l.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_DISPLAY))
 	l.add_theme_font_size_override("font_size", 22)
+	l.add_theme_color_override("font_color", DesignTokens.get_color("ink"))
 	_body.add_child(l)
 
 
-func _line(text: String, colour: Color = Color(1, 1, 1)) -> void:
+func _line(text: String, colour: Color = DesignTokens.get_color("ink")) -> void:
 	var l := Label.new()
 	l.text = text
+	l.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_UI))
 	l.add_theme_font_size_override("font_size", 17)
-	l.modulate = colour
+	l.add_theme_color_override("font_color", colour)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_body.add_child(l)
 
@@ -94,13 +101,13 @@ func _refresh() -> void:
 	for n in ContentDB.ready_numbers:
 		var lesson := ContentDB.get_lesson(n)
 		var mark := "[ ]"
-		var colour := Color(0.65, 0.65, 0.70)
+		var colour := DesignTokens.get_color("ink_faint")
 		if GameState.is_lesson_complete(n):
 			mark = "[x]"
-			colour = Color(0.55, 1.0, 0.65)
+			colour = DesignTokens.get_color("ok")
 		elif GameState.is_lesson_unlocked(n):
 			mark = "[>]"
-			colour = Color(1.0, 0.90, 0.55)
+			colour = DesignTokens.get_color("kim")
 		_line("%s Bài %d - %s  (%d bài tập)" % [
 			mark, n, String(lesson.get("title_vi", "")),
 			ContentDB.get_exercises(n).size()], colour)
