@@ -2,8 +2,8 @@
 
 Decision record: `docs/decisions/0001-design-system-v2.md`
 
-**Baseline:** _(điền SHA của commit mang decision record + plan này — commit đó là
-mốc review; không đoán trước SHA.)_
+**Baseline:** `21dd315809d7ca3777b8975a5327e187d9e17787` — commit mang decision
+record và plan này. Đây là mốc review; mọi diff của lượt này tính từ đó.
 
 ## Goal
 
