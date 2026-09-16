@@ -48,7 +48,6 @@ Các file có **đường dẫn tuyệt đối** cần sửa sau khi copy:
 
 - `D:\Project\tools\godot\Open-Project.cmd` — đường dẫn `--path` tới project
 - `.agents\skills\hera-godot\SKILL.md` — biến `$hera` và đường dẫn project
-- `D:\Project\Hera-Backup\backup-hera.ps1` — tham số `-SourceProject`, `-SourceTools`
 
 ---
 
