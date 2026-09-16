@@ -48,6 +48,8 @@ var player_position: Vector2 = Vector2.ZERO
 var last_drill_id: String = ""
 ## Lesson picked in the world; DrillHost uses it when none is set explicitly.
 var pending_lesson: int = 0
+## Exercise kind filter set before opening DrillHost (e.g. "cloze"); empty means no filter.
+var pending_kind_filter: String = ""
 
 
 func _ready() -> void:
@@ -260,6 +262,7 @@ func to_dict() -> Dictionary:
 		"player_position": [player_position.x, player_position.y],
 		"last_drill_id": last_drill_id,
 		"pending_lesson": pending_lesson,
+		"pending_kind_filter": pending_kind_filter,
 	}
 
 
@@ -286,6 +289,7 @@ func from_dict(data: Dictionary) -> void:
 		player_position = Vector2(float(pos[0]), float(pos[1]))
 	last_drill_id = String(data.get("last_drill_id", ""))
 	pending_lesson = int(data.get("pending_lesson", 0))
+	pending_kind_filter = String(data.get("pending_kind_filter", ""))
 	progress_changed.emit()
 	punna_changed.emit(punna.total, 0, "")
 	streak_changed.emit(streak)

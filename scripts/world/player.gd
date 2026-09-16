@@ -60,7 +60,7 @@ func _ready() -> void:
 	add_child(body_shape)
 
 	var cam := Camera2D.new()
-	cam.zoom = Vector2(1.7, 1.7)
+	cam.zoom = Vector2(1.3, 1.3)
 	add_child(cam)
 	cam.make_current()
 

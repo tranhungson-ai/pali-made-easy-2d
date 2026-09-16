@@ -47,6 +47,8 @@ var _next_button: Button
 func _ready() -> void:
 	if lesson_number <= 0:
 		lesson_number = GameState.pending_lesson if GameState.pending_lesson > 0 else GameState.max_unlocked_lesson()
+	if not GameState.pending_kind_filter.is_empty():
+		kind_filter = GameState.pending_kind_filter
 	_build_ui()
 	_build_queue()
 	_show_current()

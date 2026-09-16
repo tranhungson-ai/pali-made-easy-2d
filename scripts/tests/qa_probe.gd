@@ -369,7 +369,14 @@ func qa_no_repeat() -> Dictionary:
 
 
 ## The world builds its places in code, so instantiating it is the only way to
-## prove the region contains what the design says it does.
+## prove the region contains what the design says it does:
+## - Enclosure >= 2600 x 1500, ground 4000 x 2800, player clamp agreed
+## - Camera zoom at 1.3
+## - Scenery huts >= 240 x 190 px
+## - Forest holding >= 30 trees across 4 distinct forms
+## - Six distinct NPCs with >= 5 distinct robe tints and discriminating postures
+## - Three new review stations (cloze, word_order, form_choice) present and activating to correct scenes
+## - Cloze station arriving at DrillHost with kind_filter == "cloze" and filtered queue
 func qa_world() -> Dictionary:
 	var packed: PackedScene = load("res://scenes/world/World.tscn")
 	if packed == null:
@@ -377,35 +384,188 @@ func qa_world() -> Dictionary:
 	var world: Node = packed.instantiate()
 	add_child(world)
 
+	var PlaceArtClass = load("res://scripts/world/place_art.gd")
+
 	var kinds := {}
 	var places := 0
 	var has_player := false
+	var player_node: CharacterBody2D = null
+	var npc_areas: Array[Area2D] = []
+	var hut_size_hints: Array[Vector2] = []
+	var forest_trees: Array = []
+	var tree_forms_found: Dictionary = {}
+	var memory_pos := Vector2.ZERO
+
 	for child in world.get_children():
-		if child.has_meta("kind"):
-			places += 1
-			kinds[String(child.get_meta("kind"))] = true
 		if child is CharacterBody2D:
 			has_player = true
+			player_node = child
+		if child.has_meta("kind"):
+			places += 1
+			var k := String(child.get_meta("kind"))
+			kinds[k] = true
+			if k == "memory" and child is Area2D:
+				memory_pos = (child as Area2D).position
+			if ["npc", "cloze", "word_order", "form_choice"].has(k) and child is Area2D:
+				npc_areas.append(child as Area2D)
+		if child is StaticBody2D:
+			for sub in child.get_children():
+				if sub.get_script() == PlaceArtClass and sub.kind == "hut":
+					hut_size_hints.append(sub.size_hint)
+		if child.get_script() == PlaceArtClass and PlaceArtClass.TREE_FORMS.has(child.kind):
+			forest_trees.append(child)
+			tree_forms_found[child.kind] = true
 
+	# 1. Required core kinds and three stations exist
 	var required := ["npc", "shrine", "gate", "memory", "vocab_recall",
-			"vocab_match", "table"]
+			"vocab_match", "table", "cloze", "word_order", "form_choice"]
 	var all_present := true
 	for k in required:
 		if not kinds.has(k):
 			all_present = false
 
+	var stations_exist: bool = kinds.has("cloze") and kinds.has("word_order") and kinds.has("form_choice")
+
+	# 2. Six NPCs with >= 5 distinct tints
+	var npc_count_ok: bool = npc_areas.size() == 6
+	var npc_tints: Dictionary = {}
+	for npc in npc_areas:
+		for sub in npc.get_children():
+			if sub.get_script() == PlaceArtClass:
+				var t: Color = sub.tint
+				npc_tints[t] = true
+	var npc_tints_ok: bool = npc_tints.size() >= 5
+
+	# 3. Ground, yard extent, player clamp, and camera zoom
+	var yard_size: Vector2 = world.get("YARD_SIZE") if world.get("YARD_SIZE") != null else Vector2.ZERO
+	var ground_size: Vector2 = world.get("GROUND_SIZE") if world.get("GROUND_SIZE") != null else Vector2.ZERO
+	var play_half: Vector2 = world.get("PLAY_HALF_EXTENTS") if world.get("PLAY_HALF_EXTENTS") != null else Vector2.ZERO
+	var yard_extent_ok: bool = yard_size.x >= 2600.0 and yard_size.y >= 1500.0 and ground_size.x >= 4000.0 and ground_size.y >= 2800.0
+
+	var yard_half := yard_size * 0.5
+	var clamp_agrees_with_yard: bool = play_half.x >= 1260.0 and play_half.y >= 710.0 \
+			and play_half.x < yard_half.x and play_half.y < yard_half.y
+
+	var forest_rect: Rect2 = world.get("FOREST_RECT") if world.get("FOREST_RECT") != null else Rect2()
+	var forest_in_bounds: bool = forest_rect.size.x >= 800.0 and forest_rect.size.y >= 480.0 \
+			and absf(forest_rect.position.x) <= play_half.x \
+			and (forest_rect.position.x + forest_rect.size.x) <= play_half.x + 1.0 \
+			and forest_rect.end.y <= play_half.y + 1.0 \
+			and memory_pos.y <= play_half.y
+
+	var cam_zoom := Vector2.ZERO
+	if player_node != null:
+		for c in player_node.get_children():
+			if c is Camera2D:
+				cam_zoom = (c as Camera2D).zoom
+	var camera_zoom_ok: bool = cam_zoom.is_equal_approx(Vector2(1.3, 1.3))
+
+	# 4. Huts size hint >= 240 x 190
+	var huts_size_ok: bool = hut_size_hints.size() >= 2
+	for sz in hut_size_hints:
+		if sz.x < 240.0 or sz.y < 190.0:
+			huts_size_ok = false
+
+	# 5. Forest tree count >= 30 across 4 forms
+	var forest_trees_count: int = forest_trees.size()
+	var forest_trees_ok: bool = forest_trees_count >= 30 and tree_forms_found.size() >= 4
+
+	# 6. Station activation and destination checks
+	var cloze_npc: Area2D = null
+	var wo_npc: Area2D = null
+	var fc_npc: Area2D = null
+	for a in npc_areas:
+		var k := String(a.get_meta("kind"))
+		if k == "cloze":
+			cloze_npc = a
+		elif k == "word_order":
+			wo_npc = a
+		elif k == "form_choice":
+			fc_npc = a
+
+	var stations_found := cloze_npc != null and wo_npc != null and fc_npc != null
+	var cloze_dest := ""
+	var wo_dest := ""
+	var fc_dest := ""
+	var cloze_kind_set := false
+	var cloze_arrives_filtered := false
+
+	if stations_found:
+		# Suppress actual scene transition inside QA runner
+		world.set("transition_scenes", false)
+
+		GameState.pending_kind_filter = ""
+		cloze_dest = String(world._activate(cloze_npc))
+		cloze_kind_set = GameState.pending_kind_filter == "cloze"
+
+		# Instantiate DrillHost to verify kind_filter is read and queue is filtered
+		var drill_packed: PackedScene = load("res://scenes/drills/DrillHost.tscn")
+		if drill_packed != null:
+			var drill_inst: Node = drill_packed.instantiate()
+			# Set to lesson 6 which contains 8 cloze exercises
+			drill_inst.set("lesson_number", 6)
+			add_child(drill_inst)
+			var active_filter: String = String(drill_inst.get("kind_filter"))
+			var q: Variant = drill_inst.get("_queue")
+			var queue: Array = q if typeof(q) == TYPE_ARRAY else []
+			var all_cloze := not queue.is_empty()
+			for it in queue:
+				if String(it.get("kind", "")) != "cloze":
+					all_cloze = false
+					break
+			cloze_arrives_filtered = active_filter == "cloze" and all_cloze
+			drill_inst.queue_free()
+
+		wo_dest = String(world._activate(wo_npc))
+		fc_dest = String(world._activate(fc_npc))
+
+		GameState.pending_kind_filter = ""
+		GameState.pending_lesson = 0
+
+	var stations_dest_ok: bool = cloze_dest == "res://scenes/drills/DrillHost.tscn" \
+			and wo_dest == "res://scenes/drills/WordOrder.tscn" \
+			and fc_dest == "res://scenes/drills/FormChoice.tscn" \
+			and cloze_kind_set \
+			and cloze_arrives_filtered
+
 	world.queue_free()
+
+	var all_ok: bool = places >= 12 and has_player and all_present and stations_exist \
+			and npc_count_ok and npc_tints_ok and yard_extent_ok and clamp_agrees_with_yard \
+			and forest_in_bounds and camera_zoom_ok and huts_size_ok and forest_trees_ok \
+			and stations_dest_ok
+
 	return {
+		"ok": all_ok,
 		"places": places,
 		"has_player": has_player,
 		"all_kinds_present": all_present,
+		"stations_exist": stations_exist,
+		"npc_count": npc_areas.size(),
+		"npc_count_ok": npc_count_ok,
+		"distinct_tints": npc_tints.size(),
+		"npc_tints_ok": npc_tints_ok,
+		"yard_size": yard_size,
+		"yard_extent_ok": yard_extent_ok,
+		"play_half_extents": play_half,
+		"clamp_agrees_with_yard": clamp_agrees_with_yard,
+		"forest_in_bounds": forest_in_bounds,
+		"camera_zoom": cam_zoom,
+		"camera_zoom_ok": camera_zoom_ok,
+		"huts_count": hut_size_hints.size(),
+		"huts_size_ok": huts_size_ok,
+		"forest_trees_count": forest_trees_count,
+		"forest_trees_ok": forest_trees_ok,
+		"tree_forms_count": tree_forms_found.size(),
+		"stations_dest_ok": stations_dest_ok,
+		"cloze_dest": cloze_dest,
+		"wo_dest": wo_dest,
+		"fc_dest": fc_dest,
+		"cloze_arrives_filtered": cloze_arrives_filtered,
 		"kinds": str(kinds.keys()),
 	}
 
 
-## The question pool, and the machinery that stops a wrong answer coming straight
-## back. This is the check that the trilingual generator actually produced usable
-## questions rather than, say, empty ones or duplicates.
 func qa_pool() -> Dictionary:
 	var per_lesson := {}
 	var total_pool := 0
@@ -859,8 +1019,7 @@ func qa_run_drills() -> bool:
 func qa_run_world() -> bool:
 	var w := qa_world()
 	qa_world_report = str(w)
-	qa_ok_world = int(w["places"]) >= 9 and bool(w["has_player"]) \
-			and bool(w["all_kinds_present"])
+	qa_ok_world = bool(w.get("ok", false))
 	return qa_ok_world
 
 
