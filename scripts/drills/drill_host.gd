@@ -83,7 +83,7 @@ func _build_ui() -> void:
 	_progress = Label.new()
 	_progress.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_UI))
 	_progress.add_theme_font_size_override("font_size", 15)
-	_progress.add_theme_color_override("font_color", DesignTokens.get_color("ink_faint"))
+	_progress.add_theme_color_override("font_color", DesignTokens.get_color("ink_soft"))
 	col.add_child(_progress)
 
 	_prompt = Label.new()
@@ -258,7 +258,7 @@ func _on_check() -> void:
 	_check_button.disabled = true
 	_next_button.disabled = true
 	_feedback.text = "Đang kiểm tra…"
-	_feedback.modulate = DesignTokens.get_color("ink_faint")
+	_feedback.modulate = DesignTokens.get_color("ink_soft")
 
 	var http := HTTPRequest.new()
 	http.timeout = 25.0
@@ -311,7 +311,7 @@ func _apply_grading_result(r: Dictionary) -> void:
 			var marks: PackedStringArray = r.get("missing_marks", PackedStringArray())
 			var which := " ".join(marks) if marks.size() > 0 else String(r.get("expected", ""))
 			_feedback.text = Strings.tf(Strings.FB_ALMOST, [which])
-		_feedback.modulate = DesignTokens.get_color("kim")
+		_feedback.modulate = DesignTokens.get_color("nila")
 	else:
 		_streak = 0
 		if fb != "":

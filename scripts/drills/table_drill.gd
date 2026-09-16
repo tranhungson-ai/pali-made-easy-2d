@@ -92,7 +92,7 @@ func _build_ui() -> void:
 	_progress = Label.new()
 	_progress.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_UI))
 	_progress.add_theme_font_size_override("font_size", 15)
-	_progress.add_theme_color_override("font_color", DesignTokens.get_color("ink_faint"))
+	_progress.add_theme_color_override("font_color", DesignTokens.get_color("ink_soft"))
 	col.add_child(_progress)
 
 	_caption = Label.new()
@@ -173,7 +173,7 @@ func _render_grid() -> void:
 					colour = DesignTokens.get_color("ok")   # already answered
 				else:
 					text = "?"
-					colour = DesignTokens.get_color("kim")
+					colour = DesignTokens.get_color("nila")
 			_grid.add_child(_cell(text, colour))
 
 
@@ -233,7 +233,7 @@ func _on_check() -> void:
 		_feedback.text = Strings.tf(Strings.FB_WRONG, [want])
 	if verdict == Grading.VERDICT_ALMOST:
 		var marks: PackedStringArray = r["missing_marks"]
-		_feedback.modulate = DesignTokens.get_color("kim")
+		_feedback.modulate = DesignTokens.get_color("nila")
 		_feedback.text = Strings.tf(Strings.FB_ALMOST,
 				[" ".join(marks) if marks.size() > 0 else want])
 	GameState.note_answer(known)

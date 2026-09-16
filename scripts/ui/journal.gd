@@ -101,13 +101,13 @@ func _refresh() -> void:
 	for n in ContentDB.ready_numbers:
 		var lesson := ContentDB.get_lesson(n)
 		var mark := "[ ]"
-		var colour := DesignTokens.get_color("ink_faint")
+		var colour := DesignTokens.get_color("ink_soft")
 		if GameState.is_lesson_complete(n):
 			mark = "[x]"
 			colour = DesignTokens.get_color("ok")
 		elif GameState.is_lesson_unlocked(n):
 			mark = "[>]"
-			colour = DesignTokens.get_color("kim")
+			colour = DesignTokens.get_color("ink")
 		_line("%s Bài %d - %s  (%d bài tập)" % [
 			mark, n, String(lesson.get("title_vi", "")),
 			ContentDB.get_exercises(n).size()], colour)

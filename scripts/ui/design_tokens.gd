@@ -73,21 +73,13 @@ const DARK_PALETTE: Dictionary = {
 	"bad": Color("#E58585"),
 }
 
-# Ordered Buddhist flag strip: nila (blue), pita (yellow), lohita (red), odata (white), manjittha (orange)
-const LIGHT_FLAG_COLORS: Array[Color] = [
-	Color("#1F4E8C"),
-	Color("#D9A521"),
-	Color("#B02440"),
-	Color("#FFFFFF"),
-	Color("#C25C1C"),
-]
-
-const DARK_FLAG_COLORS: Array[Color] = [
-	Color("#6FA3E8"),
-	Color("#EFC44E"),
-	Color("#E4667C"),
-	Color("#F5E7D8"),
-	Color("#F0954A"),
+# Ordered Buddhist flag strip keys: nila (blue), pita (yellow), lohita (red), odata (white), manjittha (orange)
+const FLAG_TOKEN_KEYS: Array[String] = [
+	"nila",
+	"pita",
+	"lohita",
+	"odata",
+	"manjittha",
 ]
 
 
@@ -137,7 +129,15 @@ static func get_token(token_name: String, is_dark: Variant = null) -> Color:
 
 ## Returns the Buddhist 5-color flag strip for the active mode.
 static func get_flag_colors(is_dark: Variant = null) -> Array[Color]:
-	return DARK_FLAG_COLORS if _resolve_dark(is_dark) else LIGHT_FLAG_COLORS
+	var palette := get_palette(is_dark)
+	var flag: Array[Color] = [
+		palette["nila"],
+		palette["pita"],
+		palette["lohita"],
+		palette["odata"],
+		palette["manjittha"],
+	]
+	return flag
 
 
 # -----------------------------------------------------------------------------

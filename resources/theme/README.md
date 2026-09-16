@@ -42,6 +42,14 @@ transliteration) and re-run the glyph audit in `scripts/tests/`, which asserts
 
 ## `main_theme.tres`
 
-Project-wide theme. Sets `default_font` to the resource above so that **every**
-Control in the game — including Labels created ad hoc through `hera` — renders
-Pali correctly without per-node setup.
+Project-wide theme. Sets `default_font` to `pali_font.tres` as the global fallback
+so that any Control created ad hoc (or without explicit typography roles) renders
+Pali correctly without tofu boxes.
+
+Under **Design System v2**, typography is resolved by semantic role via
+`DesignTokens.get_font(role)`:
+- `ROLE_PALI` (`"pali"`): Literata Italic / SemiBold with `pali_font.tres` fallback,
+  covering all 51 Pali characters (including `„` and `‟`).
+- `ROLE_UI` (`"ui"`): Be Vietnam Pro Regular / SemiBold for Vietnamese interface text.
+- `ROLE_DISPLAY` (`"display"`): Literata SemiBold with `pali_font.tres` fallback for
+  headings and titles.
