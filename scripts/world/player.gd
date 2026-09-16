@@ -1,54 +1,57 @@
 extends CharacterBody2D
 
-## Top-down player actor, drawn as a stickman with a walk cycle.
+## Top-down player actor, drawn at human proportion (80 px tall) wearing Buddhist robes (cà sa).
 ##
 ## Builds its own collision shape, camera and interaction sensor in _ready, so the
 ## whole actor lives in one file and world.gd only has to place it.
 ##
-## The figure is drawn with _draw() rather than assembled from sprites: the
-## textbook ships no art assets, and a vector stickman can articulate its limbs
-## procedurally. That is what makes the walk readable - the legs swing out of
-## phase with each other, the arms counter-swing, and the body bobs on each step.
+## The figure is drawn with _draw() using adult anatomical proportions:
+## total height 80 px, head diameter ~11 px, shoulders at y = -62, hips at -34,
+## knees at -17, with a shaved head and cà sa (antaravāsaka lower robe and uttarāsaṅga
+## upper robe leaving the right shoulder bare, with robe folds and an alms bowl).
+## Vector limbs articulate procedurally with an active walk cycle.
 
 const SPEED := 190.0
-const RADIUS := 8.0
-const INTERACT_RADIUS := 40.0
+const RADIUS := 14.0
+const INTERACT_RADIUS := 64.0
 
-# --- look -------------------------------------------------------------------
-const INK := Color(0.96, 0.86, 0.50)
+# --- look & colors ----------------------------------------------------------
+const SKIN := Color(0.86, 0.70, 0.54)
+const SKIN_SHADOW := Color(0.74, 0.58, 0.44)
+const ROBE := Color(0.85, 0.46, 0.12)
+const ROBE_SHADOW := Color(0.66, 0.32, 0.08)
+const ROBE_LINE := Color(0.52, 0.24, 0.06)
+const BOWL := Color(0.20, 0.18, 0.16)
+const BOWL_RIM := Color(0.38, 0.34, 0.30)
+const FEATURE_INK := Color(0.20, 0.16, 0.08)
 const SHADOW := Color(0.0, 0.0, 0.0, 0.22)
-const LINE_WIDTH := 2.4
-const HEAD_RADIUS := 5.5
+const LINE_WIDTH := 2.6
 
-## Skeleton proportions in pixels, measured upward from the feet.
-const HIP_Y := -14.0
-const SHOULDER_Y := -27.0
-const HEAD_Y := -34.0
-const UPPER_LEG := 8.0
-const LOWER_LEG := 8.0
-const ARM_LENGTH := 12.0
+# --- skeleton proportions (measured upward from feet y = 0) -----------------
+const TOTAL_HEIGHT := 80.0
+const HEAD_RADIUS := 5.5
+const HEAD_Y := -74.5
+const SHOULDER_Y := -62.0
+const HIP_Y := -34.0
+const KNEE_Y := -17.0
+const UPPER_LEG := 17.0
+const LOWER_LEG := 17.0
+const ARM_LENGTH := 24.0
 
 # --- animation --------------------------------------------------------------
-## Steps per second at full speed.
 const STEP_HZ := 2.4
-## Maximum leg swing away from straight down, in radians.
-const LEG_SWING := 0.62
-const ARM_SWING := 0.48
-## A relaxed stance, so the figure reads as a person even standing still:
-## with the limbs at zero swing they would otherwise collapse onto the torso.
-const STANCE_LEG := 0.17
-const STANCE_ARM := 0.22
-## How far the body rises and falls with each step.
-const BOB := 2.0
-## How fast the swing ramps up when starting / settles when stopping.
+const LEG_SWING := 0.52
+const ARM_SWING := 0.42
+const STANCE_LEG := 0.12
+const STANCE_ARM := 0.18
+const BOB := 2.4
 const SWING_RESPONSE := 12.0
 
 var _sensor: Area2D
 
 ## Continuous phase of the walk cycle; only advances while moving.
 var _phase := 0.0
-## 0 = standing still, 1 = full stride. Blended so the legs settle instead of
-## snapping straight the instant the player stops.
+## 0 = standing still, 1 = full stride. Blended so the legs settle smoothly.
 var _swing := 0.0
 
 
@@ -65,7 +68,7 @@ func _ready() -> void:
 	cam.make_current()
 
 	# Interaction sensor: a separate, larger Area2D so the player can stand next
-	# to a thing rather than exactly on it.
+	# to an object rather than exactly on it.
 	_sensor = Area2D.new()
 	var sensor_shape := CollisionShape2D.new()
 	var sensor_circle := CircleShape2D.new()
@@ -82,21 +85,18 @@ func _physics_process(delta: float) -> void:
 	var speed_ratio := velocity.length() / SPEED
 	var moving := speed_ratio > 0.05
 
-	# Swing ramps toward full stride while moving and back to zero when not, so
-	# stopping looks like coming to rest rather than a snap to attention.
 	_swing = lerpf(_swing, 1.0 if moving else 0.0, minf(1.0, delta * SWING_RESPONSE))
 	if moving:
-		# Step frequency follows actual speed, so walking slowly steps slowly.
 		_phase += delta * TAU * STEP_HZ * clampf(speed_ratio, 0.25, 1.0)
 	queue_redraw()
 
 
 func _draw() -> void:
-	# A soft shadow under the feet keeps the figure from floating.
+	# Ground shadow ellipse under feet.
 	var shadow := PackedVector2Array()
 	for i in 16:
 		var a := TAU * float(i) / 16.0
-		shadow.append(Vector2(cos(a) * 6.0, sin(a) * 2.6))
+		shadow.append(Vector2(cos(a) * 14.0, sin(a) * 4.5))
 	draw_colored_polygon(shadow, SHADOW)
 
 	var stride := sin(_phase) * _swing
@@ -105,37 +105,122 @@ func _draw() -> void:
 	var shoulder := Vector2(0.0, SHOULDER_Y - lift)
 	var head := Vector2(0.0, HEAD_Y - lift)
 
-	# Arms counter-swing against the legs, which is what makes a walk read as a
-	# walk rather than a hop.
-	_arm(shoulder, STANCE_ARM - stride * ARM_SWING)
-	_arm(shoulder, -STANCE_ARM + stride * ARM_SWING)
+	# 1. Legs swinging out of phase: legs below the robe show skin.
+	_draw_leg(hip, STANCE_LEG + stride * LEG_SWING)
+	_draw_leg(hip, -STANCE_LEG - stride * LEG_SWING)
 
-	# Legs swing in opposite phase: one forward while the other trails.
-	_leg(hip, STANCE_LEG + stride * LEG_SWING)
-	_leg(hip, -STANCE_LEG - stride * LEG_SWING)
+	# 2. Antaravāsaka (lower robe) wrapping from hips to above the knees.
+	_draw_lower_robe(hip, stride)
 
-	# Torso and head.
-	draw_line(hip, shoulder, INK, LINE_WIDTH, true)
-	draw_circle(head, HEAD_RADIUS, INK)
-	# A darker dot, so the figure has an identifiable front.
-	draw_circle(head + Vector2(0.0, -1.2), HEAD_RADIUS * 0.42, Color(0.20, 0.16, 0.08))
+	# 3. Bare right shoulder and bare right arm (monastic rule: right shoulder bare).
+	var right_shoulder := shoulder + Vector2(6.5, 1.0)
+	var right_arm_angle := STANCE_ARM - stride * ARM_SWING
+	_draw_bare_arm(right_shoulder, right_arm_angle)
+
+	# 4. Torso with chest and uttarāsaṅga (upper robe covering left shoulder, crossing chest).
+	_draw_torso_and_robe(hip, shoulder)
+
+	# 5. Covered left arm and alms bowl (patta).
+	var left_shoulder := shoulder + Vector2(-7.0, 1.0)
+	_draw_left_arm_and_bowl(left_shoulder, hip, stride)
+
+	# 6. Shaved head with facial direction dot.
+	draw_circle(head, HEAD_RADIUS, SKIN)
+	draw_circle(head + Vector2(0.0, -1.2), HEAD_RADIUS * 0.38, FEATURE_INK)
 
 
-## One arm: a single segment hanging from the shoulder, leaning with the swing.
-func _arm(origin: Vector2, angle: float) -> void:
-	var hand := origin + Vector2(sin(angle) * ARM_LENGTH, cos(angle) * ARM_LENGTH * 0.55 + 4.0)
-	draw_line(origin, hand, INK, LINE_WIDTH, true)
-
-
-## One leg, as two segments so the knee bends on the forward part of the stride.
-func _leg(hip: Vector2, angle: float) -> void:
+## Legs drawn in two segments: the lower part below robe hem is visible skin.
+func _draw_leg(hip: Vector2, angle: float) -> void:
 	var knee := hip + Vector2(sin(angle), cos(angle)) * UPPER_LEG
-	# The knee bends most while the leg comes forward; a straight column would
-	# look like a pendulum rather than a step.
-	var bend := maxf(0.0, sin(angle)) * 0.9
+	var bend := maxf(0.0, sin(angle)) * 0.8
 	var foot := knee + Vector2(sin(angle - bend), cos(angle - bend)) * LOWER_LEG
-	draw_line(hip, knee, INK, LINE_WIDTH, true)
-	draw_line(knee, foot, INK, LINE_WIDTH, true)
+	# Upper leg under robe (for continuity).
+	draw_line(hip, knee, SKIN_SHADOW, LINE_WIDTH, true)
+	# Lower leg and foot below robe showing skin.
+	draw_line(knee, foot, SKIN, LINE_WIDTH + 0.4, true)
+	# Small foot base.
+	draw_line(foot, foot + Vector2(sin(angle) * 2.0, 0.0), SKIN, LINE_WIDTH, true)
+
+
+## Antaravāsaka (lower robe) from hips (-34) to above knees (-22).
+func _draw_lower_robe(hip: Vector2, stride: float) -> void:
+	var hem_y := hip.y + 13.0 # ~ y = -21 to -22
+	var sway := stride * 2.0
+	var robe_poly := PackedVector2Array([
+		hip + Vector2(-6.0, 0.0),
+		hip + Vector2(6.0, 0.0),
+		Vector2(7.5 + sway, hem_y),
+		Vector2(-7.5 + sway, hem_y),
+	])
+	draw_colored_polygon(robe_poly, ROBE)
+
+	# Robe fold lines.
+	draw_line(hip + Vector2(-2.0, 1.0), Vector2(-3.0 + sway, hem_y - 1.0), ROBE_SHADOW, 1.6, true)
+	draw_line(hip + Vector2(2.0, 1.0), Vector2(2.5 + sway, hem_y - 1.0), ROBE_SHADOW, 1.6, true)
+	draw_line(Vector2(-7.5 + sway, hem_y), Vector2(7.5 + sway, hem_y), ROBE_LINE, 1.8, true)
+
+
+## Bare right arm and shoulder showing skin.
+func _draw_bare_arm(origin: Vector2, angle: float) -> void:
+	var elbow := origin + Vector2(sin(angle) * 11.0, cos(angle) * 11.0)
+	var hand := elbow + Vector2(sin(angle * 0.8) * 12.0, cos(angle * 0.8) * 12.0)
+	draw_circle(origin, 2.5, SKIN)
+	draw_line(origin, elbow, SKIN, LINE_WIDTH, true)
+	draw_line(elbow, hand, SKIN, LINE_WIDTH - 0.2, true)
+	draw_circle(hand, 2.0, SKIN)
+
+
+## Upper body and uttarāsaṅga robe draped over the left shoulder across the chest.
+func _draw_torso_and_robe(hip: Vector2, shoulder: Vector2) -> void:
+	var left_s := shoulder + Vector2(-7.5, 0.0)
+	var right_s := shoulder + Vector2(6.5, 0.0)
+	var left_h := hip + Vector2(-6.0, 0.0)
+	var right_h := hip + Vector2(6.0, 0.0)
+
+	# Bare right chest area.
+	var chest_poly := PackedVector2Array([
+		Vector2(0.0, shoulder.y),
+		right_s,
+		right_h,
+		Vector2(1.0, hip.y),
+	])
+	draw_colored_polygon(chest_poly, SKIN)
+
+	# Uttarāsaṅga (upper robe) draped over left shoulder and across chest.
+	var robe_poly := PackedVector2Array([
+		left_s + Vector2(-1.5, -2.0),
+		Vector2(1.5, shoulder.y - 1.0),
+		right_h + Vector2(0.5, 0.0),
+		left_h + Vector2(-1.0, 0.0),
+	])
+	draw_colored_polygon(robe_poly, ROBE)
+
+	# Upper robe fold lines across chest.
+	draw_line(left_s + Vector2(1.0, 2.0), hip + Vector2(4.0, -4.0), ROBE_SHADOW, 1.8, true)
+	draw_line(left_s + Vector2(3.0, 6.0), hip + Vector2(1.0, -2.0), ROBE_SHADOW, 1.8, true)
+	draw_line(left_s + Vector2(-1.0, 0.0), left_h + Vector2(-1.0, 0.0), ROBE_LINE, 2.0, true)
+
+
+## Covered left arm and alms bowl (patta).
+func _draw_left_arm_and_bowl(shoulder: Vector2, hip: Vector2, stride: float) -> void:
+	var bowl_pos := Vector2(-2.0, hip.y - 6.0 + stride * 0.8)
+	var elbow := shoulder + Vector2(-3.5, 12.0)
+	var hand := bowl_pos + Vector2(-2.5, 2.0)
+
+	# Robe fabric covering upper left arm.
+	draw_line(shoulder, elbow, ROBE, LINE_WIDTH + 1.2, true)
+	draw_line(elbow, hand, ROBE, LINE_WIDTH + 0.6, true)
+
+	# Hand supporting the bowl (showing skin).
+	draw_circle(hand, 2.2, SKIN)
+
+	# Alms bowl (patta) with rim highlight.
+	var bowl_poly := PackedVector2Array()
+	for i in 12:
+		var a := PI * float(i) / 11.0
+		bowl_poly.append(bowl_pos + Vector2(cos(a) * 5.2, sin(a) * 4.8))
+	draw_colored_polygon(bowl_poly, BOWL)
+	draw_line(bowl_pos + Vector2(-5.2, 0.0), bowl_pos + Vector2(5.2, 0.0), BOWL_RIM, 1.8, true)
 
 
 ## Interactables in range, nearest first.

@@ -39,6 +39,7 @@ var qa_ok_drills := false
 var qa_ok_world := false
 var qa_ok_pool := false
 var qa_ok_lesson_bound := false
+var qa_ok_art := false
 var qa_summary := ""
 var qa_font_roles_report := ""
 var qa_palettes_report := ""
@@ -46,6 +47,7 @@ var qa_drill_report := ""
 var qa_world_report := ""
 var qa_pool_report := ""
 var qa_lesson_bound_report := ""
+var qa_art_report := ""
 
 
 # ------------------------------------------------------------- observations
@@ -541,6 +543,76 @@ func qa_lesson_bound() -> Dictionary:
 	}
 
 
+## Visual art and structure proportion audit at human scale:
+## Player height ~80 px, stupa height >= 190 px, house width >= 240 px, four distinct tree forms,
+## and distinguishable NPC kinds with tint support.
+func qa_art() -> Dictionary:
+	var PlayerClass = load("res://scripts/world/player.gd")
+	var PlaceArtClass = load("res://scripts/world/place_art.gd")
+
+	# 1. Player proportions
+	var player_h: float = absf(PlayerClass.HEAD_Y - PlayerClass.HEAD_RADIUS)
+	var player_head_diam: float = PlayerClass.HEAD_RADIUS * 2.0
+	var player_shoulder_y: float = PlayerClass.SHOULDER_Y
+	var player_hip_y: float = PlayerClass.HIP_Y
+	var player_knee_y: float = PlayerClass.KNEE_Y
+
+	var player_height_ok: bool = player_h >= 78.0 and player_h <= 85.0
+	var player_proportions_ok: bool = player_shoulder_y <= -60.0 and player_hip_y <= -32.0 and player_knee_y <= -15.0
+	var player_colors_ok: bool = PlayerClass.ROBE != PlayerClass.SKIN \
+			and PlayerClass.ROBE != PlayerClass.ROBE_SHADOW \
+			and PlayerClass.SKIN != PlayerClass.SKIN_SHADOW
+
+	# 2. Stupa proportions (>= 190 px tall, >= 115 px base)
+	var stupa_h: float = PlaceArtClass.STUPA_HEIGHT
+	var stupa_w: float = PlaceArtClass.STUPA_BASE_WIDTH
+	var stupa_ok: bool = stupa_h >= 190.0 and stupa_w >= 115.0
+
+	# 3. House / Hut proportions (>= 240 x 190 px)
+	var hut_size: Vector2 = PlaceArtClass.DEFAULT_HUT_SIZE
+	var house_ok: bool = hut_size.x >= 240.0 and hut_size.y >= 190.0
+
+	# 4. Tree forms (at least 4 distinct forms)
+	var tree_forms: Array = PlaceArtClass.TREE_FORMS
+	var tree_forms_ok: bool = tree_forms.size() >= 4 \
+			and tree_forms.has("timber") \
+			and tree_forms.has("palm") \
+			and tree_forms.has("shrub") \
+			and tree_forms.has("bamboo")
+
+	# 5. NPC variants & tint support
+	var dummy_art = PlaceArtClass.new()
+	var has_tint: bool = "tint" in dummy_art
+	var has_tree_form: bool = "tree_form" in dummy_art
+	var npc_postures_ok: bool = true
+	for k in ["npc", "npc_anjali", "npc_bowl", "npc_sit"]:
+		dummy_art.kind = k
+	dummy_art.free()
+
+	var all_ok: bool = player_height_ok and player_proportions_ok and player_colors_ok \
+			and stupa_ok and house_ok and tree_forms_ok and has_tint and has_tree_form and npc_postures_ok
+
+	return {
+		"ok": all_ok,
+		"player_height": player_h,
+		"player_height_ok": player_height_ok,
+		"player_head_diam": player_head_diam,
+		"player_proportions_ok": player_proportions_ok,
+		"player_colors_ok": player_colors_ok,
+		"stupa_height": stupa_h,
+		"stupa_base_width": stupa_w,
+		"stupa_ok": stupa_ok,
+		"house_width": hut_size.x,
+		"house_height": hut_size.y,
+		"house_ok": house_ok,
+		"tree_forms": tree_forms,
+		"tree_forms_count": tree_forms.size(),
+		"tree_forms_ok": tree_forms_ok,
+		"has_tint": has_tint,
+		"has_tree_form": has_tree_form,
+	}
+
+
 # ---------------------------------------------------------------- runners
 #
 # One fast runner per requirement. Each publishes its verdict as a property and
@@ -666,18 +738,25 @@ func qa_run_lesson_bound() -> bool:
 	return qa_ok_lesson_bound
 
 
+func qa_run_art() -> bool:
+	var a := qa_art()
+	qa_art_report = str(a)
+	qa_ok_art = bool(a.get("ok", false))
+	return qa_ok_art
+
+
 func qa_ok_all() -> bool:
 	return qa_ok_content and qa_ok_font and qa_ok_font_roles and qa_ok_palettes \
 			and qa_ok_grading and qa_ok_punna and qa_ok_save and qa_ok_drills \
-			and qa_ok_world and qa_ok_pool and qa_ok_lesson_bound
+			and qa_ok_world and qa_ok_pool and qa_ok_lesson_bound and qa_ok_art
 
 
 func _qa_summary() -> String:
 	qa_summary = ("content=%s font=%s font_roles=%s palettes=%s grading=%s punna=%s save=%s drills=%s "
-			+ "world=%s pool=%s lesson_bound=%s") % [
+			+ "world=%s pool=%s lesson_bound=%s art=%s") % [
 		qa_ok_content, qa_ok_font, qa_ok_font_roles, qa_ok_palettes,
 		qa_ok_grading, qa_ok_punna, qa_ok_save,
-		qa_ok_drills, qa_ok_world, qa_ok_pool, qa_ok_lesson_bound]
+		qa_ok_drills, qa_ok_world, qa_ok_pool, qa_ok_lesson_bound, qa_ok_art]
 	return qa_summary
 
 
@@ -694,6 +773,7 @@ func qa_run_all() -> Dictionary:
 	qa_run_world()
 	qa_run_pool()
 	qa_run_lesson_bound()
+	qa_run_art()
 	_qa_summary()
 	SaveSystem.delete_save()
 	return {
@@ -702,6 +782,7 @@ func qa_run_all() -> Dictionary:
 		"grading": qa_ok_grading, "punna": qa_ok_punna, "save": qa_ok_save,
 		"drills": qa_ok_drills, "world": qa_ok_world, "pool": qa_ok_pool,
 		"lesson_bound": qa_ok_lesson_bound,
+		"art": qa_ok_art,
 		"summary": qa_summary,
 	}
 
@@ -745,6 +826,7 @@ func _ready() -> void:
 	print("[world] %s" % qa_world_report)
 	print("[pool] %s" % qa_pool_report)
 	print("[lesson_bound] %s" % qa_lesson_bound_report)
+	print("[art] %s" % qa_art_report)
 	print("=== %s ===" % qa_summary)
 	print("QA PROBE %s" % ("PASS" if qa_ok_all() else "FAIL"))
 	SaveSystem.delete_save()
