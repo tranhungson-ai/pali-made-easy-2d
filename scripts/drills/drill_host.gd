@@ -104,7 +104,7 @@ func _build_ui() -> void:
 	_input.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_PALI))
 	_input.add_theme_font_size_override("font_size", 22)
 	_input.add_theme_color_override("font_color", DesignTokens.get_color("ink"))
-	_input.add_theme_color_override("font_placeholder_color", DesignTokens.get_color("ink_faint"))
+	_input.add_theme_color_override("font_placeholder_color", DesignTokens.get_color("ink_soft"))
 	_input.add_theme_stylebox_override("normal", DesignTokens.button_box(DesignTokens.get_color("surface"), DesignTokens.get_color("line_strong")))
 	_input.add_theme_stylebox_override("focus", DesignTokens.button_box(DesignTokens.get_color("surface"), DesignTokens.get_color("kim")))
 	_input.placeholder_text = Strings.t(Strings.TYPING_HINT)

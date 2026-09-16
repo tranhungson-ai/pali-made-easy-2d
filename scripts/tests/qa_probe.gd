@@ -31,6 +31,7 @@ const DesignTokens := preload("res://scripts/ui/design_tokens.gd")
 var qa_ok_content := false
 var qa_ok_font := false
 var qa_ok_font_roles := false
+var qa_ok_palettes := false
 var qa_ok_grading := false
 var qa_ok_punna := false
 var qa_ok_save := false
@@ -40,6 +41,7 @@ var qa_ok_pool := false
 var qa_ok_lesson_bound := false
 var qa_summary := ""
 var qa_font_roles_report := ""
+var qa_palettes_report := ""
 var qa_drill_report := ""
 var qa_world_report := ""
 var qa_pool_report := ""
@@ -102,6 +104,88 @@ func qa_font() -> Dictionary:
 ## Each typography role must render its required character set.
 func qa_font_roles() -> Dictionary:
 	return FontAudit.new().audit()
+
+
+static func _linearize_srgb(val: float) -> float:
+	val = clampf(val, 0.0, 1.0)
+	return val / 12.92 if val <= 0.03928 else pow((val + 0.055) / 1.055, 2.4)
+
+
+static func _rel_luminance(c: Color) -> float:
+	return 0.2126 * _linearize_srgb(c.r) + 0.7152 * _linearize_srgb(c.g) + 0.0722 * _linearize_srgb(c.b)
+
+
+static func _contrast_ratio(c1: Color, c2: Color) -> float:
+	var l1 := _rel_luminance(c1)
+	var l2 := _rel_luminance(c2)
+	var hi := maxf(l1, l2)
+	var lo := minf(l1, l2)
+	return (hi + 0.05) / (lo + 0.05)
+
+
+## Both light and dark palettes must be distinct in ink/ground and meet WCAG AA contrast (>=4.5:1).
+func qa_palettes() -> Dictionary:
+	var light: Dictionary = DesignTokens.LIGHT_PALETTE
+	var dark: Dictionary = DesignTokens.DARK_PALETTE
+
+	var distinct_keys := ["ground", "surface", "ink", "ink_soft"]
+	var distinct_ok := true
+	for k in distinct_keys:
+		if not light.has(k) or not dark.has(k) or light[k] == dark[k]:
+			distinct_ok = false
+			break
+
+	var text_pairs := [
+		["ink", "ground", false],
+		["ink_soft", "ground", false],
+		["ok", "ground", false],
+		["nila", "ground", false],
+		["bad", "ground", false],
+		["ink", "surface", false],
+		["ink_soft", "surface", false],
+	]
+
+	var light_fails: Array[String] = []
+	var dark_fails: Array[String] = []
+
+	for p in text_pairs:
+		var fg_k: String = p[0]
+		var bg_k: String = p[1]
+		var is_large: bool = p[2]
+		var min_ratio := 3.0 if is_large else 4.5
+
+		if not light.has(fg_k) or not light.has(bg_k):
+			light_fails.append("missing %s or %s" % [fg_k, bg_k])
+		else:
+			var cr_l := _contrast_ratio(light[fg_k], light[bg_k])
+			if cr_l < min_ratio:
+				light_fails.append("%s/%s=%.2f:1 < %.1f" % [fg_k, bg_k, cr_l, min_ratio])
+
+		if not dark.has(fg_k) or not dark.has(bg_k):
+			dark_fails.append("missing %s or %s" % [fg_k, bg_k])
+		else:
+			var cr_d := _contrast_ratio(dark[fg_k], dark[bg_k])
+			if cr_d < min_ratio:
+				dark_fails.append("%s/%s=%.2f:1 < %.1f" % [fg_k, bg_k, cr_d, min_ratio])
+
+	var ok: bool = distinct_ok and light_fails.is_empty() and dark_fails.is_empty()
+	var rep := "ok=%s (distinct=%s, light_pairs=%d/%d, dark_pairs=%d/%d)" % [
+		ok, distinct_ok,
+		text_pairs.size() - light_fails.size(), text_pairs.size(),
+		text_pairs.size() - dark_fails.size(), text_pairs.size()
+	]
+	if not light_fails.is_empty():
+		rep += " light_fails=[%s]" % ", ".join(light_fails)
+	if not dark_fails.is_empty():
+		rep += " dark_fails=[%s]" % ", ".join(dark_fails)
+
+	return {
+		"ok": ok,
+		"distinct": distinct_ok,
+		"light_fails": light_fails,
+		"dark_fails": dark_fails,
+		"report": rep,
+	}
 
 
 ## The grading contract, probed with Pali the book actually teaches.
@@ -486,6 +570,13 @@ func qa_run_font_roles() -> bool:
 	return qa_ok_font_roles
 
 
+func qa_run_palettes() -> bool:
+	var p := qa_palettes()
+	qa_ok_palettes = bool(p.get("ok", false))
+	qa_palettes_report = String(p.get("report", ""))
+	return qa_ok_palettes
+
+
 func qa_run_grading() -> bool:
 	var g := qa_grading()
 	qa_ok_grading = String(g["exact"]) == "correct" \
@@ -576,15 +667,16 @@ func qa_run_lesson_bound() -> bool:
 
 
 func qa_ok_all() -> bool:
-	return qa_ok_content and qa_ok_font and qa_ok_font_roles and qa_ok_grading and qa_ok_punna \
-			and qa_ok_save and qa_ok_drills and qa_ok_world and qa_ok_pool \
-			and qa_ok_lesson_bound
+	return qa_ok_content and qa_ok_font and qa_ok_font_roles and qa_ok_palettes \
+			and qa_ok_grading and qa_ok_punna and qa_ok_save and qa_ok_drills \
+			and qa_ok_world and qa_ok_pool and qa_ok_lesson_bound
 
 
 func _qa_summary() -> String:
-	qa_summary = ("content=%s font=%s font_roles=%s grading=%s punna=%s save=%s drills=%s "
+	qa_summary = ("content=%s font=%s font_roles=%s palettes=%s grading=%s punna=%s save=%s drills=%s "
 			+ "world=%s pool=%s lesson_bound=%s") % [
-		qa_ok_content, qa_ok_font, qa_ok_font_roles, qa_ok_grading, qa_ok_punna, qa_ok_save,
+		qa_ok_content, qa_ok_font, qa_ok_font_roles, qa_ok_palettes,
+		qa_ok_grading, qa_ok_punna, qa_ok_save,
 		qa_ok_drills, qa_ok_world, qa_ok_pool, qa_ok_lesson_bound]
 	return qa_summary
 
@@ -594,6 +686,7 @@ func qa_run_all() -> Dictionary:
 	qa_run_content()
 	qa_run_font()
 	qa_run_font_roles()
+	qa_run_palettes()
 	qa_run_grading()
 	qa_run_punna()
 	qa_run_save()
@@ -605,6 +698,7 @@ func qa_run_all() -> Dictionary:
 	SaveSystem.delete_save()
 	return {
 		"content": qa_ok_content, "font": qa_ok_font, "font_roles": qa_ok_font_roles,
+		"palettes": qa_ok_palettes,
 		"grading": qa_ok_grading, "punna": qa_ok_punna, "save": qa_ok_save,
 		"drills": qa_ok_drills, "world": qa_ok_world, "pool": qa_ok_pool,
 		"lesson_bound": qa_ok_lesson_bound,
@@ -634,6 +728,10 @@ func _ready() -> void:
 	if qa_font_roles_report.is_empty():
 		qa_font_roles_report = String(fr.get("report", ""))
 	print("[font_roles] %s" % qa_font_roles_report)
+	var pal := qa_palettes()
+	if qa_palettes_report.is_empty():
+		qa_palettes_report = String(pal.get("report", ""))
+	print("[palettes] %s" % qa_palettes_report)
 	var g := qa_grading()
 	print("[grading] exact=%s pronoun=%s sloppy=%s marks='%s' wrong=%s pending=%s ldot=%s/%s" % [
 		g["exact"], g["pronoun_optional"], g["sloppy"], g["sloppy_marks"],

@@ -83,7 +83,7 @@ func _apply_style() -> void:
 	var status := vbox.get_node("Status") as Label
 	status.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_UI))
 	status.add_theme_font_size_override("font_size", 14)
-	status.add_theme_color_override("font_color", DesignTokens.get_color("ink_faint"))
+	status.add_theme_color_override("font_color", DesignTokens.get_color("ink_soft"))
 
 	for node in vbox.get_node("Buttons").get_children():
 		var b := node as Button

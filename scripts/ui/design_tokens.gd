@@ -49,6 +49,8 @@ const LIGHT_PALETTE: Dictionary = {
 	"vo_trung": Color("#FFF6E8"),
 	"ok": Color("#2A6B45"),
 	"bad": Color("#96201F"),
+	"lotus_heart": Color("#C98A4B"),
+	"lotus_petal": Color("#D9A94E"),
 }
 
 # Dark palette: full dark scheme matching 0001-design-system-v2.md.
@@ -71,6 +73,8 @@ const DARK_PALETTE: Dictionary = {
 	"vo_trung": Color("#F3E9D8"),
 	"ok": Color("#6FC79A"),
 	"bad": Color("#E58585"),
+	"lotus_heart": Color("#D48A4E"),
+	"lotus_petal": Color("#E5B85C"),
 }
 
 # Ordered Buddhist flag strip keys: nila (blue), pita (yellow), lohita (red), odata (white), manjittha (orange)

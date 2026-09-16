@@ -60,11 +60,11 @@ func _lotus(origin: Vector2, s: float, flip: float) -> void:
 	var veil := Color(DesignTokens.get_color("vo_trung"), 0.0)
 	var kim := DesignTokens.get_color("kim")
 	var kim_soft := Color(kim, 0.55)
-	var son_soft := Color('#C98A4B', 0.75)
+	var son_soft := Color(DesignTokens.get_color("lotus_heart"), 0.75)
 	for rot in [-58.0, -30.0, 30.0, 58.0, 0.0]:
 		draw_set_transform_matrix(Transform2D(deg_to_rad(rot), Vector2(s * flip, s), 0.0, origin))
 		draw_colored_polygon(_petal, veil)
-		draw_polyline(_petal + PackedVector2Array([_petal[0]]), Color("#D9A94E"), 2.0)
+		draw_polyline(_petal + PackedVector2Array([_petal[0]]), DesignTokens.get_color("lotus_petal"), 2.0)
 	for rot in [-32.0, 32.0, 0.0]:
 		draw_set_transform_matrix(Transform2D(deg_to_rad(rot), Vector2(s * 0.56 * flip, s * 0.56), 0.0, origin))
 		draw_colored_polygon(_petal, son_soft)
