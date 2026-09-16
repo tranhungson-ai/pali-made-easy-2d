@@ -19,18 +19,21 @@ var kind: String = "npc"
 ## Tint color for monastic robes or attire.
 var tint: Color = Color(0.85, 0.46, 0.12)
 
+## Whether this figure is a lay follower (wears full tunic/clothes instead of bare-shoulder robe).
+var is_lay: bool = false
+
 ## Tree form selector for tree/forest scenery: "timber", "palm", "shrub", "bamboo".
 var tree_form: String = "timber"
 
 ## Distinct tree forms supported by PlaceArt.
 const TREE_FORMS := ["timber", "palm", "shrub", "bamboo"]
 
+## Distinct NPC posture kinds supported by PlaceArt.
+const NPC_POSTURES := ["npc", "npc_anjali", "npc_bowl", "npc_sit"]
+
 ## Stupa dimensions at human scale (~190 px tall, ~120 px base).
 const STUPA_HEIGHT := 190.0
 const STUPA_BASE_WIDTH := 120.0
-
-## Default house / hut dimensions at human scale (~240 x 190 px).
-const DEFAULT_HUT_SIZE := Vector2(240.0, 190.0)
 
 ## For box-shaped scenery (huts, groves) the drawing fills this box, which is the
 ## same rectangle the world uses for collision.
@@ -49,7 +52,6 @@ const LEAF_DARK := Color(0.20, 0.41, 0.22)
 const BAMBOO_GREEN := Color(0.38, 0.62, 0.28)
 const BAMBOO_DARK := Color(0.24, 0.44, 0.18)
 const CLOTH := Color(0.86, 0.42, 0.36)
-const PERSON := Color(0.55, 0.75, 0.95)
 const BOARD := Color(0.15, 0.23, 0.19)
 const CHALK := Color(0.78, 0.88, 0.78)
 const SHADOW := Color(0.0, 0.0, 0.0, 0.20)
@@ -70,6 +72,15 @@ const BROOM_STRAW := Color(0.85, 0.75, 0.45)
 
 ## How far above the anchor the label should sit, so it clears the 80 px figure.
 const LABEL_TOP := -92.0
+
+
+## Identifies the active posture category for NPC figures.
+func get_npc_posture() -> String:
+	match kind:
+		"npc_anjali": return "anjali"
+		"npc_bowl": return "bowl"
+		"npc_sit": return "sit"
+		_: return "stand"
 
 
 func _draw() -> void:
@@ -131,7 +142,7 @@ func _person_sit() -> void:
 	var robe_color := tint
 	var robe_shadow := tint.darkened(0.24)
 	var robe_line := tint.darkened(0.40)
-	var is_lay := robe_color.v > 0.85 and robe_color.s < 0.2
+	var is_lay_person := is_lay or kind == "upasaka" or kind == "lay"
 
 	# Base: crossed legs draped in robe (~38 px wide, 12 px tall from y = -12 to 0).
 	var lap := PackedVector2Array([
@@ -149,6 +160,16 @@ func _person_sit() -> void:
 	var waist_y := -12.0
 	var head_pos := Vector2(0.0, -58.0)
 
+	# Neck connecting chin (-52.5) down to shoulders (-46) with no gap.
+	var neck_poly := PackedVector2Array([
+		Vector2(-2.2, -53.5),
+		Vector2(2.2, -53.5),
+		Vector2(2.5, shoulder_y + 1.0),
+		Vector2(-2.5, shoulder_y + 1.0),
+	])
+	draw_colored_polygon(neck_poly, SKIN)
+	draw_line(Vector2(-2.0, -52.0), Vector2(2.0, -52.0), SKIN_SHADOW, 1.2, true)
+
 	# Upper body & robe.
 	var torso := PackedVector2Array([
 		Vector2(-8.0, shoulder_y),
@@ -158,7 +179,7 @@ func _person_sit() -> void:
 	])
 	draw_colored_polygon(torso, robe_color)
 
-	if not is_lay:
+	if not is_lay_person:
 		# Bare right shoulder for monastics.
 		var bare_chest := PackedVector2Array([
 			Vector2(0.0, shoulder_y),
@@ -177,7 +198,7 @@ func _person_sit() -> void:
 
 	# Arms in lap (meditation mudra).
 	draw_line(Vector2(-8.0, shoulder_y + 2.0), Vector2(-4.0, waist_y - 1.0), robe_color, 3.2, true)
-	if not is_lay:
+	if not is_lay_person:
 		draw_line(Vector2(8.0, shoulder_y + 2.0), Vector2(4.0, waist_y - 1.0), SKIN, 2.8, true)
 	else:
 		draw_line(Vector2(8.0, shoulder_y + 2.0), Vector2(4.0, waist_y - 1.0), robe_color, 2.8, true)
@@ -187,7 +208,7 @@ func _person_sit() -> void:
 
 	# Head (5.5 radius).
 	draw_circle(head_pos, 5.5, SKIN)
-	if is_lay:
+	if is_lay_person:
 		# Short hair for lay follower.
 		draw_circle(head_pos + Vector2(0.0, -1.8), 4.6, HAIR_DARK)
 	draw_circle(head_pos + Vector2(0.0, -1.0), 2.2, Color(0.20, 0.16, 0.08))
@@ -198,7 +219,7 @@ func _person_stand() -> void:
 	var robe_color := tint
 	var robe_shadow := tint.darkened(0.24)
 	var robe_line := tint.darkened(0.40)
-	var is_lay := robe_color.v > 0.85 and robe_color.s < 0.2
+	var is_lay_person := is_lay or kind == "upasaka" or kind == "lay"
 
 	var shoulder_y := -62.0
 	var hip_y := -34.0
@@ -227,8 +248,18 @@ func _person_stand() -> void:
 	draw_line(Vector2(2.5, hip_y + 1.0), Vector2(2.5, -22.0), robe_shadow, 1.6, true)
 	draw_line(Vector2(-7.5, -21.0), Vector2(7.5, -21.0), robe_line, 1.8, true)
 
-	# 3. Torso & upper robe (uttarāsaṅga).
-	if not is_lay:
+	# 3. Neck segment bridging chin (-69) to shoulders (-62) with no gap.
+	var neck_poly := PackedVector2Array([
+		Vector2(-2.4, -70.0),
+		Vector2(2.4, -70.0),
+		Vector2(2.6, shoulder_y + 1.5),
+		Vector2(-2.6, shoulder_y + 1.5),
+	])
+	draw_colored_polygon(neck_poly, SKIN)
+	draw_line(Vector2(-2.2, -68.8), Vector2(2.2, -68.8), SKIN_SHADOW, 1.4, true)
+
+	# 4. Torso & upper robe (uttarāsaṅga).
+	if not is_lay_person:
 		# Bare right chest and shoulder for monastic.
 		var chest_bare := PackedVector2Array([
 			Vector2(0.0, shoulder_y),
@@ -248,8 +279,9 @@ func _person_stand() -> void:
 		draw_colored_polygon(upper_robe, robe_color)
 		draw_line(Vector2(-8.0, shoulder_y + 2.0), Vector2(4.0, hip_y - 4.0), robe_shadow, 1.8, true)
 		draw_line(Vector2(-5.0, shoulder_y + 7.0), Vector2(1.5, hip_y - 2.0), robe_shadow, 1.8, true)
+		draw_line(Vector2(-2.6, shoulder_y - 1.5), Vector2(-0.5, shoulder_y + 1.0), robe_shadow, 1.6, true)
 	else:
-		# Lay follower: full white shirt/tunic.
+		# Lay follower: full shirt/tunic.
 		var tunic := PackedVector2Array([
 			Vector2(-8.0, shoulder_y),
 			Vector2(8.0, shoulder_y),
@@ -260,14 +292,14 @@ func _person_stand() -> void:
 		draw_line(Vector2(-3.0, shoulder_y), Vector2(-2.0, hip_y), robe_shadow, 1.6, true)
 		draw_line(Vector2(3.0, shoulder_y), Vector2(2.0, hip_y), robe_shadow, 1.6, true)
 
-	# 4. Arms according to posture.
+	# 5. Arms according to posture.
 	match kind:
 		"npc_anjali":
 			# Palms pressed together in front of the chest.
 			# Left arm (robed).
 			draw_line(Vector2(-7.5, shoulder_y + 2.0), Vector2(-2.5, -50.0), robe_color, 3.2, true)
 			# Right arm.
-			var r_arm_col := robe_color if is_lay else SKIN
+			var r_arm_col := robe_color if is_lay_person else SKIN
 			draw_line(Vector2(7.0, shoulder_y + 2.0), Vector2(2.5, -50.0), r_arm_col, 2.8, true)
 			# Hands joined in Añjali Mudrā.
 			draw_circle(Vector2(0.0, -51.0), 3.0, SKIN)
@@ -278,7 +310,7 @@ func _person_stand() -> void:
 			var bowl_center := Vector2(0.0, -42.0)
 			# Arms reaching to bowl.
 			draw_line(Vector2(-7.5, shoulder_y + 2.0), bowl_center + Vector2(-4.0, 2.0), robe_color, 3.2, true)
-			var r_col := robe_color if is_lay else SKIN
+			var r_col := robe_color if is_lay_person else SKIN
 			draw_line(Vector2(7.0, shoulder_y + 2.0), bowl_center + Vector2(4.0, 2.0), r_col, 2.8, true)
 			# Hands.
 			draw_circle(bowl_center + Vector2(-3.5, 2.0), 2.2, SKIN)
@@ -296,13 +328,13 @@ func _person_stand() -> void:
 			draw_line(Vector2(-7.5, shoulder_y + 2.0), Vector2(-8.5, -42.0), robe_color, 3.2, true)
 			draw_circle(Vector2(-8.5, -42.0), 2.2, SKIN)
 			# Right arm hanging (bare for monastic).
-			var r_arm_color := robe_color if is_lay else SKIN
+			var r_arm_color := robe_color if is_lay_person else SKIN
 			draw_line(Vector2(7.0, shoulder_y + 2.0), Vector2(8.0, -42.0), r_arm_color, 2.8, true)
 			draw_circle(Vector2(8.0, -42.0), 2.2, SKIN)
 
-	# 5. Head (~11 px diameter, center at -74.5).
+	# 6. Head (~11 px diameter, center at -74.5).
 	draw_circle(head_pos, 5.5, SKIN)
-	if is_lay:
+	if is_lay_person:
 		# Hair for lay person.
 		draw_circle(head_pos + Vector2(0.0, -1.8), 4.6, HAIR_DARK)
 	draw_circle(head_pos + Vector2(0.0, -1.2), 2.2, Color(0.20, 0.16, 0.08))
@@ -317,18 +349,22 @@ func _person_stand() -> void:
 ##   - Large hemispherical aṇḍa (dome)
 ##   - Small square harmikā with railing
 ##   - Spire (chattrāvalī) carrying 7 parasol rings
-##   - Finial (kalasa / lotus bud) reaching y = -190 px
+##   - Finial (kalasa / lotus bud) reaching y = -STUPA_HEIGHT px
 func _stupa() -> void:
-	# 1. Stone terrace (sân đá) at base (y = 0 to -6, 140 px wide).
-	draw_rect(Rect2(-70.0, -6.0, 140.0, 6.0), STONE, true)
-	draw_rect(Rect2(-71.0, -6.0, 142.0, 1.6), STONE_LIGHT, true)
-	draw_line(Vector2(-70.0, 0.0), Vector2(70.0, 0.0), STONE_DARK, 1.6, true)
+	var terrace_w := STUPA_BASE_WIDTH + 20.0
+	var platform1_w := STUPA_BASE_WIDTH - 4.0
+	var lamp_offset := STUPA_BASE_WIDTH * 0.5 + 2.0
+
+	# 1. Stone terrace (sân đá) at base (y = 0 to -6, terrace_w wide).
+	draw_rect(Rect2(-terrace_w * 0.5, -6.0, terrace_w, 6.0), STONE, true)
+	draw_rect(Rect2(-terrace_w * 0.5 - 1.0, -6.0, terrace_w + 2.0, 1.6), STONE_LIGHT, true)
+	draw_line(Vector2(-terrace_w * 0.5, 0.0), Vector2(terrace_w * 0.5, 0.0), STONE_DARK, 1.6, true)
 	var terrace_xs: Array[float] = [-50.0, -25.0, 0.0, 25.0, 50.0]
 	for x: float in terrace_xs:
 		draw_line(Vector2(x, -6.0), Vector2(x, 0.0), STONE_DARK, 1.0, true)
 
-	# 2. Two lamp posts on the terrace at x = -62 and x = +62.
-	var lamp_xs: Array[float] = [-62.0, 62.0]
+	# 2. Two lamp posts on the terrace.
+	var lamp_xs: Array[float] = [-lamp_offset, lamp_offset]
 	for lx: float in lamp_xs:
 		# Post pillar (y = -6 up to -34).
 		draw_rect(Rect2(lx - 1.8, -34.0, 3.6, 28.0), STONE_DARK, true)
@@ -340,10 +376,10 @@ func _stupa() -> void:
 		draw_circle(Vector2(lx, -38.5), 1.6, Color(1.0, 0.95, 0.70))
 
 	# 3. Three stepped platforms (Medhi) narrowing upward:
-	# Platform 1: y = -6 to -18 (height 12, width 116, x: -58 to 58).
-	draw_rect(Rect2(-58.0, -18.0, 116.0, 12.0), GOLD_DARK, true)
-	draw_rect(Rect2(-59.5, -19.5, 119.0, 2.5), GOLD, true)
-	draw_line(Vector2(-58.0, -12.0), Vector2(58.0, -12.0), WOOD_DARK, 1.2, true)
+	# Platform 1: y = -6 to -18 (height 12, width platform1_w).
+	draw_rect(Rect2(-platform1_w * 0.5, -18.0, platform1_w, 12.0), GOLD_DARK, true)
+	draw_rect(Rect2(-platform1_w * 0.5 - 1.5, -19.5, platform1_w + 3.0, 2.5), GOLD, true)
+	draw_line(Vector2(-platform1_w * 0.5, -12.0), Vector2(platform1_w * 0.5, -12.0), WOOD_DARK, 1.2, true)
 
 	# Platform 2: y = -18 to -29 (height 11, width 102, x: -51 to 51).
 	draw_rect(Rect2(-51.0, -29.0, 102.0, 11.0), GOLD_DARK, true)
@@ -410,20 +446,22 @@ func _stupa() -> void:
 		draw_rect(Rect2(-rw, ry - 1.2, rw * 2.0, 2.4), GOLD, true)
 		draw_line(Vector2(-rw, ry), Vector2(rw, ry), GOLD_DARK, 1.0, true)
 
-	# 8. Finial (kalasa / lotus bud) reaching exact y = -190 px.
+	# 8. Finial (kalasa / lotus bud) reaching exact -STUPA_HEIGHT px.
+	var finial_base_y := -176.0
+	var finial_tip_y := -STUPA_HEIGHT
 	var finial := PackedVector2Array([
-		Vector2(-3.5, -176.0),
-		Vector2(3.5, -176.0),
-		Vector2(2.5, -184.0),
-		Vector2(0.0, -190.0),
-		Vector2(-2.5, -184.0),
+		Vector2(-3.5, finial_base_y),
+		Vector2(3.5, finial_base_y),
+		Vector2(2.5, finial_base_y - 8.0),
+		Vector2(0.0, finial_tip_y),
+		Vector2(-2.5, finial_base_y - 8.0),
 	])
 	draw_colored_polygon(finial, GOLD)
-	draw_circle(Vector2(0.0, -188.5), 1.8, Color(1.0, 0.95, 0.65))
+	draw_circle(Vector2(0.0, finial_tip_y + 1.5), 1.8, Color(1.0, 0.95, 0.65))
 
 
 # ------------------------------------------------------------- House / Hut
-## A traditional monastery / vihara dwelling rebuilt at ~240 x 190 px.
+## A traditional monastery / vihara dwelling rebuilt to fill size_hint (default 240 x 190 px).
 ## Architectural elements:
 ##   - Raised floor on stone foundation
 ##   - Front steps leading up to porch

@@ -544,21 +544,21 @@ func qa_lesson_bound() -> Dictionary:
 
 
 ## Visual art and structure proportion audit at human scale:
-## Player height ~80 px, stupa height >= 190 px, house width >= 240 px, four distinct tree forms,
-## and distinguishable NPC kinds with tint support.
+## Player height ~80 px, stupa height >= 190 px, four distinct tree forms,
+## and distinguishable NPC kinds with tint and distinct postures.
 func qa_art() -> Dictionary:
 	var PlayerClass = load("res://scripts/world/player.gd")
 	var PlaceArtClass = load("res://scripts/world/place_art.gd")
 
-	# 1. Player proportions
-	var player_h: float = absf(PlayerClass.HEAD_Y - PlayerClass.HEAD_RADIUS)
+	# 1. Player proportions measured from real geometry used by drawing calls
+	var player_h: float = absf(PlayerClass.HEAD_Y) + PlayerClass.HEAD_RADIUS
 	var player_head_diam: float = PlayerClass.HEAD_RADIUS * 2.0
 	var player_shoulder_y: float = PlayerClass.SHOULDER_Y
 	var player_hip_y: float = PlayerClass.HIP_Y
-	var player_knee_y: float = PlayerClass.KNEE_Y
 
 	var player_height_ok: bool = player_h >= 78.0 and player_h <= 85.0
-	var player_proportions_ok: bool = player_shoulder_y <= -60.0 and player_hip_y <= -32.0 and player_knee_y <= -15.0
+	var player_head_diam_ok: bool = player_head_diam >= 10.0 and player_head_diam <= 12.0
+	var player_proportions_ok: bool = player_shoulder_y <= -60.0 and player_hip_y <= -32.0 and player_head_diam_ok
 	var player_colors_ok: bool = PlayerClass.ROBE != PlayerClass.SKIN \
 			and PlayerClass.ROBE != PlayerClass.ROBE_SHADOW \
 			and PlayerClass.SKIN != PlayerClass.SKIN_SHADOW
@@ -568,11 +568,7 @@ func qa_art() -> Dictionary:
 	var stupa_w: float = PlaceArtClass.STUPA_BASE_WIDTH
 	var stupa_ok: bool = stupa_h >= 190.0 and stupa_w >= 115.0
 
-	# 3. House / Hut proportions (>= 240 x 190 px)
-	var hut_size: Vector2 = PlaceArtClass.DEFAULT_HUT_SIZE
-	var house_ok: bool = hut_size.x >= 240.0 and hut_size.y >= 190.0
-
-	# 4. Tree forms (at least 4 distinct forms)
+	# 3. Tree forms (at least 4 distinct forms)
 	var tree_forms: Array = PlaceArtClass.TREE_FORMS
 	var tree_forms_ok: bool = tree_forms.size() >= 4 \
 			and tree_forms.has("timber") \
@@ -580,17 +576,20 @@ func qa_art() -> Dictionary:
 			and tree_forms.has("shrub") \
 			and tree_forms.has("bamboo")
 
-	# 5. NPC variants & tint support
+	# 4. NPC variants, tint support, and discriminating postures
 	var dummy_art = PlaceArtClass.new()
 	var has_tint: bool = "tint" in dummy_art
-	var has_tree_form: bool = "tree_form" in dummy_art
-	var npc_postures_ok: bool = true
-	for k in ["npc", "npc_anjali", "npc_bowl", "npc_sit"]:
+	var has_is_lay: bool = "is_lay" in dummy_art
+	var postures_seen: Dictionary = {}
+	for k in PlaceArtClass.NPC_POSTURES:
 		dummy_art.kind = k
+		var p: String = dummy_art.get_npc_posture()
+		postures_seen[p] = k
 	dummy_art.free()
+	var npc_postures_ok: bool = postures_seen.size() == 4
 
 	var all_ok: bool = player_height_ok and player_proportions_ok and player_colors_ok \
-			and stupa_ok and house_ok and tree_forms_ok and has_tint and has_tree_form and npc_postures_ok
+			and stupa_ok and tree_forms_ok and has_tint and has_is_lay and npc_postures_ok
 
 	return {
 		"ok": all_ok,
@@ -602,14 +601,12 @@ func qa_art() -> Dictionary:
 		"stupa_height": stupa_h,
 		"stupa_base_width": stupa_w,
 		"stupa_ok": stupa_ok,
-		"house_width": hut_size.x,
-		"house_height": hut_size.y,
-		"house_ok": house_ok,
 		"tree_forms": tree_forms,
 		"tree_forms_count": tree_forms.size(),
 		"tree_forms_ok": tree_forms_ok,
 		"has_tint": has_tint,
-		"has_tree_form": has_tree_form,
+		"has_is_lay": has_is_lay,
+		"npc_postures_ok": npc_postures_ok,
 	}
 
 

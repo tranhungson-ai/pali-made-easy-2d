@@ -7,9 +7,9 @@ extends CharacterBody2D
 ##
 ## The figure is drawn with _draw() using adult anatomical proportions:
 ## total height 80 px, head diameter ~11 px, shoulders at y = -62, hips at -34,
-## knees at -17, with a shaved head and cà sa (antaravāsaka lower robe and uttarāsaṅga
-## upper robe leaving the right shoulder bare, with robe folds and an alms bowl).
-## Vector limbs articulate procedurally with an active walk cycle.
+## neck connecting head to torso without gap, with a shaved head and cà sa
+## (antaravāsaka lower robe and uttarāsaṅga upper robe leaving the right shoulder bare,
+## with robe folds and an alms bowl). Vector limbs articulate procedurally with an active walk cycle.
 
 const SPEED := 190.0
 const RADIUS := 14.0
@@ -28,15 +28,12 @@ const SHADOW := Color(0.0, 0.0, 0.0, 0.22)
 const LINE_WIDTH := 2.6
 
 # --- skeleton proportions (measured upward from feet y = 0) -----------------
-const TOTAL_HEIGHT := 80.0
 const HEAD_RADIUS := 5.5
 const HEAD_Y := -74.5
 const SHOULDER_Y := -62.0
 const HIP_Y := -34.0
-const KNEE_Y := -17.0
 const UPPER_LEG := 17.0
 const LOWER_LEG := 17.0
-const ARM_LENGTH := 24.0
 
 # --- animation --------------------------------------------------------------
 const STEP_HZ := 2.4
@@ -117,16 +114,36 @@ func _draw() -> void:
 	var right_arm_angle := STANCE_ARM - stride * ARM_SWING
 	_draw_bare_arm(right_shoulder, right_arm_angle)
 
-	# 4. Torso with chest and uttarāsaṅga (upper robe covering left shoulder, crossing chest).
+	# 4. Neck bridging head to torso with no gap.
+	_draw_neck(head, shoulder)
+
+	# 5. Torso with chest and uttarāsaṅga (upper robe covering left shoulder, crossing chest).
 	_draw_torso_and_robe(hip, shoulder)
 
-	# 5. Covered left arm and alms bowl (patta).
+	# 6. Covered left arm and alms bowl (patta).
 	var left_shoulder := shoulder + Vector2(-7.0, 1.0)
 	_draw_left_arm_and_bowl(left_shoulder, hip, stride)
 
-	# 6. Shaved head with facial direction dot.
+	# 7. Shaved head with facial direction dot.
 	draw_circle(head, HEAD_RADIUS, SKIN)
 	draw_circle(head + Vector2(0.0, -1.2), HEAD_RADIUS * 0.38, FEATURE_INK)
+
+
+## Neck segment joining the chin (y ~ -69) down to the shoulders (y ~ -62) with no gap.
+func _draw_neck(head: Vector2, shoulder: Vector2) -> void:
+	var chin_y := head.y + HEAD_RADIUS - 1.0 # overlaps slightly into head
+	var base_y := shoulder.y + 1.5           # overlaps slightly into torso
+	var neck_poly := PackedVector2Array([
+		Vector2(-2.4, chin_y),
+		Vector2(2.4, chin_y),
+		Vector2(2.6, base_y),
+		Vector2(-2.6, base_y),
+	])
+	draw_colored_polygon(neck_poly, SKIN)
+	# Soft shadow under chin.
+	draw_line(Vector2(-2.2, chin_y + 1.2), Vector2(2.2, chin_y + 1.2), SKIN_SHADOW, 1.4, true)
+	# Collar contour where uttarāsaṅga wraps near neck base.
+	draw_line(Vector2(-2.6, base_y - 2.0), Vector2(-0.5, base_y), ROBE_SHADOW, 1.8, true)
 
 
 ## Legs drawn in two segments: the lower part below robe hem is visible skin.
