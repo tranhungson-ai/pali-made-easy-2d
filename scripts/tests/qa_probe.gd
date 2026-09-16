@@ -35,22 +35,47 @@ var qa_ok_save := false
 var qa_ok_drills := false
 var qa_ok_world := false
 var qa_ok_pool := false
+var qa_ok_lesson_bound := false
 var qa_summary := ""
 var qa_drill_report := ""
 var qa_world_report := ""
 var qa_pool_report := ""
+var qa_lesson_bound_report := ""
 
 
 # ------------------------------------------------------------- observations
 
 ## Content actually loaded, with the counts a lesson course must have.
 func qa_content() -> Dictionary:
+	var disk_files := 0
+	var dir := DirAccess.open(ContentDB.LESSON_DIR)
+	if dir != null:
+		for f in dir.get_files():
+			if f.begins_with("lesson_") and f.ends_with(".json") and not f.ends_with(".draft.json"):
+				disk_files += 1
+
+	var ready_contiguous := not ContentDB.ready_numbers.is_empty() and ContentDB.ready_numbers[0] == ContentDB.MIN_LESSON
+	for i in range(ContentDB.ready_numbers.size()):
+		if ContentDB.ready_numbers[i] != ContentDB.MIN_LESSON + i:
+			ready_contiguous = false
+			break
+
+	var ready_pools_ok := not ContentDB.ready_numbers.is_empty()
+	for n in ContentDB.ready_numbers:
+		if ContentDB.pool_size(n) <= 0:
+			ready_pools_ok = false
+			break
 	return {
 		"lessons": ContentDB.ready_numbers.size(),
+		"total_lessons": ContentDB.lessons.size(),
+		"disk_files": disk_files,
+		"disk_files_match": disk_files > 0 and disk_files == ContentDB.lessons.size(),
+		"ready_contiguous": ready_contiguous,
 		"lesson_numbers": str(ContentDB.ready_numbers),
 		"exercises": ContentDB.count_exercises(),
 		"authored": ContentDB.count_authored(),
 		"load_errors": ContentDB.load_errors.size(),
+		"ready_pools_ok": ready_pools_ok,
 	}
 
 
@@ -110,10 +135,14 @@ func qa_punna() -> Dictionary:
 	p.award(20, Punna.SOURCE_DANA)
 	var total_after_award: int = p.total
 	var spent: bool = p.spend(50)
+	var spent_after: int = p.spent_total()
+	var available_after: int = p.available()
 	var overspend: bool = p.spend(9999)
 	return {
 		"total_after_award": total_after_award,
 		"spent": spent,
+		"spent_after": spent_after,
+		"available_after": available_after,
 		"total_after_spend": p.total,
 		"overspend_refused": not overspend,
 		"never_negative": p.total >= 0,
@@ -289,8 +318,41 @@ func qa_pool() -> Dictionary:
 			var k := String(e.get("kind", ""))
 			kinds[k] = int(kinds.get(k, 0)) + 1
 			# every question must be gradable
-			if String(e.get("key_status", "")) != "authored":
+			var st := String(e.get("key_status", ""))
+			if st != "authored" and st != "book":
 				unusable += 1
+
+	# --- book-keyed exercise grading probe -------------------------------
+	var book_ex: Dictionary = {}
+	for num in ContentDB.ready_numbers:
+		for e in ContentDB.get_exercises(num):
+			if String(e.get("key_status", "")) == "book":
+				var k := String(e.get("kind", ""))
+				if k == "translate_pali_to_en" and (not (e.get("accepted_en", []) as Array).is_empty() or String(e.get("answer_en", "")) != ""):
+					book_ex = e
+					break
+		if not book_ex.is_empty():
+			break
+	var book_sample_found := not book_ex.is_empty()
+	var book_correct_verdict := ""
+	var book_vi_correct_verdict := ""
+	var book_wrong_verdict := ""
+	if book_sample_found:
+		var accepted_list: Array = book_ex.get("accepted_en", [])
+		var good_ans := String(accepted_list[0]) if not accepted_list.is_empty() else String(book_ex.get("answer_en", "")).strip_edges()
+		book_correct_verdict = String(Grading.grade(book_ex, good_ans).get("verdict", ""))
+		var good_vi := String(book_ex.get("answer_vi", "")).strip_edges()
+		if good_vi == "":
+			var vi_list: Array = book_ex.get("accepted_vi", [])
+			if not vi_list.is_empty():
+				good_vi = String(vi_list[0]).strip_edges()
+		if good_vi != "":
+			book_vi_correct_verdict = String(Grading.grade(book_ex, good_vi).get("verdict", ""))
+		else:
+			book_vi_correct_verdict = "correct"
+		book_wrong_verdict = String(Grading.grade(book_ex, "xyz wrong answer").get("verdict", ""))
+	var pending_ex := {"id": "pending_probe", "kind": "translate_en_to_pali", "key_status": "pending", "accepted_pali": ["Uttiṭṭhāmi."]}
+	var pending_verdict := String(Grading.grade(pending_ex, "Uttiṭṭhāmi.").get("verdict", ""))
 
 	# --- no-repeat bookkeeping -------------------------------------------
 	GameState.mark_asked("qa_probe_item")
@@ -319,6 +381,72 @@ func qa_pool() -> Dictionary:
 		"recent_works": recent_works,
 		"split_works": split_works,
 		"wrong_deferred_seconds": deferred,
+		"book_gradable": book_sample_found and book_correct_verdict == "correct" and book_vi_correct_verdict == "correct",
+		"book_wrong_works": book_wrong_verdict == "wrong",
+		"pending_rejected": pending_verdict == "no_key",
+	}
+
+
+## Bound on lesson unlock and progression against content that actually exists.
+func qa_lesson_bound() -> Dictionary:
+	var saved_state := GameState.to_dict()
+
+	GameState.reset_progress()
+	for n in ContentDB.ready_numbers:
+		GameState.complete_lesson(n)
+
+	var max_unlocked := GameState.max_unlocked_lesson()
+	var max_unlocked_ready := ContentDB.ready_numbers.has(max_unlocked)
+
+	var max_ready: int = ContentDB.ready_numbers.max() if not ContentDB.ready_numbers.is_empty() else 1
+	var out_of_bounds_lesson := max_ready + 1
+	var out_of_bounds_unlocked := GameState.is_lesson_unlocked(out_of_bounds_lesson)
+	var lesson_1_unlocked := GameState.is_lesson_unlocked(1)
+
+	# Progression check: for fresh player, lesson 2 is locked until lesson 1 complete
+	GameState.reset_progress()
+	var fresh_max_unlocked_is_1 := GameState.max_unlocked_lesson() == 1
+	var l2_locked_initially := not GameState.is_lesson_unlocked(2)
+	GameState.complete_lesson(1)
+	var l2_unlocked_after_l1 := GameState.is_lesson_unlocked(2)
+
+	# Fully-progressed player opening drill with pending_lesson == 0
+	for n in ContentDB.ready_numbers:
+		GameState.complete_lesson(n)
+	GameState.pending_lesson = 0
+
+	var packed: PackedScene = load("res://scenes/drills/DrillHost.tscn")
+	var drill_queue_size := -1
+	var selected_lesson := -1
+	if packed != null:
+		var drill: Node = packed.instantiate()
+		add_child(drill)
+		selected_lesson = int(drill.get("lesson_number"))
+		var q: Variant = drill.get("_queue")
+		if typeof(q) == TYPE_ARRAY:
+			drill_queue_size = (q as Array).size()
+		drill.queue_free()
+
+	var drill_lesson_ready := ContentDB.ready_numbers.has(selected_lesson)
+	var drill_queue_non_empty := drill_queue_size > 0
+
+	# Restore state completely and delete any save created during probe
+	GameState.reset_progress()
+	GameState.from_dict(saved_state)
+	SaveSystem.delete_save()
+
+	return {
+		"max_unlocked": max_unlocked,
+		"max_unlocked_ready": max_unlocked_ready,
+		"out_of_bounds_lesson": out_of_bounds_lesson,
+		"out_of_bounds_locked": not out_of_bounds_unlocked,
+		"lesson_1_unlocked": lesson_1_unlocked,
+		"fresh_max_unlocked_is_1": fresh_max_unlocked_is_1,
+		"progression_works": l2_locked_initially and l2_unlocked_after_l1,
+		"selected_lesson": selected_lesson,
+		"drill_lesson_ready": drill_lesson_ready,
+		"drill_queue_size": drill_queue_size,
+		"drill_queue_non_empty": drill_queue_non_empty,
 	}
 
 
@@ -329,7 +457,10 @@ func qa_pool() -> Dictionary:
 
 func qa_run_content() -> bool:
 	var c := qa_content()
-	qa_ok_content = int(c["lessons"]) == 5 \
+	qa_ok_content = int(c["lessons"]) > 0 \
+			and bool(c["disk_files_match"]) \
+			and bool(c["ready_contiguous"]) \
+			and bool(c["ready_pools_ok"]) \
 			and int(c["authored"]) == int(c["exercises"]) \
 			and int(c["load_errors"]) == 0
 	return qa_ok_content
@@ -358,7 +489,10 @@ func qa_run_grading() -> bool:
 func qa_run_punna() -> bool:
 	var p := qa_punna()
 	qa_ok_punna = int(p["total_after_award"]) == 120 \
-			and int(p["total_after_spend"]) == 70 \
+			and int(p["total_after_spend"]) == 120 \
+			and bool(p["spent"]) \
+			and int(p["spent_after"]) == 50 \
+			and int(p["available_after"]) == 70 \
 			and bool(p["overspend_refused"]) \
 			and bool(p["never_negative"])
 	return qa_ok_punna
@@ -407,20 +541,37 @@ func qa_run_pool() -> bool:
 			and int(p["wrong_deferred_seconds"]) > 60 \
 			and int(r["first_size"]) > 0 \
 			and int(r["overlap"]) == 0 \
-			and bool(r["trilingual_prompt"])
+			and bool(r["trilingual_prompt"]) \
+			and bool(p["book_gradable"]) \
+			and bool(p["book_wrong_works"]) \
+			and bool(p["pending_rejected"])
 	return qa_ok_pool
+
+
+func qa_run_lesson_bound() -> bool:
+	var lb := qa_lesson_bound()
+	qa_lesson_bound_report = str(lb)
+	qa_ok_lesson_bound = bool(lb["max_unlocked_ready"]) \
+			and bool(lb["out_of_bounds_locked"]) \
+			and bool(lb["lesson_1_unlocked"]) \
+			and bool(lb["fresh_max_unlocked_is_1"]) \
+			and bool(lb["progression_works"]) \
+			and bool(lb["drill_lesson_ready"]) \
+			and bool(lb["drill_queue_non_empty"])
+	return qa_ok_lesson_bound
 
 
 func qa_ok_all() -> bool:
 	return qa_ok_content and qa_ok_font and qa_ok_grading and qa_ok_punna \
-			and qa_ok_save and qa_ok_drills and qa_ok_world and qa_ok_pool
+			and qa_ok_save and qa_ok_drills and qa_ok_world and qa_ok_pool \
+			and qa_ok_lesson_bound
 
 
 func _qa_summary() -> String:
 	qa_summary = ("content=%s font=%s grading=%s punna=%s save=%s drills=%s "
-			+ "world=%s pool=%s") % [
+			+ "world=%s pool=%s lesson_bound=%s") % [
 		qa_ok_content, qa_ok_font, qa_ok_grading, qa_ok_punna, qa_ok_save,
-		qa_ok_drills, qa_ok_world, qa_ok_pool]
+		qa_ok_drills, qa_ok_world, qa_ok_pool, qa_ok_lesson_bound]
 	return qa_summary
 
 
@@ -434,12 +585,19 @@ func qa_run_all() -> Dictionary:
 	qa_run_drills()
 	qa_run_world()
 	qa_run_pool()
+	qa_run_lesson_bound()
 	_qa_summary()
+	SaveSystem.delete_save()
 	return {
 		"content": qa_ok_content, "font": qa_ok_font, "grading": qa_ok_grading,
 		"punna": qa_ok_punna, "save": qa_ok_save, "drills": qa_ok_drills,
-		"world": qa_ok_world, "pool": qa_ok_pool, "summary": qa_summary,
+		"world": qa_ok_world, "pool": qa_ok_pool, "lesson_bound": qa_ok_lesson_bound,
+		"summary": qa_summary,
 	}
+
+
+func _exit_tree() -> void:
+	SaveSystem.delete_save()
 
 
 # ------------------------------------------------------------- headless run
@@ -461,12 +619,15 @@ func _ready() -> void:
 		g["exact"], g["pronoun_optional"], g["sloppy"], g["sloppy_marks"],
 		g["wrong"], g["pending"], g["ldot_verdict"], g["ldot_marks"]])
 	var p := qa_punna()
-	print("[punna] award=%s spend=%s overspend_refused=%s never_negative=%s" % [
+	print("[punna] award=%s spend=%s spent_after=%s available=%s overspend_refused=%s never_negative=%s" % [
 		p["total_after_award"], p["total_after_spend"],
+		p["spent_after"], p["available_after"],
 		p["overspend_refused"], p["never_negative"]])
 	print("[drills] %s" % qa_drill_report)
 	print("[world] %s" % qa_world_report)
 	print("[pool] %s" % qa_pool_report)
+	print("[lesson_bound] %s" % qa_lesson_bound_report)
 	print("=== %s ===" % qa_summary)
 	print("QA PROBE %s" % ("PASS" if qa_ok_all() else "FAIL"))
+	SaveSystem.delete_save()
 	get_tree().quit(0 if qa_ok_all() else 1)

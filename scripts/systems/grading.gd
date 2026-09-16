@@ -132,7 +132,7 @@ static func mark_twin(candidate: String, accepted: Array) -> String:
 ##     "expected": String,          # the answer to show
 ##     "accepted": Array }          # every acceptable answer
 static func grade(exercise: Dictionary, input: String) -> Dictionary:
-	if String(exercise.get("key_status", "pending")) != "authored":
+	if not String(exercise.get("key_status", "pending")) in ["authored", "book"]:
 		return _no_key()
 
 	var kind := String(exercise.get("kind", ""))

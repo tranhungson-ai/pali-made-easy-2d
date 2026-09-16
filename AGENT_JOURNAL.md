@@ -29,7 +29,7 @@ UI 100% tiếng Việt. Repo: `D:\Project\Godot-Game` (git `main`, private GitHu
 3. **Nội dung**: pipeline tiếng Việt — `decode_vi.py` (font Cambria subset thiếu
    ToUnicode → giải mã bằng glyph-ID map font hệ thống, 771 trang đọc được 100%),
    `build_lessons_vi.py` → draft 36 bài (`data/lessons_vi/`), thiết kế lộ trình
-   `data/lessons_vi/PROGRAM.md`. **READY 12 bài (0–10)**:
+   `data/lessons_vi/PROGRAM.md`. **READY 11 bài (0–10)**:
    - Bài 0 GIỚI THIỆU (mẫu tự/phát âm, PDF 45–49, luôn mở)
    - Bài 1–5: nâng nguồn FINAL (`source.kind: "vi_final"`, text_vi nguyên văn sách)
    - Bài 6–10: curated bởi agy worker, đáp án **key_status "book"** nguyên văn từ
@@ -49,6 +49,10 @@ UI 100% tiếng Việt. Repo: `D:\Project\Godot-Game` (git `main`, private GitHu
    `compute_reward(accuracy)`. Chuỗi failover: **deepseek-v4.1-flash** (OpenCode GO,
    base `https://opencode.ai/zen/go/v1`) → **qwen3.8-flash** (token-plan Aliyun) →
    giữ chấm cục bộ. Key chỉ nằm trong Cloud Run env, KHÔNG trong repo/web.
+6. **Sửa lỗi chấm điểm key_status "book" & QA gate (commit `a76b814`):**
+   - `scripts/systems/grading.gd:135` trước đó từ chối mọi bài tập `key_status: "book"` với `no_key` (`content_db.gd` hỗ trợ `"book"` từ commit `6435e8b` và `drill_host.gd` hỗ trợ từ commit `077773c` nhưng bỏ sót `grading.gd`). Toàn bộ bài 6–10 (118 bài tập) bị ảnh hưởng: trả lời đúng bị báo sai với đáp án rỗng, và do `drill_host.gd:234` chỉ chuyển LLM khi verdict là `wrong` nên `no_key` không bao giờ kích hoạt fallback. Đã sửa: `grading.gd` chấp nhận `"book"` cùng với `"authored"`.
+   - Các assertion `content` và `punna` trong QA probe vốn là snapshot cứng bị lỗi thời, che lấp lỗi thật duy nhất (`pool`). Đã chuyển thành kiểm tra bất biến (invariant); `pwsh -File tools/qa/run_headless.ps1` exit 0 (`QA PROBE PASS`).
+   - `is_lesson_unlocked()` và `max_unlocked_lesson()` trong `game_state.gd` giờ tuân theo `ContentDB.ready_numbers`, người chơi hoàn thành hết bài ready không bị chuyển đến bài chưa có nội dung.
 
 ## 4. Cấu trúc repo quan trọng
 
@@ -99,6 +103,7 @@ deploy/README.md   checklist human-gated từng bước
 8. **MỤC 5 KHÔNG tự triển khai**: mở rộng thành phố/địa điểm mới + bài 11–36 cần
    trình thiết kế (thành phố nào theo kinh điển — ví dụ Rājagaha/Vesālī, địa
    điểm, điều kiện unlock, gắn cụm bài nào) và **chờ chủ dự án duyệt**.
+9. **Giới hạn `ContentDB.MAX_LESSON` = 20 (chưa sửa):** `data/lessons_vi/` có draft đến bài 36 và roadmap làm đến 36. Khi promote bài 21+ vào `data/lessons/`, `validate_shape` sẽ từ chối (`number out of range`) do hằng số `MAX_LESSON = 20`. Cần điều chỉnh `MAX_LESSON` khi mở rộng vượt bài 20.
 
 ## 6. Lệnh thường dùng
 
