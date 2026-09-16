@@ -146,30 +146,31 @@ Adding a new `kind` requires updating `grading.gd` and `DrillHost.tscn` too.
 // cloze
 {
   "id": "gen_l06_c_e_l6_a_1", "kind": "cloze",
-  "prompt_vi": "Điền từ còn thiếu vào chỗ trống (Người đàn ông đi đến tu viện)",
-  "given": "Naro ___ gacchati.",
-  "answer": "vihāraṃ",
-  "gloss_vi": "Người đàn ông đi đến tu viện",
+  "prompt_vi": "Điền từ còn thiếu vào chỗ trống (Mong anh ấy ở đây; anh ấy có thể ở đây, hãy để anh ấy ở đây.)",
+  "given": "So idha ___.",
+  "answer": "vasatu",
+  "gloss_vi": "Mong anh ấy ở đây; anh ấy có thể ở đây, hãy để anh ấy ở đây.",
+  "source_sentence": "So idha vasatu.",
   "key_status": "authored", "generated": true
 }
 
 // word_order
 {
   "id": "gen_l06_wo_e_l6_a_1", "kind": "word_order",
-  "prompt_vi": "Sắp xếp các từ thành câu đúng (Người đàn ông đi đến tu viện)",
-  "given": "gacchati. / Naro / vihāraṃ",
-  "words": ["gacchati.", "Naro", "vihāraṃ"],
-  "answer": "Naro vihāraṃ gacchati.",
-  "gloss_vi": "Người đàn ông đi đến tu viện",
+  "prompt_vi": "Sắp xếp các từ thành câu đúng (Mong anh ấy ở đây; anh ấy có thể ở đây, hãy để anh ấy ở đây.)",
+  "given": "vasatu. / So / idha",
+  "words": ["vasatu.", "So", "idha"],
+  "answer": "So idha vasatu.",
+  "gloss_vi": "Mong anh ấy ở đây; anh ấy có thể ở đây, hãy để anh ấy ở đây.",
   "key_status": "authored", "generated": true
 }
 
 // form_choice
 {
   "id": "gen_l01_fc_pres_terminations_r1_c1", "kind": "form_choice",
-  "prompt_vi": "Chọn dạng đúng: Đuôi động từ thì hiện tại (1 · Số ít)",
-  "given": "1 · Số ít",
-  "choices": ["-mi", "-si", "-ti", "-ma"],
+  "prompt_vi": "Chọn dạng đúng: Đuôi động từ thì hiện tại (thức chỉ định) (Ngôi thứ nhất · Số ít)",
+  "given": "Ngôi thứ nhất · Số ít",
+  "choices": ["-ti", "-mi", "-si", "-ma"],
   "answer": "-mi",
   "key_status": "authored", "generated": true,
   "table_id": "pres_terminations"

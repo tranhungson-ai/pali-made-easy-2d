@@ -491,33 +491,62 @@ func qa_pool() -> Dictionary:
 	var wo_count: int = int(kinds.get("word_order", 0))
 	var fc_count: int = int(kinds.get("form_choice", 0))
 
-	# 1. No form_choice answer comes from a meaning column
-	var meaning_cells := {}
-	for num in ContentDB.ready_numbers:
-		var lesson: Dictionary = ContentDB.get_lesson(num)
-		for t in lesson.get("tables", []):
-			var cols: Array = t.get("columns", [])
-			var meaning_indices: Array[int] = []
-			for j in cols.size():
-				var c_low := String(cols[j]).to_lower()
-				if c_low.contains("nghĩa") or c_low.contains("ý nghĩa") or c_low.contains("meaning"):
-					meaning_indices.append(j)
-			for r in t.get("rows", []):
-				if typeof(r) == TYPE_ARRAY:
-					for mi in meaning_indices:
-						if mi < (r as Array).size():
-							var m_val := String((r as Array)[mi]).strip_edges()
-							if m_val != "":
-								meaning_cells[m_val.to_lower()] = true
+	# 1. Inspect form_choice items directly and independently of the generator:
+	#    - Rejects answers from Lesson 0 (alphabet/phonetics, no paradigm forms)
+	#    - Rejects answers/choices containing Vietnamese characters or tone marks
+	#    - Rejects answers/choices with English grammar labels or question marks
+	#    - Rejects self-revealing items (row label / stem matches answer)
+	const VIETNAMESE_PROBE_CHARS := "đĐáàảãạắằẳẵặấầẩẫậéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ"
+	const ENGLISH_LABELS := ["gutturals", "palatals", "cerebrals", "dentals", "labials"]
 
 	var fc_meaning_leak := 0
+	var fc_l0_count := 0
 	var cloze_dup_words := 0
 	for num in ContentDB.ready_numbers:
 		for e in ContentDB.get_exercise_pool(num):
 			var k := String(e.get("kind", ""))
 			if k == "form_choice":
 				var ans := String(e.get("answer", "")).strip_edges().to_lower()
-				if meaning_cells.has(ans):
+				var is_leak := false
+
+				if num == 0:
+					is_leak = true
+					fc_l0_count += 1
+
+				if not is_leak:
+					for i in VIETNAMESE_PROBE_CHARS.length():
+						if ans.contains(VIETNAMESE_PROBE_CHARS[i]):
+							is_leak = true
+							break
+
+				if not is_leak:
+					if ans.contains("?") or ENGLISH_LABELS.has(ans):
+						is_leak = true
+
+				if not is_leak:
+					var given_str := String(e.get("given", ""))
+					var row_label := given_str.split(" · ")[0].strip_edges().to_lower() if given_str.contains(" · ") else ""
+					if row_label != "":
+						for part in ans.split(","):
+							if part.strip_edges().to_lower() == row_label:
+								is_leak = true
+								break
+
+				if not is_leak:
+					var choices: Array = e.get("choices", [])
+					for c in choices:
+						var c_str := String(c).strip_edges().to_lower()
+						if c_str.contains("?") or ENGLISH_LABELS.has(c_str):
+							is_leak = true
+							break
+						for i in VIETNAMESE_PROBE_CHARS.length():
+							if c_str.contains(VIETNAMESE_PROBE_CHARS[i]):
+								is_leak = true
+								break
+						if is_leak:
+							break
+
+				if is_leak:
 					fc_meaning_leak += 1
 			elif k == "cloze":
 				var hidden := String(e.get("answer", "")).strip_edges().to_lower()
@@ -571,6 +600,8 @@ func qa_pool() -> Dictionary:
 		"word_order_min_ok": wo_count >= 20,
 		"form_choice_min_ok": fc_count >= 20,
 		"fc_meaning_leak": fc_meaning_leak,
+		"fc_l0_count": fc_l0_count,
+		"fc_l0_ok": fc_l0_count == 0,
 		"cloze_dup_words": cloze_dup_words,
 		"wo_deterministic": wo_deterministic,
 	}
@@ -823,6 +854,7 @@ func qa_run_pool() -> bool:
 			and bool(p["word_order_min_ok"]) \
 			and bool(p["form_choice_min_ok"]) \
 			and int(p["fc_meaning_leak"]) == 0 \
+			and int(p["fc_l0_count"]) == 0 \
 			and int(p["cloze_dup_words"]) == 0 \
 			and bool(p["wo_deterministic"])
 	return qa_ok_pool

@@ -154,7 +154,7 @@ func _build_queue() -> void:
 	_queue.clear()
 	var kinds := ["translate_en_to_pali", "translate_pali_to_en", "find_base",
 			"conjugate", "decline", "identify_case", "table_cell", "answer_in_pali",
-			"cloze", "word_order", "form_choice"]
+			"cloze"]
 	var usable := []
 	for e in ContentDB.get_exercise_pool(lesson_number):
 		var k := String(e.get("kind", ""))
@@ -218,8 +218,6 @@ func _prompt_for(e: Dictionary) -> String:
 		"table_cell": return "Điền vào ô trống của bảng"
 		"answer_in_pali": return "Trả lời bằng tiếng Pali"
 		"cloze": return "Điền từ còn thiếu vào chỗ trống"
-		"word_order": return "Sắp xếp các từ thành câu đúng"
-		"form_choice": return "Chọn dạng đúng"
 	return "Trả lời"
 
 
@@ -239,10 +237,6 @@ func _stimulus_for(e: Dictionary) -> String:
 		"table_cell":
 			return String(e.get("given", ""))
 		"cloze":
-			return String(e.get("given", ""))
-		"word_order":
-			return String(e.get("given", ""))
-		"form_choice":
 			return String(e.get("given", ""))
 	return String(e.get("given", ""))
 	return String(e.get("given", ""))

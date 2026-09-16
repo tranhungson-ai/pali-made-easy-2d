@@ -26,6 +26,19 @@ extends RefCounted
 const PREFIX := "gen_"
 const PUNCTUATION_CHARS := " .,;:!?'\"„‟“”‘’()-–—/√"
 
+const FORM_HEADER_ALLOWLIST := [
+	"số ít", "số nhiều", "sg", "pl",
+	"cách", "chủ cách", "đối cách", "sử dụng cách", "xuất xứ", "chỉ định", "sở thuộc", "định sở", "hô cách",
+	"nominative", "accusative", "instrumental", "dative", "ablative", "genitive", "locative", "vocative",
+	"thì", "hiện tại", "tương lai", "quá khứ", "mệnh lệnh",
+	"present", "future", "past", "imperative", "aorist", "optative",
+	"danh động từ", "nguyên thể", "phân từ", "bị động",
+	"gerund", "infinitive", "participle", "passive",
+	"đuôi", "biến đổi đuôi", "ending", "termination",
+]
+
+const VIETNAMESE_SPECIFIC_CHARS := "đĐáàảãạắằẳẵặấầẩẫậéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ"
+
 
 ## All extra exercises for one lesson, in a stable order.
 static func generate_for_lesson(lesson: Dictionary) -> Array:
@@ -133,9 +146,10 @@ static func _from_table(t: Dictionary, tag: String) -> Array:
 
 
 ## 4-choice form questions from paradigm tables.
-## Columns containing "nghĩa" / "Ý nghĩa" / "Meaning" and column 0 are excluded.
+## Only columns matching the form header allowlist and containing valid Pali forms are accepted.
+## Lesson 0 (alphabet/pronunciation tables) and non-form columns are excluded.
 ## Distractors: 2 from same column in different rows + 1 from same row in different column.
-## If 3 distinct distractors cannot be gathered, the cell is skipped.
+## If 3 distinct distractors cannot be gathered or the cell reveals its own answer, it is skipped.
 static func _from_table_form_choice(t: Dictionary, tag: String) -> Array:
 	var cols: Array = t.get("columns", [])
 	var rows: Array = t.get("rows", [])
@@ -144,13 +158,9 @@ static func _from_table_form_choice(t: Dictionary, tag: String) -> Array:
 
 	var tid := String(t.get("id", "table"))
 	var form_cols: Array[int] = []
-	for j in cols.size():
-		if j == 0:
-			continue
-		var col_name := String(cols[j]).to_lower()
-		if col_name.contains("nghĩa") or col_name.contains("ý nghĩa") or col_name.contains("meaning"):
-			continue
-		form_cols.append(j)
+	for j in range(1, cols.size()):
+		if _is_form_header(String(cols[j])):
+			form_cols.append(j)
 
 	if form_cols.is_empty():
 		return []
@@ -162,10 +172,20 @@ static func _from_table_form_choice(t: Dictionary, tag: String) -> Array:
 			continue
 		var row_arr := r as Array
 		var row_label := String(row_arr[0]).strip_edges()
+		var row_lower := row_label.to_lower()
 
 		for c_idx in form_cols:
 			var ans := String(row_arr[c_idx]).strip_edges()
-			if ans == "":
+			if ans == "" or not _is_pali_form_cell(ans):
+				continue
+
+			# Reject items that reveal their own answer in the row label (e.g. stem equals inflected form)
+			var is_self_revealing := false
+			for part in ans.split(","):
+				if part.strip_edges().to_lower() == row_lower:
+					is_self_revealing = true
+					break
+			if is_self_revealing:
 				continue
 
 			# Candidates from same column in different rows
@@ -177,7 +197,7 @@ static func _from_table_form_choice(t: Dictionary, tag: String) -> Array:
 				if typeof(other_r) != TYPE_ARRAY or (other_r as Array).size() != cols.size():
 					continue
 				var val := String((other_r as Array)[c_idx]).strip_edges()
-				if val != "" and val != ans and not same_col.has(val):
+				if val != "" and val != ans and _is_pali_form_cell(val) and not same_col.has(val):
 					same_col.append(val)
 
 			# Candidates from same row in different form columns
@@ -186,7 +206,7 @@ static func _from_table_form_choice(t: Dictionary, tag: String) -> Array:
 				if other_c_idx == c_idx:
 					continue
 				var val := String(row_arr[other_c_idx]).strip_edges()
-				if val != "" and val != ans and not same_row.has(val):
+				if val != "" and val != ans and _is_pali_form_cell(val) and not same_row.has(val):
 					same_row.append(val)
 
 			# Require 2 distinct from same_col and 1 from same_row, all distinct from ans and each other
@@ -408,3 +428,25 @@ static func _deterministic_shuffle(items: Array, seed_val: int) -> Array:
 		arr[i] = arr[j]
 		arr[j] = tmp
 	return arr
+
+
+static func _is_form_header(header: String) -> bool:
+	var h := header.to_lower()
+	if h.contains("nghĩa") or h.contains("ý nghĩa") or h.contains("meaning"):
+		return false
+	for kw in FORM_HEADER_ALLOWLIST:
+		if h.contains(kw):
+			return true
+	return false
+
+
+static func _is_pali_form_cell(cell: String) -> bool:
+	var s := cell.strip_edges()
+	if s == "" or s.length() > 35:
+		return false
+	for ch in VIETNAMESE_SPECIFIC_CHARS:
+		if s.contains(ch):
+			return false
+	if s.contains("?") or s.contains("/"):
+		return false
+	return true
