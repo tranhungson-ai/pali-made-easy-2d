@@ -1,0 +1,211 @@
+# Plan — Sāvatthī theo tỉ lệ người, và ba trạm ôn tập mới
+
+Decision record: `docs/decisions/0002-world-art-and-review-drills.md`
+
+**Baseline:** để trống cho tới khi commit mang decision record và plan này
+tồn tại — điền SHA thật ở commit kế tiếp, đúng như `995c3ca` đã làm cho
+`0001`.
+
+## Goal
+
+Người chơi và sáu NPC cao 80 px, mặc cà sa phân biệt được bằng hình; Bảo
+Tháp, nhà và rừng ở tỉ lệ khớp với người và chi tiết hơn hẳn; sân chơi
+2600 x 1500 với một khu rừng thật; và ba trạm ôn tập mới — điền khuyết câu,
+sắp xếp câu, trắc nghiệm dạng biến tố — sinh bài từ dữ liệu 11 bài đã
+ready, chấm được, và mở được từ NPC ngoài thế giới.
+
+Ngoài tầm với: không có thành phố hay bài học mới; hệ token UI không đổi;
+ba loại bài tập mới không được author tay mà chỉ sinh tự động.
+
+## Allowed scope
+
+```
+scripts/world/player.gd
+scripts/world/place_art.gd
+scripts/world/world.gd
+scripts/systems/exercise_gen.gd
+scripts/systems/grading.gd
+scripts/drills/drill_host.gd
+scripts/drills/word_order_drill.gd          (mới)
+scripts/drills/form_choice_drill.gd         (mới)
+scenes/drills/WordOrder.tscn                (mới)
+scenes/drills/FormChoice.tscn               (mới)
+scripts/tests/qa_probe.gd
+tools/pali_extract/validate_content.py
+tools/pali_extract/SCHEMA.md
+docs/decisions/0002-world-art-and-review-drills.md
+docs/decisions/0002-world-art-and-review-drills.plan.md
+AGENT_JOURNAL.md
+```
+
+**Mang theo mà không cần liệt kê:** file `.uid` mà Godot sinh cho
+`word_order_drill.gd`, `form_choice_drill.gd` và hai scene mới — theo gotcha
+`AGENT_JOURNAL.md` §5.10, repo track 75 file `.uid` và bỏ sót chúng là lỗi.
+Đã kiểm: `tools/pali_extract/test_validator.py` **không** test `kind` (chỉ
+test charset và round-trip) nên nó không cần sửa; `tools/qa/vertical_slice.json`
+liệt kê 7 flag và không phủ `qa_ok_pool`/`qa_ok_lesson_bound` nên nó cũng
+đứng ngoài — ghi nhận, không hấp thụ.
+
+## Forbidden scope
+
+- `scripts/ui/design_tokens.gd`, `scripts/ui/menu_art.gd`, `scripts/ui/*` —
+  `0001` đã cố ý tách palette ngoài trời khỏi hệ token; lượt này không nối
+  chúng lại và cũng không cho world chạy theo light/dark.
+- `resources/theme/*` — không đổi font hay theme.
+- `data/lessons/`, `data/lessons_vi/`, `tools/pali_extract/build_lessons_vi.py`,
+  `decode_vi.py`, `extract.py` — không curate, không sinh lại nội dung.
+- `scripts/drills/memory_drill.gd`, `vocab_drill.gd`, `table_drill.gd` —
+  năm drill hiện có không đổi hành vi. Tên file gợi liên quan vì chúng cũng
+  là drill, nhưng không loại nào trong số chúng bị đụng.
+- `backend/`, `deploy/`, `vercel.json` — không deploy trong lượt này.
+- `AGENTS.md`, `CLAUDE.md` — không đụng.
+
+## Execution envelope
+
+**Protected dirty paths:** cây làm việc sạch tại thời điểm lập plan; nếu lúc
+dispatch có path bẩn mới, Control dừng thay vì trộn quyền sở hữu.
+
+**Branch / base / remote / PR:** nhánh `dely/savatthi-art-and-review-drills`
+tạo từ `main`, remote `origin`, pull request nhắm `main`.
+
+**Phase pins (từ `AGENTS.md`):** implement = `agy` /
+`gemini-3.8-flash-high` / `high`; review = `claude` / `default` / `max`.
+
+**Authority:** được tạo nhánh, commit **chỉ** các path thuộc scope, chạy
+gate, push nhánh đã nêu, và mở hoặc cập nhật pull request. Không được merge,
+force-push, stash, reset, clean, hay sửa bất cứ gì ngoài scope.
+
+## Tasks
+
+Ba task, chạy tuần tự; mỗi task một implementer mới.
+
+### 1. Nhân vật, NPC và công trình theo tỉ lệ người
+
+**Behaviour.** Người chơi cao 80 px với cà sa (`antaravāsaka` + `uttarāsaṅga`
+phủ vai trái, lộ vai phải), đầu trọc, tay chân màu da, còn walk cycle hiện
+có. `PlaceArt` vẽ được sáu dáng người phân biệt bằng màu y và tư thế, một
+Bảo Tháp ~190 px có đủ ba tầng đế / bán cầu / harmikā / chóp nhiều vòng ô,
+một nhà ~240 x 190 px có nền, bậc, hai cửa sổ, bốn cột hiên và mái hai lớp,
+và bốn dáng cây.
+
+**Direction.** Giữ `_draw()`; đặt hằng số tỉ lệ theo người lớn (đầu ~11 px,
+vai ở `-62`, hông ở `-34`, gối ở `-17`) thay vì nhân hệ số các hằng số cũ,
+vì `HEAD_RADIUS = 5.5` trên thân 39.5 px là tỉ lệ chibi, không phải tỉ lệ
+người. Thêm `PlaceArt.tint: Color` để chở màu y; dáng chọn bằng `kind`
+(`npc`, `npc_bowl`, `npc_sit`, `npc_anjali`). Cây thêm ba dáng nữa bên cạnh
+`_tree()` hiện có. Bảo Tháp và nhà vẽ theo cùng lối `draw_rect` /
+`draw_colored_polygon` đang dùng — không kéo asset ngoài vào.
+
+**Files.** `scripts/world/player.gd`, `scripts/world/place_art.gd`.
+
+**Focused verification.** Probe đọc hằng số kích thước mới; ảnh chụp world
+để người đọc phán hình dáng.
+
+**Document impact.** Không tài liệu nào sở hữu `player.gd`/`place_art.gd`
+ngoài chính chúng; `AGENT_JOURNAL.md` §4 liệt kê `scripts/ui/` nhưng không
+liệt kê `scripts/world/`, nên lượt này bổ sung dòng đó ở task 3.
+
+### 2. Ba loại bài tập mới: sinh, chấm, và hai scene click
+
+**Behaviour.** `exercise_gen.gd` sinh `cloze`, `word_order` và `form_choice`
+từ 89 câu Pali ≥ 3 từ và 131 hàng bảng; `grading.gd` chấm cả ba; `cloze`
+chạy trong `DrillHost` qua `kind_filter`; `word_order` và `form_choice` có
+scene riêng; validator và `SCHEMA.md` chấp nhận và mô tả ba kind.
+
+**Direction.** Ba kind vào `SHORT_KINDS` (`grading.gd:54-55`) để dùng lại
+đường so khớp `answer` cùng `almost`/`missing_marks`. `cloze` che **từ dài
+nhất không lặp lại** trong câu; `word_order` xáo bằng seed tất định theo id
+câu; `form_choice` chọn cột đáp án bằng cách loại cột 0 và loại cột có tiêu
+đề chứa "nghĩa"/"Ý nghĩa"/"Meaning", lấy nhiễu 2 cùng cột khác hàng + 1 cùng
+hàng khác cột, và **bỏ qua ô không gom đủ 3 nhiễu phân biệt**. Item sinh ra
+giữ quy ước `key_status: "authored"`, `generated: true` như
+`exercise_gen.gd` đang làm. Nhân dịp này sửa hai điểm lạc hậu của
+`SCHEMA.md`: enum `key_status` thiếu `book`, enum `kind` thiếu `table_cell`.
+
+**Files.** `scripts/systems/exercise_gen.gd`, `scripts/systems/grading.gd`,
+`scripts/drills/drill_host.gd`, `scripts/drills/word_order_drill.gd` (mới),
+`scripts/drills/form_choice_drill.gd` (mới), `scenes/drills/WordOrder.tscn`
+(mới), `scenes/drills/FormChoice.tscn` (mới),
+`tools/pali_extract/validate_content.py`, `tools/pali_extract/SCHEMA.md`,
+`scripts/tests/qa_probe.gd` (phần drill).
+
+**Focused verification.** `qa_pool()` đếm item theo từng kind mới;
+`qa_run_grading()` có case đúng / sai / thiếu dấu cho cả ba;
+`qa_drills()` instantiate bảy scene thay vì năm.
+
+**Document impact.** `SCHEMA.md` sở hữu enum `kind` nên phải sửa cùng lượt —
+đây là tài liệu duy nhất mô tả hợp đồng exercise. `AGENT_JOURNAL.md` §3 nhận
+mục mới ở task 3.
+
+### 3. Bố trí lại thế giới, mở rộng sân, và nối ba trạm
+
+**Behaviour.** Sân trong 2600 x 1500 với ground và tường bao dựng lại theo
+biên mới; cổng đông có khe hở thật; clamp người chơi nới tương ứng; camera
+zoom 1.3; khu rừng ~800 x 500 với 30–45 cây bốn dáng và lối đi vào giữa;
+sáu NPC đứng đúng chỗ, ba NPC mới mở đúng ba trạm; mọi toạ độ cũ được đặt
+lại chứ không nhân hệ số.
+
+**Direction.** Đưa các con số biên thành hằng số có tên
+(`PLAY_HALF_EXTENTS`, `FOREST_*`) để probe đọc được thay vì chôn trong thân
+hàm. `_activate()` thêm ba nhánh; trạm `cloze` mở `DrillHost` với
+`kind_filter = "cloze"`, hai trạm kia mở scene riêng. Nếu một vị trí cũ
+không còn hợp lý ở sân mới, đặt lại theo cụm chức năng (khu học phía tây,
+chợ phía đông, rừng phía nam), không giữ nguyên toạ độ cũ.
+
+**Files.** `scripts/world/world.gd`, `scripts/tests/qa_probe.gd` (phần
+world), `AGENT_JOURNAL.md`.
+
+**Focused verification.** `qa_world()` kiểm sáu NPC với màu y phân biệt, sự
+tồn tại của ba trạm mới, biên sân và clamp khớp nhau, số cây trong rừng, và
+việc `_activate` trên từng NPC mới dẫn tới đúng đích.
+
+**Document impact.** `AGENT_JOURNAL.md` §3 (việc đã xong), §4 (cấu trúc
+repo — thêm dòng `scripts/world/`), §7 (việc kế tiếp) phải khớp trạng thái
+sau lượt này.
+
+## Acceptance
+
+| Requirement | Instrument | Counterexample | Observed red |
+| --- | --- | --- | --- |
+| Người chơi cao ~80 px và mặc cà sa | `qa_art()` đọc hằng số chiều cao, và ảnh chụp world | Nhân vật vẫn 39.5 px, chỉ đổi màu vàng — probe so hằng số bắt được. Hình to nhưng vẫn là stickman trần một màu: chỉ **người đọc ảnh** bắt được | |
+| Sáu NPC phân biệt được bằng hình, không chỉ caption | `qa_world()` đòi ≥ 5 màu `tint` phân biệt trên sáu NPC | Thêm ba NPC nhưng dùng lại `_person()` cũ, chỉ khác caption — probe so tập `tint` thấy một màu, fail | |
+| Bảo Tháp ≥ 190 px, nhà ≥ 240 px, cây có ≥ 4 dáng, rừng ≥ 30 cây | `qa_art()` đọc hằng số; `qa_world()` đếm cây | Bảo Tháp giữ 36.6 px và thêm hai vòng trang trí — probe so hằng số bắt được | |
+| Sân ≥ 2600 x 1500, clamp và zoom khớp | `qa_world()` so `PLAY_HALF_EXTENTS` với biên rừng và đọc zoom | Mở rộng ground nhưng quên clamp: người chơi vẫn bị chặn ở ±760 và **không vào được rừng mới** — probe so clamp với toạ độ rừng, fail | |
+| Ba kind mới sinh được item | `qa_pool()` đếm item theo kind, mỗi kind ≥ 20 | Kind có trong whitelist `drill_host.gd` nhưng `exercise_gen.gd` không sinh — đếm ra 0, fail. Đây đúng hình dạng lỗi `vocab_recall` | |
+| Ba kind mới chấm được đúng / sai / thiếu dấu | `qa_run_grading()` thêm case cho từng kind | Kind sinh ra, hiện lên, người chơi trả lời đúng, và `grade()` trả `no_key` vì thiếu nhánh — probe thấy `no_key` thay vì `correct`, fail | |
+| `form_choice` không lấy đáp án từ cột nghĩa | `qa_pool()` đối chiếu `answer` của mọi item `form_choice` với tập giá trị của cột nghĩa trong bảng nguồn | Sinh từ mọi cột: hỏi "dạng biến tố" nhưng đáp án là "Đức Phật" (`table_l10_nom_sg` có cột "Ý nghĩa") — probe thấy `answer` nằm trong cột nghĩa, fail | |
+| `cloze` không che từ lặp lại trong câu | `qa_pool()` đếm số lần từ bị che xuất hiện trong câu gốc, phải bằng 1 | Che từ xuất hiện hai lần: câu có hai đáp án đúng, người chơi trả lời đúng bị báo sai — probe đếm ra 2, fail | |
+| `word_order` cho cùng một đề ở hai lần sinh | `qa_pool()` sinh pool hai lần và so thứ tự xáo của cùng id | Dùng `RandomNumberGenerator` không seed: cùng câu ra đề khác nhau mỗi lần, người chơi học thuộc vị trí nút — probe so hai lần, fail | |
+| Ba NPC mới mở đúng trạm | `qa_world()` gọi `_activate` trên từng area mới và kiểm đích đến | NPC được đặt ra nhưng `_activate` thiếu nhánh: bấm E không có gì xảy ra — probe gọi và thấy đích không đổi, fail | |
+| Gate cũ vẫn xanh | `pwsh -File tools/qa/run_headless.ps1` exit 0 | Item sinh ra thiếu `key_status` hợp lệ làm `unusable > 0` — gate đỏ | |
+
+**Cannot be observed:** hình dáng cà sa có ra cà sa không, Bảo Tháp có
+"trang nghiêm" không, khu rừng có cảm giác rộng không, và khung hình có tụt
+không. Không instrument nào trong repo đo được bốn thứ này; chúng được phán
+bằng ảnh chụp do người đọc, và giới hạn đó được ghi ở đây thay vì che bằng
+một probe đo hằng số rồi gọi đó là bằng chứng.
+
+## Stop conditions
+
+- `form_choice` không gom đủ 3 nhiễu phân biệt cho phần lớn bảng → phần
+  lớn item bị bỏ, số sinh ra quá ít để là một loại bài tập: `NEEDS_REPLAN`,
+  không tự nới quy tắc nhiễu.
+- `world.gd` không giữ được chín địa điểm hiện có ở sân mới mà không phải
+  bỏ bớt → `BLOCKED`.
+- Việc dựng lại tường/cổng đòi mở editor hoặc export → `BLOCKED`; không tự
+  mở editor (`AGENT_JOURNAL.md` §5.5).
+- Giả định chỉ đúng trên một nền: các lệnh gate dưới đây đã chạy được trên
+  Windows với `D:/Project/tools/godot/...`; chưa kiểm trên nền nào khác, và
+  lượt này không cần kiểm.
+
+## Closure gates
+
+```bash
+# từ D:/Project/Godot-Game
+"D:/Project/tools/godot/Godot_v4.7.2-stable_win64_console.exe" --headless --path "D:/Project/Godot-Game" --quit-after 40
+pwsh -File tools/qa/run_headless.ps1
+python tools/pali_extract/validate_content.py --lessons 0 1 2 3 4 5 6 7 8 9 10
+```
+
+Báo cáo mỗi gate bằng lệnh nguyên văn, dòng tóm tắt nguyên văn, và exit
+code. Gate nào bị bỏ thì ghi rõ ranh giới và lý do không quan sát được.
