@@ -26,9 +26,11 @@ extends Node
 const Grading := preload("res://scripts/systems/grading.gd")
 const Punna := preload("res://scripts/systems/punna.gd")
 const FontAudit := preload("res://scripts/tests/font_audit.gd")
+const DesignTokens := preload("res://scripts/ui/design_tokens.gd")
 
 var qa_ok_content := false
 var qa_ok_font := false
+var qa_ok_font_roles := false
 var qa_ok_grading := false
 var qa_ok_punna := false
 var qa_ok_save := false
@@ -37,6 +39,7 @@ var qa_ok_world := false
 var qa_ok_pool := false
 var qa_ok_lesson_bound := false
 var qa_summary := ""
+var qa_font_roles_report := ""
 var qa_drill_report := ""
 var qa_world_report := ""
 var qa_pool_report := ""
@@ -81,20 +84,24 @@ func qa_content() -> Dictionary:
 
 ## Every non-ASCII character the content uses must be renderable by the theme font.
 func qa_font() -> Dictionary:
-	var audit: Dictionary = FontAudit.new().audit()
+	var font: Font = DesignTokens.get_font(DesignTokens.ROLE_PALI)
+	if font == null:
+		font = load("res://resources/theme/pali_font.tres")
 	var missing := ""
-	var font: Font = load("res://resources/theme/pali_font.tres")
 	var content_chars := ContentDB.collect_non_ascii_chars()
 	for ch in content_chars:
-		if not font.has_char(ch.unicode_at(0)):
+		if font != null and not font.has_char(ch.unicode_at(0)):
 			missing += ch
 	return {
-		"baseline_ok": audit.get("ok", false),
-		"baseline_missing": String(audit.get("missing", "")),
 		"content_chars": content_chars.length(),
 		"content_missing": missing,
-		"resolved_font": String(audit.get("resolved_font", "")),
+		"resolved_font": font.get_font_name() if font != null else "",
 	}
+
+
+## Each typography role must render its required character set.
+func qa_font_roles() -> Dictionary:
+	return FontAudit.new().audit()
 
 
 ## The grading contract, probed with Pali the book actually teaches.
@@ -468,8 +475,15 @@ func qa_run_content() -> bool:
 
 func qa_run_font() -> bool:
 	var f := qa_font()
-	qa_ok_font = String(f["content_missing"]) == "" and bool(f["baseline_ok"])
+	qa_ok_font = String(f["content_missing"]) == ""
 	return qa_ok_font
+
+
+func qa_run_font_roles() -> bool:
+	var fr := qa_font_roles()
+	qa_ok_font_roles = bool(fr.get("ok", false))
+	qa_font_roles_report = String(fr.get("report", ""))
+	return qa_ok_font_roles
 
 
 func qa_run_grading() -> bool:
@@ -562,15 +576,15 @@ func qa_run_lesson_bound() -> bool:
 
 
 func qa_ok_all() -> bool:
-	return qa_ok_content and qa_ok_font and qa_ok_grading and qa_ok_punna \
+	return qa_ok_content and qa_ok_font and qa_ok_font_roles and qa_ok_grading and qa_ok_punna \
 			and qa_ok_save and qa_ok_drills and qa_ok_world and qa_ok_pool \
 			and qa_ok_lesson_bound
 
 
 func _qa_summary() -> String:
-	qa_summary = ("content=%s font=%s grading=%s punna=%s save=%s drills=%s "
+	qa_summary = ("content=%s font=%s font_roles=%s grading=%s punna=%s save=%s drills=%s "
 			+ "world=%s pool=%s lesson_bound=%s") % [
-		qa_ok_content, qa_ok_font, qa_ok_grading, qa_ok_punna, qa_ok_save,
+		qa_ok_content, qa_ok_font, qa_ok_font_roles, qa_ok_grading, qa_ok_punna, qa_ok_save,
 		qa_ok_drills, qa_ok_world, qa_ok_pool, qa_ok_lesson_bound]
 	return qa_summary
 
@@ -579,6 +593,7 @@ func _qa_summary() -> String:
 func qa_run_all() -> Dictionary:
 	qa_run_content()
 	qa_run_font()
+	qa_run_font_roles()
 	qa_run_grading()
 	qa_run_punna()
 	qa_run_save()
@@ -589,9 +604,10 @@ func qa_run_all() -> Dictionary:
 	_qa_summary()
 	SaveSystem.delete_save()
 	return {
-		"content": qa_ok_content, "font": qa_ok_font, "grading": qa_ok_grading,
-		"punna": qa_ok_punna, "save": qa_ok_save, "drills": qa_ok_drills,
-		"world": qa_ok_world, "pool": qa_ok_pool, "lesson_bound": qa_ok_lesson_bound,
+		"content": qa_ok_content, "font": qa_ok_font, "font_roles": qa_ok_font_roles,
+		"grading": qa_ok_grading, "punna": qa_ok_punna, "save": qa_ok_save,
+		"drills": qa_ok_drills, "world": qa_ok_world, "pool": qa_ok_pool,
+		"lesson_bound": qa_ok_lesson_bound,
 		"summary": qa_summary,
 	}
 
@@ -614,6 +630,10 @@ func _ready() -> void:
 	var fnt := qa_font()
 	print("[font] resolved='%s' content_chars=%s missing='%s'" % [
 		fnt["resolved_font"], fnt["content_chars"], fnt["content_missing"]])
+	var fr := qa_font_roles()
+	if qa_font_roles_report.is_empty():
+		qa_font_roles_report = String(fr.get("report", ""))
+	print("[font_roles] %s" % qa_font_roles_report)
 	var g := qa_grading()
 	print("[grading] exact=%s pronoun=%s sloppy=%s marks='%s' wrong=%s pending=%s ldot=%s/%s" % [
 		g["exact"], g["pronoun_optional"], g["sloppy"], g["sloppy_marks"],
