@@ -27,6 +27,7 @@ const Grading := preload("res://scripts/systems/grading.gd")
 const Punna := preload("res://scripts/systems/punna.gd")
 const FontAudit := preload("res://scripts/tests/font_audit.gd")
 const DesignTokens := preload("res://scripts/ui/design_tokens.gd")
+const ExerciseGen := preload("res://scripts/systems/exercise_gen.gd")
 
 var qa_ok_content := false
 var qa_ok_font := false
@@ -209,6 +210,23 @@ func qa_grading() -> Dictionary:
 			{"id": "ldot", "kind": "find_base", "key_status": "authored",
 			"answer": "ka\u1E37\u0101"}, "kala")
 	var ldot_marks: PackedStringArray = ldot["missing_marks"]
+
+	# Probes for three new exercise kinds: correct, almost, wrong
+	var ex_cloze := {"id": "qa_c", "kind": "cloze", "key_status": "authored", "answer": "vihāro"}
+	var cloze_exact := Grading.grade(ex_cloze, "vihāro")
+	var cloze_almost := Grading.grade(ex_cloze, "viharo")
+	var cloze_wrong := Grading.grade(ex_cloze, "gacchati")
+
+	var ex_wo := {"id": "qa_wo", "kind": "word_order", "key_status": "authored", "answer": "Buddho vihāraṃ gacchati."}
+	var wo_exact := Grading.grade(ex_wo, "Buddho vihāraṃ gacchati.")
+	var wo_almost := Grading.grade(ex_wo, "Buddho viharam gacchati.")
+	var wo_wrong := Grading.grade(ex_wo, "gacchati Buddho vihāraṃ.")
+
+	var ex_fc := {"id": "qa_fc", "kind": "form_choice", "key_status": "authored", "answer": "buddhā"}
+	var fc_exact := Grading.grade(ex_fc, "buddhā")
+	var fc_almost := Grading.grade(ex_fc, "buddha")
+	var fc_wrong := Grading.grade(ex_fc, "dhammo")
+
 	return {
 		"exact": String(exact["verdict"]),
 		"pronoun_optional": String(pronoun["verdict"]),
@@ -218,6 +236,9 @@ func qa_grading() -> Dictionary:
 		"pending": String(pending["verdict"]),
 		"ldot_verdict": String(ldot["verdict"]),
 		"ldot_marks": " ".join(ldot_marks),
+		"cloze_ok": String(cloze_exact["verdict"]) == "correct" and String(cloze_almost["verdict"]) == "almost" and String(cloze_wrong["verdict"]) == "wrong",
+		"wo_ok": String(wo_exact["verdict"]) == "correct" and String(wo_almost["verdict"]) == "almost" and String(wo_wrong["verdict"]) == "wrong",
+		"fc_ok": String(fc_exact["verdict"]) == "correct" and String(fc_almost["verdict"]) == "almost" and String(fc_wrong["verdict"]) == "wrong",
 	}
 
 
@@ -291,6 +312,8 @@ func qa_drills() -> Dictionary:
 		"vocab_recall": _probe_drill("res://scenes/drills/VocabRecall.tscn", "_items"),
 		"vocab_match": _probe_drill("res://scenes/drills/VocabMatch.tscn", "_items"),
 		"table_rows": _probe_drill("res://scenes/drills/TableDrill.tscn", "_rows"),
+		"word_order": _probe_drill("res://scenes/drills/WordOrder.tscn", "_items"),
+		"form_choice": _probe_drill("res://scenes/drills/FormChoice.tscn", "_items"),
 	}
 
 
@@ -463,6 +486,70 @@ func qa_pool() -> Dictionary:
 	var deferred := due - now
 	GameState.reset_progress()
 
+	# --- three new exercise kinds checks ---------------------------------
+	var cloze_count: int = int(kinds.get("cloze", 0))
+	var wo_count: int = int(kinds.get("word_order", 0))
+	var fc_count: int = int(kinds.get("form_choice", 0))
+
+	# 1. No form_choice answer comes from a meaning column
+	var meaning_cells := {}
+	for num in ContentDB.ready_numbers:
+		var lesson: Dictionary = ContentDB.get_lesson(num)
+		for t in lesson.get("tables", []):
+			var cols: Array = t.get("columns", [])
+			var meaning_indices: Array[int] = []
+			for j in cols.size():
+				var c_low := String(cols[j]).to_lower()
+				if c_low.contains("nghĩa") or c_low.contains("ý nghĩa") or c_low.contains("meaning"):
+					meaning_indices.append(j)
+			for r in t.get("rows", []):
+				if typeof(r) == TYPE_ARRAY:
+					for mi in meaning_indices:
+						if mi < (r as Array).size():
+							var m_val := String((r as Array)[mi]).strip_edges()
+							if m_val != "":
+								meaning_cells[m_val.to_lower()] = true
+
+	var fc_meaning_leak := 0
+	var cloze_dup_words := 0
+	for num in ContentDB.ready_numbers:
+		for e in ContentDB.get_exercise_pool(num):
+			var k := String(e.get("kind", ""))
+			if k == "form_choice":
+				var ans := String(e.get("answer", "")).strip_edges().to_lower()
+				if meaning_cells.has(ans):
+					fc_meaning_leak += 1
+			elif k == "cloze":
+				var hidden := String(e.get("answer", "")).strip_edges().to_lower()
+				var src := String(e.get("source_sentence", ""))
+				if src != "":
+					var word_matches := 0
+					for tok in src.split(" ", false):
+						var cleaned := ExerciseGen._clean_word(tok).to_lower()
+						if cleaned == hidden:
+							word_matches += 1
+					if word_matches != 1:
+						cloze_dup_words += 1
+
+	# 2. word_order deals the same item identically twice
+	var wo_deterministic := true
+	for num in ContentDB.ready_numbers:
+		var lesson_dict: Dictionary = ContentDB.get_lesson(num)
+		var gen1 := ExerciseGen.generate_for_lesson(lesson_dict)
+		var gen2 := ExerciseGen.generate_for_lesson(lesson_dict)
+		var wo_map1 := {}
+		for item in gen1:
+			if String(item.get("kind", "")) == "word_order":
+				wo_map1[String(item.get("id", ""))] = item.get("words", [])
+		for item in gen2:
+			if String(item.get("kind", "")) == "word_order":
+				var iid := String(item.get("id", ""))
+				if not wo_map1.has(iid) or wo_map1[iid] != item.get("words", []):
+					wo_deterministic = false
+					break
+		if not wo_deterministic:
+			break
+
 	return {
 		"per_lesson": str(per_lesson),
 		"total_pool": total_pool,
@@ -477,6 +564,15 @@ func qa_pool() -> Dictionary:
 		"book_gradable": book_sample_found and book_correct_verdict == "correct" and book_vi_correct_verdict == "correct",
 		"book_wrong_works": book_wrong_verdict == "wrong",
 		"pending_rejected": pending_verdict == "no_key",
+		"cloze_count": cloze_count,
+		"word_order_count": wo_count,
+		"form_choice_count": fc_count,
+		"cloze_min_ok": cloze_count >= 20,
+		"word_order_min_ok": wo_count >= 20,
+		"form_choice_min_ok": fc_count >= 20,
+		"fc_meaning_leak": fc_meaning_leak,
+		"cloze_dup_words": cloze_dup_words,
+		"wo_deterministic": wo_deterministic,
 	}
 
 
@@ -656,7 +752,10 @@ func qa_run_grading() -> bool:
 			and String(g["ldot_verdict"]) == "almost" \
 			and String(g["ldot_marks"]).contains("ḷ") \
 			and String(g["wrong"]) == "wrong" \
-			and String(g["pending"]) == "no_key"
+			and String(g["pending"]) == "no_key" \
+			and bool(g.get("cloze_ok", false)) \
+			and bool(g.get("wo_ok", false)) \
+			and bool(g.get("fc_ok", false))
 	return qa_ok_grading
 
 
@@ -685,7 +784,8 @@ func qa_run_drills() -> bool:
 	qa_drill_report = str(d)
 	qa_ok_drills = int(d["drill_host"]) > 0 and int(d["memory"]) > 0 \
 			and int(d["vocab_recall"]) > 0 and int(d["vocab_match"]) > 0 \
-			and int(d["table_rows"]) > 0
+			and int(d["table_rows"]) > 0 \
+			and int(d["word_order"]) > 0 and int(d["form_choice"]) > 0
 	return qa_ok_drills
 
 
@@ -718,7 +818,13 @@ func qa_run_pool() -> bool:
 			and bool(r["trilingual_prompt"]) \
 			and bool(p["book_gradable"]) \
 			and bool(p["book_wrong_works"]) \
-			and bool(p["pending_rejected"])
+			and bool(p["pending_rejected"]) \
+			and bool(p["cloze_min_ok"]) \
+			and bool(p["word_order_min_ok"]) \
+			and bool(p["form_choice_min_ok"]) \
+			and int(p["fc_meaning_leak"]) == 0 \
+			and int(p["cloze_dup_words"]) == 0 \
+			and bool(p["wo_deterministic"])
 	return qa_ok_pool
 
 

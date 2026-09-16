@@ -52,7 +52,7 @@ const PUNCTUATION := [
 
 ## Short-answer kinds whose key lives in "answer".
 const SHORT_KINDS := ["find_base", "conjugate", "decline", "identify_case",
-		"table_cell"]
+		"table_cell", "cloze", "word_order", "form_choice"]
 
 ## Translation / free-answer kinds eligible for LLM fallback.
 const LLM_KINDS := ["translate_pali_to_en", "translate_en_to_pali", "answer_in_pali", "vocab_recall"]
