@@ -120,6 +120,8 @@ func register_drill_result(drill_id: String, correct: int, total: int,
 # ---------------------------------------------------------------- lessons
 
 func is_lesson_unlocked(n: int) -> bool:
+	if not ContentDB.ready_numbers.has(n):
+		return false
 	return n <= 1 or completed_lessons.has(n - 1)
 
 
@@ -136,8 +138,10 @@ func complete_lesson(n: int) -> void:
 
 ## Highest lesson the player may currently study.
 func max_unlocked_lesson() -> int:
+	var max_ready: int = ContentDB.ready_numbers.max() if not ContentDB.ready_numbers.is_empty() else 1
+	var limit: int = mini(ContentDB.MAX_LESSON, max_ready)
 	var n := 1
-	while n + 1 <= ContentDB.MAX_LESSON and is_lesson_unlocked(n + 1):
+	while n + 1 <= limit and is_lesson_unlocked(n + 1):
 		n += 1
 	return n
 
