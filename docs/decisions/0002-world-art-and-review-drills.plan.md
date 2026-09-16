@@ -2,9 +2,8 @@
 
 Decision record: `docs/decisions/0002-world-art-and-review-drills.md`
 
-**Baseline:** để trống cho tới khi commit mang decision record và plan này
-tồn tại — điền SHA thật ở commit kế tiếp, đúng như `995c3ca` đã làm cho
-`0001`.
+**Baseline:** `49bcda0` — commit mang decision record và plan này, trên nhánh
+`dely/savatthi-art-and-review-drills`. Mọi diff của lượt này tính từ đó.
 
 ## Goal
 
