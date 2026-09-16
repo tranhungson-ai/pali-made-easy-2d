@@ -122,7 +122,7 @@ Get-Content "D:\Project\Hera-Backup\<timestamp>\MANIFEST.txt" | Select-String "s
 ## Checklist xác minh
 
 - [ ] `D:\Project\tools\hera\hera.exe version` → `1.1.0`
-- [ ] `D:\Project\tools\godot\` có `Godot_v4.7.2-stable_win64.exe` và bản `.console.exe`
+- [ ] `D:\Project\tools\godot\` có `Godot_v4.7.2-stable_win64.exe` và bản `_console.exe`
 - [ ] `D:\Project\Godot-Game\project.godot` tồn tại và có `[editor_plugins]`
 - [ ] `D:\Project\Godot-Game\addons\hera_agent_godot\plugin.cfg` tồn tại
 - [ ] `D:\Project\Godot-Game\.agents\skills\hera-godot\SKILL.md` tồn tại, frontmatter có `name: hera-godot`
@@ -182,7 +182,7 @@ D:\Project\
 ├── tools\
 │   ├── godot\
 │   │   ├── Godot_v4.7.2-stable_win64.exe
-│   │   ├── Godot_v4.7.2-stable_win64.console.exe
+│   │   ├── Godot_v4.7.2-stable_win64_console.exe
 │   │   ├── Open-Project.cmd
 │   │   └── editor_data\          # chi khi self-contained mode hoat dong
 │   └── hera\
@@ -191,12 +191,11 @@ D:\Project\
 │   ├── project.godot
 │   ├── addons\hera_agent_godot\
 │   ├── scenes\boot\Boot.tscn
-│   ├── scripts\main.gd
+│   ├── scripts\
 │   └── .agents\skills\
 │       ├── hera-godot\
 │       └── hera-godot-ui-theme-qa\
 └── Hera-Backup\
-    ├── backup-hera.ps1
     ├── RESTORE.md
     └── <YYYY-MM-DD_HHMM>\
         ├── Godot-Game\
