@@ -143,6 +143,41 @@ giữ quy ước `key_status: "authored"`, `generated: true` như
 đây là tài liệu duy nhất mô tả hợp đồng exercise. `AGENT_JOURNAL.md` §3 nhận
 mục mới ở task 3.
 
+### 2b. Trả lại 34 item `form_choice` bị loại oan
+
+**Sinh ra từ `REPLAN_OR_SPLIT`.** Task 2 đã dùng hết một pass remediation của
+nó: re-review chấp nhận việc sửa finding gốc (26 item sai và 7 item tự lộ đáp
+án đều biến mất, probe mới độc lập và đã được chứng minh biết đỏ bằng hai
+mutation), nhưng bác bỏ kết quả vì sửa quá tay. Đây là task riêng, không phải
+vòng sửa thứ hai của task 2.
+
+**Behaviour.** `form_choice` trở lại **224** item: giữ nguyên 49 item bị loại
+đúng (36 ở lesson 0, 6 adverbs, 7 tự lộ đáp án) và trả lại 34 item bị loại
+oan.
+
+**Direction.** Re-review xác định đúng hai nguyên nhân, cả hai đều là quy tắc
+tuỳ tiện chứ không phải phán đoán về dạng Pali:
+
+1. Ô mang gloss tiếng Việt trong ngoặc bị loại, trong khi 75/190 item còn lại
+   vẫn giữ gloss tiếng Anh (`dhāvāmi (I run)`). Bất nhất: phải kiểm phần dạng
+   **trước** dấu `" ("` thay vì kiểm cả ô.
+2. Trần 35 ký tự cắt oan: `Tumhe kiṇissatha (You will purchase)` (36 ký tự) bị
+   loại còn `Tumhe desessatha (You will expound)` (35 ký tự) được giữ — lệch
+   đúng một ký tự. Bỏ trần tuỳ tiện.
+
+Năm bảng paradigm bị ảnh hưởng: `table_l6_dhav`, `table_l6_as`, `table_l6_ki`,
+`table_l8_dhav`, `table_l8_as` — hiện còn 0 item.
+
+**Files.** `scripts/systems/exercise_gen.gd`, `scripts/tests/qa_probe.gd`
+(vùng drill).
+
+**Focused verification.** `qa_pool()` đếm số bảng đóng góp ít nhất một item
+`form_choice`; năm bảng trên phải khác 0, và `form_choice_count` phải là 224
+chứ không phải 190.
+
+**Document impact.** Không tài liệu nào sở hữu hai file này ngoài chính chúng;
+`SCHEMA.md` đã mô tả `form_choice` từ task 2 và không đổi.
+
 ### 3. Bố trí lại thế giới, mở rộng sân, và nối ba trạm
 
 **Behaviour.** Sân trong 2600 x 1500 với ground và tường bao dựng lại theo
@@ -178,7 +213,7 @@ sau lượt này.
 | Bảo Tháp ≥ 190 px và cây có ≥ 4 dáng | `qa_art()` đọc đúng những hằng số mà lệnh vẽ thật sự dùng | Bảo Tháp giữ 36.6 px và thêm hai vòng trang trí — probe so hằng số bắt được. Probe đọc một hằng số không lệnh vẽ nào dùng thì cũng "pass" trong khi hình không đổi — đã xảy ra thật ở review vòng 1 với `DEFAULT_HUT_SIZE` | |
 | (task 3) Hai nhà trong world ≥ 240 × 190 px, rừng ≥ 30 cây | `qa_world()` đọc `size_hint` của hai art `hut` trong cây scene World, và đếm cây | Probe đọc một hằng số mặc định thay vì `size_hint` thật: hai nhà vẫn vẽ từ hộp va chạm 120 × 120 và 90 × 90, nhỏ hơn cả nhân vật — probe thấy `size_hint` cũ và fail. Row này **không** thuộc task 1: `world.gd` mới là nơi đặt kích thước nhà, và nó thuộc task 3 | |
 | Sân ≥ 2600 x 1500, clamp và zoom khớp | `qa_world()` so `PLAY_HALF_EXTENTS` với biên rừng và đọc zoom | Mở rộng ground nhưng quên clamp: người chơi vẫn bị chặn ở ±760 và **không vào được rừng mới** — probe so clamp với toạ độ rừng, fail | |
-| Ba kind mới sinh được item | `qa_pool()` đếm item theo kind, mỗi kind ≥ 20 | Kind có trong whitelist `drill_host.gd` nhưng `exercise_gen.gd` không sinh — đếm ra 0, fail. Đây đúng hình dạng lỗi `vocab_recall` | |
+| Ba kind mới sinh được item, và không bảng hợp lệ nào bị loại oan | `qa_pool()` đếm item theo kind (mỗi kind ≥ 20) **và** đếm số bảng đóng góp ít nhất một item `form_choice` — phải bằng số bảng thật sự có cột dạng | Kind có trong whitelist `drill_host.gd` nhưng `exercise_gen.gd` không sinh — đếm ra 0, fail. Vế thứ hai bắt lỗi ngược lại: một vị từ quá chặt loại oan item hợp lệ; `form_choice` tụt 273 → 190 vẫn ≥ 20 nên ngưỡng sàn một mình vẫn xanh — đã xảy ra thật ở task 2 | |
 | Ba kind mới chấm được đúng / sai / thiếu dấu | `qa_run_grading()` thêm case cho từng kind | Kind sinh ra, hiện lên, người chơi trả lời đúng, và `grade()` trả `no_key` vì thiếu nhánh — probe thấy `no_key` thay vì `correct`, fail | |
 | `form_choice` không lấy đáp án từ cột nghĩa | `qa_pool()` đối chiếu `answer` của mọi item `form_choice` với tập giá trị của cột nghĩa trong bảng nguồn | Sinh từ mọi cột: hỏi "dạng biến tố" nhưng đáp án là "Đức Phật" (`table_l10_nom_sg` có cột "Ý nghĩa") — probe thấy `answer` nằm trong cột nghĩa, fail | |
 | `cloze` không che từ lặp lại trong câu | `qa_pool()` đếm số lần từ bị che xuất hiện trong câu gốc, phải bằng 1 | Che từ xuất hiện hai lần: câu có hai đáp án đúng, người chơi trả lời đúng bị báo sai — probe đếm ra 2, fail | |
