@@ -1,5 +1,9 @@
 [gd_resource type="Theme" load_steps=2 format=3]
 
+; Design System v2 (parchment)
+; Base theme preserves default_font pointing to pali_font.tres (Segoe UI fallback)
+; and default_font_size = 16. Dynamic light/dark tokens are managed via DesignTokens.
+
 [ext_resource type="SystemFont" path="res://resources/theme/pali_font.tres" id="1_pali"]
 
 [resource]

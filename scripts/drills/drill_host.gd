@@ -15,6 +15,7 @@ extends Control
 const Grading := preload("res://scripts/systems/grading.gd")
 const Punna := preload("res://scripts/systems/punna.gd")
 const Strings := preload("res://scripts/l10n/strings_vi.gd")
+const DesignTokens := preload("res://scripts/ui/design_tokens.gd")
 
 ## Which lesson to drill. Defaults to the first unlocked lesson.
 @export var lesson_number: int = 0
@@ -57,7 +58,7 @@ func _build_ui() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 
 	var bg := ColorRect.new()
-	bg.color = Color(0.10, 0.10, 0.13)
+	bg.color = DesignTokens.get_color("ground")
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 
@@ -74,25 +75,38 @@ func _build_ui() -> void:
 	margin.add_child(col)
 
 	_title = Label.new()
+	_title.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_DISPLAY))
 	_title.add_theme_font_size_override("font_size", 26)
+	_title.add_theme_color_override("font_color", DesignTokens.get_color("ink"))
 	col.add_child(_title)
 
 	_progress = Label.new()
+	_progress.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_UI))
 	_progress.add_theme_font_size_override("font_size", 15)
+	_progress.add_theme_color_override("font_color", DesignTokens.get_color("ink_soft"))
 	col.add_child(_progress)
 
 	_prompt = Label.new()
+	_prompt.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_UI))
 	_prompt.add_theme_font_size_override("font_size", 17)
+	_prompt.add_theme_color_override("font_color", DesignTokens.get_color("ink_soft"))
 	_prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(_prompt)
 
 	_given = Label.new()
+	_given.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_PALI))
 	_given.add_theme_font_size_override("font_size", 30)
+	_given.add_theme_color_override("font_color", DesignTokens.get_color("ink"))
 	_given.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(_given)
 
 	_input = LineEdit.new()
+	_input.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_PALI))
 	_input.add_theme_font_size_override("font_size", 22)
+	_input.add_theme_color_override("font_color", DesignTokens.get_color("ink"))
+	_input.add_theme_color_override("font_placeholder_color", DesignTokens.get_color("ink_soft"))
+	_input.add_theme_stylebox_override("normal", DesignTokens.button_box(DesignTokens.get_color("surface"), DesignTokens.get_color("line_strong")))
+	_input.add_theme_stylebox_override("focus", DesignTokens.button_box(DesignTokens.get_color("surface"), DesignTokens.get_color("kim")))
 	_input.placeholder_text = Strings.t(Strings.TYPING_HINT)
 	_input.text_submitted.connect(func(_t): _on_check())
 	col.add_child(_input)
@@ -104,20 +118,24 @@ func _build_ui() -> void:
 	_check_button = Button.new()
 	_check_button.text = Strings.t(Strings.CHECK)
 	_check_button.pressed.connect(_on_check)
+	DesignTokens.apply_button_style(_check_button)
 	row.add_child(_check_button)
 
 	_next_button = Button.new()
 	_next_button.text = Strings.t(Strings.NEXT)
 	_next_button.pressed.connect(_on_next)
 	_next_button.disabled = true
+	DesignTokens.apply_button_style(_next_button)
 	row.add_child(_next_button)
 
 	var back := Button.new()
 	back.text = Strings.t(Strings.BACK)
 	back.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/ui/MainMenu.tscn"))
+	DesignTokens.apply_button_style(back)
 	row.add_child(back)
 
 	_feedback = Label.new()
+	_feedback.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_UI))
 	_feedback.add_theme_font_size_override("font_size", 18)
 	_feedback.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(_feedback)
@@ -240,7 +258,7 @@ func _on_check() -> void:
 	_check_button.disabled = true
 	_next_button.disabled = true
 	_feedback.text = "Đang kiểm tra…"
-	_feedback.modulate = Color(0.8, 0.8, 0.8)
+	_feedback.modulate = DesignTokens.get_color("ink_soft")
 
 	var http := HTTPRequest.new()
 	http.timeout = 25.0
@@ -284,7 +302,7 @@ func _apply_grading_result(r: Dictionary) -> void:
 			_feedback.text = fb
 		else:
 			_feedback.text = Strings.t(Strings.FB_CORRECT)
-		_feedback.modulate = Color(0.5, 1.0, 0.6)
+		_feedback.modulate = DesignTokens.get_color("ok")
 	elif verdict == Grading.VERDICT_ALMOST:
 		_streak += 1
 		if fb != "":
@@ -293,14 +311,14 @@ func _apply_grading_result(r: Dictionary) -> void:
 			var marks: PackedStringArray = r.get("missing_marks", PackedStringArray())
 			var which := " ".join(marks) if marks.size() > 0 else String(r.get("expected", ""))
 			_feedback.text = Strings.tf(Strings.FB_ALMOST, [which])
-		_feedback.modulate = Color(1.0, 0.85, 0.4)
+		_feedback.modulate = DesignTokens.get_color("nila")
 	else:
 		_streak = 0
 		if fb != "":
 			_feedback.text = fb
 		else:
 			_feedback.text = Strings.tf(Strings.FB_WRONG, [String(r.get("expected", ""))])
-		_feedback.modulate = Color(1.0, 0.55, 0.55)
+		_feedback.modulate = DesignTokens.get_color("bad")
 
 	GameState.note_answer(_streak > 0)
 	_input.editable = false
@@ -334,7 +352,7 @@ func _finish() -> void:
 			Punna.SOURCE_BHAVANA)
 	GameState.complete_lesson(lesson_number)
 	GameState.save_progress()
-	_feedback.modulate = Color(0.5, 1.0, 0.6)
+	_feedback.modulate = DesignTokens.get_color("ok")
 	_feedback.text = "%s  (%d/%d)\n%s" % [
 		Strings.tf(Strings.MERIT_EARNED, [int(reward["award"])]),
 		_correct, _attempted,

@@ -53,6 +53,11 @@ UI 100% tiếng Việt. Repo: `D:\Project\Godot-Game` (git `main`, private GitHu
    - `scripts/systems/grading.gd:135` trước đó từ chối mọi bài tập `key_status: "book"` với `no_key` (`content_db.gd` hỗ trợ `"book"` từ commit `6435e8b` và `drill_host.gd` hỗ trợ từ commit `077773c` nhưng bỏ sót `grading.gd`). Toàn bộ bài 6–10 (118 bài tập) bị ảnh hưởng: trả lời đúng bị báo sai với đáp án rỗng, và do `drill_host.gd:234` chỉ chuyển LLM khi verdict là `wrong` nên `no_key` không bao giờ kích hoạt fallback. Đã sửa: `grading.gd` chấp nhận `"book"` cùng với `"authored"`.
    - Các assertion `content` và `punna` trong QA probe vốn là snapshot cứng bị lỗi thời, che lấp lỗi thật duy nhất (`pool`). Đã chuyển thành kiểm tra bất biến (invariant); `pwsh -File tools/qa/run_headless.ps1` exit 0 (`QA PROBE PASS`).
    - `is_lesson_unlocked()` và `max_unlocked_lesson()` trong `game_state.gd` giờ tuân theo `ContentDB.ready_numbers`, người chơi hoàn thành hết bài ready không bị chuyển đến bài chưa có nội dung.
+7. **Design System v2 & tương phản màu chữ (dely/design-system-v2):**
+   - Đưa hệ thống token tập trung vào `scripts/ui/design_tokens.gd` (nguồn duy nhất từ `notebooklm-debate/public/index.html`), hỗ trợ palette hai chế độ sáng/tối (light/dark ground).
+   - Tách biệt vai trò font: `ROLE_PALI` (Literata Italic/SemiBold với fallback `pali_font.tres`), `ROLE_UI` (Be Vietnam Pro), `ROLE_DISPLAY` (Literata SemiBold), giải quyết triệt để vấn đề tofu box tiếng Pali.
+   - Sửa tương phản đạt chuẩn WCAG AA (≥ 4.5:1 chữ thường, ≥ 3:1 chữ lớn) trên nền parchment sáng `#F6E7D7` và tối `#1A110C`: dùng `ink` và `ink_soft` cho chữ, `nila` cho phản hồi "gần đúng" và ô khuyết bảng chia, `bad` cho lỗi/báo sai, `ok` cho đúng; giữ `kim` cho viền/focus/trang trí.
+   - Gộp danh sách màu cờ Phật giáo về một nguồn `FLAG_TOKEN_KEYS` duy nhất tra cứu trực tiếp qua palette active.
 
 ## 4. Cấu trúc repo quan trọng
 
@@ -62,7 +67,7 @@ scenes/            Boot.tscn (main), ui/MainMenu.tscn + Journal, world/World,
 scripts/autoload/  ContentDB (MIN_LESSON 0, MAX 20), SaveSystem (schema v2,
                    user://save_v1.json), GameState (punna/srs/Esc), CloudSync
                    (local-first, API base web = Cloud Run URL)
-scripts/ui/        main_menu.gd, menu_art.gd, journal.gd
+scripts/ui/        main_menu.gd, menu_art.gd, journal.gd, design_tokens.gd
 scripts/systems/   grading.gd (local + LLM payload/merge), punna.gd, exercise_gen.gd
 backend/           Express TS: /health, /auth/verify, /auth/code, /save, /leaderboard, /grade
 data/lessons/      lesson_NN.json READY (game chỉ đọc sẵn .json; .draft bị bỏ qua)

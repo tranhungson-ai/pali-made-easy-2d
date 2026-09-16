@@ -13,6 +13,7 @@ extends Control
 const Grading := preload("res://scripts/systems/grading.gd")
 const Punna := preload("res://scripts/systems/punna.gd")
 const Strings := preload("res://scripts/l10n/strings_vi.gd")
+const DesignTokens := preload("res://scripts/ui/design_tokens.gd")
 
 const ITEMS_PER_ROUND := 6
 
@@ -77,7 +78,7 @@ func _pick_items() -> void:
 func _build_ui() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	var bg := ColorRect.new()
-	bg.color = Color(0.10, 0.10, 0.14)
+	bg.color = DesignTokens.get_color("ground")
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 
@@ -96,19 +97,30 @@ func _build_ui() -> void:
 	_title = Label.new()
 	_title.text = ("Từ vựng - nối cặp" if mode == "match" else "Từ vựng - nhớ lại") \
 			+ " · " + Strings.tf(Strings.LESSON_LABEL, [lesson_number])
+	_title.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_DISPLAY))
 	_title.add_theme_font_size_override("font_size", 26)
+	_title.add_theme_color_override("font_color", DesignTokens.get_color("ink"))
 	col.add_child(_title)
 
 	_progress = Label.new()
+	_progress.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_UI))
 	_progress.add_theme_font_size_override("font_size", 15)
+	_progress.add_theme_color_override("font_color", DesignTokens.get_color("ink_soft"))
 	col.add_child(_progress)
 
 	_prompt = Label.new()
+	_prompt.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_PALI))
 	_prompt.add_theme_font_size_override("font_size", 28)
+	_prompt.add_theme_color_override("font_color", DesignTokens.get_color("ink"))
 	col.add_child(_prompt)
 
 	_input = LineEdit.new()
+	_input.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_PALI))
 	_input.add_theme_font_size_override("font_size", 22)
+	_input.add_theme_color_override("font_color", DesignTokens.get_color("ink"))
+	_input.add_theme_color_override("font_placeholder_color", DesignTokens.get_color("ink_soft"))
+	_input.add_theme_stylebox_override("normal", DesignTokens.button_box(DesignTokens.get_color("surface"), DesignTokens.get_color("line_strong")))
+	_input.add_theme_stylebox_override("focus", DesignTokens.button_box(DesignTokens.get_color("surface"), DesignTokens.get_color("kim")))
 	_input.placeholder_text = Strings.t(Strings.TYPING_HINT)
 	_input.text_submitted.connect(func(_t): _on_check())
 	col.add_child(_input)
@@ -124,19 +136,23 @@ func _build_ui() -> void:
 	_check = Button.new()
 	_check.text = Strings.t(Strings.CHECK)
 	_check.pressed.connect(_on_check)
+	DesignTokens.apply_button_style(_check)
 	row.add_child(_check)
 
 	_next = Button.new()
 	_next.text = Strings.t(Strings.NEXT)
 	_next.pressed.connect(_on_next)
+	DesignTokens.apply_button_style(_next)
 	row.add_child(_next)
 
 	var back := Button.new()
 	back.text = Strings.t(Strings.BACK)
 	back.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/world/World.tscn"))
+	DesignTokens.apply_button_style(back)
 	row.add_child(back)
 
 	_feedback = Label.new()
+	_feedback.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_UI))
 	_feedback.add_theme_font_size_override("font_size", 18)
 	_feedback.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(_feedback)
@@ -184,14 +200,14 @@ func _on_check() -> void:
 	var known: bool = Grading.counts_as_known(verdict)
 	if known:
 		_right += 1
-		_feedback.modulate = Color(0.5, 1.0, 0.6)
+		_feedback.modulate = DesignTokens.get_color("ok")
 		_feedback.text = Strings.t(Strings.FB_CORRECT)
 	else:
-		_feedback.modulate = Color(1.0, 0.55, 0.55)
+		_feedback.modulate = DesignTokens.get_color("bad")
 		_feedback.text = Strings.tf(Strings.FB_WRONG, [pali])
 	if verdict == Grading.VERDICT_ALMOST:
 		var marks: PackedStringArray = r["missing_marks"]
-		_feedback.modulate = Color(1.0, 0.85, 0.4)
+		_feedback.modulate = DesignTokens.get_color("nila")
 		_feedback.text = Strings.tf(Strings.FB_ALMOST,
 				[" ".join(marks) if marks.size() > 0 else pali])
 	GameState.note_answer(known)
@@ -217,6 +233,7 @@ func _start_match() -> void:
 	_next.hide()
 	_prompt.text = "Nối từ Pali với nghĩa của nó."
 	if _items.size() < 2:
+		_feedback.modulate = DesignTokens.get_color("bad")
 		_feedback.text = "Bài này không đủ từ để nối cặp."
 		return
 	_left_buttons.clear()
@@ -236,6 +253,8 @@ func _start_match() -> void:
 		b.text = String(v.get("pali", ""))
 		b.set_meta("vid", String(v.get("id", "")))
 		b.pressed.connect(_on_left_pressed.bind(b))
+		DesignTokens.apply_button_style(b)
+		b.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_PALI))
 		left.add_child(b)
 		_left_buttons.append(b)
 
@@ -248,6 +267,8 @@ func _start_match() -> void:
 		b.text = vvi if vvi != "" else String(v.get("en", ""))
 		b.set_meta("vid", String(v.get("id", "")))
 		b.pressed.connect(_on_right_pressed.bind(b))
+		DesignTokens.apply_button_style(b)
+		b.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_UI))
 		right.add_child(b)
 		_right_buttons.append(b)
 
@@ -258,9 +279,9 @@ func _on_left_pressed(b: Button) -> void:
 	if b.disabled:
 		return
 	if _picked_left != null:
-		_picked_left.modulate = Color(1, 1, 1)
+		_picked_left.modulate = Color.WHITE
 	_picked_left = b
-	b.modulate = Color(1.0, 0.9, 0.5)
+	b.modulate = DesignTokens.get_color("kim")
 
 
 func _on_right_pressed(b: Button) -> void:
@@ -276,15 +297,15 @@ func _on_right_pressed(b: Button) -> void:
 		_right += 1
 		_picked_left.disabled = true
 		b.disabled = true
-		_picked_left.modulate = Color(0.6, 1.0, 0.6)
-		b.modulate = Color(0.6, 1.0, 0.6)
-		_feedback.modulate = Color(0.5, 1.0, 0.6)
+		_picked_left.modulate = DesignTokens.get_color("ok")
+		b.modulate = DesignTokens.get_color("ok")
+		_feedback.modulate = DesignTokens.get_color("ok")
 		_feedback.text = Strings.t(Strings.FB_CORRECT)
 		_pairs_left -= 1
 	else:
-		_picked_left.modulate = Color(1.0, 0.5, 0.5)
-		b.modulate = Color(1.0, 0.5, 0.5)
-		_feedback.modulate = Color(1.0, 0.55, 0.55)
+		_picked_left.modulate = DesignTokens.get_color("bad")
+		b.modulate = DesignTokens.get_color("bad")
+		_feedback.modulate = DesignTokens.get_color("bad")
 		_feedback.text = Strings.tf(Strings.FB_WRONG,
 				[String(_items[_idx_of(want)].get("pali", ""))])
 	_picked_left = null
@@ -313,7 +334,7 @@ func _finish() -> void:
 			"vocab_%s_l%02d" % [mode, lesson_number], _right, _asked,
 			Punna.SOURCE_BHAVANA)
 	GameState.save_progress()
-	_feedback.modulate = Color(0.5, 1.0, 0.6)
+	_feedback.modulate = DesignTokens.get_color("ok")
 	_feedback.text = "%s  (%d/%d)" % [
 		Strings.tf(Strings.MERIT_EARNED, [int(reward["award"])]), _right, _asked]
 	_prompt.text = ""

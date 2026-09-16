@@ -13,6 +13,7 @@ extends Control
 const Grading := preload("res://scripts/systems/grading.gd")
 const Punna := preload("res://scripts/systems/punna.gd")
 const Strings := preload("res://scripts/l10n/strings_vi.gd")
+const DesignTokens := preload("res://scripts/ui/design_tokens.gd")
 
 @export var lesson_number: int = 0
 ## Optional: a specific table id. Empty means "the lesson's first table".
@@ -65,7 +66,7 @@ func _pick_table() -> void:
 func _build_ui() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	var bg := ColorRect.new()
-	bg.color = Color(0.10, 0.10, 0.13)
+	bg.color = DesignTokens.get_color("ground")
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 
@@ -83,15 +84,21 @@ func _build_ui() -> void:
 
 	var title := Label.new()
 	title.text = "Bảng chia · " + Strings.tf(Strings.LESSON_LABEL, [lesson_number])
+	title.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_DISPLAY))
 	title.add_theme_font_size_override("font_size", 26)
+	title.add_theme_color_override("font_color", DesignTokens.get_color("ink"))
 	col.add_child(title)
 
 	_progress = Label.new()
+	_progress.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_UI))
 	_progress.add_theme_font_size_override("font_size", 15)
+	_progress.add_theme_color_override("font_color", DesignTokens.get_color("ink_soft"))
 	col.add_child(_progress)
 
 	_caption = Label.new()
+	_caption.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_UI))
 	_caption.add_theme_font_size_override("font_size", 18)
+	_caption.add_theme_color_override("font_color", DesignTokens.get_color("ink_soft"))
 	_caption.text = String(_table.get("caption_vi", ""))
 	col.add_child(_caption)
 
@@ -102,11 +109,18 @@ func _build_ui() -> void:
 	col.add_child(_grid)
 
 	_prompt = Label.new()
+	_prompt.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_PALI))
 	_prompt.add_theme_font_size_override("font_size", 20)
+	_prompt.add_theme_color_override("font_color", DesignTokens.get_color("ink"))
 	col.add_child(_prompt)
 
 	_input = LineEdit.new()
+	_input.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_PALI))
 	_input.add_theme_font_size_override("font_size", 22)
+	_input.add_theme_color_override("font_color", DesignTokens.get_color("ink"))
+	_input.add_theme_color_override("font_placeholder_color", DesignTokens.get_color("ink_soft"))
+	_input.add_theme_stylebox_override("normal", DesignTokens.button_box(DesignTokens.get_color("surface"), DesignTokens.get_color("line_strong")))
+	_input.add_theme_stylebox_override("focus", DesignTokens.button_box(DesignTokens.get_color("surface"), DesignTokens.get_color("kim")))
 	_input.placeholder_text = Strings.t(Strings.TYPING_HINT)
 	_input.text_submitted.connect(func(_t): _on_check())
 	col.add_child(_input)
@@ -118,20 +132,24 @@ func _build_ui() -> void:
 	_check = Button.new()
 	_check.text = Strings.t(Strings.CHECK)
 	_check.pressed.connect(_on_check)
+	DesignTokens.apply_button_style(_check)
 	row.add_child(_check)
 
 	_next = Button.new()
 	_next.text = Strings.t(Strings.NEXT)
 	_next.disabled = true
 	_next.pressed.connect(_on_next)
+	DesignTokens.apply_button_style(_next)
 	row.add_child(_next)
 
 	var back := Button.new()
 	back.text = Strings.t(Strings.BACK)
 	back.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/world/World.tscn"))
+	DesignTokens.apply_button_style(back)
 	row.add_child(back)
 
 	_feedback = Label.new()
+	_feedback.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_UI))
 	_feedback.add_theme_font_size_override("font_size", 18)
 	col.add_child(_feedback)
 
@@ -144,26 +162,27 @@ func _render_grid() -> void:
 	if _table.is_empty():
 		return
 	for c in _table.get("columns", []):
-		_grid.add_child(_cell(String(c), Color(0.70, 0.75, 0.85)))
+		_grid.add_child(_cell(String(c), DesignTokens.get_color("ink_soft")))
 	for i in _rows.size():
 		var r: Array = _rows[i]
 		for j in r.size():
 			var text := String(r[j])
-			var colour := Color(0.92, 0.92, 0.92)
+			var colour := DesignTokens.get_color("ink")
 			if j == _hidden_col:
 				if i < _index:
-					colour = Color(0.55, 1.0, 0.65)   # already answered
+					colour = DesignTokens.get_color("ok")   # already answered
 				else:
 					text = "?"
-					colour = Color(1.0, 0.85, 0.45)
+					colour = DesignTokens.get_color("nila")
 			_grid.add_child(_cell(text, colour))
 
 
 func _cell(text: String, colour: Color) -> Label:
 	var l := Label.new()
 	l.text = text
+	l.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_PALI))
 	l.add_theme_font_size_override("font_size", 18)
-	l.modulate = colour
+	l.add_theme_color_override("font_color", colour)
 	return l
 
 
@@ -207,14 +226,14 @@ func _on_check() -> void:
 	var known: bool = Grading.counts_as_known(verdict)
 	if known:
 		_right += 1
-		_feedback.modulate = Color(0.5, 1.0, 0.6)
+		_feedback.modulate = DesignTokens.get_color("ok")
 		_feedback.text = Strings.t(Strings.FB_CORRECT)
 	else:
-		_feedback.modulate = Color(1.0, 0.55, 0.55)
+		_feedback.modulate = DesignTokens.get_color("bad")
 		_feedback.text = Strings.tf(Strings.FB_WRONG, [want])
 	if verdict == Grading.VERDICT_ALMOST:
 		var marks: PackedStringArray = r["missing_marks"]
-		_feedback.modulate = Color(1.0, 0.85, 0.4)
+		_feedback.modulate = DesignTokens.get_color("nila")
 		_feedback.text = Strings.tf(Strings.FB_ALMOST,
 				[" ".join(marks) if marks.size() > 0 else want])
 	GameState.note_answer(known)
@@ -241,7 +260,7 @@ func _finish() -> void:
 	var reward := GameState.register_drill_result(
 			"table_l%02d" % lesson_number, _right, _asked, Punna.SOURCE_BHAVANA)
 	GameState.save_progress()
-	_feedback.modulate = Color(0.5, 1.0, 0.6)
+	_feedback.modulate = DesignTokens.get_color("ok")
 	_feedback.text = "%s  (%d/%d)" % [
 		Strings.tf(Strings.MERIT_EARNED, [int(reward["award"])]), _right, _asked]
 	_refresh_progress()
