@@ -194,7 +194,15 @@ không còn hợp lý ở sân mới, đặt lại theo cụm chức năng (khu 
 chợ phía đông, rừng phía nam), không giữ nguyên toạ độ cũ.
 
 **Files.** `scripts/world/world.gd`, `scripts/tests/qa_probe.gd` (phần
-world), `AGENT_JOURNAL.md`.
+world), `AGENT_JOURNAL.md`, và `scripts/world/player.gd` — **chỉ dòng
+`cam.zoom`**.
+
+Camera zoom là chỗ hở phân công phát hiện lúc dispatch: contract nói zoom
+1.3 nhưng nó nằm trong `player.gd`, file task 1 đã accepted, và task 1 không
+được giao nó (`player.gd:63` vẫn `Vector2(1.7, 1.7)`). Task 3 nhận đúng một
+dòng đó; mọi thứ khác trong `player.gd` vẫn thuộc task 1 và không được đụng.
+`LABEL_TOP` thì task 1 đã tự nâng lên `-92` cho khớp tỉ lệ mới — kiểm rồi, đã
+xong.
 
 **Focused verification.** `qa_world()` kiểm sáu NPC với màu y phân biệt, sự
 tồn tại của ba trạm mới, biên sân và clamp khớp nhau, số cây trong rừng, và
