@@ -50,7 +50,7 @@ UI 100% tiếng Việt. Repo: `D:\Project\Godot-Game` (git `main`, private GitHu
    base `https://opencode.ai/zen/go/v1`) → **qwen3.8-flash** (token-plan Aliyun) →
    giữ chấm cục bộ. Key chỉ nằm trong Cloud Run env, KHÔNG trong repo/web.
 6. **Sửa lỗi chấm điểm key_status "book" & QA gate (commit `a76b814`):**
-   - `scripts/systems/grading.gd:135` trước đó từ chối mọi bài tập `key_status: "book"` với `no_key` (`content_db.gd` hỗ trợ `"book"` từ commit `6435e8b` và `drill_host.gd` hỗ trợ từ commit `077773c` nhưng bỏ sót `grading.gd`). Toàn bộ bài 6–10 (118 bài tập) bị ảnh hưởng: trả lời đúng bị báo sai với đáp án rỗng, và do `drill_host.gd:234` chỉ chuyển LLM khi verdict là `wrong` nên `no_key` không bao giờ kích hoạt fallback. Đã sửa: `grading.gd` chấp nhận `"book"` cùng với `"authored"`.
+   - `scripts/systems/grading.gd:135` trước đó từ chối mọi bài tập `key_status: "book"` với `no_key` (`content_db.gd` hỗ trợ `"book"` từ commit `6435e8b` và `drill_host.gd` hỗ trợ từ commit `077773c` nhưng bỏ sót `grading.gd`). Toàn bộ bài 6–10 (118 bài tập) bị ảnh hưởng: trả lời đúng bị báo sai với đáp án rỗng, và do `drill_host.gd:258` chỉ chuyển LLM khi verdict là `wrong` nên `no_key` không bao giờ kích hoạt fallback. Đã sửa: `grading.gd` chấp nhận `"book"` cùng với `"authored"`.
    - Các assertion `content` và `punna` trong QA probe vốn là snapshot cứng bị lỗi thời, che lấp lỗi thật duy nhất (`pool`). Đã chuyển thành kiểm tra bất biến (invariant); `pwsh -File tools/qa/run_headless.ps1` exit 0 (`QA PROBE PASS`).
    - `is_lesson_unlocked()` và `max_unlocked_lesson()` trong `game_state.gd` giờ tuân theo `ContentDB.ready_numbers`, người chơi hoàn thành hết bài ready không bị chuyển đến bài chưa có nội dung.
 7. **Design System v2 & tương phản màu chữ (dely/design-system-v2):**
@@ -79,8 +79,13 @@ UI 100% tiếng Việt. Repo: `D:\Project\Godot-Game` (git `main`, private GitHu
    - **Ba loại bài tập mới & dây kết nối trạm:**
      - Sinh tự động từ dữ liệu 11 bài ready: `cloze` (che từ dài nhất không lặp lại từ 89 câu Pali ≥ 3 từ), `word_order` (xáo từ tất định theo id), `form_choice` (trắc nghiệm chọn dạng biến tố từ bảng với 224 items qua 32 bảng paradigm, loại trừ cột nghĩa tiếng Việt/nhãn).
      - Hai scene click mới: `WordOrder.tscn` và `FormChoice.tscn`. Trạm cloze mở `DrillHost` qua dây truyền `GameState.pending_kind_filter`. Cả ba loại bài tập đều chấm được qua `grading.gd SHORT_KINDS`.
-   - **Kiểm chứng độc lập & probe biết chuyển đỏ:** `qa_probe.gd` bổ sung `qa_art()` (kiểm tra kích thước nhân vật, tháp, cây, y phục) và mở rộng `qa_world()` (xác nhận 6 NPC với ≥ 5 màu y, 3 trạm mở đúng scene, trạm cloze đến nơi có bộ lọc kích hoạt và hàng đợi 100% cloze, clamp và biên sân khớp nhau, 2 nhà ≥ 240 × 190 px, rừng ≥ 30 cây). Toàn bộ 7 assertion của `qa_world()` đã được kiểm chứng biết chuyển đỏ (RED) qua mutation testing.
-   - **Ghi nhận các bất nhất ngoài phạm vi (chưa sửa):** `vocab_recall` trong `LLM_KINDS` không có nhánh xử lý trong `grade()`, lệnh `return` trùng lặp chết tại `drill_host.gd:239-240`, và `_prompt_for` thiếu nhánh cho `conjugate`/`decline`/`identify_case`.
+   - **Kiểm chứng độc lập & probe biết chuyển đỏ:** `qa_probe.gd` bổ sung `qa_art()` (kiểm tra kích thước nhân vật, tháp, cây, y phục) và mở rộng `qa_world()` (xác nhận 6 NPC với ≥ 5 màu y và ≥ 4 tư thế, 3 trạm mở đúng scene, trạm cloze có bộ lọc và chặn cấp tiến độ bài rỗng, clamp khớp hình hộp va chạm tường thật, 2 nhà ≥ 240 × 190 px, 36 cây trong rừng nằm đúng vùng `FOREST_RECT`, spawn người chơi không đè địa điểm). Toàn bộ các assertion của `qa_world()` đã được kiểm chứng biết chuyển đỏ (RED) qua mutation testing.
+   - **Khắc phục sau review (task 3 remediation):**
+     - Guard `drill_host.gd:_finish()`: chỉ cấp phước và gọi `complete_lesson` khi `_attempted > 0`, triệt tiêu lỗ hổng trạm cloze tự động thăng cấp bài học khi queue rỗng.
+     - Trạm cloze trong `world.gd`: kiểm tra `_has_cloze_exercises(lesson)` trước khi chuyển scene; hiển thị toast thông báo nếu bài hiện tại chưa có câu cloze thay vì mở màn hình trống.
+     - Dời spawn người chơi về `Vector2(0, 0)` để cách xa vùng tương tác của Thư viện (`Vector2(-200, 50)`).
+     - Probe `qa_world()` đối chiếu trực tiếp hình hộp va chạm của tường biên (`StaticBody2D`) với `PLAY_HALF_EXTENTS`, duyệt 36 cây trong `FOREST_RECT`, kiểm tra ≥ 4 tư thế NPC và assert trạm cloze không thăng cấp bài rỗng.
+   - **Ghi nhận các bất nhất ngoài phạm vi (chưa sửa):** `vocab_recall` trong `LLM_KINDS` không có nhánh xử lý trong `grade()`, lệnh `return` trùng lặp chết tại `drill_host.gd:244-245`, và `_prompt_for` thiếu nhánh cho `conjugate`/`decline`/`identify_case`.
 
 ## 4. Cấu trúc repo quan trọng
 
@@ -164,7 +169,7 @@ gcloud run deploy pali-api --source backend --region asia-southeast1 --project p
    `AGY_PLAN_CURATE_06_10.md` làm template.
 2. Curation tiếp tục các cụm 5 bài (11–15, 16–20, 21–25, … 36) cùng quy trình.
 3. Sửa các bất nhất ngoài phạm vi đã ghi nhận: bổ sung nhánh chấm cho `vocab_recall`
-   hoặc dọn khỏi `LLM_KINDS`, dọn dead `return` ở `drill_host.gd:239-240`, và bổ sung
+   hoặc dọn khỏi `LLM_KINDS`, dọn dead `return` ở `drill_host.gd:244-245`, và bổ sung
    `_prompt_for` cho `conjugate`/`decline`/`identify_case`.
 4. Backlog nhỏ: desktop sign-in (Google loopback flow) — hiện desktop dùng save
    cục bộ; `HINDSIGHT_API_URL` đã áp cho fix uv-flash (hiệu lực phiên ZCode kế).

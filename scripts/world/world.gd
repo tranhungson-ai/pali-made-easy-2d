@@ -155,7 +155,7 @@ func _build_forest() -> void:
 func _build_player() -> void:
 	_player = CharacterBody2D.new()
 	_player.set_script(PlayerScript)
-	_player.position = Vector2(-200, 0)
+	_player.position = Vector2(0, 0)
 	add_child(_player)
 
 
@@ -316,6 +316,10 @@ func _activate(area: Node) -> String:
 			_talk(area)
 			return DrillScene
 		"cloze":
+			var lesson := GameState.pending_lesson if GameState.pending_lesson > 0 else GameState.max_unlocked_lesson()
+			if not _has_cloze_exercises(lesson):
+				_toast_msg("Trạm điền từ chưa có bài tập cho Bài %d." % lesson)
+				return ""
 			_cloze()
 			return DrillScene
 		"word_order":
@@ -361,12 +365,24 @@ func _talk(area: Node) -> void:
 
 ## Opens the cloze station with kind filter restriction set.
 func _cloze() -> void:
+	var lesson := GameState.pending_lesson if GameState.pending_lesson > 0 else GameState.max_unlocked_lesson()
+	if not _has_cloze_exercises(lesson):
+		_toast_msg("Trạm điền từ chưa có bài tập cho Bài %d." % lesson)
+		return
 	GameState.pending_kind_filter = "cloze"
-	GameState.pending_lesson = 0
+	GameState.pending_lesson = lesson
 	GameState.player_position = _player.position
 	GameState.save_progress()
 	if transition_scenes and get_tree() != null:
 		get_tree().change_scene_to_file(DrillScene)
+
+
+## Checks whether a lesson has any gradable cloze exercises.
+func _has_cloze_exercises(lesson_num: int) -> bool:
+	for e in ContentDB.get_exercise_pool(lesson_num):
+		if String(e.get("kind", "")) == "cloze" and String(e.get("key_status", "pending")) in ["authored", "book"]:
+			return true
+	return false
 
 
 ## Opens the word order drill station.

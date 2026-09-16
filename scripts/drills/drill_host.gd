@@ -353,15 +353,22 @@ func _finish() -> void:
 	_next_button.disabled = true
 	_prompt.text = ""
 	_given.text = ""
-	var reward := GameState.register_drill_result(
-			"drill_l%02d" % lesson_number, _correct, _attempted,
-			Punna.SOURCE_BHAVANA)
-	GameState.complete_lesson(lesson_number)
-	GameState.save_progress()
-	_feedback.modulate = DesignTokens.get_color("ok")
-	_feedback.text = "%s  (%d/%d)\n%s" % [
-		Strings.tf(Strings.MERIT_EARNED, [int(reward["award"])]),
-		_correct, _attempted,
-		Strings.t(Strings.BACK),
-	]
+	if _attempted > 0:
+		var reward := GameState.register_drill_result(
+				"drill_l%02d" % lesson_number, _correct, _attempted,
+				Punna.SOURCE_BHAVANA)
+		GameState.complete_lesson(lesson_number)
+		GameState.save_progress()
+		_feedback.modulate = DesignTokens.get_color("ok")
+		_feedback.text = "%s  (%d/%d)\n%s" % [
+			Strings.tf(Strings.MERIT_EARNED, [int(reward["award"])]),
+			_correct, _attempted,
+			Strings.t(Strings.BACK),
+		]
+	else:
+		_feedback.modulate = DesignTokens.get_color("ink_soft")
+		_feedback.text = "%s\n%s" % [
+			"Chưa có câu hỏi nào được hoàn thành.",
+			Strings.t(Strings.BACK),
+		]
 	_progress.text = "%s: %d" % [Strings.t(Strings.PUNNA_LABEL), GameState.punna_total()]

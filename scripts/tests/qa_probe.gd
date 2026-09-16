@@ -426,32 +426,85 @@ func qa_world() -> Dictionary:
 
 	var stations_exist: bool = kinds.has("cloze") and kinds.has("word_order") and kinds.has("form_choice")
 
-	# 2. Six NPCs with >= 5 distinct tints
+	# 2. Six NPCs with >= 5 distinct tints and >= 4 distinct postures
 	var npc_count_ok: bool = npc_areas.size() == 6
 	var npc_tints: Dictionary = {}
+	var npc_postures: Dictionary = {}
 	for npc in npc_areas:
 		for sub in npc.get_children():
 			if sub.get_script() == PlaceArtClass:
 				var t: Color = sub.tint
 				npc_tints[t] = true
+				var p: String = sub.kind
+				npc_postures[p] = true
 	var npc_tints_ok: bool = npc_tints.size() >= 5
+	var npc_postures_ok: bool = npc_postures.size() >= 4
 
-	# 3. Ground, yard extent, player clamp, and camera zoom
+	# Player spawn must not overlap any place's interaction radius (26 px)
+	var spawn_clear := true
+	if player_node != null:
+		for child in world.get_children():
+			if child is Area2D and child.has_meta("kind"):
+				var d := player_node.position.distance_to((child as Area2D).position)
+				if d < 60.0:
+					spawn_clear = false
+					break
+
+	# 3. Ground, yard extent, player clamp, wall rectangles, and camera zoom
 	var yard_size: Vector2 = world.get("YARD_SIZE") if world.get("YARD_SIZE") != null else Vector2.ZERO
 	var ground_size: Vector2 = world.get("GROUND_SIZE") if world.get("GROUND_SIZE") != null else Vector2.ZERO
 	var play_half: Vector2 = world.get("PLAY_HALF_EXTENTS") if world.get("PLAY_HALF_EXTENTS") != null else Vector2.ZERO
 	var yard_extent_ok: bool = yard_size.x >= 2600.0 and yard_size.y >= 1500.0 and ground_size.x >= 4000.0 and ground_size.y >= 2800.0
 
 	var yard_half := yard_size * 0.5
-	var clamp_agrees_with_yard: bool = play_half.x >= 1260.0 and play_half.y >= 710.0 \
-			and play_half.x < yard_half.x and play_half.y < yard_half.y
 
+	# Probe reads the actual boundary wall collision shapes stopping the player
+	var north_wall_inner := -9999.0
+	var south_wall_inner := 9999.0
+	var west_wall_inner := -9999.0
+	var east_wall_inner := 9999.0
+	for child in world.get_children():
+		if child is StaticBody2D:
+			for c in child.get_children():
+				if c is CollisionShape2D and c.shape is RectangleShape2D:
+					var sz: Vector2 = c.shape.size
+					var pos: Vector2 = child.position
+					# North wall: y ~ -730, thickness 40 -> inner edge = pos.y + sz.y * 0.5 = -710
+					if pos.y < -500.0 and sz.x >= 2000.0:
+						north_wall_inner = pos.y + sz.y * 0.5
+					# South wall: y ~ 730, thickness 40 -> inner edge = pos.y - sz.y * 0.5 = 710
+					elif pos.y > 500.0 and sz.x >= 2000.0:
+						south_wall_inner = pos.y - sz.y * 0.5
+					# West wall: x ~ -1280, thickness 40 -> inner edge = pos.x + sz.x * 0.5 = -1260
+					elif pos.x < -1000.0 and sz.y >= 1000.0:
+						west_wall_inner = pos.x + sz.x * 0.5
+					# East wall: x ~ 1280, thickness 40 -> inner edge = pos.x - sz.x * 0.5 = 1260
+					elif pos.x > 1000.0 and sz.x <= 50.0:
+						east_wall_inner = pos.x - sz.x * 0.5
+
+	var walls_match_clamp: bool = is_equal_approx(north_wall_inner, -play_half.y) \
+			and is_equal_approx(south_wall_inner, play_half.y) \
+			and is_equal_approx(west_wall_inner, -play_half.x) \
+			and is_equal_approx(east_wall_inner, play_half.x)
+
+	var clamp_agrees_with_yard: bool = play_half.x >= 1260.0 and play_half.y >= 710.0 \
+			and play_half.x < yard_half.x and play_half.y < yard_half.y \
+			and walls_match_clamp
+
+	# Forest trees checked individually: every tree position must fall inside FOREST_RECT
 	var forest_rect: Rect2 = world.get("FOREST_RECT") if world.get("FOREST_RECT") != null else Rect2()
+	var all_trees_in_forest: bool = forest_trees.size() >= 30
+	for t in forest_trees:
+		if not forest_rect.has_point(t.position):
+			all_trees_in_forest = false
+			break
+
 	var forest_in_bounds: bool = forest_rect.size.x >= 800.0 and forest_rect.size.y >= 480.0 \
 			and absf(forest_rect.position.x) <= play_half.x \
 			and (forest_rect.position.x + forest_rect.size.x) <= play_half.x + 1.0 \
 			and forest_rect.end.y <= play_half.y + 1.0 \
-			and memory_pos.y <= play_half.y
+			and memory_pos.y <= play_half.y \
+			and all_trees_in_forest
 
 	var cam_zoom := Vector2.ZERO
 	if player_node != null:
@@ -489,20 +542,49 @@ func qa_world() -> Dictionary:
 	var fc_dest := ""
 	var cloze_kind_set := false
 	var cloze_arrives_filtered := false
+	var cloze_empty_lesson_guarded := false
 
 	if stations_found:
 		# Suppress actual scene transition inside QA runner
 		world.set("transition_scenes", false)
 
+		# Save state to isolate probe mutations
+		var l1_was_complete: bool = GameState.is_lesson_complete(1)
+		GameState.completed_lessons.erase(1)
+
+		# A. Test arriving at cloze station from a lesson with NO cloze items (lesson 1)
+		GameState.pending_lesson = 1
+		GameState.pending_kind_filter = ""
+		var cloze_no_items_dest: String = String(world._activate(cloze_npc))
+		# Must not complete lesson 1 and must not open empty screen (dest == "")
+		var l1_still_incomplete := not GameState.is_lesson_complete(1)
+		var no_empty_screen := cloze_no_items_dest == ""
+
+		# Also test DrillHost _finish() guard directly on empty queue
+		var empty_drill_guarded := false
+		var drill_packed: PackedScene = load("res://scenes/drills/DrillHost.tscn")
+		if drill_packed != null:
+			var drill_empty: Node = drill_packed.instantiate()
+			drill_empty.set("lesson_number", 1)
+			drill_empty.set("kind_filter", "cloze")
+			add_child(drill_empty)
+			empty_drill_guarded = not GameState.is_lesson_complete(1)
+			drill_empty.queue_free()
+
+		cloze_empty_lesson_guarded = no_empty_screen and l1_still_incomplete and empty_drill_guarded
+
+		# Restore lesson 1 completion if it was completed prior
+		if l1_was_complete:
+			GameState.completed_lessons[1] = true
+
+		# B. Test arriving at cloze station for a lesson WITH cloze items (lesson 6)
+		GameState.pending_lesson = 6
 		GameState.pending_kind_filter = ""
 		cloze_dest = String(world._activate(cloze_npc))
 		cloze_kind_set = GameState.pending_kind_filter == "cloze"
 
-		# Instantiate DrillHost to verify kind_filter is read and queue is filtered
-		var drill_packed: PackedScene = load("res://scenes/drills/DrillHost.tscn")
 		if drill_packed != null:
 			var drill_inst: Node = drill_packed.instantiate()
-			# Set to lesson 6 which contains 8 cloze exercises
 			drill_inst.set("lesson_number", 6)
 			add_child(drill_inst)
 			var active_filter: String = String(drill_inst.get("kind_filter"))
@@ -526,12 +608,14 @@ func qa_world() -> Dictionary:
 			and wo_dest == "res://scenes/drills/WordOrder.tscn" \
 			and fc_dest == "res://scenes/drills/FormChoice.tscn" \
 			and cloze_kind_set \
-			and cloze_arrives_filtered
+			and cloze_arrives_filtered \
+			and cloze_empty_lesson_guarded
 
 	world.queue_free()
 
 	var all_ok: bool = places >= 12 and has_player and all_present and stations_exist \
-			and npc_count_ok and npc_tints_ok and yard_extent_ok and clamp_agrees_with_yard \
+			and npc_count_ok and npc_tints_ok and npc_postures_ok and spawn_clear \
+			and yard_extent_ok and clamp_agrees_with_yard \
 			and forest_in_bounds and camera_zoom_ok and huts_size_ok and forest_trees_ok \
 			and stations_dest_ok
 
@@ -545,6 +629,9 @@ func qa_world() -> Dictionary:
 		"npc_count_ok": npc_count_ok,
 		"distinct_tints": npc_tints.size(),
 		"npc_tints_ok": npc_tints_ok,
+		"distinct_postures": npc_postures.size(),
+		"npc_postures_ok": npc_postures_ok,
+		"spawn_clear": spawn_clear,
 		"yard_size": yard_size,
 		"yard_extent_ok": yard_extent_ok,
 		"play_half_extents": play_half,
@@ -562,6 +649,7 @@ func qa_world() -> Dictionary:
 		"wo_dest": wo_dest,
 		"fc_dest": fc_dest,
 		"cloze_arrives_filtered": cloze_arrives_filtered,
+		"cloze_empty_lesson_guarded": cloze_empty_lesson_guarded,
 		"kinds": str(kinds.keys()),
 	}
 
