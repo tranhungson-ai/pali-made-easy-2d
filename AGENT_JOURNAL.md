@@ -1,6 +1,6 @@
 # AGENT JOURNAL — Pali Made Easy (bàn giao cho AI agent kế tiếp)
 
-> Cập nhật: 2026-09-17 (nhánh dely/savatthi-art-and-review-drills). Đọc file này trước khi làm bất kỳ việc gì —
+> Cập nhật: 2026-09-17 (nhánh `dely/savatthi-art-and-review-drills`, **chưa merge vào `main`**). Đọc file này trước khi làm bất kỳ việc gì —
 > nó là hợp đồng hiện trạng + quy tắc bắt buộc. Văn phong Việt trộn thuật ngữ Anh là chủ đích.
 
 ## 1. Dự án là gì
@@ -85,7 +85,7 @@ UI 100% tiếng Việt. Repo: `D:\Project\Godot-Game` (git `main`, private GitHu
      - Trạm cloze trong `world.gd`: kiểm tra `_has_cloze_exercises(lesson)` trước khi chuyển scene; hiển thị toast thông báo nếu bài hiện tại chưa có câu cloze thay vì mở màn hình trống.
      - Dời spawn người chơi về `Vector2(0, 0)` để cách xa vùng tương tác của Thư viện (`Vector2(-200, 50)`).
      - Probe `qa_world()` đối chiếu trực tiếp hình hộp va chạm của tường biên (`StaticBody2D`) với `PLAY_HALF_EXTENTS`, duyệt 36 cây trong `FOREST_RECT`, kiểm tra ≥ 4 tư thế NPC và assert trạm cloze không thăng cấp bài rỗng.
-   - **Ghi nhận các bất nhất ngoài phạm vi (chưa sửa):** `vocab_recall` trong `LLM_KINDS` không có nhánh xử lý trong `grade()`, lệnh `return` trùng lặp chết tại `drill_host.gd:244-245`, và `_prompt_for` thiếu nhánh cho `conjugate`/`decline`/`identify_case`.
+   - **Ghi nhận các bất nhất ngoài phạm vi (chưa sửa):** `vocab_recall` trong `LLM_KINDS` không có nhánh xử lý trong `grade()`, lệnh `return` trùng lặp chết tại `drill_host.gd:243-244`, và `_prompt_for` thiếu nhánh cho `conjugate`/`decline`/`identify_case`.
 
 ## 4. Cấu trúc repo quan trọng
 
@@ -169,7 +169,7 @@ gcloud run deploy pali-api --source backend --region asia-southeast1 --project p
    `AGY_PLAN_CURATE_06_10.md` làm template.
 2. Curation tiếp tục các cụm 5 bài (11–15, 16–20, 21–25, … 36) cùng quy trình.
 3. Sửa các bất nhất ngoài phạm vi đã ghi nhận: bổ sung nhánh chấm cho `vocab_recall`
-   hoặc dọn khỏi `LLM_KINDS`, dọn dead `return` ở `drill_host.gd:244-245`, và bổ sung
+   hoặc dọn khỏi `LLM_KINDS`, dọn dead `return` ở `drill_host.gd:243-244`, và bổ sung
    `_prompt_for` cho `conjugate`/`decline`/`identify_case`.
 4. Backlog nhỏ: desktop sign-in (Google loopback flow) — hiện desktop dùng save
    cục bộ; `HINDSIGHT_API_URL` đã áp cho fix uv-flash (hiệu lực phiên ZCode kế).
