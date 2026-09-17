@@ -58,10 +58,19 @@ từ `data/raw_vi/pages.jsonl`, đáp án `key_status: "book"` chép từ phần
 (PDF 495–509). Không dùng draft trong `data/lessons_vi/`; chúng là đầu vào đã
 hỏng và bản đồ trang ở trên thay thế chúng.
 
-**2. Mười hai NPC bài học mới, mỗi bài một NPC.** Bài 4–10 (đã ready) và bài
-11–15 (sau khi task 1 xong), tổng cộng **15 NPC bài học** phủ bài 1–15. Tên
-theo lối hiện có — **vai trò + chủ đề bài** (`"Acariya — Tương Lai"`,
+**2. Mười ba NPC bài học mới, mỗi bài một NPC.** Bài 4–10 (đã ready), bài
+0, và bài 11–15 (sau khi task 1 xong), tổng cộng **16 NPC bài học** phủ bài
+0–15. Tên theo lối hiện có — **vai trò + chủ đề bài** (`"Acariya — Tương Lai"`,
 `"Bhikkhu — Quá Khứ"`) — chứ không dùng tên riêng nhân vật kinh điển.
+
+**Bài 0 vào phạm vi sau khi task 2 review xong.** Nó cùng loại lỗi với bài
+4–10: `lesson_00.json` có 10 từ vựng, 2 bảng và 10 bài tập, và
+`is_lesson_unlocked(0)` luôn trả `true` (`n <= 1`), nhưng không NPC nào trỏ
+vào nó nên cũng không vào được. Bản đầu của item này chốt 15 NPC phủ bài 1–15,
+tức bỏ sót đúng loại lỗ hổng mà cả quyết định này tồn tại để bịt. Vì bài 0 phủ
+trọn dải `ready_numbers` (0–15), assertion ánh xạ ở task 3 so với **toàn bộ**
+`ContentDB.ready_numbers`, không trừ bài nào — nên một bài ready mà thiếu NPC
+sẽ đỏ mà không cần ai nhớ cập nhật con số.
 
 **3. Xếp NPC theo thứ tự bài, không rải ngẫu nhiên.** Bài 1–15 đi theo một
 tuyến đọc được trong sân, để người chơi thấy mình đang tiến ở đâu. Mỗi NPC
