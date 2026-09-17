@@ -265,12 +265,22 @@ nằm trong decision record nên không sửa lại.
 | `word_order` cho cùng một đề ở hai lần sinh | `qa_pool()` sinh pool hai lần và so thứ tự xáo của cùng id | Dùng `RandomNumberGenerator` không seed: cùng câu ra đề khác nhau mỗi lần, người chơi học thuộc vị trí nút — probe so hai lần, fail | |
 | Ba NPC mới mở đúng trạm | `qa_world()` gọi `_activate` trên từng area mới và kiểm đích đến | NPC được đặt ra nhưng `_activate` thiếu nhánh: bấm E không có gì xảy ra — probe gọi và thấy đích không đổi, fail | |
 | Gate cũ vẫn xanh | `pwsh -File tools/qa/run_headless.ps1` exit 0 | Item sinh ra thiếu `key_status` hợp lệ làm `unusable > 0` — gate đỏ | |
+| (task 5) Đầu ~14 px và sáu danh tính NPC phân biệt được | `qa_art()` đọc `player_head_diam` và `npc_identities_distinct_ok` **từ sáu `PlaceArt` của scene World thật**, không từ bản chép cấu hình | Để `character_id` rỗng và suy danh tính từ ngưỡng màu: chỉnh kênh xanh áo trưởng lão từ 0.70 sang 0.78 là ông mặc mặt Bhikkhu mà probe vẫn xanh — đã xảy ra thật ở task 5, bắt bằng mutation của review | |
+| (task 5) Bảy khuôn mặt khác nhau | **Không có instrument.** Người đọc ảnh render phán; xem cột Cannot be observed | Một dòng xanh tên `npc_faces_distinct_ok` đọc `get_character_id()` vẫn xanh khi hai nhân vật vẽ **cùng một mặt** — chính mutation đó là lý do assertion được đổi tên thành `npc_identities_distinct_ok` | |
 
 **Cannot be observed:** hình dáng cà sa có ra cà sa không, Bảo Tháp có
-"trang nghiêm" không, khu rừng có cảm giác rộng không, và khung hình có tụt
-không. Không instrument nào trong repo đo được bốn thứ này; chúng được phán
-bằng ảnh chụp do người đọc, và giới hạn đó được ghi ở đây thay vì che bằng
+"trang nghiêm" không, khu rừng có cảm giác rộng không, khung hình có tụt
+không, và — bổ sung sau task 5 — **bảy khuôn mặt có thật sự phân biệt được
+không**. Không instrument nào trong repo đo được năm thứ này; chúng được phán
+bằng ảnh render do người đọc, và giới hạn đó được ghi ở đây thay vì che bằng
 một probe đo hằng số rồi gọi đó là bằng chứng.
+
+Vế khuôn mặt có một bài học kèm theo, đáng giữ: probe từng có một dòng xanh
+tên `npc_faces_distinct_ok` đọc `get_character_id()`. Review chứng minh nó mù
+với hình vẽ bằng mutation — cho hai nhân vật vẽ **cùng một mặt**, dòng đó vẫn
+xanh. Nó đã được đổi tên thành `npc_identities_distinct_ok`, đúng với thứ nó
+đo. Một cái tên hứa nhiều hơn phép kiểm là một dạng nói dối, và nó nguy hiểm
+hơn một dòng đỏ vì không ai đi kiểm lại nó.
 
 ## Stop conditions
 
