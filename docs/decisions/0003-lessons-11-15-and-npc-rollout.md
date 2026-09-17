@@ -24,13 +24,22 @@ trang 13 khớp mọi bài):
 
 | Bài | Trang PDF bài học | Trang PDF BÀI GIẢI | Chủ đề (§ sách) |
 |---|---|---|---|
-| 11 | 91–94 | 495 | §30 Chủ ngữ của một vị ngữ (Chủ Cách) |
-| 12 | 95–100 | 499 | §31 Tính từ, danh từ bổ nghĩa, đại từ như tính từ |
-| 13 | 101–106 | 501 | §40 Hô Cách, Đối Cách (dt. Nam tánh); mạo từ ca, hi |
-| 14 | 107–114 | 503 | Sử dụng Cách, Xuất Xứ Cách (dt. Nam tánh) |
-| 15 | 115–124 | 507 | Quá khứ Phân từ, Gốc động từ, các câu mẫu |
+| 11 | 90–93 | 495 | §30 Chủ ngữ của một vị ngữ (Chủ Cách) |
+| 12 | 94–99 | 499 | §31 Tính từ, danh từ bổ nghĩa, đại từ như tính từ |
+| 13 | 100–107 | 501 | §40 Hô Cách, Đối Cách (dt. Nam tánh); mạo từ ca, hi |
+| 14 | 108–115 | 503 | Sử dụng Cách, Xuất Xứ Cách (dt. Nam tánh) |
+| 15 | 116–123 | 507 | Quá khứ Phân từ, Gốc động từ, các câu mẫu |
 
-Bài 16 bắt đầu ở PDF 125, nên 11–15 nằm gọn trong **PDF 91–124**.
+11–15 nằm gọn trong **PDF 90–123**; bài 16 bắt đầu ở 124 (EN) và 125 (VN).
+
+**Đính chính bảng trang.** Bản đầu của bảng này ghi 91–94, 95–100, 101–106,
+107–114, 115–124 — lệch **một trang ở cả hai đầu** của cả năm bài, và các bài
+11, 12, 15 nuốt hẳn một trang của bài kế tiếp. Nguyên nhân: ranh giới được suy
+ra bằng cách tìm tiêu đề tiếng Việt `BÀI HỌC n`, mà sách FINAL in **trang tiếng
+Anh trước, trang tiếng Việt sau** — nên mỗi bài thật sự bắt đầu sớm hơn một
+trang và kết thúc muộn hơn một trang so với lần đo đó. Reviewer của task 1 bắt
+được bằng cách đối chiếu `source.pdf_pages` với nội dung trang; đây là bài học
+về việc suy ranh giới từ một đầu thay vì đo cả hai.
 
 **Giới hạn đã biết:** `ContentDB.MAX_LESSON = 20` (`content_db.gd:14`), nên bài
 11–15 nằm trong tầm. `validate_content.py` đã hỗ trợ `key_status: "book"` và

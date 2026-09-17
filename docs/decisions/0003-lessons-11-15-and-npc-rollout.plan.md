@@ -78,7 +78,9 @@ không có hai implementer cùng giữ file.
 
 **Direction.** Dùng `AGY_PLAN_CURATE_06_10.md` làm template — cùng quy trình,
 cùng nguồn, cùng cách chép đáp án. Nguồn Pali: `data/raw_vi/pages.jsonl`,
-**PDF 91–124**. Đáp án `key_status: "book"` chép từ phần BÀI GIẢI ở **PDF
+**PDF 90–123** (bảng trang đã đính chính — sách in trang EN trước trang VN, nên
+mỗi bài rộng hơn một trang ở mỗi đầu so với lần đo đầu). Đáp án
+`key_status: "book"` chép từ phần BÀI GIẢI ở **PDF
 495–509** (bảng trang đầy đủ trong decision record). `title_vi` lấy theo chủ
 đề đã xác định cho từng bài. **Không dùng** draft `data/lessons_vi/lesson_11..15.draft.json`
 — chúng có `text_vi` rỗng, `pages: None`, và `answer_key` trỏ lệch bài.
