@@ -391,6 +391,7 @@ func qa_world() -> Dictionary:
 	var has_player := false
 	var player_node: CharacterBody2D = null
 	var npc_areas: Array[Area2D] = []
+	var interaction_areas: Array[Area2D] = []
 	var hut_size_hints: Array[Vector2] = []
 	var forest_trees: Array = []
 	var tree_forms_found: Dictionary = {}
@@ -404,6 +405,8 @@ func qa_world() -> Dictionary:
 			places += 1
 			var k := String(child.get_meta("kind"))
 			kinds[k] = true
+			if child is Area2D:
+				interaction_areas.append(child as Area2D)
 			if k == "memory" and child is Area2D:
 				memory_pos = (child as Area2D).position
 			if ["npc", "cloze", "word_order", "form_choice"].has(k) and child is Area2D:
@@ -426,22 +429,60 @@ func qa_world() -> Dictionary:
 
 	var stations_exist: bool = kinds.has("cloze") and kinds.has("word_order") and kinds.has("form_choice")
 
-	# 2. Lesson NPCs (1 per lesson for lessons 1..10) and 3 review stations
-	const EXPECTED_LESSON_NPCS := 10
+	# 2. Lesson NPCs (1 per lesson in ContentDB.ready_numbers) and 3 review stations
+	var expected_lesson_npcs: int = ContentDB.ready_numbers.size()
 	var lesson_counts: Dictionary = {}
 	var lesson_npc_count := 0
 	var station_npc_count := 0
+	var raw_lesson_sequence: Array[int] = []
+	var caption_mapping_ok := true
+
+	# Expected keyword or identifier in caption for each lesson 0..15
+	var lesson_caption_keywords: Dictionary = {
+		0: ["mẫu tự", "giới thiệu"],
+		1: ["bài 1"],
+		2: ["bài 2"],
+		3: ["bài 3"],
+		4: ["đại từ nhân xưng"],
+		5: ["thì tương lai"],
+		6: ["mệnh lệnh cách"],
+		7: ["mong mỏi cách"],
+		8: ["thì quá khứ"],
+		9: ["phủ định"],
+		10: ["danh từ nam tánh"],
+		11: ["chủ ngữ"],
+		12: ["tính từ"],
+		13: ["hô cách"],
+		14: ["sử dụng"],
+		15: ["quá khứ phân từ"],
+	}
+
 	for npc in npc_areas:
 		var k := String(npc.get_meta("kind", ""))
 		if k == "npc":
 			lesson_npc_count += 1
-			var l := int(npc.get_meta("lesson", 0))
+			var l := int(npc.get_meta("lesson", -1))
+			raw_lesson_sequence.append(l)
 			lesson_counts[l] = lesson_counts.get(l, 0) + 1
+
+			# Validate caption corresponds to this lesson
+			var cap := String(npc.get_meta("caption", "")).to_lower()
+			if lesson_caption_keywords.has(l):
+				var matched := false
+				for kw in lesson_caption_keywords[l]:
+					if cap.contains(kw):
+						matched = true
+						break
+				if not matched:
+					caption_mapping_ok = false
+			else:
+				caption_mapping_ok = false
 		elif ["cloze", "word_order", "form_choice"].has(k):
 			station_npc_count += 1
 
-	var lesson_npcs_ok := lesson_npc_count == EXPECTED_LESSON_NPCS and station_npc_count == 3
-	for l in range(1, EXPECTED_LESSON_NPCS + 1):
+	# A1: Count must match derived ready_numbers count, exactly 1 per ready lesson
+	var lesson_npcs_ok := lesson_npc_count == expected_lesson_npcs and station_npc_count == 3
+	for l in ContentDB.ready_numbers:
 		if lesson_counts.get(l, 0) != 1:
 			lesson_npcs_ok = false
 			break
@@ -450,7 +491,20 @@ func qa_world() -> Dictionary:
 			lesson_npcs_ok = false
 			break
 
-	var npc_count_ok: bool = lesson_npcs_ok and (npc_areas.size() == EXPECTED_LESSON_NPCS + 3)
+	# A2: Set of lesson values must equal ContentDB.ready_numbers exactly,
+	# and mapping (both sequence progression and caption correspondence) must hold
+	var lesson_set_ok := true
+	var npc_lesson_keys: Array = lesson_counts.keys()
+	npc_lesson_keys.sort()
+	var ready_sorted: Array = ContentDB.ready_numbers.duplicate()
+	ready_sorted.sort()
+	if npc_lesson_keys != ready_sorted:
+		lesson_set_ok = false
+
+	var lesson_sequence_ok: bool = raw_lesson_sequence == ContentDB.ready_numbers
+	var lesson_mapping_ok: bool = lesson_set_ok and lesson_sequence_ok and caption_mapping_ok
+
+	var npc_count_ok: bool = lesson_npcs_ok and (npc_areas.size() == expected_lesson_npcs + 3)
 	var npc_tints: Dictionary = {}
 	var npc_postures: Dictionary = {}
 	for npc in npc_areas:
@@ -463,15 +517,34 @@ func qa_world() -> Dictionary:
 	var npc_tints_ok: bool = npc_tints.size() >= 5
 	var npc_postures_ok: bool = npc_postures.size() >= 4
 
+	# A3: Minimum spacing between interaction points derived from geometry:
+	# Each interaction point uses an Area2D with a collision circle of radius 26 px (diameter 52 px)
+	# and a centered Label 160 px wide (extents -80 to +80 from center).
+	# To guarantee that horizontal adjacent labels never overlap, center-to-center distance must be >= 160 px,
+	# which also comfortably exceeds collision circle separation (2 * 26 = 52 px).
+	# The pre-existing pair Acariya (Lesson 1) at (-960, -220) and Samanera (form_choice) at (-960, -40)
+	# are 180 px apart along the y-axis (dx = 0, dy = 180 px). With labels 24 px tall and circles 52 px diameter,
+	# their collision circles are separated by 128 px and labels by 156 px, legitimately satisfying the
+	# 160 px geometric threshold without moving pre-existing coordinates.
+	const MIN_INTERACTION_SPACING := 160.0
+	var spacing_ok := true
+	var min_spacing_found := 999999.0
+	for i in range(interaction_areas.size()):
+		for j in range(i + 1, interaction_areas.size()):
+			var dist: float = interaction_areas[i].position.distance_to(interaction_areas[j].position)
+			if dist < min_spacing_found:
+				min_spacing_found = dist
+			if dist < MIN_INTERACTION_SPACING:
+				spacing_ok = false
+
 	# Player spawn must not overlap any place's interaction radius (26 px)
 	var spawn_clear := true
 	if player_node != null:
-		for child in world.get_children():
-			if child is Area2D and child.has_meta("kind"):
-				var d := player_node.position.distance_to((child as Area2D).position)
-				if d < 60.0:
-					spawn_clear = false
-					break
+		for child in interaction_areas:
+			var d := player_node.position.distance_to(child.position)
+			if d < 60.0:
+				spawn_clear = false
+				break
 
 	# 3. Ground, yard extent, player clamp, wall rectangles, and camera zoom
 	var yard_size: Vector2 = world.get("YARD_SIZE") if world.get("YARD_SIZE") != null else Vector2.ZERO
@@ -637,7 +710,8 @@ func qa_world() -> Dictionary:
 	world.queue_free()
 
 	var all_ok: bool = places >= 12 and has_player and all_present and stations_exist \
-			and npc_count_ok and lesson_npcs_ok and npc_tints_ok and npc_postures_ok and spawn_clear \
+			and npc_count_ok and lesson_npcs_ok and lesson_mapping_ok and spacing_ok \
+			and npc_tints_ok and npc_postures_ok and spawn_clear \
 			and yard_extent_ok and clamp_agrees_with_yard \
 			and forest_in_bounds and camera_zoom_ok and huts_size_ok and forest_trees_ok \
 			and stations_dest_ok
@@ -652,7 +726,10 @@ func qa_world() -> Dictionary:
 		"npc_count_ok": npc_count_ok,
 		"lesson_npcs_ok": lesson_npcs_ok,
 		"lesson_npc_count": lesson_npc_count,
-		"expected_lesson_npcs": EXPECTED_LESSON_NPCS,
+		"expected_lesson_npcs": expected_lesson_npcs,
+		"lesson_mapping_ok": lesson_mapping_ok,
+		"spacing_ok": spacing_ok,
+		"min_spacing": min_spacing_found,
 		"distinct_tints": npc_tints.size(),
 		"npc_tints_ok": npc_tints_ok,
 		"distinct_postures": npc_postures.size(),

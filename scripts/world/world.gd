@@ -229,7 +229,9 @@ func _place_npc(meta_kind: String, posture: String, robe_color: Color, pos: Vect
 
 
 func _build_places() -> void:
-	# Six visually distinct NPCs across postures and robe colors:
+	# Six visually distinct character archetypes across postures and robe colors:
+	# 0. Acariya (lesson 0): anjali, warm saffron robe (welcoming newcomer at spawn)
+	_place_npc("npc", "npc_anjali", Color(0.94, 0.58, 0.16), Vector2(0, -160), "Ācariya - GIỚI THIỆU — Mẫu tự", 0, false, "acariya")
 	# 1. Acariya (lesson 1): anjali, saffron robe
 	_place_npc("npc", "npc_anjali", Color(0.95, 0.55, 0.15), Vector2(-960, -220), "Acariya - Bài 1", 1, false, "acariya")
 	# 2. Bhikkhu (lesson 2): bowl, ochre robe
@@ -250,11 +252,21 @@ func _build_places() -> void:
 	_place_npc("npc", "npc", Color(0.52, 0.22, 0.14), Vector2(980, 0), "Bhikkhunī - Phủ Định & Nghi Vấn", 9, false, "bhikkhuni")
 	# 10. Upasaka (lesson 10): standing, white attire (lay follower)
 	_place_npc("npc", "npc", Color(0.92, 0.90, 0.85), Vector2(1040, -240), "Upāsaka - Danh Từ Nam Tánh", 10, true, "upasaka")
-	# 4. Acariya elder (cloze station): bowl, deep saffron robe
+	# 11. Bhikkhu (lesson 11): bowl, ochre robe
+	_place_npc("npc", "npc_bowl", Color(0.76, 0.36, 0.09), Vector2(960, -480), "Bhikkhu - Chủ Ngữ", 11, false, "bhikkhu")
+	# 12. Samanera (lesson 12): anjali, pale saffron robe
+	_place_npc("npc", "npc_anjali", Color(0.97, 0.76, 0.32), Vector2(720, -520), "Sāmaṇera - Tính Từ", 12, false, "samanera")
+	# 13. Upasaka (lesson 13): standing, white lay attire
+	_place_npc("npc", "npc", Color(0.90, 0.88, 0.82), Vector2(340, -520), "Upāsaka - Hô Cách", 13, true, "upasaka")
+	# 14. Bhikkhuni (lesson 14): seated meditation, reddish brown robe
+	_place_npc("npc", "npc_sit", Color(0.58, 0.24, 0.16), Vector2(60, -520), "Bhikkhunī - Sử Dụng & Xuất Xứ Cách", 14, false, "bhikkhuni")
+	# 15. Acariya elder (lesson 15): bowl, deep saffron robe
+	_place_npc("npc", "npc_bowl", Color(0.62, 0.24, 0.07), Vector2(-380, -520), "Ācariya - Quá Khứ Phân Từ", 15, false, "acariya_elder")
+	# Station 1: Acariya elder (cloze station): bowl, deep saffron robe
 	_place_npc("cloze", "npc_bowl", Color(0.70, 0.28, 0.08), Vector2(-220, -320), "Ācariya - Điền khuyết", 0, false, "acariya_elder")
-	# 5. Bhikkhuni (word order station): seated meditation, reddish brown robe
+	# Station 2: Bhikkhuni (word order station): seated meditation, reddish brown robe
 	_place_npc("word_order", "npc_sit", Color(0.55, 0.20, 0.15), Vector2(520, 80), "Bhikkhunī - Sắp xếp câu", 0, false, "bhikkhuni")
-	# 6. Samanera (form choice station): anjali, pale saffron robe
+	# Station 3: Samanera (form choice station): anjali, pale saffron robe
 	_place_npc("form_choice", "npc_anjali", Color(0.98, 0.75, 0.30), Vector2(-960, -40), "Sāmaṇera - Biến tố", 0, false, "samanera")
 
 	# Landmarks arranged by function: teaching quarter west, market east, forest south
