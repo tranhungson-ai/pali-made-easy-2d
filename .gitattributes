@@ -1,0 +1,44 @@
+# Line endings.
+#
+# Every text file is stored with LF in the index and checked out with LF, on
+# every platform. Without this, each editor and each agent picks its own
+# convention from whichever file it happens to be sitting next to, and a
+# 40-line change arrives as a 320-line diff with the real edit buried inside.
+# That happened once on this repo's grading failover fix.
+#
+# eol=lf rather than "native": the Godot client, the TypeScript backend and the
+# Python tooling all read LF fine, and a repo that checks out differently on
+# Windows than on Cloud Run is a repo where a diff means two things.
+* text=auto eol=lf
+
+# Godot project text formats — explicitly text so they are never mistaken for
+# binary by content sniffing.
+*.gd     text
+*.tscn   text
+*.tres   text
+*.godot  text
+*.cfg    text
+*.import text
+
+# Source and data
+*.ts   text
+*.js   text
+*.py   text
+*.ps1  text
+*.json text
+*.md   text
+*.yml  text
+*.yaml text
+
+# Binaries — never normalized, never diffed as text.
+*.ttf   binary
+*.otf   binary
+*.woff  binary
+*.woff2 binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.webp  binary
+*.pdf   binary
+*.pck   binary
+*.wasm  binary
