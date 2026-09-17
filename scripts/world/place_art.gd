@@ -144,74 +144,121 @@ func _person_sit() -> void:
 	var robe_line := tint.darkened(0.40)
 	var is_lay_person := is_lay or kind == "upasaka" or kind == "lay"
 
-	# Base: crossed legs draped in robe (~38 px wide, 12 px tall from y = -12 to 0).
-	var lap := PackedVector2Array([
-		Vector2(-19.0, 0.0),
-		Vector2(19.0, 0.0),
-		Vector2(16.0, -10.0),
-		Vector2(-16.0, -10.0),
-	])
-	draw_colored_polygon(lap, robe_color)
-	draw_line(Vector2(-16.0, -10.0), Vector2(16.0, -10.0), robe_shadow, 1.8, true)
-	draw_line(Vector2(-12.0, -5.0), Vector2(12.0, -5.0), robe_line, 1.6, true)
-
-	# Seated torso: shoulders at y = -46, waist at y = -12.
 	var shoulder_y := -46.0
-	var waist_y := -12.0
+	var waist_y := -16.0
 	var head_pos := Vector2(0.0, -58.0)
 
-	# Neck connecting chin (-52.5) down to shoulders (-46) with no gap.
+	# 1. Folded legs and lap (cross-legged meditation posture).
+	# Outer lap contour showing distinct folded knees and draped antaravāsaka.
+	var lap_poly := PackedVector2Array([
+		Vector2(-7.5, waist_y),
+		Vector2(-12.5, -12.5),
+		Vector2(-18.5, -7.0),
+		Vector2(-17.5, -2.0),
+		Vector2(-14.5, 0.0),
+		Vector2(14.5, 0.0),
+		Vector2(17.5, -2.0),
+		Vector2(18.5, -7.0),
+		Vector2(12.5, -12.5),
+		Vector2(7.0, waist_y),
+	])
+	draw_colored_polygon(lap_poly, robe_color)
+
+	# Folds defining the left thigh contour from hip to left knee.
+	draw_line(Vector2(-7.0, waist_y + 1.0), Vector2(-12.5, -11.5), robe_shadow, 1.8, true)
+	draw_line(Vector2(-12.5, -11.5), Vector2(-16.5, -6.5), robe_shadow, 1.8, true)
+	draw_line(Vector2(-16.5, -6.5), Vector2(-6.0, -2.5), robe_shadow, 1.6, true)
+
+	# Folds defining the right thigh contour from hip to right knee.
+	draw_line(Vector2(6.5, waist_y + 1.0), Vector2(12.5, -11.5), robe_shadow, 1.8, true)
+	draw_line(Vector2(12.5, -11.5), Vector2(16.5, -6.5), robe_shadow, 1.8, true)
+	draw_line(Vector2(16.5, -6.5), Vector2(6.0, -2.5), robe_shadow, 1.6, true)
+
+	# Fabric drapes across the lap.
+	draw_line(Vector2(-8.0, -11.0), Vector2(8.0, -11.0), robe_shadow, 1.5, true)
+	draw_line(Vector2(-10.0, -6.0), Vector2(10.0, -6.0), robe_line, 1.6, true)
+	draw_line(Vector2(-14.5, 0.0), Vector2(14.5, 0.0), robe_line, 1.8, true)
+
+	# Bare foot resting on the calf (padmāsana / cross-legged indication).
+	var foot_poly := PackedVector2Array([
+		Vector2(-4.0, -2.2),
+		Vector2(1.8, -2.2),
+		Vector2(1.2, -4.8),
+		Vector2(-3.2, -4.8),
+	])
+	draw_colored_polygon(foot_poly, SKIN)
+	draw_line(Vector2(-3.2, -2.2), Vector2(1.2, -2.2), SKIN_SHADOW, 1.2, true)
+	draw_circle(Vector2(-3.5, -3.2), 1.0, SKIN)
+
+	# 2. Neck connecting chin (-52.5) down to shoulders (-46) with no gap.
 	var neck_poly := PackedVector2Array([
-		Vector2(-2.2, -53.5),
-		Vector2(2.2, -53.5),
-		Vector2(2.5, shoulder_y + 1.0),
-		Vector2(-2.5, shoulder_y + 1.0),
+		Vector2(-2.4, -53.5),
+		Vector2(2.4, -53.5),
+		Vector2(2.6, shoulder_y + 1.5),
+		Vector2(-2.6, shoulder_y + 1.5),
 	])
 	draw_colored_polygon(neck_poly, SKIN)
-	draw_line(Vector2(-2.0, -52.0), Vector2(2.0, -52.0), SKIN_SHADOW, 1.2, true)
+	draw_line(Vector2(-2.2, -52.2), Vector2(2.2, -52.2), SKIN_SHADOW, 1.4, true)
 
-	# Upper body & robe.
-	var torso := PackedVector2Array([
-		Vector2(-8.0, shoulder_y),
-		Vector2(8.0, shoulder_y),
-		Vector2(7.0, waist_y),
-		Vector2(-7.0, waist_y),
-	])
-	draw_colored_polygon(torso, robe_color)
-
+	# 3. Torso & upper robe (uttarāsaṅga).
 	if not is_lay_person:
-		# Bare right shoulder for monastics.
+		# Bare right chest and shoulder for monastic.
 		var bare_chest := PackedVector2Array([
 			Vector2(0.0, shoulder_y),
-			Vector2(8.0, shoulder_y),
-			Vector2(7.0, waist_y),
-			Vector2(2.0, waist_y),
+			Vector2(7.5, shoulder_y),
+			Vector2(6.5, waist_y),
+			Vector2(1.5, waist_y),
 		])
 		draw_colored_polygon(bare_chest, SKIN)
-		# Robe diagonal fold from left shoulder across chest.
-		draw_line(Vector2(-8.0, shoulder_y), Vector2(2.0, waist_y), robe_shadow, 2.0, true)
-		draw_line(Vector2(-6.0, shoulder_y + 4.0), Vector2(4.0, waist_y - 2.0), robe_shadow, 1.6, true)
-	else:
-		# Lay person: robe fold symmetry.
-		draw_line(Vector2(-5.0, shoulder_y), Vector2(-2.0, waist_y), robe_shadow, 1.6, true)
-		draw_line(Vector2(5.0, shoulder_y), Vector2(2.0, waist_y), robe_shadow, 1.6, true)
 
-	# Arms in lap (meditation mudra).
-	draw_line(Vector2(-8.0, shoulder_y + 2.0), Vector2(-4.0, waist_y - 1.0), robe_color, 3.2, true)
+		# Upper robe over left shoulder and crossing chest.
+		var upper_robe := PackedVector2Array([
+			Vector2(-9.0, shoulder_y - 1.5),
+			Vector2(1.5, shoulder_y - 1.0),
+			Vector2(6.5, waist_y),
+			Vector2(-7.5, waist_y),
+		])
+		draw_colored_polygon(upper_robe, robe_color)
+		draw_line(Vector2(-8.5, shoulder_y + 2.0), Vector2(4.0, waist_y - 3.0), robe_shadow, 1.8, true)
+		draw_line(Vector2(-6.0, shoulder_y + 7.0), Vector2(1.5, waist_y - 1.5), robe_shadow, 1.6, true)
+		draw_line(Vector2(-2.6, shoulder_y - 1.5), Vector2(-0.5, shoulder_y + 1.0), robe_shadow, 1.6, true)
+	else:
+		# Lay follower: full tunic.
+		var tunic := PackedVector2Array([
+			Vector2(-8.5, shoulder_y),
+			Vector2(8.5, shoulder_y),
+			Vector2(6.5, waist_y),
+			Vector2(-6.5, waist_y),
+		])
+		draw_colored_polygon(tunic, robe_color)
+		draw_line(Vector2(-3.5, shoulder_y), Vector2(-2.0, waist_y), robe_shadow, 1.6, true)
+		draw_line(Vector2(3.5, shoulder_y), Vector2(2.0, waist_y), robe_shadow, 1.6, true)
+
+	# 4. Arms in Dhyāna Mudrā (meditation posture).
+	# Left arm: robed upper arm angled outward to elbow, forearm resting to lap.
+	draw_line(Vector2(-8.0, shoulder_y + 2.0), Vector2(-10.5, -30.0), robe_color, 3.2, true)
+	draw_line(Vector2(-10.5, -30.0), Vector2(-3.5, waist_y - 0.5), robe_color, 2.8, true)
+
+	# Right arm: bare skin for monastic, robed for lay.
+	var r_arm_col := robe_color if is_lay_person else SKIN
 	if not is_lay_person:
-		draw_line(Vector2(8.0, shoulder_y + 2.0), Vector2(4.0, waist_y - 1.0), SKIN, 2.8, true)
-	else:
-		draw_line(Vector2(8.0, shoulder_y + 2.0), Vector2(4.0, waist_y - 1.0), robe_color, 2.8, true)
+		draw_circle(Vector2(7.5, shoulder_y + 2.0), 2.2, SKIN)
+	draw_line(Vector2(7.5, shoulder_y + 2.0), Vector2(10.0, -30.0), r_arm_col, 2.8, true)
+	if not is_lay_person:
+		draw_circle(Vector2(10.0, -30.0), 2.0, SKIN)
+	draw_line(Vector2(10.0, -30.0), Vector2(3.0, waist_y - 0.5), r_arm_col, 2.6, true)
 
-	# Folded hands in lap.
-	draw_circle(Vector2(0.0, waist_y - 1.5), 3.0, SKIN)
+	# Hands folded in lap in Dhyāna Mudrā (palms upward, thumbs lightly touching).
+	draw_circle(Vector2(-1.5, waist_y + 0.5), 2.5, SKIN)
+	draw_circle(Vector2(1.5, waist_y), 2.5, SKIN)
+	draw_line(Vector2(-2.5, waist_y), Vector2(2.5, waist_y), SKIN_SHADOW, 1.4, true)
 
-	# Head (5.5 radius).
+	# 5. Head (~11 px diameter, center at -58).
 	draw_circle(head_pos, 5.5, SKIN)
 	if is_lay_person:
 		# Short hair for lay follower.
 		draw_circle(head_pos + Vector2(0.0, -1.8), 4.6, HAIR_DARK)
-	draw_circle(head_pos + Vector2(0.0, -1.0), 2.2, Color(0.20, 0.16, 0.08))
+	draw_circle(head_pos + Vector2(0.0, -1.2), 2.2, Color(0.20, 0.16, 0.08))
 
 
 ## Standing figure (height ~80 px) with posture variants.

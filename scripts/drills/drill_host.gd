@@ -49,6 +49,7 @@ func _ready() -> void:
 		lesson_number = GameState.pending_lesson if GameState.pending_lesson > 0 else GameState.max_unlocked_lesson()
 	if not GameState.pending_kind_filter.is_empty():
 		kind_filter = GameState.pending_kind_filter
+		GameState.pending_kind_filter = ""
 	_build_ui()
 	_build_queue()
 	_show_current()
