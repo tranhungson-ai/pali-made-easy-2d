@@ -22,8 +22,17 @@ var tint: Color = Color(0.85, 0.46, 0.12)
 ## Whether this figure is a lay follower (wears full tunic/clothes instead of bare-shoulder robe).
 var is_lay: bool = false
 
+## Explicit character identifier if set, or empty to auto-detect from posture, tint, and is_lay.
+var character_id: String = ""
+
 ## Tree form selector for tree/forest scenery: "timber", "palm", "shrub", "bamboo".
 var tree_form: String = "timber"
+
+## Head radius for human figures (~14 px diameter).
+const HEAD_RADIUS := 7.0
+
+## Feature ink color for facial expressions.
+const FEATURE_INK := Color(0.20, 0.16, 0.08)
 
 ## Distinct tree forms supported by PlaceArt.
 const TREE_FORMS := ["timber", "palm", "shrub", "bamboo"]
@@ -81,6 +90,21 @@ func get_npc_posture() -> String:
 		"npc_bowl": return "bowl"
 		"npc_sit": return "sit"
 		_: return "stand"
+
+
+## Identifies the specific character among the six NPCs.
+func get_character_id() -> String:
+	if not character_id.is_empty():
+		return character_id
+	if is_lay or kind == "upasaka" or kind == "lay" or (tint.r > 0.9 and tint.g > 0.9 and tint.b > 0.9):
+		return "upasaka"
+	if kind == "npc_sit":
+		return "bhikkhuni"
+	if kind == "npc_anjali":
+		return "samanera" if tint.g > 0.65 else "acariya"
+	if kind == "npc_bowl":
+		return "acariya_elder" if tint.r < 0.75 else "bhikkhu"
+	return "npc"
 
 
 func _draw() -> void:
@@ -253,12 +277,13 @@ func _person_sit() -> void:
 	draw_circle(Vector2(1.5, waist_y), 2.5, SKIN)
 	draw_line(Vector2(-2.5, waist_y), Vector2(2.5, waist_y), SKIN_SHADOW, 1.4, true)
 
-	# 5. Head (~11 px diameter, center at -58).
-	draw_circle(head_pos, 5.5, SKIN)
+	# 5. Head (~14 px diameter, center at -58).
+	draw_circle(head_pos, HEAD_RADIUS, SKIN)
 	if is_lay_person:
 		# Short hair for lay follower.
-		draw_circle(head_pos + Vector2(0.0, -1.8), 4.6, HAIR_DARK)
-	draw_circle(head_pos + Vector2(0.0, -1.2), 2.2, Color(0.20, 0.16, 0.08))
+		draw_circle(head_pos + Vector2(0.0, -2.4), 6.0, HAIR_DARK)
+		draw_circle(head_pos + Vector2(0.0, 0.6), 5.6, SKIN)
+	_draw_npc_face(head_pos, get_character_id())
 
 
 ## Standing figure (height ~80 px) with posture variants.
@@ -271,7 +296,7 @@ func _person_stand() -> void:
 	var shoulder_y := -62.0
 	var hip_y := -34.0
 	var knee_y := -17.0
-	var head_pos := Vector2(0.0, -74.5)
+	var head_pos := Vector2(0.0, -73.0)
 
 	# 1. Legs: showing skin below robe hem (~y = -22).
 	# Left leg.
@@ -295,15 +320,15 @@ func _person_stand() -> void:
 	draw_line(Vector2(2.5, hip_y + 1.0), Vector2(2.5, -22.0), robe_shadow, 1.6, true)
 	draw_line(Vector2(-7.5, -21.0), Vector2(7.5, -21.0), robe_line, 1.8, true)
 
-	# 3. Neck segment bridging chin (-69) to shoulders (-62) with no gap.
+	# 3. Neck segment bridging chin (-67) to shoulders (-62) with no gap.
 	var neck_poly := PackedVector2Array([
-		Vector2(-2.4, -70.0),
-		Vector2(2.4, -70.0),
-		Vector2(2.6, shoulder_y + 1.5),
-		Vector2(-2.6, shoulder_y + 1.5),
+		Vector2(-2.6, -67.5),
+		Vector2(2.6, -67.5),
+		Vector2(2.8, shoulder_y + 1.5),
+		Vector2(-2.8, shoulder_y + 1.5),
 	])
 	draw_colored_polygon(neck_poly, SKIN)
-	draw_line(Vector2(-2.2, -68.8), Vector2(2.2, -68.8), SKIN_SHADOW, 1.4, true)
+	draw_line(Vector2(-2.4, -66.5), Vector2(2.4, -66.5), SKIN_SHADOW, 1.4, true)
 
 	# 4. Torso & upper robe (uttarāsaṅga).
 	if not is_lay_person:
@@ -379,12 +404,117 @@ func _person_stand() -> void:
 			draw_line(Vector2(7.0, shoulder_y + 2.0), Vector2(8.0, -42.0), r_arm_color, 2.8, true)
 			draw_circle(Vector2(8.0, -42.0), 2.2, SKIN)
 
-	# 6. Head (~11 px diameter, center at -74.5).
-	draw_circle(head_pos, 5.5, SKIN)
+	# 6. Head (~14 px diameter, center at -73).
+	draw_circle(head_pos, HEAD_RADIUS, SKIN)
 	if is_lay_person:
 		# Hair for lay person.
-		draw_circle(head_pos + Vector2(0.0, -1.8), 4.6, HAIR_DARK)
-	draw_circle(head_pos + Vector2(0.0, -1.2), 2.2, Color(0.20, 0.16, 0.08))
+		draw_circle(head_pos + Vector2(0.0, -2.4), 6.0, HAIR_DARK)
+		draw_circle(head_pos + Vector2(0.0, 0.6), 5.6, SKIN)
+	_draw_npc_face(head_pos, get_character_id())
+
+
+## Draws distinctive facial features (eyes, nose, mouth) for each of the six NPCs.
+func _draw_npc_face(head: Vector2, char_id: String) -> void:
+	match char_id:
+		"acariya":
+			# 1. Acariya (Lesson 1 teacher): dignified, serene, intellectual.
+			# Eyes: refined serene eyes with defined brows.
+			draw_line(head + Vector2(-3.4, -2.8), head + Vector2(-1.2, -3.0), FEATURE_INK, 1.0, true)
+			draw_line(head + Vector2(1.2, -3.0), head + Vector2(3.4, -2.8), FEATURE_INK, 1.0, true)
+			draw_line(head + Vector2(-3.0, -1.6), head + Vector2(-1.2, -1.4), FEATURE_INK, 1.3, true)
+			draw_line(head + Vector2(1.2, -1.4), head + Vector2(3.0, -1.6), FEATURE_INK, 1.3, true)
+			# Nose: elegant straight bridge with distinct tip.
+			draw_line(head + Vector2(0.0, -0.6), head + Vector2(0.0, 1.4), FEATURE_INK, 1.2, true)
+			draw_line(head + Vector2(-0.8, 1.4), head + Vector2(0.8, 1.4), FEATURE_INK, 1.0, true)
+			# Mouth: warm, compassionate gentle smile.
+			draw_line(head + Vector2(-2.0, 3.2), head + Vector2(0.0, 3.8), FEATURE_INK, 1.2, true)
+			draw_line(head + Vector2(0.0, 3.8), head + Vector2(2.0, 3.2), FEATURE_INK, 1.2, true)
+
+		"bhikkhu":
+			# 2. Bhikkhu (Lesson 2 alms-monk): contemplative, mindful, eyes cast down at bowl.
+			# Eyes: downcast contemplative slits with down-turned pupils.
+			draw_line(head + Vector2(-3.0, -1.8), head + Vector2(-1.2, -1.0), FEATURE_INK, 1.4, true)
+			draw_line(head + Vector2(1.2, -1.0), head + Vector2(3.0, -1.8), FEATURE_INK, 1.4, true)
+			draw_circle(head + Vector2(-1.8, -0.8), 0.7, FEATURE_INK)
+			draw_circle(head + Vector2(1.8, -0.8), 0.7, FEATURE_INK)
+			# Nose: angular L-shaped bridge.
+			draw_line(head + Vector2(-0.3, -0.5), head + Vector2(-0.3, 1.5), FEATURE_INK, 1.1, true)
+			draw_line(head + Vector2(-0.3, 1.5), head + Vector2(0.9, 1.5), FEATURE_INK, 1.1, true)
+			# Mouth: solemn restrained straight line.
+			draw_line(head + Vector2(-1.4, 3.4), head + Vector2(1.4, 3.4), FEATURE_INK, 1.3, true)
+
+		"upasaka":
+			# 3. Upasaka (Lesson 3 lay devotee): cheerful, open, expressive layman.
+			# Eyes: large bright expressive eyes with white catchlight.
+			draw_circle(head + Vector2(-2.4, -1.4), 1.3, FEATURE_INK)
+			draw_circle(head + Vector2(2.4, -1.4), 1.3, FEATURE_INK)
+			draw_circle(head + Vector2(-2.1, -1.7), 0.5, Color.WHITE)
+			draw_circle(head + Vector2(2.7, -1.7), 0.5, Color.WHITE)
+			# Nose: friendly rounded button nose.
+			draw_line(head + Vector2(0.0, -0.2), head + Vector2(0.0, 1.2), FEATURE_INK, 1.1, true)
+			draw_circle(head + Vector2(0.0, 1.4), 0.9, FEATURE_INK)
+			# Mouth: broad cheerful beaming smile with dimple accents.
+			draw_line(head + Vector2(-2.5, 2.7), head + Vector2(0.0, 4.3), FEATURE_INK, 1.4, true)
+			draw_line(head + Vector2(0.0, 4.3), head + Vector2(2.5, 2.7), FEATURE_INK, 1.4, true)
+			draw_line(head + Vector2(-2.7, 2.2), head + Vector2(-2.3, 3.0), FEATURE_INK, 1.0, true)
+			draw_line(head + Vector2(2.7, 2.2), head + Vector2(2.3, 3.0), FEATURE_INK, 1.0, true)
+
+		"acariya_elder":
+			# 4. Ācariya elder (Cloze station): venerable elder monk with white brows and age lines.
+			# Brows & forehead: silvery white arched brows and forehead wrinkle.
+			draw_line(head + Vector2(-3.4, -3.2), head + Vector2(-1.2, -2.8), Color(0.90, 0.90, 0.88), 1.5, true)
+			draw_line(head + Vector2(1.2, -2.8), head + Vector2(3.4, -3.2), Color(0.90, 0.90, 0.88), 1.5, true)
+			draw_line(head + Vector2(-2.4, -4.6), head + Vector2(2.4, -4.6), Color(0.65, 0.50, 0.38), 0.9, true)
+			# Eyes: kindly squinting eyes with crow's feet wrinkles.
+			draw_line(head + Vector2(-3.0, -1.4), head + Vector2(-1.2, -1.4), FEATURE_INK, 1.3, true)
+			draw_line(head + Vector2(1.2, -1.4), head + Vector2(3.0, -1.4), FEATURE_INK, 1.3, true)
+			draw_line(head + Vector2(-3.0, -1.4), head + Vector2(-3.8, -2.0), FEATURE_INK, 0.9, true)
+			draw_line(head + Vector2(3.0, -1.4), head + Vector2(3.8, -2.0), FEATURE_INK, 0.9, true)
+			# Nose: prominent broad elder nose with flared nostrils.
+			draw_line(head + Vector2(0.0, -0.8), head + Vector2(0.0, 1.5), FEATURE_INK, 1.4, true)
+			draw_line(head + Vector2(-1.4, 1.5), head + Vector2(1.4, 1.5), FEATURE_INK, 1.3, true)
+			# Mouth: benevolent elder smile with mustache crease lines.
+			draw_line(head + Vector2(-1.8, 3.4), head + Vector2(1.8, 3.4), FEATURE_INK, 1.2, true)
+			draw_line(head + Vector2(-2.0, 3.1), head + Vector2(-2.6, 4.4), FEATURE_INK, 1.0, true)
+			draw_line(head + Vector2(2.0, 3.1), head + Vector2(2.6, 4.4), FEATURE_INK, 1.0, true)
+
+		"bhikkhuni":
+			# 5. Bhikkhunī (Word order station, seated): meditative, deeply peaceful, eyes gently closed.
+			# Eyes: downward-curved meditating crescent arcs.
+			draw_line(head + Vector2(-3.2, -1.6), head + Vector2(-2.2, -1.0), FEATURE_INK, 1.2, true)
+			draw_line(head + Vector2(-2.2, -1.0), head + Vector2(-1.2, -1.6), FEATURE_INK, 1.2, true)
+			draw_line(head + Vector2(1.2, -1.6), head + Vector2(2.2, -1.0), FEATURE_INK, 1.2, true)
+			draw_line(head + Vector2(2.2, -1.0), head + Vector2(3.2, -1.6), FEATURE_INK, 1.2, true)
+			# Nose: slender, delicate bridge.
+			draw_line(head + Vector2(0.0, -0.4), head + Vector2(0.0, 1.2), FEATURE_INK, 0.9, true)
+			# Mouth: small, serene, graceful quiet smile.
+			draw_line(head + Vector2(-1.4, 3.2), head + Vector2(0.0, 3.7), FEATURE_INK, 1.1, true)
+			draw_line(head + Vector2(0.0, 3.7), head + Vector2(1.4, 3.2), FEATURE_INK, 1.1, true)
+
+		"samanera":
+			# 6. Sāmaṇera (Form choice station): young novice, cheerful, wide-eyed, joyful open smile.
+			# Eyes: wide round innocent eyes with prominent highlights.
+			draw_circle(head + Vector2(-2.3, -1.6), 1.4, FEATURE_INK)
+			draw_circle(head + Vector2(2.3, -1.6), 1.4, FEATURE_INK)
+			draw_circle(head + Vector2(-2.0, -1.9), 0.6, Color.WHITE)
+			draw_circle(head + Vector2(2.6, -1.9), 0.6, Color.WHITE)
+			# Nose: cute upturned button dot.
+			draw_circle(head + Vector2(0.0, 0.9), 0.8, FEATURE_INK)
+			# Mouth: open cheerful youthful smile.
+			var mouth_poly := PackedVector2Array([
+				head + Vector2(-1.8, 2.8),
+				head + Vector2(1.8, 2.8),
+				head + Vector2(1.2, 4.2),
+				head + Vector2(-1.2, 4.2),
+			])
+			draw_colored_polygon(mouth_poly, Color(0.40, 0.18, 0.16))
+			draw_line(head + Vector2(-1.9, 2.8), head + Vector2(1.9, 2.8), FEATURE_INK, 1.1, true)
+
+		_: # Generic fallback
+			draw_circle(head + Vector2(-2.4, -1.5), 1.0, FEATURE_INK)
+			draw_circle(head + Vector2(2.4, -1.5), 1.0, FEATURE_INK)
+			draw_line(head + Vector2(0.0, -0.4), head + Vector2(0.0, 1.4), FEATURE_INK, 1.2, true)
+			draw_line(head + Vector2(-1.8, 3.4), head + Vector2(1.8, 3.4), FEATURE_INK, 1.2, true)
 
 
 # ------------------------------------------------------------- Stupa (Cetiya)

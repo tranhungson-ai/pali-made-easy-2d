@@ -968,8 +968,17 @@ func qa_art() -> Dictionary:
 	var player_hip_y: float = PlayerClass.HIP_Y
 
 	var player_height_ok: bool = player_h >= 78.0 and player_h <= 85.0
-	var player_head_diam_ok: bool = player_head_diam >= 10.0 and player_head_diam <= 12.0
-	var player_proportions_ok: bool = player_shoulder_y <= -60.0 and player_hip_y <= -32.0 and player_head_diam_ok
+	var player_head_diam_ok: bool = player_head_diam >= 13.5 and player_head_diam <= 14.5
+	var player_head_ratio: float = player_head_diam / player_h if player_h > 0.0 else 0.0
+	var player_head_ratio_ok: bool = player_head_ratio >= 0.165 and player_head_ratio <= 0.185
+
+	# NPC head radius from PlaceArtClass
+	var has_npc_head_radius: bool = "HEAD_RADIUS" in PlaceArtClass
+	var npc_head_diam: float = PlaceArtClass.HEAD_RADIUS * 2.0 if has_npc_head_radius else 0.0
+	var npc_head_diam_ok: bool = has_npc_head_radius and npc_head_diam >= 13.5 and npc_head_diam <= 14.5
+
+	var player_proportions_ok: bool = player_shoulder_y <= -60.0 and player_hip_y <= -32.0 \
+			and player_head_diam_ok and player_head_ratio_ok and npc_head_diam_ok
 	var player_colors_ok: bool = PlayerClass.ROBE != PlayerClass.SKIN \
 			and PlayerClass.ROBE != PlayerClass.ROBE_SHADOW \
 			and PlayerClass.SKIN != PlayerClass.SKIN_SHADOW
@@ -999,14 +1008,37 @@ func qa_art() -> Dictionary:
 	dummy_art.free()
 	var npc_postures_ok: bool = postures_seen.size() == 4
 
+	# 5. Distinct NPC character identities and face resolution across the six NPCs
+	var char_ids_seen: Dictionary = {}
+	var test_configs := [
+		{"kind": "npc_anjali", "tint": Color(0.95, 0.55, 0.15), "is_lay": false},
+		{"kind": "npc_bowl", "tint": Color(0.80, 0.40, 0.10), "is_lay": false},
+		{"kind": "npc", "tint": Color(0.95, 0.95, 0.95), "is_lay": true},
+		{"kind": "npc_bowl", "tint": Color(0.70, 0.28, 0.08), "is_lay": false},
+		{"kind": "npc_sit", "tint": Color(0.55, 0.20, 0.15), "is_lay": false},
+		{"kind": "npc_anjali", "tint": Color(0.98, 0.75, 0.30), "is_lay": false},
+	]
+	for cfg in test_configs:
+		var art = PlaceArtClass.new()
+		art.kind = cfg["kind"]
+		art.tint = cfg["tint"]
+		art.is_lay = cfg["is_lay"]
+		var cid: String = art.get_character_id()
+		char_ids_seen[cid] = true
+		art.free()
+	var npc_faces_distinct_ok: bool = char_ids_seen.size() == 6
+
 	var all_ok: bool = player_height_ok and player_proportions_ok and player_colors_ok \
-			and stupa_ok and tree_forms_ok and has_tint and has_is_lay and npc_postures_ok
+			and stupa_ok and tree_forms_ok and has_tint and has_is_lay and npc_postures_ok \
+			and npc_faces_distinct_ok
 
 	return {
 		"ok": all_ok,
 		"player_height": player_h,
 		"player_height_ok": player_height_ok,
 		"player_head_diam": player_head_diam,
+		"player_head_ratio": player_head_ratio,
+		"npc_head_diam": npc_head_diam,
 		"player_proportions_ok": player_proportions_ok,
 		"player_colors_ok": player_colors_ok,
 		"stupa_height": stupa_h,
@@ -1018,6 +1050,8 @@ func qa_art() -> Dictionary:
 		"has_tint": has_tint,
 		"has_is_lay": has_is_lay,
 		"npc_postures_ok": npc_postures_ok,
+		"npc_faces_distinct_ok": npc_faces_distinct_ok,
+		"npc_distinct_characters": char_ids_seen.keys(),
 	}
 
 

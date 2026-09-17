@@ -6,7 +6,7 @@ extends CharacterBody2D
 ## whole actor lives in one file and world.gd only has to place it.
 ##
 ## The figure is drawn with _draw() using adult anatomical proportions:
-## total height 80 px, head diameter ~11 px, shoulders at y = -62, hips at -34,
+## total height 80 px, head diameter ~14 px, shoulders at y = -62, hips at -34,
 ## neck connecting head to torso without gap, with a shaved head and cà sa
 ## (antaravāsaka lower robe and uttarāsaṅga upper robe leaving the right shoulder bare,
 ## with robe folds and an alms bowl). Vector limbs articulate procedurally with an active walk cycle.
@@ -28,8 +28,8 @@ const SHADOW := Color(0.0, 0.0, 0.0, 0.22)
 const LINE_WIDTH := 2.6
 
 # --- skeleton proportions (measured upward from feet y = 0) -----------------
-const HEAD_RADIUS := 5.5
-const HEAD_Y := -74.5
+const HEAD_RADIUS := 7.0
+const HEAD_Y := -73.0
 const SHOULDER_Y := -62.0
 const HIP_Y := -34.0
 const UPPER_LEG := 17.0
@@ -124,26 +124,42 @@ func _draw() -> void:
 	var left_shoulder := shoulder + Vector2(-7.0, 1.0)
 	_draw_left_arm_and_bowl(left_shoulder, hip, stride)
 
-	# 7. Shaved head with facial direction dot.
+	# 7. Shaved head with distinctive facial features (eyes, nose, mouth).
 	draw_circle(head, HEAD_RADIUS, SKIN)
-	draw_circle(head + Vector2(0.0, -1.2), HEAD_RADIUS * 0.38, FEATURE_INK)
+	_draw_player_face(head)
 
 
-## Neck segment joining the chin (y ~ -69) down to the shoulders (y ~ -62) with no gap.
+## Neck segment joining the chin (y ~ -67) down to the shoulders (y ~ -62) with no gap.
 func _draw_neck(head: Vector2, shoulder: Vector2) -> void:
 	var chin_y := head.y + HEAD_RADIUS - 1.0 # overlaps slightly into head
 	var base_y := shoulder.y + 1.5           # overlaps slightly into torso
 	var neck_poly := PackedVector2Array([
-		Vector2(-2.4, chin_y),
-		Vector2(2.4, chin_y),
-		Vector2(2.6, base_y),
-		Vector2(-2.6, base_y),
+		Vector2(-2.6, chin_y),
+		Vector2(2.6, chin_y),
+		Vector2(2.8, base_y),
+		Vector2(-2.8, base_y),
 	])
 	draw_colored_polygon(neck_poly, SKIN)
 	# Soft shadow under chin.
-	draw_line(Vector2(-2.2, chin_y + 1.2), Vector2(2.2, chin_y + 1.2), SKIN_SHADOW, 1.4, true)
+	draw_line(Vector2(-2.4, chin_y + 1.2), Vector2(2.4, chin_y + 1.2), SKIN_SHADOW, 1.4, true)
 	# Collar contour where uttarāsaṅga wraps near neck base.
 	draw_line(Vector2(-2.6, base_y - 2.0), Vector2(-0.5, base_y), ROBE_SHADOW, 1.8, true)
+
+
+## Distinct facial features for the player: alert eyes, refined nose, and disciplined mouth.
+func _draw_player_face(head: Vector2) -> void:
+	# 1. Eyes: two steady, focused open round eyes.
+	draw_circle(head + Vector2(-2.4, -1.5), 1.0, FEATURE_INK)
+	draw_circle(head + Vector2(2.4, -1.5), 1.0, FEATURE_INK)
+	# Subtle serene brow definition.
+	draw_line(head + Vector2(-3.2, -2.8), head + Vector2(-1.6, -2.8), FEATURE_INK, 0.9, true)
+	draw_line(head + Vector2(1.6, -2.8), head + Vector2(3.2, -2.8), FEATURE_INK, 0.9, true)
+
+	# 2. Nose: clean vertical bridge.
+	draw_line(head + Vector2(0.0, -0.4), head + Vector2(0.0, 1.4), FEATURE_INK, 1.2, true)
+
+	# 3. Mouth: calm, disciplined horizontal line.
+	draw_line(head + Vector2(-1.8, 3.4), head + Vector2(1.8, 3.4), FEATURE_INK, 1.2, true)
 
 
 ## Legs drawn in two segments: the lower part below robe hem is visible skin.
