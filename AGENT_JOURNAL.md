@@ -1,6 +1,6 @@
 # AGENT JOURNAL — Pali Made Easy (bàn giao cho AI agent kế tiếp)
 
-> Cập nhật: 2026-09-16 (HEAD `0ab6d29`). Đọc file này trước khi làm bất kỳ việc gì —
+> Cập nhật: 2026-09-17 (nhánh `dely/savatthi-art-and-review-drills`, **chưa merge vào `main`**). Đọc file này trước khi làm bất kỳ việc gì —
 > nó là hợp đồng hiện trạng + quy tắc bắt buộc. Văn phong Việt trộn thuật ngữ Anh là chủ đích.
 
 ## 1. Dự án là gì
@@ -50,7 +50,7 @@ UI 100% tiếng Việt. Repo: `D:\Project\Godot-Game` (git `main`, private GitHu
    base `https://opencode.ai/zen/go/v1`) → **qwen3.8-flash** (token-plan Aliyun) →
    giữ chấm cục bộ. Key chỉ nằm trong Cloud Run env, KHÔNG trong repo/web.
 6. **Sửa lỗi chấm điểm key_status "book" & QA gate (commit `a76b814`):**
-   - `scripts/systems/grading.gd:135` trước đó từ chối mọi bài tập `key_status: "book"` với `no_key` (`content_db.gd` hỗ trợ `"book"` từ commit `6435e8b` và `drill_host.gd` hỗ trợ từ commit `077773c` nhưng bỏ sót `grading.gd`). Toàn bộ bài 6–10 (118 bài tập) bị ảnh hưởng: trả lời đúng bị báo sai với đáp án rỗng, và do `drill_host.gd:234` chỉ chuyển LLM khi verdict là `wrong` nên `no_key` không bao giờ kích hoạt fallback. Đã sửa: `grading.gd` chấp nhận `"book"` cùng với `"authored"`.
+   - `scripts/systems/grading.gd:135` trước đó từ chối mọi bài tập `key_status: "book"` với `no_key` (`content_db.gd` hỗ trợ `"book"` từ commit `6435e8b` và `drill_host.gd` hỗ trợ từ commit `077773c` nhưng bỏ sót `grading.gd`). Toàn bộ bài 6–10 (118 bài tập) bị ảnh hưởng: trả lời đúng bị báo sai với đáp án rỗng, và do `drill_host.gd:258` chỉ chuyển LLM khi verdict là `wrong` nên `no_key` không bao giờ kích hoạt fallback. Đã sửa: `grading.gd` chấp nhận `"book"` cùng với `"authored"`.
    - Các assertion `content` và `punna` trong QA probe vốn là snapshot cứng bị lỗi thời, che lấp lỗi thật duy nhất (`pool`). Đã chuyển thành kiểm tra bất biến (invariant); `pwsh -File tools/qa/run_headless.ps1` exit 0 (`QA PROBE PASS`).
    - `is_lesson_unlocked()` và `max_unlocked_lesson()` trong `game_state.gd` giờ tuân theo `ContentDB.ready_numbers`, người chơi hoàn thành hết bài ready không bị chuyển đến bài chưa có nội dung.
 7. **Design System v2 & tương phản màu chữ (dely/design-system-v2):**
@@ -72,17 +72,43 @@ UI 100% tiếng Việt. Repo: `D:\Project\Godot-Game` (git `main`, private GitHu
    review phase từ `omp` (`cline-pass/cline-free/deepseek-v4.1-flash`) sang
    `claude` / `default` / `max`; implement vẫn `agy` / `gemini-3.8-flash-high` / high.
    Thêm `CLAUDE.md` chỉ chứa `@AGENTS.md` để Claude Code nạp cùng nội dung.
+9. **Thế giới Sāvatthī theo tỉ lệ người & ba trạm ôn tập mới (dely/savatthi-art-and-review-drills, ADR 0002):**
+   - **Nhân vật & NPC tỉ lệ người lớn:** Người chơi và 6 NPC cao ~80 px, mặc cà sa nguyên thuỷ (`antaravāsaka` + `uttarāsaṅga` vắt vai trái, để lộ vai phải), đầu trọc (từ task 5 đầu nới lên ~14 px và mỗi nhân vật có mắt/mũi/miệng riêng — xem mục dưới), da tay chân màu da. Sáu NPC phân biệt trực quan bằng 4 tư thế (`npc` buông tay, `npc_anjali` chắp tay, `npc_bowl` ôm bình bát, `npc_sit` ngồi thiền kiết già) và 6 màu y/trang phục qua `PlaceArt.tint` (Acariya: saffron; Bhikkhu: ochre; Upasaka: trắng `is_lay`; Ācariya già trạm điền khuyết: deep saffron; Bhikkhunī trạm xếp câu: nâu đỏ; Sāmaṇera trạm trắc nghiệm biến tố: pale saffron).
+   - **Công trình & cảnh quan đúng tỉ lệ:** Bảo Tháp Cetiya cao ~190 px, đế ~120 px với đầy đủ ba tầng đế, khối trống tròn, bán cầu `aṇḍa`, hộp `harmikā`, chóp 7 tầng ô và finial; 2 Tăng xá (huts) mở rộng kích thước thật ≥ 240 × 190 px với nền đá, bậc tam cấp, chấn song cửa sổ, cột hiên và lu nước/chổi; cây cảnh quan có 4 dáng phân biệt (`timber`, `palm`, `shrub`, `bamboo`).
+   - **Mở rộng khuôn viên Sāvatthī:** Sân trong nới từ 1600 × 880 lên 2600 × 1500 px (ground `ColorRect` 4000 × 2800 px, player clamp ±1260 / ±710 px), camera zoom điều chỉnh về 1.3; tường bao bao quanh có khe hở cổng đông thật sự rộng 160 px; khu rừng tịnh phía nam ~800 × 500 px gồm 36 cây 4 dáng với lối đi ở giữa dẫn tới cội cây ôn trí nhớ.
+   - **Ba loại bài tập mới & dây kết nối trạm:**
+     - Sinh tự động từ dữ liệu 11 bài ready: `cloze` (che từ dài nhất không lặp lại từ 89 câu Pali ≥ 3 từ), `word_order` (xáo từ tất định theo id), `form_choice` (trắc nghiệm chọn dạng biến tố từ bảng với 224 items qua 32 bảng paradigm, loại trừ cột nghĩa tiếng Việt/nhãn).
+     - Hai scene click mới: `WordOrder.tscn` và `FormChoice.tscn`. Trạm cloze mở `DrillHost` qua dây truyền `GameState.pending_kind_filter`. Cả ba loại bài tập đều chấm được qua `grading.gd SHORT_KINDS`.
+   - **Kiểm chứng độc lập & probe biết chuyển đỏ:** `qa_probe.gd` bổ sung `qa_art()` (kiểm tra kích thước nhân vật, tháp, cây, y phục) và mở rộng `qa_world()` (xác nhận 6 NPC với ≥ 5 màu y và ≥ 4 tư thế, 3 trạm mở đúng scene, trạm cloze có bộ lọc và chặn cấp tiến độ bài rỗng, clamp khớp hình hộp va chạm tường thật, 2 nhà ≥ 240 × 190 px, 36 cây trong rừng nằm đúng vùng `FOREST_RECT`, spawn người chơi không đè địa điểm). Toàn bộ các assertion của `qa_world()` đã được kiểm chứng biết chuyển đỏ (RED) qua mutation testing.
+   - **Khắc phục sau review (task 3 remediation):**
+     - Guard `drill_host.gd:_finish()`: chỉ cấp phước và gọi `complete_lesson` khi `_attempted > 0`, triệt tiêu lỗ hổng trạm cloze tự động thăng cấp bài học khi queue rỗng.
+     - Trạm cloze trong `world.gd`: kiểm tra `_has_cloze_exercises(lesson)` trước khi chuyển scene; hiển thị toast thông báo nếu bài hiện tại chưa có câu cloze thay vì mở màn hình trống.
+     - Dời spawn người chơi về `Vector2(0, 0)` để cách xa vùng tương tác của Thư viện (`Vector2(-200, 50)`).
+     - Probe `qa_world()` đối chiếu trực tiếp hình hộp va chạm của tường biên (`StaticBody2D`) với `PLAY_HALF_EXTENTS`, duyệt 36 cây trong `FOREST_RECT`, kiểm tra ≥ 4 tư thế NPC và assert trạm cloze không thăng cấp bài rỗng.
+   - **Nét mặt, định danh nhân vật & hai sửa đổi cấu trúc (task 4, 5, 6):**
+     - `npc_sit` vẽ lại thành người ngồi thật (đùi, đầu gối, bàn chân, tay hai đoạn có khớp) — bản trước render ra "tượng bán thân trên bệ", và **không probe nào thấy**: chỉ render ảnh rồi nhìn mới phát hiện.
+     - `pending_kind_filter` giờ **được tiêu thụ đúng một lần**: `drill_host.gd` đọc rồi xoá ngay trong `_ready`, nên bộ lọc không rò sang phiên drill sau. Trước đó nó chỉ an toàn vì cả hai nơi mở `DrillHost` tình cờ ghi đè — an toàn theo quy ước, không theo cấu trúc.
+     - **Đầu lên ~14 px** (`HEAD_RADIUS` 5.5 → 7.0 ở cả `player.gd` và `place_art.gd`), tức ~17,5% chiều cao thay vì ~13,75%. Đây là **đánh đổi có ý thức, đã ghi thành amendment trong ADR 0002** vì nó lệch khỏi "tỉ lệ người lớn" mà Decision 1 chốt — ở 11 px không đủ chỗ cho mắt + mũi + miệng.
+     - **Bảy khuôn mặt riêng**: người chơi + 6 NPC, mỗi nhân vật một tổ hợp mắt/mũi/miệng. `get_character_id()` là **khoá dispatch của lệnh vẽ** (`_draw_npc_face(head_pos, get_character_id())`).
+     - **`character_id` được set tường minh** tại 6 chỗ `_place_npc` trong `world.gd`. Trước task 6 biến này luôn rỗng, nên `get_character_id()` tự suy danh tính bằng ngưỡng màu (`tint.g > 0.65` phân biệt Sāmaṇera/Acariya, `tint.r < 0.75` phân biệt trưởng lão/Bhikkhu) — nghĩa là **mặt là một hàm của màu y**: chỉnh **kênh đỏ** (`tint.r`, thành phần đầu của `Color(0.70, 0.28, 0.08)`) của áo trưởng lão từ 0.70 sang 0.78 là ông mất lông mày trắng và mặc mặt Bhikkhu, trong khi probe vẫn xanh toàn bộ. Giờ heuristic màu chỉ còn là fallback cho `PlaceArt` dựng ngoài world.
+     - Probe `qa_art()` **đọc 6 `PlaceArt` từ scene World thật** thay vì chép cứng cấu hình của `world.gd` — chính bản chép cứng đó là thứ khiến lỗi trên vô hình.
+     - Assertion đổi tên `npc_faces_distinct_ok` → **`npc_identities_distinct_ok`**, vì nó kiểm **danh tính** phân biệt chứ không kiểm **hình vẽ** khác nhau. Hình dáng mặt chỉ người đọc ảnh render phán được — ghi ở cột "Cannot be observed" của plan.
+   - **Ghi nhận các bất nhất ngoài phạm vi (chưa sửa):** `vocab_recall` trong `LLM_KINDS` không có nhánh xử lý trong `grade()`, lệnh `return` trùng lặp chết tại `drill_host.gd:243-244`, `_prompt_for` thiếu nhánh cho `conjugate`/`decline`/`identify_case`, `form_choice_count == 224` là exact-equality sẽ vỡ khi nội dung đổi, và ba khuôn mặt yếu đã được review ghi nhận: mặt người chơi trùng nhánh fallback `_:` của `_draw_npc_face`, mặt Bhikkhu nhoè thành hình chữ Y ở ~18 px, mặt Acariya đọc thành "có râu mép".
 
 ## 4. Cấu trúc repo quan trọng
 
 ```
 scenes/            Boot.tscn (main), ui/MainMenu.tscn + Journal, world/World,
-                   drills/DrillHost + 4 drill, tests/QaProbe
+                   drills/DrillHost + 4 drill cũ + WordOrder + FormChoice, tests/QaProbe
 scripts/autoload/  ContentDB (MIN_LESSON 0, MAX 20), SaveSystem (schema v2,
-                   user://save_v1.json), GameState (punna/srs/Esc), CloudSync
+                   user://save_v1.json), GameState (punna/srs/pending_kind_filter/Esc), CloudSync
                    (local-first, API base web = Cloud Run URL)
 scripts/ui/        main_menu.gd, menu_art.gd, journal.gd, design_tokens.gd
-scripts/systems/   grading.gd (local + LLM payload/merge), punna.gd, exercise_gen.gd
+scripts/world/     player.gd (80 px, cam zoom 1.3), place_art.gd (figures, stupa, huts, 4 tree forms, tint),
+                   world.gd (2600x1500 yard, 36-tree forest, 6 NPCs, 3 stations)
+scripts/drills/    drill_host.gd (pending_kind_filter), word_order_drill.gd, form_choice_drill.gd,
+                   memory_drill.gd, vocab_drill.gd, table_drill.gd
+scripts/systems/   grading.gd (local + LLM payload/merge, short kinds), punna.gd, exercise_gen.gd (cloze, word_order, form_choice)
 backend/           Express TS: /health, /auth/verify, /auth/code, /save, /leaderboard, /grade
 data/lessons/      lesson_NN.json READY (game chỉ đọc sẵn .json; .draft bị bỏ qua)
 data/raw_vi/       pages.jsonl — toàn sách FINAL decoded (771 trang)
@@ -150,7 +176,10 @@ gcloud run deploy pali-api --source backend --region asia-southeast1 --project p
    `place_art.gd` procedural; trình duyệt → dispatch agy curation 5 bài/lần theo
    `AGY_PLAN_CURATE_06_10.md` làm template.
 2. Curation tiếp tục các cụm 5 bài (11–15, 16–20, 21–25, … 36) cùng quy trình.
-3. Backlog nhỏ: desktop sign-in (Google loopback flow) — hiện desktop dùng save
+3. Sửa các bất nhất ngoài phạm vi đã ghi nhận: bổ sung nhánh chấm cho `vocab_recall`
+   hoặc dọn khỏi `LLM_KINDS`, dọn dead `return` ở `drill_host.gd:243-244`, và bổ sung
+   `_prompt_for` cho `conjugate`/`decline`/`identify_case`.
+4. Backlog nhỏ: desktop sign-in (Google loopback flow) — hiện desktop dùng save
    cục bộ; `HINDSIGHT_API_URL` đã áp cho fix uv-flash (hiệu lực phiên ZCode kế).
 
 ## 8. Liên hệ trạng thái

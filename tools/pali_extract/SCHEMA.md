@@ -41,8 +41,8 @@ A lesson file must pass validation before the game will load it.
 | Field | Values |
 |---|---|
 | `status` | `ready` \| `draft` |
-| `key_status` | `authored` \| `pending` |
-| `exercises[].kind` | `find_base`, `conjugate`, `decline`, `identify_case`, `translate_pali_to_en`, `translate_en_to_pali`, `answer_in_pali` |
+| `key_status` | `authored` \| `pending` \| `book` |
+| `exercises[].kind` | `find_base`, `conjugate`, `decline`, `identify_case`, `translate_pali_to_en`, `translate_en_to_pali`, `answer_in_pali`, `table_cell`, `cloze`, `word_order`, `form_choice` |
 | `drills[].kind` | `table_fill`, `vocab_match`, `vocab_recall`, `memory_hide`, `translate` |
 | `vocabulary[].pos` | `verb`, `noun`, `adj`, `adv`, `pron`, `particle`, `indeclinable` |
 | `punna source` | `dana`, `sila`, `bhavana` |
@@ -131,6 +131,49 @@ Adding a new `kind` requires updating `grading.gd` and `DrillHost.tscn` too.
   "given_en": "I stand.", "given_vi": "Tôi đứng.",
   "accepted_pali": ["Uttiṭṭhāmi.", "Ahaṃ uttiṭṭhāmi."],
   "key_status": "authored"
+}
+
+// table_cell
+{
+  "id": "gen_l01_t_pres_terminations_r1", "kind": "table_cell",
+  "prompt_vi": "Điền vào ô trống của bảng: Đuôi động từ thì hiện tại",
+  "given": "1 · -mi",
+  "answer": "-ma",
+  "key_status": "authored", "generated": true,
+  "table_id": "pres_terminations"
+}
+
+// cloze
+{
+  "id": "gen_l06_c_e_l6_a_1", "kind": "cloze",
+  "prompt_vi": "Điền từ còn thiếu vào chỗ trống (Mong anh ấy ở đây; anh ấy có thể ở đây, hãy để anh ấy ở đây.)",
+  "given": "So idha ___.",
+  "answer": "vasatu",
+  "gloss_vi": "Mong anh ấy ở đây; anh ấy có thể ở đây, hãy để anh ấy ở đây.",
+  "source_sentence": "So idha vasatu.",
+  "key_status": "authored", "generated": true
+}
+
+// word_order
+{
+  "id": "gen_l06_wo_e_l6_a_1", "kind": "word_order",
+  "prompt_vi": "Sắp xếp các từ thành câu đúng (Mong anh ấy ở đây; anh ấy có thể ở đây, hãy để anh ấy ở đây.)",
+  "given": "vasatu. / So / idha",
+  "words": ["vasatu.", "So", "idha"],
+  "answer": "So idha vasatu.",
+  "gloss_vi": "Mong anh ấy ở đây; anh ấy có thể ở đây, hãy để anh ấy ở đây.",
+  "key_status": "authored", "generated": true
+}
+
+// form_choice
+{
+  "id": "gen_l01_fc_pres_terminations_r1_c1", "kind": "form_choice",
+  "prompt_vi": "Chọn dạng đúng: Đuôi động từ thì hiện tại (thức chỉ định) (Ngôi thứ nhất · Số ít)",
+  "given": "Ngôi thứ nhất · Số ít",
+  "choices": ["-ti", "-mi", "-si", "-ma"],
+  "answer": "-mi",
+  "key_status": "authored", "generated": true,
+  "table_id": "pres_terminations"
 }
 ```
 

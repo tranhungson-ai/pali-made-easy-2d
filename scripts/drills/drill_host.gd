@@ -47,6 +47,9 @@ var _next_button: Button
 func _ready() -> void:
 	if lesson_number <= 0:
 		lesson_number = GameState.pending_lesson if GameState.pending_lesson > 0 else GameState.max_unlocked_lesson()
+	if not GameState.pending_kind_filter.is_empty():
+		kind_filter = GameState.pending_kind_filter
+		GameState.pending_kind_filter = ""
 	_build_ui()
 	_build_queue()
 	_show_current()
@@ -153,7 +156,8 @@ func _build_ui() -> void:
 func _build_queue() -> void:
 	_queue.clear()
 	var kinds := ["translate_en_to_pali", "translate_pali_to_en", "find_base",
-			"conjugate", "decline", "identify_case", "table_cell", "answer_in_pali"]
+			"conjugate", "decline", "identify_case", "table_cell", "answer_in_pali",
+			"cloze"]
 	var usable := []
 	for e in ContentDB.get_exercise_pool(lesson_number):
 		var k := String(e.get("kind", ""))
@@ -216,6 +220,7 @@ func _prompt_for(e: Dictionary) -> String:
 		"find_base": return "Tìm căn (base)"
 		"table_cell": return "Điền vào ô trống của bảng"
 		"answer_in_pali": return "Trả lời bằng tiếng Pali"
+		"cloze": return "Điền từ còn thiếu vào chỗ trống"
 	return "Trả lời"
 
 
@@ -233,6 +238,8 @@ func _stimulus_for(e: Dictionary) -> String:
 			var vi := String(e.get("given_vi", ""))
 			return vi if vi != "" else String(e.get("given_en", ""))
 		"table_cell":
+			return String(e.get("given", ""))
+		"cloze":
 			return String(e.get("given", ""))
 	return String(e.get("given", ""))
 	return String(e.get("given", ""))
@@ -347,15 +354,22 @@ func _finish() -> void:
 	_next_button.disabled = true
 	_prompt.text = ""
 	_given.text = ""
-	var reward := GameState.register_drill_result(
-			"drill_l%02d" % lesson_number, _correct, _attempted,
-			Punna.SOURCE_BHAVANA)
-	GameState.complete_lesson(lesson_number)
-	GameState.save_progress()
-	_feedback.modulate = DesignTokens.get_color("ok")
-	_feedback.text = "%s  (%d/%d)\n%s" % [
-		Strings.tf(Strings.MERIT_EARNED, [int(reward["award"])]),
-		_correct, _attempted,
-		Strings.t(Strings.BACK),
-	]
+	if _attempted > 0:
+		var reward := GameState.register_drill_result(
+				"drill_l%02d" % lesson_number, _correct, _attempted,
+				Punna.SOURCE_BHAVANA)
+		GameState.complete_lesson(lesson_number)
+		GameState.save_progress()
+		_feedback.modulate = DesignTokens.get_color("ok")
+		_feedback.text = "%s  (%d/%d)\n%s" % [
+			Strings.tf(Strings.MERIT_EARNED, [int(reward["award"])]),
+			_correct, _attempted,
+			Strings.t(Strings.BACK),
+		]
+	else:
+		_feedback.modulate = DesignTokens.get_color("ink_soft")
+		_feedback.text = "%s\n%s" % [
+			"Chưa có câu hỏi nào được hoàn thành.",
+			Strings.t(Strings.BACK),
+		]
 	_progress.text = "%s: %d" % [Strings.t(Strings.PUNNA_LABEL), GameState.punna_total()]

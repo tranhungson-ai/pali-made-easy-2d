@@ -34,6 +34,7 @@ RAW_DIR = os.path.join(PROJECT_ROOT, "data", "raw")
 EXERCISE_KINDS = {
     "find_base", "conjugate", "decline", "translate_pali_to_en",
     "translate_en_to_pali", "identify_case", "answer_in_pali",
+    "table_cell", "cloze", "word_order", "form_choice",
 }
 DRILL_KINDS = {"table_fill", "vocab_match", "vocab_recall", "memory_hide", "translate"}
 KEY_STATUS = {"authored", "pending", "book"}
@@ -267,7 +268,7 @@ def validate_lesson(path: str) -> tuple[list[str], list[str]]:
             issues.append(f"{eid}: key_status must be one of {sorted(KEY_STATUS)}, got {status!r}")
 
         given = e.get("given") or e.get("given_en") or ""
-        if kind in ("find_base", "conjugate", "decline", "identify_case") and not given:
+        if kind in ("find_base", "conjugate", "decline", "identify_case", "table_cell", "cloze", "word_order") and not given:
             issues.append(f"{eid}: missing 'given'")
 
         if kind == "translate_pali_to_en":
@@ -276,15 +277,15 @@ def validate_lesson(path: str) -> tuple[list[str], list[str]]:
             check_charset(f"{eid}.given", e.get("given", ""), issues, warnings)
             if e.get("given") and not in_source(e["given"]):
                 issues.append(f"{eid}: given {e['given']!r} not found in source")
-            if status == "authored":
-                if not str(e.get("answer_en", "")).strip():
-                    issues.append(f"{eid}: authored but answer_en empty")
-                if not isinstance(e.get("accepted_en", []), list):
-                    issues.append(f"{eid}: accepted_en must be a list")
+            if status in ("authored", "book"):
+                if not str(e.get("answer_en", "")).strip() and not str(e.get("answer_vi", "")).strip():
+                    issues.append(f"{eid}: authored but answer_en/answer_vi empty")
+                if not isinstance(e.get("accepted_en", []), list) and not isinstance(e.get("accepted_vi", []), list):
+                    issues.append(f"{eid}: accepted_en/accepted_vi must be a list")
         elif kind == "translate_en_to_pali":
-            if not str(e.get("given_en", "")).strip():
-                issues.append(f"{eid}: missing given_en")
-            if status == "authored":
+            if not str(e.get("given_en", "")).strip() and not str(e.get("given_vi", "")).strip():
+                issues.append(f"{eid}: missing given_en/given_vi")
+            if status in ("authored", "book"):
                 ap = e.get("accepted_pali", [])
                 if not isinstance(ap, list):
                     issues.append(f"{eid}: accepted_pali must be a list")
@@ -297,11 +298,19 @@ def validate_lesson(path: str) -> tuple[list[str], list[str]]:
                         warnings.append(
                             f"{eid}: primary answer {ap[0]!r} is not verbatim in the "
                             f"source (expected for a constructed form; please eyeball it)")
-        elif kind in ("find_base", "conjugate", "decline", "identify_case"):
-            if status == "authored" and not str(e.get("answer", "")).strip():
+        elif kind in ("find_base", "conjugate", "decline", "identify_case", "table_cell", "cloze", "word_order", "form_choice"):
+            if status in ("authored", "book") and not str(e.get("answer", "")).strip():
                 issues.append(f"{eid}: authored but answer empty")
             if e.get("answer"):
                 check_authored_pali(f"{eid}.answer", e["answer"], issues, warnings)
+            if kind == "form_choice":
+                choices = e.get("choices")
+                if choices is not None and (not isinstance(choices, list) or len(choices) < 2):
+                    issues.append(f"{eid}: choices must be a list of at least 2 items")
+            elif kind == "word_order":
+                words = e.get("words")
+                if words is not None and (not isinstance(words, list) or len(words) < 2):
+                    issues.append(f"{eid}: words must be a list of at least 2 items")
 
     # ---- drills ----
     drill_ids = set()

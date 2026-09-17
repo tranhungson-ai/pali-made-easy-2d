@@ -1,6 +1,6 @@
 extends Node2D
 
-## The Savatthi region: a small top-down open area built in code.
+## The Savatthi region: a top-down open area built in code.
 ##
 ## Everything is constructed programmatically rather than in the .tscn, for the
 ## same reason as the drill UI: the layout is data (a list of places), and keeping
@@ -18,13 +18,34 @@ const MemoryScene := "res://scenes/drills/MemoryDrill.tscn"
 const VocabRecallScene := "res://scenes/drills/VocabRecall.tscn"
 const VocabMatchScene := "res://scenes/drills/VocabMatch.tscn"
 const TableScene := "res://scenes/drills/TableDrill.tscn"
+const WordOrderScene := "res://scenes/drills/WordOrder.tscn"
+const FormChoiceScene := "res://scenes/drills/FormChoice.tscn"
 const PlaceArt := preload("res://scripts/world/place_art.gd")
 
 const GROUND := Color(0.16, 0.20, 0.14)
 const WALL := Color(0.28, 0.24, 0.18)
 
-## cost in merit to open the city gate
+## Ground plane dimensions: 4000 x 2800 centered at origin.
+const GROUND_SIZE := Vector2(4000.0, 2800.0)
+const GROUND_POS := Vector2(-2000.0, -1400.0)
+
+## Inner yard dimensions: 2600 x 1500 (half-extents 1300 x 750).
+const YARD_SIZE := Vector2(2600.0, 1500.0)
+
+## Player clamp limits inside the enclosure: +/-1260 in x, +/-710 in y.
+const PLAY_HALF_EXTENTS := Vector2(1260.0, 710.0)
+
+## Forest bounds: 800 x 500 area in the south.
+const FOREST_SIZE := Vector2(800.0, 500.0)
+const FOREST_CENTER := Vector2(0.0, 460.0)
+const FOREST_RECT := Rect2(-400.0, 210.0, 800.0, 500.0)
+
+## Cost in merit to open the city gate.
 const GATE_COST := 40
+
+## Whether activating places triggers engine scene transitions.
+## Probe sets this to false to inspect destinations without unloading the test runner.
+var transition_scenes: bool = true
 
 var _player: CharacterBody2D
 var _prompt: Label
@@ -39,6 +60,7 @@ func _ready() -> void:
 	print("[world] build start")
 	_build_ground()
 	_build_walls()
+	_build_forest()
 	_build_player()
 	_build_places()
 	_build_hud()
@@ -51,8 +73,8 @@ func _ready() -> void:
 func _build_ground() -> void:
 	var ground := ColorRect.new()
 	ground.color = GROUND
-	ground.position = Vector2(-1400, -1000)
-	ground.size = Vector2(2800, 2000)
+	ground.position = GROUND_POS
+	ground.size = GROUND_SIZE
 	ground.z_index = -10
 	add_child(ground)
 
@@ -82,17 +104,50 @@ func _wall(centre: Vector2, size: Vector2, art_kind: String = "") -> void:
 
 
 func _build_walls() -> void:
-	# A simple enclosure with a gap on the east side, where the city gate sits.
-	# Laid as brick rather than a flat colour bar.
-	_wall(Vector2(0, -420), Vector2(1600, 40), "wall")
-	_wall(Vector2(0, 420), Vector2(1600, 40), "wall")
-	_wall(Vector2(-800, 0), Vector2(40, 880), "wall")
-	_wall(Vector2(800, -220), Vector2(40, 440), "wall")
-	_wall(Vector2(800, 220), Vector2(40, 440), "wall")
-	# scenery: two huts and a stand of trees
-	_wall(Vector2(-420, -180), Vector2(120, 120), "hut")
-	_wall(Vector2(-300, 200), Vector2(90, 90), "hut")
-	_wall(Vector2(240, -240), Vector2(100, 80), "grove")
+	# North and South outer boundary walls: 2600 wide, 40 thick.
+	_wall(Vector2(0, -730), Vector2(2600, 40), "wall")
+	_wall(Vector2(0, 730), Vector2(2600, 40), "wall")
+
+	# West outer boundary wall: 40 thick, 1500 tall.
+	_wall(Vector2(-1280, 0), Vector2(40, 1500), "wall")
+
+	# East outer boundary wall with a real gap (160 px opening) for the city gate.
+	# Wall runs y from -750 to -80 (length 670) and y from 80 to 750 (length 670).
+	_wall(Vector2(1280, -415), Vector2(40, 670), "wall")
+	_wall(Vector2(1280, 415), Vector2(40, 670), "wall")
+
+	# Scenery structures at human scale: two huts (>= 240 x 190) and a grove.
+	_wall(Vector2(-680, -440), Vector2(240, 190), "hut")
+	_wall(Vector2(-680, 420), Vector2(240, 190), "hut")
+	_wall(Vector2(540, -420), Vector2(160, 120), "grove")
+
+
+## Builds a tranquil southern forest (~800 x 500) containing 36 trees across four forms,
+## with a central walkable clearing leading to the memory drill sanctuary.
+func _build_forest() -> void:
+	var tree_coords := [
+		# West wing (18 trees)
+		Vector2(-350, 250), Vector2(-250, 260), Vector2(-140, 250),
+		Vector2(-320, 330), Vector2(-210, 340), Vector2(-110, 320),
+		Vector2(-360, 410), Vector2(-260, 400), Vector2(-160, 420),
+		Vector2(-310, 490), Vector2(-220, 480), Vector2(-120, 500),
+		Vector2(-350, 570), Vector2(-250, 560), Vector2(-150, 580),
+		Vector2(-320, 650), Vector2(-210, 640), Vector2(-110, 650),
+		# East wing (18 trees)
+		Vector2(140, 250), Vector2(250, 260), Vector2(350, 250),
+		Vector2(110, 320), Vector2(210, 340), Vector2(320, 330),
+		Vector2(160, 420), Vector2(260, 400), Vector2(360, 410),
+		Vector2(120, 500), Vector2(220, 480), Vector2(310, 490),
+		Vector2(150, 580), Vector2(250, 560), Vector2(350, 570),
+		Vector2(110, 650), Vector2(210, 640), Vector2(320, 650),
+	]
+
+	var forms := PlaceArt.TREE_FORMS
+	for i in tree_coords.size():
+		var tree := PlaceArt.new()
+		tree.kind = forms[i % forms.size()]
+		tree.position = tree_coords[i]
+		add_child(tree)
 
 
 # ------------------------------------------------------------------- actor
@@ -100,7 +155,7 @@ func _build_walls() -> void:
 func _build_player() -> void:
 	_player = CharacterBody2D.new()
 	_player.set_script(PlayerScript)
-	_player.position = Vector2(-560, 300)
+	_player.position = Vector2(0, 0)
 	add_child(_player)
 
 
@@ -120,8 +175,6 @@ func _place(kind: String, pos: Vector2, caption: String, lesson: int = 0) -> Are
 	shape.shape = circle
 	area.add_child(shape)
 
-	# The place itself, drawn to match its name: a hall has a roof and a
-	# board, the library has columns and shelves, the forest has trees.
 	var art := PlaceArt.new()
 	art.kind = kind
 	area.add_child(art)
@@ -138,23 +191,71 @@ func _place(kind: String, pos: Vector2, caption: String, lesson: int = 0) -> Are
 	return area
 
 
+## An NPC interactable with distinguished posture, robe tint, and attire type.
+func _place_npc(meta_kind: String, posture: String, robe_color: Color, pos: Vector2, caption: String, lesson: int = 0, is_lay: bool = false, character_id: String = "") -> Area2D:
+	var area := Area2D.new()
+	area.position = pos
+	area.set_meta("kind", meta_kind)
+	area.set_meta("caption", caption)
+	area.set_meta("lesson", lesson)
+	area.set_meta("posture", posture)
+	area.set_meta("tint", robe_color)
+	if not character_id.is_empty():
+		area.set_meta("character_id", character_id)
+
+	var shape := CollisionShape2D.new()
+	var circle := CircleShape2D.new()
+	circle.radius = 26.0
+	shape.shape = circle
+	area.add_child(shape)
+
+	var art := PlaceArt.new()
+	art.kind = posture
+	art.tint = robe_color
+	art.is_lay = is_lay
+	art.character_id = character_id
+	area.add_child(art)
+
+	var label := Label.new()
+	label.text = caption
+	label.position = Vector2(-80, PlaceArt.LABEL_TOP)
+	label.size = Vector2(160, 24)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override("font_size", 14)
+	area.add_child(label)
+
+	add_child(area)
+	return area
 
 
 func _build_places() -> void:
-	# An acariya (teacher) at the school, who drills the current lesson.
-	_place("npc", Vector2(-380, 120), "Acariya - Bài 1", 1)
-	_place("npc", Vector2(-120, -300), "Bhikkhu - Bài 2", 2)
-	_place("npc", Vector2(180, 240), "Upasaka - Bài 3", 3)
-	# The shrine where merit is offered.
-	_place("shrine", Vector2(-620, -280), "Cetiya")
-	# The gate into the city, opened with merit.
-	_place("gate", Vector2(740, 0), "Cổng Savatthi")
-	# A quiet grove for memory practice.
-	_place("memory", Vector2(-60, 330), "Rừng tịnh - Trí nhớ")
-	# One place per remaining drill type, so all five are reachable on foot.
-	_place("vocab_recall", Vector2(60, -160), "Thư viện - Từ vựng")
-	_place("vocab_match", Vector2(360, 300), "Chợ - Nối cặp")
-	_place("table", Vector2(-700, 300), "Giảng đường - Bảng chia")
+	# Six visually distinct NPCs across postures and robe colors:
+	# 1. Acariya (lesson 1): anjali, saffron robe
+	_place_npc("npc", "npc_anjali", Color(0.95, 0.55, 0.15), Vector2(-960, -220), "Acariya - Bài 1", 1, false, "acariya")
+	# 2. Bhikkhu (lesson 2): bowl, ochre robe
+	_place_npc("npc", "npc_bowl", Color(0.80, 0.40, 0.10), Vector2(-420, -180), "Bhikkhu - Bài 2", 2, false, "bhikkhu")
+	# 3. Upasaka (lesson 3): standing, white attire (lay follower)
+	_place_npc("npc", "npc", Color(0.95, 0.95, 0.95), Vector2(-420, 180), "Upasaka - Bài 3", 3, true, "upasaka")
+	# 4. Acariya elder (cloze station): bowl, deep saffron robe
+	_place_npc("cloze", "npc_bowl", Color(0.70, 0.28, 0.08), Vector2(-220, -320), "Ācariya - Điền khuyết", 0, false, "acariya_elder")
+	# 5. Bhikkhuni (word order station): seated meditation, reddish brown robe
+	_place_npc("word_order", "npc_sit", Color(0.55, 0.20, 0.15), Vector2(520, 80), "Bhikkhunī - Sắp xếp câu", 0, false, "bhikkhuni")
+	# 6. Samanera (form choice station): anjali, pale saffron robe
+	_place_npc("form_choice", "npc_anjali", Color(0.98, 0.75, 0.30), Vector2(-960, -40), "Sāmaṇera - Biến tố", 0, false, "samanera")
+
+	# Landmarks arranged by function: teaching quarter west, market east, forest south
+	# The shrine (Cetiya) where merit is offered
+	_place("shrine", Vector2(-960, -520), "Cetiya")
+	# The lecture hall for inflection table study
+	_place("table", Vector2(-960, 220), "Giảng đường - Bảng chia")
+	# The library for vocabulary recall
+	_place("vocab_recall", Vector2(-200, 50), "Thư viện - Từ vựng")
+	# The market for vocabulary matching
+	_place("vocab_match", Vector2(780, -200), "Chợ - Nối cặp")
+	# The gate into the city at the east wall gap
+	_place("gate", Vector2(1240, 0), "Cổng Savatthi")
+	# The quiet grove in the forest for memory training
+	_place("memory", Vector2(0, 520), "Rừng tịnh - Trí nhớ")
 
 
 # --------------------------------------------------------------------- HUD
@@ -178,7 +279,6 @@ func _build_hud() -> void:
 	_toast.position = Vector2(24, 600)
 	_toast.size = Vector2(1100, 30)
 	_toast.add_theme_font_size_override("font_size", 19)
-	_toast.modulate = Color(0.6, 1.0, 0.7)
 	layer.add_child(_toast)
 
 	GameState.punna_changed.connect(func(_t, _d, _s): _refresh())
@@ -213,27 +313,89 @@ func _process(delta: float) -> void:
 		_activate(_focus)
 
 
-func _activate(area: Node) -> void:
+func _activate(area: Node) -> String:
 	match String(area.get_meta("kind", "")):
-		"npc": _talk(area)
-		"shrine": _shrine()
-		"gate": _gate()
-		"memory": _memory()
-		"vocab_recall": _go(VocabRecallScene)
-		"vocab_match": _go(VocabMatchScene)
-		"table": _go(TableScene)
+		"npc":
+			_talk(area)
+			return DrillScene
+		"cloze":
+			var lesson := GameState.pending_lesson if GameState.pending_lesson > 0 else GameState.max_unlocked_lesson()
+			if not _has_cloze_exercises(lesson):
+				_toast_msg("Trạm điền từ chưa có bài tập cho Bài %d." % lesson)
+				return ""
+			_cloze()
+			return DrillScene
+		"word_order":
+			_word_order()
+			return WordOrderScene
+		"form_choice":
+			_form_choice()
+			return FormChoiceScene
+		"shrine":
+			_shrine()
+			return ""
+		"gate":
+			_gate()
+			return ""
+		"memory":
+			_memory()
+			return MemoryScene
+		"vocab_recall":
+			_go(VocabRecallScene)
+			return VocabRecallScene
+		"vocab_match":
+			_go(VocabMatchScene)
+			return VocabMatchScene
+		"table":
+			_go(TableScene)
+			return TableScene
+	return ""
 
 
-## Talking to a person opens a study session for their lesson.
+## Talking to a lesson NPC opens a study session for that lesson.
 func _talk(area: Node) -> void:
 	var lesson := int(area.get_meta("lesson", 1))
 	if not GameState.is_lesson_unlocked(lesson):
 		_toast_msg("Bài %d chưa mở. Hoàn thành bài trước đã." % lesson)
 		return
+	GameState.pending_kind_filter = ""
 	GameState.pending_lesson = lesson
 	GameState.player_position = _player.position
 	GameState.save_progress()
-	get_tree().change_scene_to_file(DrillScene)
+	if transition_scenes and get_tree() != null:
+		get_tree().change_scene_to_file(DrillScene)
+
+
+## Opens the cloze station with kind filter restriction set.
+func _cloze() -> void:
+	var lesson := GameState.pending_lesson if GameState.pending_lesson > 0 else GameState.max_unlocked_lesson()
+	if not _has_cloze_exercises(lesson):
+		_toast_msg("Trạm điền từ chưa có bài tập cho Bài %d." % lesson)
+		return
+	GameState.pending_kind_filter = "cloze"
+	GameState.pending_lesson = lesson
+	GameState.player_position = _player.position
+	GameState.save_progress()
+	if transition_scenes and get_tree() != null:
+		get_tree().change_scene_to_file(DrillScene)
+
+
+## Checks whether a lesson has any gradable cloze exercises.
+func _has_cloze_exercises(lesson_num: int) -> bool:
+	for e in ContentDB.get_exercise_pool(lesson_num):
+		if String(e.get("kind", "")) == "cloze" and String(e.get("key_status", "pending")) in ["authored", "book"]:
+			return true
+	return false
+
+
+## Opens the word order drill station.
+func _word_order() -> void:
+	_go(WordOrderScene)
+
+
+## Opens the form choice drill station.
+func _form_choice() -> void:
+	_go(FormChoiceScene)
 
 
 ## Offering at the shrine turns merit into progress.
@@ -242,8 +404,6 @@ func _shrine() -> void:
 		_toast_msg("Chưa có phước để dâng.")
 		return
 	var given: int = GameState.punna_total()
-	# Offering at a cetiya is dana (giving): the merit is spent, and the ledger of
-	# merit MADE is untouched, which is what the journal reports.
 	GameState.spend_punna(given)
 	GameState.award_punna(given / 2, "dana")
 	GameState.save_progress()
@@ -275,17 +435,17 @@ func _memory() -> void:
 	_go(MemoryScene)
 
 
-## Open a study scene, remembering where the player was standing so they come
-## back to the same spot. pending_lesson is cleared so the drill uses the lesson
-## the player has actually reached.
+## Open a study scene, resetting filters and remembering player position.
 func _go(scene_path: String) -> void:
+	GameState.pending_kind_filter = ""
 	GameState.pending_lesson = 0
 	GameState.player_position = _player.position
 	GameState.save_progress()
-	get_tree().change_scene_to_file(scene_path)
+	if transition_scenes and get_tree() != null:
+		get_tree().change_scene_to_file(scene_path)
 
 
 func _restore_position() -> void:
 	if GameState.player_position != Vector2.ZERO:
 		_player.position = GameState.player_position
-	_player.position = _player.position.clamp(Vector2(-760, -380), Vector2(760, 380))
+	_player.position = _player.position.clamp(-PLAY_HALF_EXTENTS, PLAY_HALF_EXTENTS)

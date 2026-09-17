@@ -27,6 +27,7 @@ const Grading := preload("res://scripts/systems/grading.gd")
 const Punna := preload("res://scripts/systems/punna.gd")
 const FontAudit := preload("res://scripts/tests/font_audit.gd")
 const DesignTokens := preload("res://scripts/ui/design_tokens.gd")
+const ExerciseGen := preload("res://scripts/systems/exercise_gen.gd")
 
 var qa_ok_content := false
 var qa_ok_font := false
@@ -39,6 +40,7 @@ var qa_ok_drills := false
 var qa_ok_world := false
 var qa_ok_pool := false
 var qa_ok_lesson_bound := false
+var qa_ok_art := false
 var qa_summary := ""
 var qa_font_roles_report := ""
 var qa_palettes_report := ""
@@ -46,6 +48,7 @@ var qa_drill_report := ""
 var qa_world_report := ""
 var qa_pool_report := ""
 var qa_lesson_bound_report := ""
+var qa_art_report := ""
 
 
 # ------------------------------------------------------------- observations
@@ -207,6 +210,23 @@ func qa_grading() -> Dictionary:
 			{"id": "ldot", "kind": "find_base", "key_status": "authored",
 			"answer": "ka\u1E37\u0101"}, "kala")
 	var ldot_marks: PackedStringArray = ldot["missing_marks"]
+
+	# Probes for three new exercise kinds: correct, almost, wrong
+	var ex_cloze := {"id": "qa_c", "kind": "cloze", "key_status": "authored", "answer": "vihāro"}
+	var cloze_exact := Grading.grade(ex_cloze, "vihāro")
+	var cloze_almost := Grading.grade(ex_cloze, "viharo")
+	var cloze_wrong := Grading.grade(ex_cloze, "gacchati")
+
+	var ex_wo := {"id": "qa_wo", "kind": "word_order", "key_status": "authored", "answer": "Buddho vihāraṃ gacchati."}
+	var wo_exact := Grading.grade(ex_wo, "Buddho vihāraṃ gacchati.")
+	var wo_almost := Grading.grade(ex_wo, "Buddho viharam gacchati.")
+	var wo_wrong := Grading.grade(ex_wo, "gacchati Buddho vihāraṃ.")
+
+	var ex_fc := {"id": "qa_fc", "kind": "form_choice", "key_status": "authored", "answer": "buddhā"}
+	var fc_exact := Grading.grade(ex_fc, "buddhā")
+	var fc_almost := Grading.grade(ex_fc, "buddha")
+	var fc_wrong := Grading.grade(ex_fc, "dhammo")
+
 	return {
 		"exact": String(exact["verdict"]),
 		"pronoun_optional": String(pronoun["verdict"]),
@@ -216,6 +236,9 @@ func qa_grading() -> Dictionary:
 		"pending": String(pending["verdict"]),
 		"ldot_verdict": String(ldot["verdict"]),
 		"ldot_marks": " ".join(ldot_marks),
+		"cloze_ok": String(cloze_exact["verdict"]) == "correct" and String(cloze_almost["verdict"]) == "almost" and String(cloze_wrong["verdict"]) == "wrong",
+		"wo_ok": String(wo_exact["verdict"]) == "correct" and String(wo_almost["verdict"]) == "almost" and String(wo_wrong["verdict"]) == "wrong",
+		"fc_ok": String(fc_exact["verdict"]) == "correct" and String(fc_almost["verdict"]) == "almost" and String(fc_wrong["verdict"]) == "wrong",
 	}
 
 
@@ -289,6 +312,8 @@ func qa_drills() -> Dictionary:
 		"vocab_recall": _probe_drill("res://scenes/drills/VocabRecall.tscn", "_items"),
 		"vocab_match": _probe_drill("res://scenes/drills/VocabMatch.tscn", "_items"),
 		"table_rows": _probe_drill("res://scenes/drills/TableDrill.tscn", "_rows"),
+		"word_order": _probe_drill("res://scenes/drills/WordOrder.tscn", "_items"),
+		"form_choice": _probe_drill("res://scenes/drills/FormChoice.tscn", "_items"),
 	}
 
 
@@ -344,7 +369,14 @@ func qa_no_repeat() -> Dictionary:
 
 
 ## The world builds its places in code, so instantiating it is the only way to
-## prove the region contains what the design says it does.
+## prove the region contains what the design says it does:
+## - Enclosure >= 2600 x 1500, ground 4000 x 2800, player clamp agreed
+## - Camera zoom at 1.3
+## - Scenery huts >= 240 x 190 px
+## - Forest holding >= 30 trees across 4 distinct forms
+## - Six distinct NPCs with >= 5 distinct robe tints and discriminating postures
+## - Three new review stations (cloze, word_order, form_choice) present and activating to correct scenes
+## - Cloze station arriving at DrillHost with kind_filter == "cloze" and filtered queue
 func qa_world() -> Dictionary:
 	var packed: PackedScene = load("res://scenes/world/World.tscn")
 	if packed == null:
@@ -352,35 +384,276 @@ func qa_world() -> Dictionary:
 	var world: Node = packed.instantiate()
 	add_child(world)
 
+	var PlaceArtClass = load("res://scripts/world/place_art.gd")
+
 	var kinds := {}
 	var places := 0
 	var has_player := false
+	var player_node: CharacterBody2D = null
+	var npc_areas: Array[Area2D] = []
+	var hut_size_hints: Array[Vector2] = []
+	var forest_trees: Array = []
+	var tree_forms_found: Dictionary = {}
+	var memory_pos := Vector2.ZERO
+
 	for child in world.get_children():
-		if child.has_meta("kind"):
-			places += 1
-			kinds[String(child.get_meta("kind"))] = true
 		if child is CharacterBody2D:
 			has_player = true
+			player_node = child
+		if child.has_meta("kind"):
+			places += 1
+			var k := String(child.get_meta("kind"))
+			kinds[k] = true
+			if k == "memory" and child is Area2D:
+				memory_pos = (child as Area2D).position
+			if ["npc", "cloze", "word_order", "form_choice"].has(k) and child is Area2D:
+				npc_areas.append(child as Area2D)
+		if child is StaticBody2D:
+			for sub in child.get_children():
+				if sub.get_script() == PlaceArtClass and sub.kind == "hut":
+					hut_size_hints.append(sub.size_hint)
+		if child.get_script() == PlaceArtClass and PlaceArtClass.TREE_FORMS.has(child.kind):
+			forest_trees.append(child)
+			tree_forms_found[child.kind] = true
 
+	# 1. Required core kinds and three stations exist
 	var required := ["npc", "shrine", "gate", "memory", "vocab_recall",
-			"vocab_match", "table"]
+			"vocab_match", "table", "cloze", "word_order", "form_choice"]
 	var all_present := true
 	for k in required:
 		if not kinds.has(k):
 			all_present = false
 
+	var stations_exist: bool = kinds.has("cloze") and kinds.has("word_order") and kinds.has("form_choice")
+
+	# 2. Six NPCs with >= 5 distinct tints and >= 4 distinct postures
+	var npc_count_ok: bool = npc_areas.size() == 6
+	var npc_tints: Dictionary = {}
+	var npc_postures: Dictionary = {}
+	for npc in npc_areas:
+		for sub in npc.get_children():
+			if sub.get_script() == PlaceArtClass:
+				var t: Color = sub.tint
+				npc_tints[t] = true
+				var p: String = sub.kind
+				npc_postures[p] = true
+	var npc_tints_ok: bool = npc_tints.size() >= 5
+	var npc_postures_ok: bool = npc_postures.size() >= 4
+
+	# Player spawn must not overlap any place's interaction radius (26 px)
+	var spawn_clear := true
+	if player_node != null:
+		for child in world.get_children():
+			if child is Area2D and child.has_meta("kind"):
+				var d := player_node.position.distance_to((child as Area2D).position)
+				if d < 60.0:
+					spawn_clear = false
+					break
+
+	# 3. Ground, yard extent, player clamp, wall rectangles, and camera zoom
+	var yard_size: Vector2 = world.get("YARD_SIZE") if world.get("YARD_SIZE") != null else Vector2.ZERO
+	var ground_size: Vector2 = world.get("GROUND_SIZE") if world.get("GROUND_SIZE") != null else Vector2.ZERO
+	var play_half: Vector2 = world.get("PLAY_HALF_EXTENTS") if world.get("PLAY_HALF_EXTENTS") != null else Vector2.ZERO
+	var yard_extent_ok: bool = yard_size.x >= 2600.0 and yard_size.y >= 1500.0 and ground_size.x >= 4000.0 and ground_size.y >= 2800.0
+
+	var yard_half := yard_size * 0.5
+
+	# Probe reads the actual boundary wall collision shapes stopping the player
+	var north_wall_inner := -9999.0
+	var south_wall_inner := 9999.0
+	var west_wall_inner := -9999.0
+	var east_wall_inner := 9999.0
+	for child in world.get_children():
+		if child is StaticBody2D:
+			for c in child.get_children():
+				if c is CollisionShape2D and c.shape is RectangleShape2D:
+					var sz: Vector2 = c.shape.size
+					var pos: Vector2 = child.position
+					# North wall: y ~ -730, thickness 40 -> inner edge = pos.y + sz.y * 0.5 = -710
+					if pos.y < -500.0 and sz.x >= 2000.0:
+						north_wall_inner = pos.y + sz.y * 0.5
+					# South wall: y ~ 730, thickness 40 -> inner edge = pos.y - sz.y * 0.5 = 710
+					elif pos.y > 500.0 and sz.x >= 2000.0:
+						south_wall_inner = pos.y - sz.y * 0.5
+					# West wall: x ~ -1280, thickness 40 -> inner edge = pos.x + sz.x * 0.5 = -1260
+					elif pos.x < -1000.0 and sz.y >= 1000.0:
+						west_wall_inner = pos.x + sz.x * 0.5
+					# East wall: x ~ 1280, thickness 40 -> inner edge = pos.x - sz.x * 0.5 = 1260
+					elif pos.x > 1000.0 and sz.x <= 50.0:
+						east_wall_inner = pos.x - sz.x * 0.5
+
+	var walls_match_clamp: bool = is_equal_approx(north_wall_inner, -play_half.y) \
+			and is_equal_approx(south_wall_inner, play_half.y) \
+			and is_equal_approx(west_wall_inner, -play_half.x) \
+			and is_equal_approx(east_wall_inner, play_half.x)
+
+	var clamp_agrees_with_yard: bool = play_half.x >= 1260.0 and play_half.y >= 710.0 \
+			and play_half.x < yard_half.x and play_half.y < yard_half.y \
+			and walls_match_clamp
+
+	# Forest trees checked individually: every tree position must fall inside FOREST_RECT
+	var forest_rect: Rect2 = world.get("FOREST_RECT") if world.get("FOREST_RECT") != null else Rect2()
+	var all_trees_in_forest: bool = forest_trees.size() >= 30
+	for t in forest_trees:
+		if not forest_rect.has_point(t.position):
+			all_trees_in_forest = false
+			break
+
+	var forest_in_bounds: bool = forest_rect.size.x >= 800.0 and forest_rect.size.y >= 480.0 \
+			and absf(forest_rect.position.x) <= play_half.x \
+			and (forest_rect.position.x + forest_rect.size.x) <= play_half.x + 1.0 \
+			and forest_rect.end.y <= play_half.y + 1.0 \
+			and memory_pos.y <= play_half.y \
+			and all_trees_in_forest
+
+	var cam_zoom := Vector2.ZERO
+	if player_node != null:
+		for c in player_node.get_children():
+			if c is Camera2D:
+				cam_zoom = (c as Camera2D).zoom
+	var camera_zoom_ok: bool = cam_zoom.is_equal_approx(Vector2(1.3, 1.3))
+
+	# 4. Huts size hint >= 240 x 190
+	var huts_size_ok: bool = hut_size_hints.size() >= 2
+	for sz in hut_size_hints:
+		if sz.x < 240.0 or sz.y < 190.0:
+			huts_size_ok = false
+
+	# 5. Forest tree count >= 30 across 4 forms
+	var forest_trees_count: int = forest_trees.size()
+	var forest_trees_ok: bool = forest_trees_count >= 30 and tree_forms_found.size() >= 4
+
+	# 6. Station activation and destination checks
+	var cloze_npc: Area2D = null
+	var wo_npc: Area2D = null
+	var fc_npc: Area2D = null
+	for a in npc_areas:
+		var k := String(a.get_meta("kind"))
+		if k == "cloze":
+			cloze_npc = a
+		elif k == "word_order":
+			wo_npc = a
+		elif k == "form_choice":
+			fc_npc = a
+
+	var stations_found := cloze_npc != null and wo_npc != null and fc_npc != null
+	var cloze_dest := ""
+	var wo_dest := ""
+	var fc_dest := ""
+	var cloze_kind_set := false
+	var cloze_arrives_filtered := false
+	var cloze_empty_lesson_guarded := false
+
+	if stations_found:
+		# Suppress actual scene transition inside QA runner
+		world.set("transition_scenes", false)
+
+		# Save state to isolate probe mutations
+		var l1_was_complete: bool = GameState.is_lesson_complete(1)
+		GameState.completed_lessons.erase(1)
+
+		# A. Test arriving at cloze station from a lesson with NO cloze items (lesson 1)
+		GameState.pending_lesson = 1
+		GameState.pending_kind_filter = ""
+		var cloze_no_items_dest: String = String(world._activate(cloze_npc))
+		# Must not complete lesson 1 and must not open empty screen (dest == "")
+		var l1_still_incomplete := not GameState.is_lesson_complete(1)
+		var no_empty_screen := cloze_no_items_dest == ""
+
+		# Also test DrillHost _finish() guard directly on empty queue
+		var empty_drill_guarded := false
+		var drill_packed: PackedScene = load("res://scenes/drills/DrillHost.tscn")
+		if drill_packed != null:
+			var drill_empty: Node = drill_packed.instantiate()
+			drill_empty.set("lesson_number", 1)
+			drill_empty.set("kind_filter", "cloze")
+			add_child(drill_empty)
+			empty_drill_guarded = not GameState.is_lesson_complete(1)
+			drill_empty.queue_free()
+
+		cloze_empty_lesson_guarded = no_empty_screen and l1_still_incomplete and empty_drill_guarded
+
+		# Restore lesson 1 completion if it was completed prior
+		if l1_was_complete:
+			GameState.completed_lessons[1] = true
+
+		# B. Test arriving at cloze station for a lesson WITH cloze items (lesson 6)
+		GameState.pending_lesson = 6
+		GameState.pending_kind_filter = ""
+		cloze_dest = String(world._activate(cloze_npc))
+		cloze_kind_set = GameState.pending_kind_filter == "cloze"
+
+		if drill_packed != null:
+			var drill_inst: Node = drill_packed.instantiate()
+			drill_inst.set("lesson_number", 6)
+			add_child(drill_inst)
+			var active_filter: String = String(drill_inst.get("kind_filter"))
+			var q: Variant = drill_inst.get("_queue")
+			var queue: Array = q if typeof(q) == TYPE_ARRAY else []
+			var all_cloze := not queue.is_empty()
+			for it in queue:
+				if String(it.get("kind", "")) != "cloze":
+					all_cloze = false
+					break
+			cloze_arrives_filtered = active_filter == "cloze" and all_cloze
+			drill_inst.queue_free()
+
+		wo_dest = String(world._activate(wo_npc))
+		fc_dest = String(world._activate(fc_npc))
+
+		GameState.pending_kind_filter = ""
+		GameState.pending_lesson = 0
+
+	var stations_dest_ok: bool = cloze_dest == "res://scenes/drills/DrillHost.tscn" \
+			and wo_dest == "res://scenes/drills/WordOrder.tscn" \
+			and fc_dest == "res://scenes/drills/FormChoice.tscn" \
+			and cloze_kind_set \
+			and cloze_arrives_filtered \
+			and cloze_empty_lesson_guarded
+
 	world.queue_free()
+
+	var all_ok: bool = places >= 12 and has_player and all_present and stations_exist \
+			and npc_count_ok and npc_tints_ok and npc_postures_ok and spawn_clear \
+			and yard_extent_ok and clamp_agrees_with_yard \
+			and forest_in_bounds and camera_zoom_ok and huts_size_ok and forest_trees_ok \
+			and stations_dest_ok
+
 	return {
+		"ok": all_ok,
 		"places": places,
 		"has_player": has_player,
 		"all_kinds_present": all_present,
+		"stations_exist": stations_exist,
+		"npc_count": npc_areas.size(),
+		"npc_count_ok": npc_count_ok,
+		"distinct_tints": npc_tints.size(),
+		"npc_tints_ok": npc_tints_ok,
+		"distinct_postures": npc_postures.size(),
+		"npc_postures_ok": npc_postures_ok,
+		"spawn_clear": spawn_clear,
+		"yard_size": yard_size,
+		"yard_extent_ok": yard_extent_ok,
+		"play_half_extents": play_half,
+		"clamp_agrees_with_yard": clamp_agrees_with_yard,
+		"forest_in_bounds": forest_in_bounds,
+		"camera_zoom": cam_zoom,
+		"camera_zoom_ok": camera_zoom_ok,
+		"huts_count": hut_size_hints.size(),
+		"huts_size_ok": huts_size_ok,
+		"forest_trees_count": forest_trees_count,
+		"forest_trees_ok": forest_trees_ok,
+		"tree_forms_count": tree_forms_found.size(),
+		"stations_dest_ok": stations_dest_ok,
+		"cloze_dest": cloze_dest,
+		"wo_dest": wo_dest,
+		"fc_dest": fc_dest,
+		"cloze_arrives_filtered": cloze_arrives_filtered,
+		"cloze_empty_lesson_guarded": cloze_empty_lesson_guarded,
 		"kinds": str(kinds.keys()),
 	}
 
 
-## The question pool, and the machinery that stops a wrong answer coming straight
-## back. This is the check that the trilingual generator actually produced usable
-## questions rather than, say, empty ones or duplicates.
 func qa_pool() -> Dictionary:
 	var per_lesson := {}
 	var total_pool := 0
@@ -461,6 +734,130 @@ func qa_pool() -> Dictionary:
 	var deferred := due - now
 	GameState.reset_progress()
 
+	# --- three new exercise kinds checks ---------------------------------
+	var cloze_count: int = int(kinds.get("cloze", 0))
+	var wo_count: int = int(kinds.get("word_order", 0))
+	var fc_count: int = int(kinds.get("form_choice", 0))
+
+	# 1. Inspect form_choice items directly and independently of the generator:
+	#    - Rejects answers from Lesson 0 (alphabet/phonetics, no paradigm forms)
+	#    - Rejects answers/choices containing Vietnamese characters or tone marks (in the form part)
+	#    - Rejects answers/choices with English grammar labels or question marks
+	#    - Rejects self-revealing items (row label / stem matches answer)
+	#    - Verifies all paradigm tables with form columns contribute exercises
+	const VIETNAMESE_PROBE_CHARS := "đĐáàảãạắằẳẵặấầẩẫậéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ"
+	const ENGLISH_LABELS := ["gutturals", "palatals", "cerebrals", "dentals", "labials"]
+
+	var fc_tables_expected := 0
+	for num in ContentDB.ready_numbers:
+		var lesson: Dictionary = ContentDB.get_lesson(num)
+		for t in lesson.get("tables", []):
+			var cols: Array = t.get("columns", [])
+			var rows: Array = t.get("rows", [])
+			if cols.size() < 2 or rows.is_empty():
+				continue
+			var has_form_col := false
+			for j in range(1, cols.size()):
+				if ExerciseGen._is_form_header(String(cols[j])):
+					has_form_col = true
+					break
+			if has_form_col:
+				fc_tables_expected += 1
+
+	var fc_contributing_tables := {}
+	var fc_meaning_leak := 0
+	var fc_l0_count := 0
+	var cloze_dup_words := 0
+	for num in ContentDB.ready_numbers:
+		for e in ContentDB.get_exercise_pool(num):
+			var k := String(e.get("kind", ""))
+			if k == "form_choice":
+				var tid := String(e.get("table_id", ""))
+				if tid != "":
+					fc_contributing_tables[tid] = true
+
+				var ans := String(e.get("answer", "")).strip_edges().to_lower()
+				var form_part := ans.split(" (")[0].strip_edges()
+				var is_leak := false
+
+				if num == 0:
+					is_leak = true
+					fc_l0_count += 1
+
+				if not is_leak:
+					for i in VIETNAMESE_PROBE_CHARS.length():
+						if form_part.contains(VIETNAMESE_PROBE_CHARS[i]):
+							is_leak = true
+							break
+
+				if not is_leak:
+					if form_part.contains("?") or ENGLISH_LABELS.has(form_part):
+						is_leak = true
+
+				if not is_leak:
+					var given_str := String(e.get("given", ""))
+					var row_label := given_str.split(" · ")[0].strip_edges().to_lower() if given_str.contains(" · ") else ""
+					if row_label != "":
+						for part in form_part.split(","):
+							if part.strip_edges().to_lower() == row_label:
+								is_leak = true
+								break
+
+				if not is_leak:
+					var choices: Array = e.get("choices", [])
+					for c in choices:
+						var c_str := String(c).strip_edges().to_lower()
+						var c_form := c_str.split(" (")[0].strip_edges()
+						if c_form.contains("?") or ENGLISH_LABELS.has(c_form):
+							is_leak = true
+							break
+						for i in VIETNAMESE_PROBE_CHARS.length():
+							if c_form.contains(VIETNAMESE_PROBE_CHARS[i]):
+								is_leak = true
+								break
+						if is_leak:
+							break
+
+				if is_leak:
+					fc_meaning_leak += 1
+			elif k == "cloze":
+				var hidden := String(e.get("answer", "")).strip_edges().to_lower()
+				var src := String(e.get("source_sentence", ""))
+				if src != "":
+					var word_matches := 0
+					for tok in src.split(" ", false):
+						var cleaned := ExerciseGen._clean_word(tok).to_lower()
+						if cleaned == hidden:
+							word_matches += 1
+					if word_matches != 1:
+						cloze_dup_words += 1
+
+	# 2. word_order deals the same item identically twice
+	var wo_deterministic := true
+	for num in ContentDB.ready_numbers:
+		var lesson_dict: Dictionary = ContentDB.get_lesson(num)
+		var gen1 := ExerciseGen.generate_for_lesson(lesson_dict)
+		var gen2 := ExerciseGen.generate_for_lesson(lesson_dict)
+		var wo_map1 := {}
+		for item in gen1:
+			if String(item.get("kind", "")) == "word_order":
+				wo_map1[String(item.get("id", ""))] = item.get("words", [])
+		for item in gen2:
+			if String(item.get("kind", "")) == "word_order":
+				var iid := String(item.get("id", ""))
+				if not wo_map1.has(iid) or wo_map1[iid] != item.get("words", []):
+					wo_deterministic = false
+					break
+		if not wo_deterministic:
+			break
+
+	var target_5 := ["table_l6_dhav", "table_l6_as", "table_l6_ki", "table_l8_dhav", "table_l8_as"]
+	var target_5_ok := true
+	for t_id in target_5:
+		if not fc_contributing_tables.has(t_id):
+			target_5_ok = false
+			break
+
 	return {
 		"per_lesson": str(per_lesson),
 		"total_pool": total_pool,
@@ -475,6 +872,22 @@ func qa_pool() -> Dictionary:
 		"book_gradable": book_sample_found and book_correct_verdict == "correct" and book_vi_correct_verdict == "correct",
 		"book_wrong_works": book_wrong_verdict == "wrong",
 		"pending_rejected": pending_verdict == "no_key",
+		"cloze_count": cloze_count,
+		"word_order_count": wo_count,
+		"form_choice_count": fc_count,
+		"cloze_min_ok": cloze_count >= 20,
+		"word_order_min_ok": wo_count >= 20,
+		"form_choice_min_ok": fc_count >= 20,
+		"form_choice_exact_ok": fc_count == 224,
+		"fc_tables_expected": fc_tables_expected,
+		"fc_tables_contributing": fc_contributing_tables.size(),
+		"fc_all_tables_contribute": fc_contributing_tables.size() == fc_tables_expected,
+		"fc_target_5_ok": target_5_ok,
+		"fc_meaning_leak": fc_meaning_leak,
+		"fc_l0_count": fc_l0_count,
+		"fc_l0_ok": fc_l0_count == 0,
+		"cloze_dup_words": cloze_dup_words,
+		"wo_deterministic": wo_deterministic,
 	}
 
 
@@ -541,6 +954,107 @@ func qa_lesson_bound() -> Dictionary:
 	}
 
 
+## Visual art and structure proportion audit at human scale:
+## Player height ~80 px, stupa height >= 190 px, four distinct tree forms,
+## and distinguishable NPC kinds with tint and distinct postures.
+func qa_art() -> Dictionary:
+	var PlayerClass = load("res://scripts/world/player.gd")
+	var PlaceArtClass = load("res://scripts/world/place_art.gd")
+
+	# 1. Player proportions measured from real geometry used by drawing calls
+	var player_h: float = absf(PlayerClass.HEAD_Y) + PlayerClass.HEAD_RADIUS
+	var player_head_diam: float = PlayerClass.HEAD_RADIUS * 2.0
+	var player_shoulder_y: float = PlayerClass.SHOULDER_Y
+	var player_hip_y: float = PlayerClass.HIP_Y
+
+	var player_height_ok: bool = player_h >= 78.0 and player_h <= 85.0
+	var player_head_diam_ok: bool = player_head_diam >= 13.5 and player_head_diam <= 14.5
+	var player_head_ratio: float = player_head_diam / player_h if player_h > 0.0 else 0.0
+	var player_head_ratio_ok: bool = player_head_ratio >= 0.165 and player_head_ratio <= 0.185
+
+	# NPC head radius from PlaceArtClass
+	var has_npc_head_radius: bool = "HEAD_RADIUS" in PlaceArtClass
+	var npc_head_diam: float = PlaceArtClass.HEAD_RADIUS * 2.0 if has_npc_head_radius else 0.0
+	var npc_head_diam_ok: bool = has_npc_head_radius and npc_head_diam >= 13.5 and npc_head_diam <= 14.5
+
+	var player_proportions_ok: bool = player_shoulder_y <= -60.0 and player_hip_y <= -32.0 \
+			and player_head_diam_ok and player_head_ratio_ok and npc_head_diam_ok
+	var player_colors_ok: bool = PlayerClass.ROBE != PlayerClass.SKIN \
+			and PlayerClass.ROBE != PlayerClass.ROBE_SHADOW \
+			and PlayerClass.SKIN != PlayerClass.SKIN_SHADOW
+
+	# 2. Stupa proportions (>= 190 px tall, >= 115 px base)
+	var stupa_h: float = PlaceArtClass.STUPA_HEIGHT
+	var stupa_w: float = PlaceArtClass.STUPA_BASE_WIDTH
+	var stupa_ok: bool = stupa_h >= 190.0 and stupa_w >= 115.0
+
+	# 3. Tree forms (at least 4 distinct forms)
+	var tree_forms: Array = PlaceArtClass.TREE_FORMS
+	var tree_forms_ok: bool = tree_forms.size() >= 4 \
+			and tree_forms.has("timber") \
+			and tree_forms.has("palm") \
+			and tree_forms.has("shrub") \
+			and tree_forms.has("bamboo")
+
+	# 4. NPC variants, tint support, and discriminating postures
+	var dummy_art = PlaceArtClass.new()
+	var has_tint: bool = "tint" in dummy_art
+	var has_is_lay: bool = "is_lay" in dummy_art
+	var postures_seen: Dictionary = {}
+	for k in PlaceArtClass.NPC_POSTURES:
+		dummy_art.kind = k
+		var p: String = dummy_art.get_npc_posture()
+		postures_seen[p] = k
+	dummy_art.free()
+	var npc_postures_ok: bool = postures_seen.size() == 4
+
+	# 5. Distinct NPC character identities across the six NPCs placed in the real World scene.
+	# Note: This assertion verifies that the six character_id identities resolved on PlaceArt
+	# nodes in the live World scene are distinct. It does NOT prove that drawn faces differ
+	# visually; drawn faces are judged by a human reading a render, not here.
+	var char_ids_seen: Dictionary = {}
+	var world_packed: PackedScene = load("res://scenes/world/World.tscn")
+	if world_packed != null:
+		var world_inst: Node = world_packed.instantiate()
+		add_child(world_inst)
+		for child in world_inst.get_children():
+			if child is Area2D and child.has_meta("kind"):
+				var k := String(child.get_meta("kind"))
+				if ["npc", "cloze", "word_order", "form_choice"].has(k):
+					for sub in child.get_children():
+						if sub.get_script() == PlaceArtClass:
+							var cid: String = sub.get_character_id()
+							char_ids_seen[cid] = true
+		world_inst.queue_free()
+	var npc_identities_distinct_ok: bool = char_ids_seen.size() == 6
+
+	var all_ok: bool = player_height_ok and player_proportions_ok and player_colors_ok \
+			and stupa_ok and tree_forms_ok and has_tint and has_is_lay and npc_postures_ok \
+			and npc_identities_distinct_ok
+
+	return {
+		"ok": all_ok,
+		"player_height": player_h,
+		"player_height_ok": player_height_ok,
+		"player_head_diam": player_head_diam,
+		"player_head_ratio": player_head_ratio,
+		"npc_head_diam": npc_head_diam,
+		"player_proportions_ok": player_proportions_ok,
+		"player_colors_ok": player_colors_ok,
+		"stupa_height": stupa_h,
+		"stupa_base_width": stupa_w,
+		"stupa_ok": stupa_ok,
+		"tree_forms": tree_forms,
+		"tree_forms_count": tree_forms.size(),
+		"tree_forms_ok": tree_forms_ok,
+		"has_tint": has_tint,
+		"has_is_lay": has_is_lay,
+		"npc_postures_ok": npc_postures_ok,
+		"npc_identities_distinct_ok": npc_identities_distinct_ok,
+		"npc_distinct_characters": char_ids_seen.keys(),
+	}
+
+
 # ---------------------------------------------------------------- runners
 #
 # One fast runner per requirement. Each publishes its verdict as a property and
@@ -587,7 +1101,10 @@ func qa_run_grading() -> bool:
 			and String(g["ldot_verdict"]) == "almost" \
 			and String(g["ldot_marks"]).contains("ḷ") \
 			and String(g["wrong"]) == "wrong" \
-			and String(g["pending"]) == "no_key"
+			and String(g["pending"]) == "no_key" \
+			and bool(g.get("cloze_ok", false)) \
+			and bool(g.get("wo_ok", false)) \
+			and bool(g.get("fc_ok", false))
 	return qa_ok_grading
 
 
@@ -616,15 +1133,15 @@ func qa_run_drills() -> bool:
 	qa_drill_report = str(d)
 	qa_ok_drills = int(d["drill_host"]) > 0 and int(d["memory"]) > 0 \
 			and int(d["vocab_recall"]) > 0 and int(d["vocab_match"]) > 0 \
-			and int(d["table_rows"]) > 0
+			and int(d["table_rows"]) > 0 \
+			and int(d["word_order"]) > 0 and int(d["form_choice"]) > 0
 	return qa_ok_drills
 
 
 func qa_run_world() -> bool:
 	var w := qa_world()
 	qa_world_report = str(w)
-	qa_ok_world = int(w["places"]) >= 9 and bool(w["has_player"]) \
-			and bool(w["all_kinds_present"])
+	qa_ok_world = bool(w.get("ok", false))
 	return qa_ok_world
 
 
@@ -649,7 +1166,17 @@ func qa_run_pool() -> bool:
 			and bool(r["trilingual_prompt"]) \
 			and bool(p["book_gradable"]) \
 			and bool(p["book_wrong_works"]) \
-			and bool(p["pending_rejected"])
+			and bool(p["pending_rejected"]) \
+			and bool(p["cloze_min_ok"]) \
+			and bool(p["word_order_min_ok"]) \
+			and bool(p["form_choice_min_ok"]) \
+			and bool(p["form_choice_exact_ok"]) \
+			and bool(p["fc_all_tables_contribute"]) \
+			and bool(p["fc_target_5_ok"]) \
+			and int(p["fc_meaning_leak"]) == 0 \
+			and int(p["fc_l0_count"]) == 0 \
+			and int(p["cloze_dup_words"]) == 0 \
+			and bool(p["wo_deterministic"])
 	return qa_ok_pool
 
 
@@ -666,18 +1193,25 @@ func qa_run_lesson_bound() -> bool:
 	return qa_ok_lesson_bound
 
 
+func qa_run_art() -> bool:
+	var a := qa_art()
+	qa_art_report = str(a)
+	qa_ok_art = bool(a.get("ok", false))
+	return qa_ok_art
+
+
 func qa_ok_all() -> bool:
 	return qa_ok_content and qa_ok_font and qa_ok_font_roles and qa_ok_palettes \
 			and qa_ok_grading and qa_ok_punna and qa_ok_save and qa_ok_drills \
-			and qa_ok_world and qa_ok_pool and qa_ok_lesson_bound
+			and qa_ok_world and qa_ok_pool and qa_ok_lesson_bound and qa_ok_art
 
 
 func _qa_summary() -> String:
 	qa_summary = ("content=%s font=%s font_roles=%s palettes=%s grading=%s punna=%s save=%s drills=%s "
-			+ "world=%s pool=%s lesson_bound=%s") % [
+			+ "world=%s pool=%s lesson_bound=%s art=%s") % [
 		qa_ok_content, qa_ok_font, qa_ok_font_roles, qa_ok_palettes,
 		qa_ok_grading, qa_ok_punna, qa_ok_save,
-		qa_ok_drills, qa_ok_world, qa_ok_pool, qa_ok_lesson_bound]
+		qa_ok_drills, qa_ok_world, qa_ok_pool, qa_ok_lesson_bound, qa_ok_art]
 	return qa_summary
 
 
@@ -694,6 +1228,7 @@ func qa_run_all() -> Dictionary:
 	qa_run_world()
 	qa_run_pool()
 	qa_run_lesson_bound()
+	qa_run_art()
 	_qa_summary()
 	SaveSystem.delete_save()
 	return {
@@ -702,6 +1237,7 @@ func qa_run_all() -> Dictionary:
 		"grading": qa_ok_grading, "punna": qa_ok_punna, "save": qa_ok_save,
 		"drills": qa_ok_drills, "world": qa_ok_world, "pool": qa_ok_pool,
 		"lesson_bound": qa_ok_lesson_bound,
+		"art": qa_ok_art,
 		"summary": qa_summary,
 	}
 
@@ -745,6 +1281,7 @@ func _ready() -> void:
 	print("[world] %s" % qa_world_report)
 	print("[pool] %s" % qa_pool_report)
 	print("[lesson_bound] %s" % qa_lesson_bound_report)
+	print("[art] %s" % qa_art_report)
 	print("=== %s ===" % qa_summary)
 	print("QA PROBE %s" % ("PASS" if qa_ok_all() else "FAIL"))
 	SaveSystem.delete_save()
