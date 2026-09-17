@@ -7,17 +7,20 @@
   "status": "ready",
   "source": {
     "pdf_pages": [
+      100,
       101,
       102,
       103,
       104,
       105,
-      106
+      106,
+      107
     ],
     "kind": "vi_final"
   },
   "content_notes": [
-    "Answer keys are taken verbatim from BÀI GIẢI 13 (PDF pages 501, 503) and ANSWER 13 (PDF pages 500, 502)."
+    "Answer keys are taken verbatim from BÀI GIẢI 13 (PDF pages 501, 503) and ANSWER 13 (PDF pages 500, 502).",
+    "Where English answer keys in Exercise A originally included paraphrased translations, the book's verbatim wording from PDF page 500 has been restored to accepted_en alongside the paraphrases."
   ],
   "grammar": [
     {
@@ -551,12 +554,13 @@
       "kind": "translate_pali_to_en",
       "given": "Ahaṃ hi samaṇa kasāmi.",
       "answer_vi": "Bạch Sa‑môn, về phần tôi, tôi cày.",
-      "answer_en": "For, O recluse, I plough.",
+      "answer_en": "As for me, O recluse, I plough.",
       "accepted_vi": [
         "Bạch Sa‑môn, về phần tôi, tôi cày.",
         "Bạch Sa-môn, về phần tôi, tôi cày."
       ],
       "accepted_en": [
+        "As for me, O recluse, I plough.",
         "For, O recluse, I plough."
       ],
       "key_status": "book"
@@ -582,12 +586,16 @@
       "kind": "translate_pali_to_en",
       "given": "Uṭṭhehi Vīra.",
       "answer_vi": "Hãy đứng lên, này đấng Anh hùng (Đại nhân).",
-      "answer_en": "Arise, O Hero.",
+      "answer_en": "Sand up / get up, O hero.",
       "accepted_vi": [
         "Hãy đứng lên, này đấng Anh hùng (Đại nhân).",
         "Hãy đứng lên, này đấng Anh hùng."
       ],
       "accepted_en": [
+        "Sand up / get up, O hero.",
+        "Stand up / get up, O hero.",
+        "Stand up, O hero.",
+        "Get up, O hero.",
         "Arise, O Hero."
       ],
       "key_status": "book"
@@ -598,11 +606,12 @@
       "kind": "translate_pali_to_en",
       "given": "Kodhaṃ jahe vippajaheyya mānaṃ.",
       "answer_vi": "Nên từ bỏ sân hận và xua tan ngã mạn.",
-      "answer_en": "One should abandon anger and conquer pride.",
+      "answer_en": "One should dispel wrath, and drive away conceit.",
       "accepted_vi": [
         "Nên từ bỏ sân hận và xua tan ngã mạn."
       ],
       "accepted_en": [
+        "One should dispel wrath, and drive away conceit.",
         "One should abandon anger and conquer pride."
       ],
       "key_status": "book"
@@ -613,11 +622,12 @@
       "kind": "translate_pali_to_en",
       "given": "Nassati vata bho loko.",
       "answer_vi": "Than ôi, này các bạn, thế giới sẽ bị diệt vong!",
-      "answer_en": "Alas! Sirs, the world will perish!",
+      "answer_en": "Alas, friends, the world will perish!",
       "accepted_vi": [
         "Than ôi, này các bạn, thế giới sẽ bị diệt vong!"
       ],
       "accepted_en": [
+        "Alas, friends, the world will perish!",
         "Alas! Sirs, the world will perish!"
       ],
       "key_status": "book"
@@ -628,11 +638,12 @@
       "kind": "translate_pali_to_en",
       "given": "Paṇḍitaṃ nāvajānāmi.",
       "answer_vi": "Tôi không khinh thường bậc trí.",
-      "answer_en": "I do not despise a wise man.",
+      "answer_en": "I do not despise the wise one.",
       "accepted_vi": [
         "Tôi không khinh thường bậc trí."
       ],
       "accepted_en": [
+        "I do not despise the wise one.",
         "I do not despise a wise man."
       ],
       "key_status": "book"
@@ -643,12 +654,16 @@
       "kind": "translate_pali_to_en",
       "given": "Na bhaje pāpake mitte.",
       "answer_vi": "(Con) Đừng giao du (theo) những bạn xấu ác.",
-      "answer_en": "Do not associate with bad friends.",
+      "answer_en": "Don’t follow (associate with) bad friends.",
       "accepted_vi": [
         "(Con) Đừng giao du (theo) những bạn xấu ác.",
         "Đừng giao du những bạn xấu ác."
       ],
       "accepted_en": [
+        "Don’t follow (associate with) bad friends.",
+        "Don't follow (associate with) bad friends.",
+        "Don’t follow bad friends.",
+        "Don't follow bad friends.",
         "Do not associate with bad friends."
       ],
       "key_status": "book"
@@ -674,12 +689,14 @@
       "kind": "translate_pali_to_en",
       "given": "Adhammo nirayaṃ neti.",
       "answer_vi": "Phi pháp (bất chánh) dẫn đến địa ngục (cõi khổ).",
-      "answer_en": "Unrighteousness leads to hell.",
+      "answer_en": "Unrighteousness (injustice) leads to doom (miserable state).",
       "accepted_vi": [
         "Phi pháp (bất chánh) dẫn đến địa ngục (cõi khổ).",
         "Phi pháp dẫn đến địa ngục."
       ],
       "accepted_en": [
+        "Unrighteousness (injustice) leads to doom (miserable state).",
+        "Unrighteousness leads to doom.",
         "Unrighteousness leads to hell."
       ],
       "key_status": "book"

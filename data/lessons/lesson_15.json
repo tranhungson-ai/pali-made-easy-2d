@@ -7,7 +7,6 @@
   "status": "ready",
   "source": {
     "pdf_pages": [
-      115,
       116,
       117,
       118,
@@ -15,13 +14,13 @@
       120,
       121,
       122,
-      123,
-      124
+      123
     ],
     "kind": "vi_final"
   },
   "content_notes": [
-    "Answer keys are taken verbatim from BÀI GIẢI 15 (PDF page 507, Vietnamese) and ANSWER 15 (PDF page 506, English)."
+    "Answer keys are taken verbatim from BÀI GIẢI 15 (PDF page 507, Vietnamese) and ANSWER 15 (PDF page 506, English).",
+    "Where English answer keys in Exercise A were phrased as participial clauses, the book's verbatim wording from PDF page 506 has been restored to accepted_en alongside the existing translations."
   ],
   "grammar": [
     {
@@ -370,11 +369,12 @@
       "kind": "translate_pali_to_en",
       "given": "Puriso rukkhamhā patitvā mataṃ puttaṃ disvā rodi.",
       "answer_vi": "Người đàn ông đã khóc sau khi nhìn thấy đứa con trai đã chết khi bị té từ cây.",
-      "answer_en": "The man having seen his dead son fallen from the tree, wept.",
+      "answer_en": "The man wept after seeing the son that fell from the tree and died.",
       "accepted_vi": [
         "Người đàn ông đã khóc sau khi nhìn thấy đứa con trai đã chết khi bị té từ cây."
       ],
       "accepted_en": [
+        "The man wept after seeing the son that fell from the tree and died.",
         "The man having seen his dead son fallen from the tree, wept."
       ],
       "key_status": "book"
@@ -385,11 +385,12 @@
       "kind": "translate_pali_to_en",
       "given": "Senāpatinā arīhi muñcitaṃ bhātikaṃ disvā gahapati atīva tuṭṭho ahosi.",
       "answer_vi": "Người gia chủ đã vô cùng hạnh phúc khi nhìn thấy anh trai đã được giải cứu khỏi các kẻ thù bởi vị tướng quân.",
-      "answer_en": "The householder seeing his brother released by the general from the enemies was extremely glad.",
+      "answer_en": "The householder saw the brother saved from enemies by the general and became extremely happy.",
       "accepted_vi": [
         "Người gia chủ đã vô cùng hạnh phúc khi nhìn thấy anh trai đã được giải cứu khỏi các kẻ thù bởi vị tướng quân."
       ],
       "accepted_en": [
+        "The householder saw the brother saved from enemies by the general and became extremely happy.",
         "The householder seeing his brother released by the general from the enemies was extremely glad."
       ],
       "key_status": "book"
@@ -400,11 +401,13 @@
       "kind": "translate_pali_to_en",
       "given": "Suriyo uggato hoti, tumhe pana idāni pi sayatha.",
       "answer_vi": "Mặt trời đã (được) lên rồi mà bây giờ các con vẫn còn nằm sao.",
-      "answer_en": "The sun has risen, but you are still sleeping (lying down).",
+      "answer_en": "The sun has risen, but you are still lying down (lit. even now).",
       "accepted_vi": [
         "Mặt trời đã (được) lên rồi mà bây giờ các con vẫn còn nằm sao."
       ],
       "accepted_en": [
+        "The sun has risen, but you are still lying down (lit. even now).",
+        "The sun has risen, but you are still lying down.",
         "The sun has risen, but you are still sleeping (lying down).",
         "The sun has risen, but you are still sleeping."
       ],
@@ -416,11 +419,12 @@
       "kind": "translate_pali_to_en",
       "given": "Therena anusiṭṭhā manussā pāṇātipātā viratā ahesuṃ.",
       "answer_vi": "Nhờ được giáo huấn bởi vị trưởng lão, mọi người đã được tránh xa sự sát sanh.",
-      "answer_en": "Admonished by the Thera, men abstained from killing.",
+      "answer_en": "The men advised by the Thera abstained from killing.",
       "accepted_vi": [
         "Nhờ được giáo huấn bởi vị trưởng lão, mọi người đã được tránh xa sự sát sanh."
       ],
       "accepted_en": [
+        "The men advised by the Thera abstained from killing.",
         "Admonished by the Thera, men abstained from killing."
       ],
       "key_status": "book"
@@ -431,12 +435,13 @@
       "kind": "translate_pali_to_en",
       "given": "Te dhammaṃ caritvā saggaṃ gatā.",
       "answer_vi": "Họ đã thực hành Pháp, và đã được sanh thiên. (Sau khi đã hành Pháp, họ đã được sanh thiên)",
-      "answer_en": "Having practiced the Dhamma, they went to heaven.",
+      "answer_en": "They practised the Dhamma and went to heaven.",
       "accepted_vi": [
         "Họ đã thực hành Pháp, và đã được sanh thiên. (Sau khi đã hành Pháp, họ đã được sanh thiên)",
         "Họ đã thực hành Pháp, và đã được sanh thiên."
       ],
       "accepted_en": [
+        "They practised the Dhamma and went to heaven.",
         "Having practiced the Dhamma, they went to heaven."
       ],
       "key_status": "book"
@@ -447,11 +452,12 @@
       "kind": "translate_pali_to_en",
       "given": "Kuhiṃ ṭhito tvaṃ gehaṃ āgataṃ coraṃ passi?",
       "answer_vi": "Bạn đã được đứng đâu khi đã thấy tên trộm vào nhà?",
-      "answer_en": "Standing where, did you see the thief coming to the house?",
+      "answer_en": "Where did you stand and see the thief that came to the house?",
       "accepted_vi": [
         "Bạn đã được đứng đâu khi đã thấy tên trộm vào nhà?"
       ],
       "accepted_en": [
+        "Where did you stand and see the thief that came to the house?",
         "Standing where, did you see the thief coming to the house?"
       ],
       "key_status": "book"
@@ -462,11 +468,12 @@
       "kind": "translate_pali_to_en",
       "given": "Patto hatthamhā patito bhinno ahosi.",
       "answer_vi": "Bình bát (đã bị) rơi từ bàn tay xuống và đã bị vỡ.",
-      "answer_en": "The bowl fallen from the hand was broken.",
+      "answer_en": "The bowl fell from the hand and was broken.",
       "accepted_vi": [
         "Bình bát (đã bị) rơi từ bàn tay xuống và đã bị vỡ."
       ],
       "accepted_en": [
+        "The bowl fell from the hand and was broken.",
         "The bowl fallen from the hand was broken."
       ],
       "key_status": "book"
@@ -477,11 +484,13 @@
       "kind": "translate_pali_to_en",
       "given": "Senāninā asinā pahaṭā arayo patitā matā.",
       "answer_vi": "Những kẻ thù đã bị tấn công bởi tướng quân bằng thanh gươm, rớt xuống, và chết.",
-      "answer_en": "The enemies struck by the general with the sword fell down and died.",
+      "answer_en": "The enemies attacked by the general with (his) sword fell down dead.",
       "accepted_vi": [
         "Những kẻ thù đã bị tấn công bởi tướng quân bằng thanh gươm, rớt xuống, và chết."
       ],
       "accepted_en": [
+        "The enemies attacked by the general with (his) sword fell down dead.",
+        "The enemies attacked by the general with his sword fell down dead.",
         "The enemies struck by the general with the sword fell down and died."
       ],
       "key_status": "book"
@@ -492,11 +501,12 @@
       "kind": "translate_pali_to_en",
       "given": "Buddho bhikkhūhi ca upāsakehi ca vandito pūjito ca āsi.",
       "answer_vi": "Đức Phật đã được cung kính và đảnh lễ bởi chư tỳ khưu lẫn nhiều cư sĩ.",
-      "answer_en": "The Buddha was worshipped and honoured by both monks and lay devotees.",
+      "answer_en": "The Buddha was adored and honoured by monks and lay devotees.",
       "accepted_vi": [
         "Đức Phật đã được cung kính và đảnh lễ bởi chư tỳ khưu lẫn nhiều cư sĩ."
       ],
       "accepted_en": [
+        "The Buddha was adored and honoured by monks and lay devotees.",
         "The Buddha was worshipped and honoured by both monks and lay devotees."
       ],
       "key_status": "book"

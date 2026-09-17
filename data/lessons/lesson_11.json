@@ -7,15 +7,16 @@
   "status": "ready",
   "source": {
     "pdf_pages": [
+      90,
       91,
       92,
-      93,
-      94
+      93
     ],
     "kind": "vi_final"
   },
   "content_notes": [
-    "Answer keys are taken verbatim from BÀI GIẢI 11 (PDF pages 495, 497) and ANSWER 11 (PDF pages 494, 496)."
+    "Answer keys are taken verbatim from BÀI GIẢI 11 (PDF pages 495, 497) and ANSWER 11 (PDF pages 494, 496).",
+    "Exercise D (PDF pages 92, 93; answers on PDF pages 496, 497) prompts students to turn verbs from Exercise B into both Imperative and Optative forms simultaneously, producing dual-form answers ('desetu, deseyya', 'rohatu, roheyya', etc.). Unlike Exercise C which targets a single tense (Past) and produces normal standalone sentences, Exercise D's paired verb outputs cannot be meaningfully graded as single Pali sentences without forcing arbitrary compound formatting on players. It is therefore excluded from the graded exercises."
   ],
   "grammar": [
     {
