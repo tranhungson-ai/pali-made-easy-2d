@@ -1,0 +1,653 @@
+{
+  "schema_version": 1,
+  "id": "lesson_15",
+  "number": 15,
+  "title_en": "Past Participles (Active and Passive) [55]; Verbal Roots and Past-Participles [57]; Some Model Sentences [58]",
+  "title_vi": "Quá khứ Phân từ, Gốc động từ, các câu mẫu",
+  "status": "ready",
+  "source": {
+    "pdf_pages": [
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124
+    ],
+    "kind": "vi_final"
+  },
+  "content_notes": [
+    "Answer keys are taken verbatim from BÀI GIẢI 15 (PDF page 507, Vietnamese) and ANSWER 15 (PDF page 506, English)."
+  ],
+  "grammar": [
+    {
+      "ref": "§55",
+      "text_en": "55. Past Participles: Generally, adding suffix ‘ta’ to root or base forms the Past Participle. Often ‘i’ is inserted: √pat + i + ta = patita; √des(e) + i + ta = desita. Roots ending in ‘d’ or ‘r’ use suffix ‘na’: √bhid + na = bhinna; √kir + na = kiṇṇa. If the verbal root is intransitive, its Past Participle is active: √bhū + ta = bhūta; √pat + i + ta = patita. If transitive, its Past Participle is passive: √han + ta = hata; √dese + i + ta = desita; √chid + na = chinna. Active Past Participles agree with the subject in gender, number and case: rukkho patito (the tree fell).",
+      "text_vi": "55. Quá khứ Phân từ: Thông thường, khi thêm hậu tố ‘ta’ vào gốc hay căn của động từ sẽ hình thành quá khứ Phân từ. Thường thì ‘i’ được chèn vào giữa gốc hay căn và hậu tố ‘ta’ như sau: √pat + i + ta = patita; √des(e) + i + ta = desita. Một gốc động từ tận cùng ‘d’, hay ‘r’ sử dụng hậu tố ‘na’: √bhid + na = bhinna; √kir + na = kiṇṇa. Nếu gốc động từ là nội động từ, quá khứ Phân từ của nó là chủ động: √bhū + ta = bhūta; √pat + i + ta = patita. Nếu căn hay động từ là ngoại động từ thì quá khứ Phân từ của nó sẽ hình thành bằng cách thêm ‘ta’ hay ‘na’ thì trở thành bị động: √han + ta = hata; √dese + i + ta = desita; √chid + na = chinna. Quá khứ Phân từ Chủ động thống nhất với chủ ngữ theo tánh, số và cách: rukkho patito (cây bị ngã, hay cây đổ).",
+      "examples": [
+        {
+          "pali": "patita",
+          "en": "fallen",
+          "vi": "đã bị rơi, đã rơi"
+        },
+        {
+          "pali": "desita",
+          "en": "expounded",
+          "vi": "đã được thuyết giảng"
+        },
+        {
+          "pali": "bhinna",
+          "en": "broken",
+          "vi": "đã bị bể"
+        },
+        {
+          "pali": "kiṇṇa",
+          "en": "scattered",
+          "vi": "đã được/bị rải rác"
+        },
+        {
+          "pali": "bhūta",
+          "en": "become, been",
+          "vi": "đã trở thành, đã là"
+        },
+        {
+          "pali": "hata",
+          "en": "killed",
+          "vi": "đã bị giết"
+        },
+        {
+          "pali": "chinna",
+          "en": "cut",
+          "vi": "đã bị cắt/ chặt"
+        },
+        {
+          "pali": "rukkho patito",
+          "en": "the tree fell",
+          "vi": "cây bị ngã, hay cây đổ"
+        }
+      ]
+    },
+    {
+      "ref": "§56",
+      "text_en": "56. Passive Past Participle agrees with the object in gender, number and case, and its agent is placed in the Instrumental Case: Migo diṭṭho purisena (the deer was seen by the man). Vyādhena hataṃ migaṃ ahaṃ passāmi (I see the deer killed by the hunter).",
+      "text_vi": "56. Quá khứ Phân từ Bị động thống nhất với vị ngữ (túc từ) theo tánh, số, cách và tác nhân của nó được đặt trong Sử Dụng Cách: Migo diṭṭho purisena (con nai đã được nhìn thấy bởi người đàn ông). Vyādhena hataṃ migaṃ ahaṃ passāmi (Tôi thấy con nai đã bị giết bởi người thợ săn).",
+      "examples": [
+        {
+          "pali": "Migo diṭṭho purisena",
+          "en": "the deer was seen by the man",
+          "vi": "con nai đã được nhìn thấy bởi người đàn ông"
+        },
+        {
+          "pali": "Vyādhena hataṃ migaṃ ahaṃ passāmi",
+          "en": "I see the deer killed by the hunter",
+          "vi": "Tôi thấy con nai đã bị giết bởi người thợ săn"
+        }
+      ]
+    },
+    {
+      "ref": "§57-58",
+      "text_en": "57. Verbal Roots and Past Participles. 58. Some Model Sentences.",
+      "text_vi": "57. Một số động từ thuộc dạng Quá khứ Phân từ từ các gốc động từ. 58. Một vài Câu Mẫu.",
+      "examples": [
+        {
+          "pali": "āgata",
+          "en": "come, returned",
+          "vi": "đã được trở về"
+        },
+        {
+          "pali": "apagata",
+          "en": "gone away, departed",
+          "vi": "đã được rời khỏi"
+        },
+        {
+          "pali": "ānīta",
+          "en": "brought",
+          "vi": "đã được dẫn về"
+        },
+        {
+          "pali": "bhutta",
+          "en": "eaten",
+          "vi": "đã được/bị ăn"
+        },
+        {
+          "pali": "gata",
+          "en": "gone",
+          "vi": "đã đi đến"
+        },
+        {
+          "pali": "kata",
+          "en": "made, done",
+          "vi": "đã được làm, kiến tạo"
+        },
+        {
+          "pali": "kīta",
+          "en": "bought",
+          "vi": "đã được mua"
+        },
+        {
+          "pali": "mata",
+          "en": "dead",
+          "vi": "đã bị chết"
+        }
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table_l15_roots_pp",
+      "caption_vi": "Gốc động từ và Quá khứ Phân từ (Verbal Roots and Past Participles)",
+      "columns": [
+        "Gốc động từ (Root)",
+        "Động từ (Verb)",
+        "Quá khứ Phân từ (Past Participle)",
+        "Ý nghĩa"
+      ],
+      "rows": [
+        [
+          "√gam",
+          "gacchati",
+          "gata",
+          "đi đến"
+        ],
+        [
+          "ā + √gam",
+          "āgacchati",
+          "āgata",
+          "trở về, đi về"
+        ],
+        [
+          "√bhuj",
+          "bhuñjati",
+          "bhutta",
+          "ăn"
+        ],
+        [
+          "√bhū",
+          "bhavati",
+          "bhūta",
+          "trở thành, là"
+        ],
+        [
+          "√bhid",
+          "bhindati",
+          "bhinna",
+          "bể, vỡ"
+        ],
+        [
+          "√chid",
+          "chindati",
+          "chinna",
+          "cắt, chặt"
+        ],
+        [
+          "√kar",
+          "karoti",
+          "kata",
+          "làm, kiến tạo"
+        ],
+        [
+          "√kī",
+          "kiṇāti",
+          "kīta",
+          "mua"
+        ],
+        [
+          "√mar",
+          "marati",
+          "mata",
+          "chết"
+        ],
+        [
+          "√han",
+          "hanti",
+          "hata",
+          "giết"
+        ]
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "v_l15_putta",
+      "pali": "putta",
+      "en": "son",
+      "vi": "đứa con trai",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l15_panatipata",
+      "pali": "pāṇātipāta",
+      "en": "killing, taking life",
+      "vi": "giết, sát sanh",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l15_ari",
+      "pali": "ari",
+      "en": "enemy",
+      "vi": "kẻ thù",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l15_ativa",
+      "pali": "atīva",
+      "en": "very, exceedingly",
+      "vi": "rất nhiều, cực kỳ",
+      "pos": "indeclinable",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l15_virata",
+      "pali": "virata",
+      "en": "abstained, refrained",
+      "vi": "tiết chế, thu thúc, tránh xa",
+      "pos": "adj",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l15_patta",
+      "pali": "patta",
+      "en": "alms bowl",
+      "vi": "bình bát",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l15_hattha",
+      "pali": "hattha",
+      "en": "hand",
+      "vi": "bàn tay",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l15_asi",
+      "pali": "asi",
+      "en": "sword",
+      "vi": "thanh gươm",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l15_gata",
+      "pali": "gata",
+      "en": "gone",
+      "vi": "đã đi đến",
+      "pos": "adj",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l15_agata",
+      "pali": "āgata",
+      "en": "come, arrived",
+      "vi": "đã đến, đã trở về",
+      "pos": "adj",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l15_kata",
+      "pali": "kata",
+      "en": "made, done",
+      "vi": "đã làm",
+      "pos": "adj",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l15_kita",
+      "pali": "kīta",
+      "en": "bought",
+      "vi": "đã mua",
+      "pos": "adj",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l15_mata",
+      "pali": "mata",
+      "en": "dead",
+      "vi": "đã chết",
+      "pos": "adj",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l15_bhutta",
+      "pali": "bhutta",
+      "en": "eaten",
+      "vi": "đã ăn",
+      "pos": "adj",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l15_patita",
+      "pali": "patita",
+      "en": "fallen",
+      "vi": "đã rơi, đã ngã",
+      "pos": "adj",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l15_chinna",
+      "pali": "chinna",
+      "en": "cut, severed",
+      "vi": "đã bị cắt, chặt",
+      "pos": "adj",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l15_bhinna",
+      "pali": "bhinna",
+      "en": "broken",
+      "vi": "đã bị vỡ, bể",
+      "pos": "adj",
+      "source_verbatim": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "e_l15_a_1",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Ahaṃ hiyyo gāmamhā idhāgato.",
+      "answer_vi": "Hôm qua, tôi đã được trở về đây từ ngôi làng.",
+      "answer_en": "I came here yesterday from the village.",
+      "accepted_vi": [
+        "Hôm qua, tôi đã được trở về đây từ ngôi làng."
+      ],
+      "accepted_en": [
+        "I came here yesterday from the village."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l15_a_2",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Puriso rukkhamhā patitvā mataṃ puttaṃ disvā rodi.",
+      "answer_vi": "Người đàn ông đã khóc sau khi nhìn thấy đứa con trai đã chết khi bị té từ cây.",
+      "answer_en": "The man having seen his dead son fallen from the tree, wept.",
+      "accepted_vi": [
+        "Người đàn ông đã khóc sau khi nhìn thấy đứa con trai đã chết khi bị té từ cây."
+      ],
+      "accepted_en": [
+        "The man having seen his dead son fallen from the tree, wept."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l15_a_3",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Senāpatinā arīhi muñcitaṃ bhātikaṃ disvā gahapati atīva tuṭṭho ahosi.",
+      "answer_vi": "Người gia chủ đã vô cùng hạnh phúc khi nhìn thấy anh trai đã được giải cứu khỏi các kẻ thù bởi vị tướng quân.",
+      "answer_en": "The householder seeing his brother released by the general from the enemies was extremely glad.",
+      "accepted_vi": [
+        "Người gia chủ đã vô cùng hạnh phúc khi nhìn thấy anh trai đã được giải cứu khỏi các kẻ thù bởi vị tướng quân."
+      ],
+      "accepted_en": [
+        "The householder seeing his brother released by the general from the enemies was extremely glad."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l15_a_4",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Suriyo uggato hoti, tumhe pana idāni pi sayatha.",
+      "answer_vi": "Mặt trời đã (được) lên rồi mà bây giờ các con vẫn còn nằm sao.",
+      "answer_en": "The sun has risen, but you are still sleeping (lying down).",
+      "accepted_vi": [
+        "Mặt trời đã (được) lên rồi mà bây giờ các con vẫn còn nằm sao."
+      ],
+      "accepted_en": [
+        "The sun has risen, but you are still sleeping (lying down).",
+        "The sun has risen, but you are still sleeping."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l15_a_5",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Therena anusiṭṭhā manussā pāṇātipātā viratā ahesuṃ.",
+      "answer_vi": "Nhờ được giáo huấn bởi vị trưởng lão, mọi người đã được tránh xa sự sát sanh.",
+      "answer_en": "Admonished by the Thera, men abstained from killing.",
+      "accepted_vi": [
+        "Nhờ được giáo huấn bởi vị trưởng lão, mọi người đã được tránh xa sự sát sanh."
+      ],
+      "accepted_en": [
+        "Admonished by the Thera, men abstained from killing."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l15_a_6",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Te dhammaṃ caritvā saggaṃ gatā.",
+      "answer_vi": "Họ đã thực hành Pháp, và đã được sanh thiên. (Sau khi đã hành Pháp, họ đã được sanh thiên)",
+      "answer_en": "Having practiced the Dhamma, they went to heaven.",
+      "accepted_vi": [
+        "Họ đã thực hành Pháp, và đã được sanh thiên. (Sau khi đã hành Pháp, họ đã được sanh thiên)",
+        "Họ đã thực hành Pháp, và đã được sanh thiên."
+      ],
+      "accepted_en": [
+        "Having practiced the Dhamma, they went to heaven."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l15_a_7",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Kuhiṃ ṭhito tvaṃ gehaṃ āgataṃ coraṃ passi?",
+      "answer_vi": "Bạn đã được đứng đâu khi đã thấy tên trộm vào nhà?",
+      "answer_en": "Standing where, did you see the thief coming to the house?",
+      "accepted_vi": [
+        "Bạn đã được đứng đâu khi đã thấy tên trộm vào nhà?"
+      ],
+      "accepted_en": [
+        "Standing where, did you see the thief coming to the house?"
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l15_a_8",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Patto hatthamhā patito bhinno ahosi.",
+      "answer_vi": "Bình bát (đã bị) rơi từ bàn tay xuống và đã bị vỡ.",
+      "answer_en": "The bowl fallen from the hand was broken.",
+      "accepted_vi": [
+        "Bình bát (đã bị) rơi từ bàn tay xuống và đã bị vỡ."
+      ],
+      "accepted_en": [
+        "The bowl fallen from the hand was broken."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l15_a_9",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Senāninā asinā pahaṭā arayo patitā matā.",
+      "answer_vi": "Những kẻ thù đã bị tấn công bởi tướng quân bằng thanh gươm, rớt xuống, và chết.",
+      "answer_en": "The enemies struck by the general with the sword fell down and died.",
+      "accepted_vi": [
+        "Những kẻ thù đã bị tấn công bởi tướng quân bằng thanh gươm, rớt xuống, và chết."
+      ],
+      "accepted_en": [
+        "The enemies struck by the general with the sword fell down and died."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l15_a_10",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Buddho bhikkhūhi ca upāsakehi ca vandito pūjito ca āsi.",
+      "answer_vi": "Đức Phật đã được cung kính và đảnh lễ bởi chư tỳ khưu lẫn nhiều cư sĩ.",
+      "answer_en": "The Buddha was worshipped and honoured by both monks and lay devotees.",
+      "accepted_vi": [
+        "Đức Phật đã được cung kính và đảnh lễ bởi chư tỳ khưu lẫn nhiều cư sĩ."
+      ],
+      "accepted_en": [
+        "The Buddha was worshipped and honoured by both monks and lay devotees."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l15_b_1",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Cơm, đã được nấu bởi người đầu bếp, đã ăn bởi các người hầu.",
+      "given_en": "Rice cooked by the cook was eaten by the servants.",
+      "accepted_pali": [
+        "Sūdena pacito odano sevakehi bhutto."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l15_b_2",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Chúng tôi đã nhìn thấy cái cây đã bị đổ gãy.",
+      "given_en": "We saw fallen tree.",
+      "accepted_pali": [
+        "Mayaṃ patitaṃ rukkhaṃ passimhā."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l15_b_3",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Người đàn ông (đã) vừa đến đây đâu rồi?",
+      "given_en": "Where is the man that has come here?",
+      "accepted_pali": [
+        "Idāni āgato puriso kuhiṃ hoti?"
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l15_b_4",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Đứa bé trai đã chạy từ đây, và đã rơi xuống đó.",
+      "given_en": "The boy ran from here and fell down there.",
+      "accepted_pali": [
+        "Dārako ito dhāvitvā tatra patito."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l15_b_5",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Anh ấy mới từ đâu đến? (Anh ấy là người từ đâu đến?)?",
+      "given_en": "Where has he come from?",
+      "accepted_pali": [
+        "Kuto so āgato?"
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l15_b_6",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Tôi nhìn thấy con nai đã bị cắn bởi con rắn, và đã vừa chết rồi.",
+      "given_en": "I saw a deer that had been bitten by a snake and had died.",
+      "accepted_pali": [
+        "Ahaṃ ahinā daṭṭhaṃ mataṃ migaṃ passiṃ."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l15_b_7",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Người đàn ông, khi nhìn thấy đứa con trai trở về từ nhà từ làng, đã rất vui mừng.",
+      "given_en": "The man seeing his son returned from the village became happy (glad).",
+      "accepted_pali": [
+        "Puriso gāmamhā (gāmato) gehamāgataṃ puttaṃ disvā tuṭṭho ahosi.",
+        "Puriso gāmamhā gehamāgataṃ puttaṃ disvā tuṭṭho ahosi.",
+        "Puriso gāmato gehamāgataṃ puttaṃ disvā tuṭṭho ahosi."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l15_b_8",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Ngôi nhà, đã được làm bởi người thợ mộc, đã được mua bởi người gia chủ.",
+      "given_en": "The house built by the carpenter was bought by the householder.",
+      "accepted_pali": [
+        "Kārunā kato geho gahapatinā kīto."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l15_b_9",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Những cái cây, đã bị chặt bởi các người hầu, đã ngã xuống.",
+      "given_en": "The trees cut by the servants fell down.",
+      "accepted_pali": [
+        "Taravo (rukkhā) sevakehi chinnā patitā.",
+        "Taravo sevakehi chinnā patitā.",
+        "Rukkhā sevakehi chinnā patitā."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l15_b_10",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Những người đàn ông đã được đi đến tịnh xá, nhìn thấy vị trưởng lão, và đảnh lễ.",
+      "given_en": "The men who went to the monastery saw the Thera and bowed down.",
+      "accepted_pali": [
+        "Vihāraṃ gatā purisā Theraṃ disvā vandiṃsu (abhivādesisuṃ).",
+        "Vihāraṃ gatā purisā Theraṃ disvā vandiṃsu."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l15_b_11",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Những người đó đã vừa đến từ đâu?",
+      "given_en": "Where have those men come from?",
+      "accepted_pali": [
+        "Kuto te manussā agatā?"
+      ],
+      "key_status": "book"
+    }
+  ],
+  "drills": [
+    {
+      "id": "d_l15_table",
+      "kind": "table_fill",
+      "source": "table:table_l15_roots_pp"
+    },
+    {
+      "id": "d_l15_match",
+      "kind": "vocab_match",
+      "pairs": 6
+    },
+    {
+      "id": "d_l15_recall",
+      "kind": "vocab_recall",
+      "direction": "en_to_pali"
+    },
+    {
+      "id": "d_l15_memory",
+      "kind": "memory_hide",
+      "text": "Ahaṃ hiyyo gāmamhā idhāgato Patto hatthamhā patito bhinno ahosi"
+    }
+  ]
+}

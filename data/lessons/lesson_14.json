@@ -1,0 +1,870 @@
+{
+  "schema_version": 1,
+  "id": "lesson_14",
+  "number": 14,
+  "title_en": "Instrumental and Ablative Cases of Masculine nouns [45-49]; -to- forms [50]; Particles saddhiṃ, saha, vinā, api, pi and vā [51-54]",
+  "title_vi": "Sử dụng Cách, Xuất Xứ Cách (dt. Nam tánh)",
+  "status": "ready",
+  "source": {
+    "pdf_pages": [
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114
+    ],
+    "kind": "vi_final"
+  },
+  "content_notes": [
+    "Answer keys are taken verbatim from BÀI GIẢI 14 (PDF pages 503, 505) and ANSWER 14 (PDF pages 502, 504)."
+  ],
+  "grammar": [
+    {
+      "ref": "§45-46",
+      "text_en": "45. Instrumental Case answers the questions ‘with whom, with what, by whom, by what, by what means, on what account or through whom or what?’. So ‘Buddhena’ means ‘with the Buddha, by the Buddha, through the Buddha, on account of the Buddha’. 46. Ablative Case answers the questions ‘from whom, from what, whence, off whom, off what?’. So ‘Buddhasmā’ means ‘from the Buddha, off the Buddha’.",
+      "text_vi": "45. Sử Dụng Cách trả lời các câu hỏi ‘với ai, với cái gì, bởi ai, bởi ai hoặc bằng cái gì, bằng phương tiện gì, và nhờ/vì ai hoặc cái gì?’. Do vậy, ‘Buddhena’ nghĩa là ‘với Đức Phật, bởi Đức Phật, bằng cách của Đức Phật', hay 'nhờ Đức Phật’. 46. Xuất Xứ Cách trả lời các câu hỏi ‘từ ai, từ cái gì, từ đâu, khỏi ai, khỏi gì?’. Do vậy, ‘Buddhasmā’ nghĩa là ‘từ Đức Phật, khỏi Đức Phật’.",
+      "examples": [
+        {
+          "pali": "Buddhena",
+          "en": "with the Buddha, by the Buddha",
+          "vi": "với Đức Phật, bởi Đức Phật"
+        },
+        {
+          "pali": "Buddhasmā",
+          "en": "from the Buddha, off the Buddha",
+          "vi": "từ Đức Phật, khỏi Đức Phật"
+        }
+      ]
+    },
+    {
+      "ref": "§47-49",
+      "text_en": "47. In Instrumental Singular the final ‘a’ of the noun-stem becomes ‘ena’ as Buddhena. To stems ending in i, ī, u and ū, ‘-nā’ is added: muninā, senāninā, garunā, vidunā. 48. In Ablative Singular the final ‘a’ takes ‘ā’ or ‘-smā’ as Buddhasmā. To stems in i, ī, u, ū, ‘-nā’ and ‘-smā’ are added. Note: ‘-smā’ may become ‘-mhā’: Buddhamhā, munimhā. 49. Plural forms of both cases are formed by adding ‘-bhi’ or ‘-hi’ to noun stems: Buddhebhi, Buddhehi, munībhi, munīhi, garūbhi, garūhi.",
+      "text_vi": "47. Trong Sử Dụng Cách, Số ít, âm cuối ‘a’ của danh từ căn trở thành ‘ena’ như: Buddhena. Đối với các danh từ căn tận cùng bằng i, ī, u, và ū, thì ‘-nā’ được thêm vào: muninā, senāninā, garunā, vidunā. 48. Trong Xuất Xứ Cách, Số ít, âm cuối ‘a’ của danh từ căn sẽ được thêm vào ‘ā’ hay ‘-smā’ như: Buddhasmā. ‘-smā’ có thể trở thành ‘-mhā’: Buddhamhā, munimhā. 49. Số nhiều của cả hai biến cách này được hình thành bằng cách thêm ‘-bhi’ (hoặc ‘-hi’) vào danh từ căn: Buddhebhi, Buddhehi, munībhi, munīhi, garūbhi, garūhi.",
+      "examples": [
+        {
+          "pali": "Buddhena",
+          "en": "by/with the Buddha",
+          "vi": "với/bởi Đức Phật"
+        },
+        {
+          "pali": "muninā",
+          "en": "by/from the sage",
+          "vi": "bởi/từ vị ẩn sĩ"
+        },
+        {
+          "pali": "senāninā",
+          "en": "by/from the general",
+          "vi": "bởi/từ vị tướng quân"
+        },
+        {
+          "pali": "garunā",
+          "en": "by/from the teacher",
+          "vi": "bởi/từ thầy giáo"
+        },
+        {
+          "pali": "vidunā",
+          "en": "by/from the wise man",
+          "vi": "bởi/từ bậc trí"
+        },
+        {
+          "pali": "Buddhasmā",
+          "en": "from the Buddha",
+          "vi": "từ Đức Phật"
+        },
+        {
+          "pali": "Buddhamhā",
+          "en": "from the Buddha",
+          "vi": "từ Đức Phật"
+        },
+        {
+          "pali": "Buddhehi",
+          "en": "by/from the Buddhas",
+          "vi": "bởi/từ chư Phật"
+        }
+      ]
+    },
+    {
+      "ref": "§50-54",
+      "text_en": "50. The optional suffix ‘-to’ may be added to any noun to express the Ablative sense: Buddhato, munito, senānito, garuto, viduto. 51. Saddhiṃ, saha: added after an Instrumental noun to express 'together with': Buddhena saddhiṃ, Buddhena saha. 52. Vinā (without): used with Accusative, Instrumental and Ablative: Buddhaṃ vinā, Buddhena vinā, Buddhamhā vinā. 53. Api, pi (also, even); pana, tu (but, however). 54. Vā (or): follows a noun or verb.",
+      "text_vi": "50. Hình thức ‘-to’: Hậu tố lựa chọn ‘-to’ có thể được thêm vào bất cứ danh từ nào để mang ý nghĩa 'từ' của Xuất Xứ Cách: Buddhato, munito, senānito, garuto, viduto. 51. Saddhiṃ, saha: thêm vào sau danh từ Sử Dụng Cách để chỉ ‘cùng với’: Buddhena saddhiṃ, Buddhena saha. 52. Mạo từ ‘vinā’ (không, thiếu): dùng với Đối Cách, Sử Dụng Cách và Xuất Xứ Cách: Buddhaṃ vinā, Buddhena vinā, Buddhamhā vinā. 53. Api, pi (cũng, ngay cả); pana, tu (nhưng). 54. Vā (hoặc, hay).",
+      "examples": [
+        {
+          "pali": "Buddhato",
+          "en": "from the Buddha",
+          "vi": "từ Đức Phật"
+        },
+        {
+          "pali": "Buddhena saddhiṃ",
+          "en": "together with the Buddha",
+          "vi": "cùng với Đức Phật"
+        },
+        {
+          "pali": "Buddhena saha",
+          "en": "together with the Buddha",
+          "vi": "cùng với Đức Phật"
+        },
+        {
+          "pali": "Buddhaṃ vinā",
+          "en": "without the Buddha",
+          "vi": "không có Đức Phật"
+        },
+        {
+          "pali": "Buddhena vinā",
+          "en": "without the Buddha",
+          "vi": "không bởi Đức Phật"
+        },
+        {
+          "pali": "Buddhamhā vinā",
+          "en": "apart from the Buddha",
+          "vi": "ngoài Đức Phật"
+        },
+        {
+          "pali": "so api",
+          "en": "he too",
+          "vi": "anh ấy cũng vậy"
+        },
+        {
+          "pali": "so pi",
+          "en": "he too",
+          "vi": "ngay cả anh ta"
+        },
+        {
+          "pali": "So vā sā vā gacchatu",
+          "en": "he or she may go",
+          "vi": "anh ấy hoặc cô ấy có thể đi"
+        }
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table_l14_instr_abl",
+      "caption_vi": "Biến cách Sử Dụng Cách và Xuất Xứ Cách (dt. Nam tánh)",
+      "columns": [
+        "Căn từ (Stem)",
+        "Sử Dụng Cách (Số ít)",
+        "Xuất Xứ Cách (Số ít)",
+        "SDC & XXC (Số nhiều)"
+      ],
+      "rows": [
+        [
+          "Buddha",
+          "Buddhena",
+          "Buddhā, Buddhasmā, Buddhamhā, Buddhato",
+          "Buddhebhi, Buddhehi"
+        ],
+        [
+          "muni",
+          "muninā",
+          "muninā, munismā, munimhā",
+          "munībhi, munīhi"
+        ],
+        [
+          "senānī",
+          "senāninā",
+          "senānismā, senānimhā",
+          "senānībhi, senānīhi"
+        ],
+        [
+          "garu",
+          "garunā",
+          "garusmā, garumhā",
+          "garūbhi, garūhi"
+        ],
+        [
+          "vidū",
+          "vidunā",
+          "vidusmā, vidumhā",
+          "vidūbhi, vidūhi"
+        ],
+        [
+          "go (bất quy tắc)",
+          "gāvena, gavena",
+          "gavā, gāvā, gavasmā, gāvasmā, gavamhā, gāvamhā",
+          "gāvebhi, gavebhi, gāvehi, gavehi, gobhi, gohi"
+        ]
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "v_l14_geha",
+      "pali": "geha",
+      "en": "house",
+      "vi": "ngôi nhà",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l14_kulla",
+      "pali": "kulla",
+      "en": "raft",
+      "vi": "cái bè",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l14_satta",
+      "pali": "satta",
+      "en": "being, creature",
+      "vi": "chúng sanh, hữu tình",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l14_pamada",
+      "pali": "pamāda",
+      "en": "negligence, carelessness",
+      "vi": "phóng dật, bất cẩn, lơ là",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l14_putta",
+      "pali": "putta",
+      "en": "son",
+      "vi": "con trai",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l14_appamada",
+      "pali": "appamāda",
+      "en": "vigilance, mindfulness",
+      "vi": "tinh cần, tỉnh giác",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l14_samudda",
+      "pali": "samudda",
+      "en": "sea, ocean",
+      "vi": "biển",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l14_assama",
+      "pali": "assama",
+      "en": "hermitage",
+      "vi": "độc cư, nơi ẩn cư",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l14_sahayaka",
+      "pali": "sahāyaka",
+      "en": "friend, companion",
+      "vi": "bạn bè, bạn đồng hành",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l14_ayya",
+      "pali": "ayya",
+      "en": "venerable one, sir",
+      "vi": "ngài, bậc đại đức",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l14_sevaka",
+      "pali": "sevaka",
+      "en": "servant, attendant",
+      "vi": "đầy tớ, người hầu, phục dịch",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l14_devakaya",
+      "pali": "devakāya",
+      "en": "group/body of devas",
+      "vi": "thân chư thiên",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l14_kodha",
+      "pali": "kodha",
+      "en": "anger",
+      "vi": "sự sân hận, sự phẫn nộ",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l14_ari",
+      "pali": "ari",
+      "en": "enemy",
+      "vi": "kẻ thù",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l14_akkodha",
+      "pali": "akkodha",
+      "en": "non-anger, amity",
+      "vi": "không hận, thân thiện",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l14_bhatika",
+      "pali": "bhātika",
+      "en": "brother",
+      "vi": "người anh trai",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l14_sagga",
+      "pali": "sagga",
+      "en": "heaven",
+      "vi": "cõi lành, cõi trời, cõi thiên",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l14_papaka",
+      "pali": "pāpaka",
+      "en": "bad, wicked",
+      "vi": "tệ, xấu, ác",
+      "pos": "adj",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l14_dalidda",
+      "pali": "daḷidda",
+      "en": "poor",
+      "vi": "nghèo, nghèo khổ, khốn cùng",
+      "pos": "adj",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l14_asadhu",
+      "pali": "asādhu",
+      "en": "bad, wicked",
+      "vi": "không tốt, xấu",
+      "pos": "adj",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l14_duggata",
+      "pali": "duggata",
+      "en": "poor, miserable",
+      "vi": "khổ thú, cõi khổ",
+      "pos": "adj",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l14_sadhu",
+      "pali": "sādhu",
+      "en": "good",
+      "vi": "việc tốt, điều lành",
+      "pos": "adj",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l14_jivati",
+      "pali": "jīvati",
+      "en": "lives",
+      "vi": "sống",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l14_sallapati",
+      "pali": "sallapati",
+      "en": "converses, talks",
+      "vi": "đàm thoại",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l14_tarati",
+      "pali": "tarati",
+      "en": "crosses over",
+      "vi": "vượt qua",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l14_nikkhamati",
+      "pali": "nikkhamati",
+      "en": "departs, goes out",
+      "vi": "khởi hành, rời khỏi",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l14_samvasati",
+      "pali": "saṃvasati",
+      "en": "lives together",
+      "vi": "chung sống",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l14_nudati",
+      "pali": "nudati",
+      "en": "dispels, drives away",
+      "vi": "đuổi, từ bỏ",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l14_pavisati",
+      "pali": "pavisati",
+      "en": "enters",
+      "vi": "đi vào",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l14_cavati",
+      "pali": "cavati",
+      "en": "falls away, dies",
+      "vi": "ra đi, chết, rời bỏ, xả bỏ",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l14_saddhim",
+      "pali": "saddhiṃ",
+      "en": "together with",
+      "vi": "cùng với",
+      "pos": "indeclinable",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l14_saha",
+      "pali": "saha",
+      "en": "with",
+      "vi": "cùng",
+      "pos": "indeclinable",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l14_vina",
+      "pali": "vinā",
+      "en": "without",
+      "vi": "không có, thiếu",
+      "pos": "indeclinable",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l14_pana",
+      "pali": "pana",
+      "en": "but, however",
+      "vi": "nhưng",
+      "pos": "indeclinable",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l14_tu",
+      "pali": "tu",
+      "en": "but, however",
+      "vi": "nhưng",
+      "pos": "indeclinable",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l14_va",
+      "pali": "vā",
+      "en": "or",
+      "vi": "hoặc, hay",
+      "pos": "indeclinable",
+      "source_verbatim": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "e_l14_a_1",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Mayaṃ dhammena jīvāma, na tu adhammena.",
+      "answer_vi": "Chúng ta sống theo chánh hạnh, nhưng đừng theo tà hạnh.",
+      "answer_en": "We live in righteousness, but not in unrighteousness.",
+      "accepted_vi": [
+        "Chúng ta sống theo chánh hạnh, nhưng đừng theo tà hạnh."
+      ],
+      "accepted_en": [
+        "We live in righteousness, but not in unrighteousness.",
+        "We live in righteousness (righteously), but not in unrighteousness (un-righteously)."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l14_a_2",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Tumhe paṇḍitehi saddhiṃ sallapatha.",
+      "answer_vi": "Các bạn thảo luận (đàm luận) với những bậc trí.",
+      "answer_en": "You talk (converse) with the wise men.",
+      "accepted_vi": [
+        "Các bạn thảo luận (đàm luận) với những bậc trí.",
+        "Các bạn thảo luận với những bậc trí."
+      ],
+      "accepted_en": [
+        "You talk (converse) with the wise men.",
+        "You talk with the wise men."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l14_a_3",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Ahaṃ mittena vinā gāmaṃ na gamissāmi.",
+      "answer_vi": "Tôi sẽ không đi đến ngôi làng nếu thiếu bạn.",
+      "answer_en": "I will not go to the village without (my) friend.",
+      "accepted_vi": [
+        "Tôi sẽ không đi đến ngôi làng nếu thiếu bạn."
+      ],
+      "accepted_en": [
+        "I will not go to the village without (my) friend.",
+        "I will not go to the village without my friend."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l14_a_4",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Sattā pāpakehi mittehi saddhiṃ mā vicarantu.",
+      "answer_vi": "Mong cho chúng sanh không giao du với những bạn xấu ác.",
+      "answer_en": "May beings not move about with bad friends.",
+      "accepted_vi": [
+        "Mong cho chúng sanh không giao du với những bạn xấu ác."
+      ],
+      "accepted_en": [
+        "May beings not move about with bad friends."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l14_a_5",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Brāhmaṇo puttehi saddhiṃ Buddhaṃ upasaṅkamati.",
+      "answer_vi": "Người Bà‑la‑môn cùng với những con trai đi đến gần Đức Phật.",
+      "answer_en": "The brahmin goes to the Buddha together with his sons.",
+      "accepted_vi": [
+        "Người Bà‑la‑môn cùng với những con trai đi đến gần Đức Phật.",
+        "Người Bà-la-môn cùng với những con trai đi đến gần Đức Phật."
+      ],
+      "accepted_en": [
+        "The brahmin goes to the Buddha together with his sons."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l14_a_6",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Tvaṃ kullena samuddaṃ tarituṃ sakkosi kiṃ?",
+      "answer_vi": "Bạn có thể vượt biển bằng chiếc bè không?",
+      "answer_en": "Can you cross the sea by a raft?",
+      "accepted_vi": [
+        "Bạn có thể vượt biển bằng chiếc bè không?",
+        "Sao bạn có thể dùng bè để vượt biển?"
+      ],
+      "accepted_en": [
+        "Can you cross the sea by a raft?"
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l14_a_7",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Raṭṭhapālo sahāyakehi saddhiṃ gehato nikkhamati.",
+      "answer_vi": "Raṭṭhapāla rời khỏi nhà cùng với những người bạn.",
+      "answer_en": "Raṭṭhapāla departed from the house (left home) with his companions.",
+      "accepted_vi": [
+        "Raṭṭhapāla rời khỏi nhà cùng với những người bạn."
+      ],
+      "accepted_en": [
+        "Raṭṭhapāla departed from the house (left home) with his companions.",
+        "Raṭṭhapāla departed from the house with his companions."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l14_a_8",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Pamādena na saṃvase.",
+      "answer_vi": "Người ta không nên sống trong phóng dật.",
+      "answer_en": "One should not live in negligence.",
+      "accepted_vi": [
+        "Người ta không nên sống trong phóng dật."
+      ],
+      "accepted_en": [
+        "One should not live in negligence."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l14_a_9",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Paṇḍito appamādena pamādaṃ nudati.",
+      "answer_vi": "Bậc trí từ bỏ sự phóng dật bằng sự tinh cần.",
+      "answer_en": "The wise one dispels negligence by means of vigilance.",
+      "accepted_vi": [
+        "Bậc trí từ bỏ sự phóng dật bằng sự tinh cần."
+      ],
+      "accepted_en": [
+        "The wise one dispels negligence by means of vigilance."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l14_a_10",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Isayo assamamhā nikkhamanti.",
+      "answer_vi": "Các bậc đạo sĩ rời bỏ nơi ẩn cư.",
+      "answer_en": "Seers depart from the hermitage.",
+      "accepted_vi": [
+        "Các bậc đạo sĩ rời bỏ nơi ẩn cư."
+      ],
+      "accepted_en": [
+        "Seers depart from the hermitage."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l14_a_11",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Bhikkhū upāsakehi saddhiṃ gāmaṃ pavisanti.",
+      "answer_vi": "Các vị tỳ khưu cùng với các cận sự nam vào làng.",
+      "answer_en": "The monks enter the village together with the lay devotees.",
+      "accepted_vi": [
+        "Các vị tỳ khưu cùng với các cận sự nam vào làng."
+      ],
+      "accepted_en": [
+        "The monks enter the village together with the lay devotees."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l14_a_12",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Devā devakāyamhā cavanti.",
+      "answer_vi": "Chư thiên xả bỏ thân chư  thiên.",
+      "answer_en": "Devas fall away from the group of devas.",
+      "accepted_vi": [
+        "Chư thiên xả bỏ thân chư  thiên.",
+        "Chư thiên xả bỏ thân chư thiên."
+      ],
+      "accepted_en": [
+        "Devas fall away from the group of devas."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l14_a_13",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Bhante, ayyo āgacchatu, idha nisīdatu.",
+      "answer_vi": "Bạch ngài, mong ngài hãy đến và ngồi xuống ở đây.",
+      "answer_en": "Venerable Sir, may the Venerable One come and sit down here.",
+      "accepted_vi": [
+        "Bạch ngài, mong ngài hãy đến và ngồi xuống ở đây."
+      ],
+      "accepted_en": [
+        "Venerable Sir, may the Venerable One come and sit down here."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l14_a_14",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Mayaṃ atra uggaṇhāma, so pana tatra sayati.",
+      "answer_vi": "Chúng tôi học ở đây nhưng anh ấy lại đang nằm ở đây.",
+      "answer_en": "We are studying here but he is lying down there.",
+      "accepted_vi": [
+        "Chúng tôi học ở đây nhưng anh ấy lại đang nằm ở đây.",
+        "Chúng tôi học ở đây nhưng anh ấy lại đang nằm ở đó."
+      ],
+      "accepted_en": [
+        "We are studying here but he is lying down there."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l14_b_1",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Chúng tôi (sau khi đã) rời khỏi làng cùng với những người hầu (giúp việc).",
+      "given_en": "We depart from the village together with (our) servants.",
+      "accepted_pali": [
+        "Mayaṃ sevakehi saddhiṃ (saha) gāmamhā nikkhamma.",
+        "Mayaṃ sevakehi saddhiṃ gāmamhā nikkhamma."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l14_b_2",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Vị tỳ khưu (sau khi đã) rời khỏi tịnh xá, và đi đến ngôi làng.",
+      "given_en": "The monk departs from the monastery and goes to the village.",
+      "accepted_pali": [
+        "Bhikkhu vihāramhā (vihārato) nikkhamma (nikkhamitvā) gāmaṃ gacchati.",
+        "Bhikkhu vihāramhā nikkhamma gāmaṃ gacchati.",
+        "Bhikkhu vihārato nikkhamitvā gāmaṃ gacchati."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l14_b_3",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Bạn không thể thắng các kẻ thù bằng sân hận.",
+      "given_en": "By anger you cannot conquer your enemies.",
+      "accepted_pali": [
+        "Tvaṃ kodhena arayo jetuṃ (jinituṃ) na sakkuneyyāsi.",
+        "Tvaṃ kodhena arayo jetuṃ na sakkuneyyāsi."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l14_b_4",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Người đó có thể thắng sân hận bằng không sân hận (sự thân thiện).",
+      "given_en": "One should defeat anger by means of amity (non‑anger).",
+      "accepted_pali": [
+        "Akkodhena jine (jineyya) kodhaṃ.",
+        "Akkodhena jine kodhaṃ.",
+        "Akkodhena jineyya kodhaṃ."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l14_b_5",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Tôi thắng những người xấu bằng việc lành.",
+      "given_en": "I conquer bad people by means of good.",
+      "accepted_pali": [
+        "Ahaṃ asādhū (asādhavo) sādhunā jināmi.",
+        "Ahaṃ asādhū sādhunā jināmi.",
+        "Ahaṃ asādhavo sādhunā jināmi."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l14_b_6",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Bạn (các bạn) trở về từ tịnh xá phải không?",
+      "given_en": "Are you coming from the monastery?",
+      "accepted_pali": [
+        "Tvaṃ vihāramhā āgacchasi kiṃ (kiṃ tumhe vihārā, vihāramhā āgacchatha)?",
+        "Tvaṃ vihāramhā āgacchasi kiṃ?"
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l14_b_7",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "(Các bạn) Đừng giao du với các bạn xấu ác.",
+      "given_en": "Don’t move about with bad men.",
+      "accepted_pali": [
+        "Pāpakehi purisehi saddhiṃ (saha) mā vicarittha (vicaratha).",
+        "Pāpakehi purisehi saddhiṃ mā vicarittha."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l14_b_8",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Tôi không muốn ở đây mà không có (thiếu) anh tôi.",
+      "given_en": "I do not like to stay here without my brother.",
+      "accepted_pali": [
+        "Bhātikena vinā idha vasituṃ nāhaṃ icchāmi."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l14_b_9",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Họ là những người giàu, nhưng tôi là người đàn ông nghèo khổ.",
+      "given_en": "They are rich, but I am a poor man.",
+      "accepted_pali": [
+        "Te sadhanā (dhanikā), ahaṃ hi daḷiddo puriso’mhi.",
+        "Te sadhanā, ahaṃ hi daḷiddo puriso’mhi."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l14_b_10",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Chúng tôi đọc các bài học ở đây, nhưng các bạn đang chơi ở đó.",
+      "given_en": "We read our lessons here, but you are playing over there.",
+      "accepted_pali": [
+        "Mayaṃ idha pāṭhe paṭhāma, tumhe pana tatra kīḷatha."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l14_b_11",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Thiếu giáo Pháp (đạo đức), các bạn không thể sanh thiên (đi đến cõi trời).",
+      "given_en": "Without dhamma you can’t go to heaven.",
+      "accepted_pali": [
+        "Tumhe dhammena vinā saggaṃ gantuṃ na sakkotha (sakkunātha, sakkuneyyātha, sakkunissatha).",
+        "Tumhe dhammena vinā saggaṃ gantuṃ na sakkotha."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l14_b_12",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Chúng ta không thể sống thiếu Phật, Pháp, Tăng.",
+      "given_en": "We can’t live apart from the Buddha, the Dhamma and the Saṅgha.",
+      "accepted_pali": [
+        "Mayaṃ Buddhena dhammena saṅghena ca vinā jīvituṃ (vasituṃ) na sakkoma.",
+        "Mayaṃ Buddhena dhammena saṅghena ca vinā jīvituṃ na sakkoma."
+      ],
+      "key_status": "book"
+    }
+  ],
+  "drills": [
+    {
+      "id": "d_l14_table",
+      "kind": "table_fill",
+      "source": "table:table_l14_instr_abl"
+    },
+    {
+      "id": "d_l14_match",
+      "kind": "vocab_match",
+      "pairs": 6
+    },
+    {
+      "id": "d_l14_recall",
+      "kind": "vocab_recall",
+      "direction": "en_to_pali"
+    },
+    {
+      "id": "d_l14_memory",
+      "kind": "memory_hide",
+      "text": "Mayaṃ dhammena jīvāma na tu adhammena Pamādena na saṃvase"
+    }
+  ]
+}
