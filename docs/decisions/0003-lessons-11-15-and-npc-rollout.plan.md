@@ -19,10 +19,14 @@ loại bài tập mới.
 
 ```
 data/lessons/lesson_11.json .. lesson_15.json   (mới)
+scripts/systems/exercise_gen.gd
 scripts/world/world.gd
 scripts/tests/qa_probe.gd
 AGENT_JOURNAL.md
 ```
+
+`scripts/systems/exercise_gen.gd` vào scope ở task 1b, không phải từ đầu — nó
+chỉ lộ ra khi nội dung mới của task 1 chạy qua gate.
 
 **Mang theo mà không cần liệt kê:** `.uid` nếu Godot sinh thêm (không có script
 mới nên nhiều khả năng không). Đã kiểm: `tools/pali_extract/validate_content.py`
@@ -88,6 +92,41 @@ năm bài mới.
 **Document impact.** `AGENT_JOURNAL.md` §3 (READY 11 bài → 16) và §7 do task 3
 cập nhật cùng lượt, không tách.
 
+### 1b. Hai lỗi mà nội dung mới làm lộ ra
+
+**Sinh ra từ gate đỏ sau task 1.** Không phải việc mới — là hai khiếm khuyết sẵn
+có trong `exercise_gen.gd` và `qa_probe.gd`, chỉ lộ diện khi có thêm bài.
+
+**Behaviour.** Gate xanh trở lại, bảng Sandhi của bài 12 đóng góp item, và
+ngưỡng `form_choice` không còn là một con số cứng.
+
+**Direction.**
+
+1. **Bảng `table_l12_euphonic` bị loại oan.** Cột `Dạng kết hợp` chứa dạng
+   Pali hoàn chỉnh (`nāhaṃ`, `munīdha`) nhưng tiêu đề không khớp allowlist
+   `FORM_HEADER_ALLOWLIST`, nên cả bảng bị bỏ — đúng hình dạng lỗi mà task 2b
+   đã sửa một lần cho 34 item. Sửa **cả hai vế**, không chỉ thêm từ khoá:
+   - thêm `dạng kết hợp` vào allowlist (khớp **cụm**, không phải `kết hợp`
+     trần — từ trần sẽ nhận nhầm cột `Các từ kết hợp`);
+   - và làm `_is_pali_form_cell` loại ô chứa `+`, vì `na + ahaṃ` là hai từ
+     ghép chứ không phải một dạng. Đây là vế làm bản sửa bền hơn: nó từ chối
+     theo **nội dung**, không chỉ theo tiêu đề.
+
+2. **`form_choice_exact_ok` là magic number.** Nó assert `== 224`, con số của
+   đúng một thời điểm nội dung; reviewer task 5 đã xếp nó vào Minor và
+   `AGENT_JOURNAL.md` §7 đã ghi nó như việc cần sửa. Thay bằng một ngưỡng sàn,
+   và để `fc_all_tables_contribute` — assertion đã bắt được lỗi số 1 — làm
+   việc kiểm chặt.
+
+**Files.** `scripts/systems/exercise_gen.gd`, `scripts/tests/qa_probe.gd`.
+
+**Focused verification.** `qa_pool()` xanh với `fc_all_tables_contribute: true`
+và `form_choice_count` tăng lên (bảng Sandhi có 4 hàng); 36 bảng đang đóng góp
+không bị mất item nào.
+
+**Document impact.** Không tài liệu nào sở hữu hai file này ngoài chính chúng;
+`AGENT_JOURNAL.md` §7 bỏ dòng về magic number khi task 3 cập nhật.
+
 ### 2. Bảy NPC cho bài 4–10
 
 **Behaviour.** Mỗi bài trong 4–10 có đúng một NPC bài học trong thế giới, bấm E
@@ -141,6 +180,8 @@ repo), §7 (việc kế tiếp: cụm curation 16–20).
 | Không NPC bài học nào trỏ vào bài chưa ready | `qa_world()` đối chiếu mọi `lesson` của NPC bài học với `ContentDB.ready_numbers` | Đặt NPC bài 16 (chưa curate): người chơi bấm E, `is_lesson_unlocked` false, NPC thành ngõ cụt — assertion phải đỏ | |
 | Chuỗi tiến trình liền mạch từ bài 3 | Đo trực tiếp: hoàn thành bài 3, kiểm có NPC cho bài 4; lặp tới 15 | Có đủ 15 NPC nhưng một NPC trỏ sai `lesson` (ví dụ bài 8 trỏ vào 7) — người chơi mắc kẹt ở 7 dù đếm vẫn đủ | |
 | NPC mới không đè công trình hay nhau | `qa_world()` kiểm khoảng cách ≥ 200 px giữa mọi điểm tương tác | Đặt NPC bài 4 lên đúng chỗ Thư viện: hai vùng tương tác chồng nhau, người chơi bấm E mở nhầm cái | |
+| (task 1b) Bảng Sandhi bài 12 đóng góp item | `qa_pool()` báo `fc_all_tables_contribute: true` và `form_choice_count` tăng đúng số hàng của bảng | Thêm `kết hợp` trần vào allowlist: cột `Các từ kết hợp` cũng được nhận, sinh item hỏi "các từ kết hợp của quy tắc a + a = ā" với đáp án `na + ahaṃ` — sai loại, và đếm vẫn đủ nên xanh | |
+| (task 1b) Không bảng nào đang đóng góp bị mất item | So `form_choice_count` và per-table trước/sau | Vị từ mới chặt hơn dự kiến, loại thêm cột hợp lệ ở bài khác — tổng giảm, hoặc một bảng tụt về 0 | |
 | Ba gate cũ vẫn xanh | boot headless + `run_headless.ps1` exit 0 | Thêm NPC làm `qa_world` vỡ ở phần khác (ví dụ `forest_in_bounds` tính cả NPC mới) — gate đỏ | |
 
 **Cannot be observed:** bố cục 15 NPC nhìn có rõ ràng và dễ đi không, và tên
