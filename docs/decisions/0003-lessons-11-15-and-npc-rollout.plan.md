@@ -150,6 +150,45 @@ tổng số sai.
 **Document impact.** Không tài liệu nào sở hữu `world.gd` ngoài chính nó;
 `AGENT_JOURNAL.md` §4 (bản đồ repo) do task 3 cập nhật.
 
+### 2b. Hai lỗi trong chính acceptance của plan này
+
+**Sinh ra từ review task 2**, và cả hai là lỗi của Control, không phải của
+implementer.
+
+**Behaviour.** `qa_world()` đỏ khi một NPC bài học trỏ sai bài (không chỉ khi
+thiếu NPC), và có một assertion khoảng cách thật sự tồn tại.
+
+**Direction.**
+
+1. **`expected_lesson_npcs` là hằng số 10.** Nó sẽ vỡ ngay ở task 3 (15 NPC).
+   Suy nó từ `ContentDB.ready_numbers` thay vì viết cứng — khi đó thêm bài là
+   assertion tự theo, và một bài ready mà thiếu NPC sẽ đỏ mà không phải sửa
+   con số.
+2. **Mutation cho thấy assertion đếm vẫn XANH khi hoán đổi `lesson` của bài 7
+   và 8.** Nó kiểm *số lượng*, không kiểm *ánh xạ*: đủ 10 NPC là qua, kể cả
+   khi hai NPC trỏ nhầm bài cho nhau. Thêm assertion rằng tập `lesson` của NPC
+   bài học **bằng đúng** `ContentDB.ready_numbers` — đó mới là thứ khiến "trỏ
+   sai bài" không thể lọt.
+3. **Acceptance table viện dẫn một instrument không tồn tại.** Hàng "NPC mới
+   không đè công trình hay nhau" ghi *"`qa_world()` kiểm khoảng cách ≥ 200 px"*,
+   nhưng chưa từng có assertion khoảng cách nào được yêu cầu hay viết ra. Đó là
+   một hàng acceptance tự bịa instrument — đúng lỗi mà plan này đi bắt ở nơi
+   khác. Viết assertion thật, và **chọn ngưỡng có căn cứ hình học** (Area2D
+   bán kính 26, Label rộng 160 căn giữa) chứ không phải một số tròn tuỳ ý.
+   Lưu ý: cặp `Acariya — Bài 1` ↔ `Sāmaṇera — Biến tố` chỉ **180 px** và **có
+   từ trước delivery này** — ngưỡng phải xử lý nó một cách có lý (dời một
+   trong hai, hoặc đặt ngưỡng thấp hơn kèm lý do), không phải nới cho vừa.
+
+**Files.** `scripts/tests/qa_probe.gd`, và `scripts/world/world.gd` nếu phải
+dời một NPC.
+
+**Focused verification.** Bốn mutation phải làm `qa_world()` đỏ: thiếu một NPC,
+thừa một NPC, hoán đổi `lesson` giữa hai NPC, và kéo hai điểm tương tác lại
+gần nhau dưới ngưỡng.
+
+**Document impact.** Acceptance table của plan được sửa cho khớp; xem hàng
+khoảng cách bên dưới.
+
 ### 3. Năm NPC cho bài 11–15, và chuỗi tiến trình liền mạch
 
 **Behaviour.** Bài 11–15 mỗi bài một NPC; tổng cộng **15 NPC bài học** phủ bài
@@ -181,7 +220,8 @@ repo), §7 (việc kế tiếp: cụm curation 16–20).
 | Mỗi bài 1–15 có đúng một NPC bài học | `qa_world()` đếm theo `lesson`, không theo tổng | Đổi con số tổng từ 6 lên 15 mà không phân biệt bài học với trạm: có 15 NPC nhưng bài 7 thiếu, và assertion vẫn xanh | |
 | Không NPC bài học nào trỏ vào bài chưa ready | `qa_world()` đối chiếu mọi `lesson` của NPC bài học với `ContentDB.ready_numbers` | Đặt NPC bài 16 (chưa curate): người chơi bấm E, `is_lesson_unlocked` false, NPC thành ngõ cụt — assertion phải đỏ | |
 | Chuỗi tiến trình liền mạch từ bài 3 | Đo trực tiếp: hoàn thành bài 3, kiểm có NPC cho bài 4; lặp tới 15 | Có đủ 15 NPC nhưng một NPC trỏ sai `lesson` (ví dụ bài 8 trỏ vào 7) — người chơi mắc kẹt ở 7 dù đếm vẫn đủ | |
-| NPC mới không đè công trình hay nhau | `qa_world()` kiểm khoảng cách ≥ 200 px giữa mọi điểm tương tác | Đặt NPC bài 4 lên đúng chỗ Thư viện: hai vùng tương tác chồng nhau, người chơi bấm E mở nhầm cái | |
+| NPC mới không đè công trình hay nhau | `qa_world()` kiểm khoảng cách tối thiểu giữa mọi điểm tương tác, với ngưỡng suy từ hình học (Area2D bán kính 26, Label rộng 160) chứ không phải số tròn | Đặt NPC bài 4 lên đúng chỗ Thư viện: hai vùng tương tác chồng nhau, người chơi bấm E mở nhầm cái — assertion đỏ. **Hàng này từng viện dẫn một instrument không tồn tại** (task 2b sửa); và cặp `Acariya — Bài 1` ↔ `Sāmaṇera — Biến tố` 180 px có sẵn sẽ làm nó đỏ nếu ngưỡng đặt tuỳ ý | |
+| (task 3) NPC bài học trỏ đúng bài, không chỉ đủ số | `qa_world()` so tập `lesson` của NPC bài học với `ContentDB.ready_numbers` | Hoán đổi `lesson` của hai NPC cho nhau: đếm vẫn đủ nên assertion số lượng xanh, nhưng người chơi học nhầm bài — assertion ánh xạ phải đỏ. Đã xảy ra thật khi mutation task 2 | |
 | (task 1b) Bảng Sandhi bài 12 đóng góp item | `qa_pool()` báo `fc_all_tables_contribute: true` và `form_choice_count` tăng đúng số hàng của bảng | Thêm `kết hợp` trần vào allowlist: cột `Các từ kết hợp` cũng được nhận, sinh item hỏi "các từ kết hợp của quy tắc a + a = ā" với đáp án `na + ahaṃ` — sai loại, và đếm vẫn đủ nên xanh | |
 | (task 1b) Không bảng nào đang đóng góp bị mất item | So `form_choice_count` và per-table trước/sau | Vị từ mới chặt hơn dự kiến, loại thêm cột hợp lệ ở bài khác — tổng giảm, hoặc một bảng tụt về 0 | |
 | Ba gate cũ vẫn xanh | boot headless + `run_headless.ps1` exit 0 | Thêm NPC làm `qa_world` vỡ ở phần khác (ví dụ `forest_in_bounds` tính cả NPC mới) — gate đỏ | |
