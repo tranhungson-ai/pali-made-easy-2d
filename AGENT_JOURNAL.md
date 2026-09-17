@@ -189,8 +189,20 @@ gcloud run deploy pali-api --source backend --region asia-southeast1 --project p
 
 ## 8. Liên hệ trạng thái
 
-- Hindsight: initiative `kp-cb4103113cdb492d9c4d8e8d2c4a52b3` — "Pali Made Easy web
-  deployment (Vercel + Cloud Run)", còn sống (verify 2026-09-16).
+- Hindsight, hai initiative:
+  - `kp-cb4103113cdb492d9c4d8e8d2c4a52b3` — "Pali Made Easy web deployment
+    (Vercel + Cloud Run)", verify 2026-09-16.
+  - `kp-7008cb9bf906484b947ab16b043cc929` — "Sāvatthī at human proportion, with
+    three review stations": delivery của ADR 0002, merge `7259d23` ngày
+    2026-09-17.
+- Hindsight document `finding-in-this-repo-the-dangerous-defect-is-a-probe-that-
+  cannot-fail` — lớp lỗi nguy hiểm nhất ở repo này không phải code hỏng mà là
+  **assertion xanh không thể chuyển đỏ**. Ghi lại năm ví dụ thật (hằng số chết
+  `DEFAULT_HUT_SIZE`, `fc_meaning_leak` dùng chung vị từ với generator, `qa_world()`
+  pin bài 6, `npc_faces_distinct_ok` mù với hình vẽ, `qa_art()` chép cứng cấu hình)
+  và bốn cách chống: mutation-test mọi assertion mới, đừng để ngưỡng sàn thay cho
+  ngưỡng trần, ghi thẳng giới hạn vào cột "Cannot be observed" thay vì bịa
+  instrument, và render ảnh — bốn lỗi trong delivery này chỉ nhìn mới thấy.
 - Auto-memory Claude Code:
   `C:\Users\VAN_BEAN\.claude\projects\D--Project-Godot-Game\memory\` (index `MEMORY.md`).
   File `pali-made-easy-web-deployment.md` mà bản nhật ký trước nhắc **không còn tồn
