@@ -48,7 +48,19 @@ UI 100% tiếng Việt. Repo: `D:\Project\Godot-Game` (git `main`, private GitHu
    `POST /grade` → `{verdict, accuracy 0–1, feedback VN}` → phước theo
    `compute_reward(accuracy)`. Chuỗi failover: **deepseek-v4.1-flash** (OpenCode GO,
    base `https://opencode.ai/zen/go/v1`) → **qwen3.8-flash** (token-plan Aliyun) →
-   giữ chấm cục bộ. Key chỉ nằm trong Cloud Run env, KHÔNG trong repo/web.
+   **OpenRouter** (`GRADE_LLM_OR_MODELS`, thử lần lượt) → giữ chấm cục bộ.
+   Key chỉ nằm trong Cloud Run env, KHÔNG trong repo/web.
+   - **Sửa chuỗi failover (PR #4, merge `20edabf`, deploy revision `pali-api-00010-4cj`):**
+     chuỗi từng chết hoàn toàn và im lặng — mọi request rơi về chấm cục bộ. Ba nguyên nhân
+     đo được: (a) `grade.ts` không gửi header `x-opencode-session` mà OpenCode GO bắt buộc
+     (`400 MissingSessionID`; có header thì `200`), và vì `callProvider` trả `null` cho **mọi**
+     lỗi nên primary chết mà chuỗi không báo gì; (b) chỉ có một fallback là qwen, lúc đó đã hết
+     hạn mức tuần (`429`); (c) biến `GRADE_LLM_MUSE_MODEL` có trên Cloud Run nhưng code không
+     đọc, và model đó trả `500`. Đã thêm header (uuid mới mỗi request), thêm tầng OpenRouter với
+     hai model đo được — `inclusionai/ling-3.0-flash-sante:free` (3/3 verdict đúng, 2.5s) và
+     `nex-agi/nex-n2.5-mini:free` (2/3, 1.8s, khác nhà nên không chết chung) — và bỏ biến muse.
+   - **Bài học lặp lại:** `callProvider` trả `null` cho mọi lỗi khiến `400` trông y hệt sự cố
+     nhà cung cấp. Khi một tầng "im lặng", nghi ngờ cấu hình trước khi nghi ngờ dịch vụ.
 6. **Sửa lỗi chấm điểm key_status "book" & QA gate (commit `a76b814`):**
    - `scripts/systems/grading.gd:135` trước đó từ chối mọi bài tập `key_status: "book"` với `no_key` (`content_db.gd` hỗ trợ `"book"` từ commit `6435e8b` và `drill_host.gd` hỗ trợ từ commit `077773c` nhưng bỏ sót `grading.gd`). Toàn bộ bài 6–10 (118 bài tập) bị ảnh hưởng: trả lời đúng bị báo sai với đáp án rỗng, và do `drill_host.gd:258` chỉ chuyển LLM khi verdict là `wrong` nên `no_key` không bao giờ kích hoạt fallback. Đã sửa: `grading.gd` chấp nhận `"book"` cùng với `"authored"`.
    - Các assertion `content` và `punna` trong QA probe vốn là snapshot cứng bị lỗi thời, che lấp lỗi thật duy nhất (`pool`). Đã chuyển thành kiểm tra bất biến (invariant); `pwsh -File tools/qa/run_headless.ps1` exit 0 (`QA PROBE PASS`).
@@ -167,6 +179,12 @@ cp vercel.json build/web/vercel.json && cd build/web && vercel deploy --prod --y
 # deploy backend
 gcloud run deploy pali-api --source backend --region asia-southeast1 --project pali-made-easy --set-env-vars "..."
 ```
+
+**Cảnh báo về `--set-env-vars`/`--update-env-vars`:** gcloud tách danh sách bằng
+dấu phẩy, mà `GRADE_LLM_OR_MODELS` **có dấu phẩy trong giá trị** — truyền kiểu
+đó sẽ âm thầm tách thành hai biến rác và tầng OpenRouter không chạy. Dùng
+`--env-vars-file <yaml>` (liệt kê đủ mọi biến, vì cờ này thay thế toàn bộ env),
+và xoá file ngay sau khi deploy vì nó chứa secret.
 
 ## 7. Việc kế tiếp (priority order)
 

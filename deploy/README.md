@@ -58,6 +58,18 @@ This document provides the step-by-step human-gated checklist to build, export, 
    ```bash
    gcloud run deploy pali-api --source backend --region asia-southeast1 --set-env-vars CORS_ORIGIN=<vercel-domain>,GOOGLE_CLIENT_ID=<client-id>
    ```
+
+   **If you touch the LLM grading env vars, use `--env-vars-file <yaml>`
+   instead of `--set-env-vars`.** `GRADE_LLM_OR_MODELS` holds a comma-separated
+   model list, and gcloud splits that flag on commas — passing it inline
+   silently produces two junk variables and the OpenRouter tier never runs.
+   The file flag replaces the whole environment, so list every variable in it,
+   and delete the file afterwards: it holds secrets.
+
+   The grading chain is OpenCode GO → qwen → OpenRouter → local verdict, and
+   each tier needs **both** its key and its model variable set — a key alone is
+   a tier that silently never fires. `GRADE_LLM_MUSE_MODEL` was removed: it was
+   set on Cloud Run for a tier the code never read.
 4. Note the Cloud Run service URL (e.g. `https://pali-api-xyz-as.a.run.app`).
 
 ---
