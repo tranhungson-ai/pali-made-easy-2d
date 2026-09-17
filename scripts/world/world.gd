@@ -192,7 +192,7 @@ func _place(kind: String, pos: Vector2, caption: String, lesson: int = 0) -> Are
 
 
 ## An NPC interactable with distinguished posture, robe tint, and attire type.
-func _place_npc(meta_kind: String, posture: String, robe_color: Color, pos: Vector2, caption: String, lesson: int = 0, is_lay: bool = false) -> Area2D:
+func _place_npc(meta_kind: String, posture: String, robe_color: Color, pos: Vector2, caption: String, lesson: int = 0, is_lay: bool = false, character_id: String = "") -> Area2D:
 	var area := Area2D.new()
 	area.position = pos
 	area.set_meta("kind", meta_kind)
@@ -200,6 +200,8 @@ func _place_npc(meta_kind: String, posture: String, robe_color: Color, pos: Vect
 	area.set_meta("lesson", lesson)
 	area.set_meta("posture", posture)
 	area.set_meta("tint", robe_color)
+	if not character_id.is_empty():
+		area.set_meta("character_id", character_id)
 
 	var shape := CollisionShape2D.new()
 	var circle := CircleShape2D.new()
@@ -211,6 +213,7 @@ func _place_npc(meta_kind: String, posture: String, robe_color: Color, pos: Vect
 	art.kind = posture
 	art.tint = robe_color
 	art.is_lay = is_lay
+	art.character_id = character_id
 	area.add_child(art)
 
 	var label := Label.new()
@@ -228,17 +231,17 @@ func _place_npc(meta_kind: String, posture: String, robe_color: Color, pos: Vect
 func _build_places() -> void:
 	# Six visually distinct NPCs across postures and robe colors:
 	# 1. Acariya (lesson 1): anjali, saffron robe
-	_place_npc("npc", "npc_anjali", Color(0.95, 0.55, 0.15), Vector2(-960, -220), "Acariya - Bài 1", 1)
+	_place_npc("npc", "npc_anjali", Color(0.95, 0.55, 0.15), Vector2(-960, -220), "Acariya - Bài 1", 1, false, "acariya")
 	# 2. Bhikkhu (lesson 2): bowl, ochre robe
-	_place_npc("npc", "npc_bowl", Color(0.80, 0.40, 0.10), Vector2(-420, -180), "Bhikkhu - Bài 2", 2)
+	_place_npc("npc", "npc_bowl", Color(0.80, 0.40, 0.10), Vector2(-420, -180), "Bhikkhu - Bài 2", 2, false, "bhikkhu")
 	# 3. Upasaka (lesson 3): standing, white attire (lay follower)
-	_place_npc("npc", "npc", Color(0.95, 0.95, 0.95), Vector2(-420, 180), "Upasaka - Bài 3", 3, true)
+	_place_npc("npc", "npc", Color(0.95, 0.95, 0.95), Vector2(-420, 180), "Upasaka - Bài 3", 3, true, "upasaka")
 	# 4. Acariya elder (cloze station): bowl, deep saffron robe
-	_place_npc("cloze", "npc_bowl", Color(0.70, 0.28, 0.08), Vector2(-220, -320), "Ācariya - Điền khuyết")
+	_place_npc("cloze", "npc_bowl", Color(0.70, 0.28, 0.08), Vector2(-220, -320), "Ācariya - Điền khuyết", 0, false, "acariya_elder")
 	# 5. Bhikkhuni (word order station): seated meditation, reddish brown robe
-	_place_npc("word_order", "npc_sit", Color(0.55, 0.20, 0.15), Vector2(520, 80), "Bhikkhunī - Sắp xếp câu")
+	_place_npc("word_order", "npc_sit", Color(0.55, 0.20, 0.15), Vector2(520, 80), "Bhikkhunī - Sắp xếp câu", 0, false, "bhikkhuni")
 	# 6. Samanera (form choice station): anjali, pale saffron robe
-	_place_npc("form_choice", "npc_anjali", Color(0.98, 0.75, 0.30), Vector2(-960, -40), "Sāmaṇera - Biến tố")
+	_place_npc("form_choice", "npc_anjali", Color(0.98, 0.75, 0.30), Vector2(-960, -40), "Sāmaṇera - Biến tố", 0, false, "samanera")
 
 	# Landmarks arranged by function: teaching quarter west, market east, forest south
 	# The shrine (Cetiya) where merit is offered

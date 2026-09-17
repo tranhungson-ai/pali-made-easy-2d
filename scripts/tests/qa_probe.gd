@@ -1008,29 +1008,29 @@ func qa_art() -> Dictionary:
 	dummy_art.free()
 	var npc_postures_ok: bool = postures_seen.size() == 4
 
-	# 5. Distinct NPC character identities and face resolution across the six NPCs
+	# 5. Distinct NPC character identities across the six NPCs placed in the real World scene.
+	# Note: This assertion verifies that the six character_id identities resolved on PlaceArt
+	# nodes in the live World scene are distinct. It does NOT prove that drawn faces differ
+	# visually; drawn faces are judged by a human reading a render, not here.
 	var char_ids_seen: Dictionary = {}
-	var test_configs := [
-		{"kind": "npc_anjali", "tint": Color(0.95, 0.55, 0.15), "is_lay": false},
-		{"kind": "npc_bowl", "tint": Color(0.80, 0.40, 0.10), "is_lay": false},
-		{"kind": "npc", "tint": Color(0.95, 0.95, 0.95), "is_lay": true},
-		{"kind": "npc_bowl", "tint": Color(0.70, 0.28, 0.08), "is_lay": false},
-		{"kind": "npc_sit", "tint": Color(0.55, 0.20, 0.15), "is_lay": false},
-		{"kind": "npc_anjali", "tint": Color(0.98, 0.75, 0.30), "is_lay": false},
-	]
-	for cfg in test_configs:
-		var art = PlaceArtClass.new()
-		art.kind = cfg["kind"]
-		art.tint = cfg["tint"]
-		art.is_lay = cfg["is_lay"]
-		var cid: String = art.get_character_id()
-		char_ids_seen[cid] = true
-		art.free()
-	var npc_faces_distinct_ok: bool = char_ids_seen.size() == 6
+	var world_packed: PackedScene = load("res://scenes/world/World.tscn")
+	if world_packed != null:
+		var world_inst: Node = world_packed.instantiate()
+		add_child(world_inst)
+		for child in world_inst.get_children():
+			if child is Area2D and child.has_meta("kind"):
+				var k := String(child.get_meta("kind"))
+				if ["npc", "cloze", "word_order", "form_choice"].has(k):
+					for sub in child.get_children():
+						if sub.get_script() == PlaceArtClass:
+							var cid: String = sub.get_character_id()
+							char_ids_seen[cid] = true
+		world_inst.queue_free()
+	var npc_identities_distinct_ok: bool = char_ids_seen.size() == 6
 
 	var all_ok: bool = player_height_ok and player_proportions_ok and player_colors_ok \
 			and stupa_ok and tree_forms_ok and has_tint and has_is_lay and npc_postures_ok \
-			and npc_faces_distinct_ok
+			and npc_identities_distinct_ok
 
 	return {
 		"ok": all_ok,
@@ -1050,7 +1050,7 @@ func qa_art() -> Dictionary:
 		"has_tint": has_tint,
 		"has_is_lay": has_is_lay,
 		"npc_postures_ok": npc_postures_ok,
-		"npc_faces_distinct_ok": npc_faces_distinct_ok,
+		"npc_identities_distinct_ok": npc_identities_distinct_ok,
 		"npc_distinct_characters": char_ids_seen.keys(),
 	}
 
