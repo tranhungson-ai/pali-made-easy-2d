@@ -1,6 +1,6 @@
 # AGENT JOURNAL — Pali Made Easy (bàn giao cho AI agent kế tiếp)
 
-> Cập nhật: 2026-09-17 (nhánh `dely/savatthi-art-and-review-drills`, **chưa merge vào `main`**). Đọc file này trước khi làm bất kỳ việc gì —
+> Cập nhật: 2026-09-17 (nhánh `dely/savatthi-art-and-review-drills` đã merge vào `main` qua PR #3, merge commit `7259d23`). Đọc file này trước khi làm bất kỳ việc gì —
 > nó là hợp đồng hiện trạng + quy tắc bắt buộc. Văn phong Việt trộn thuật ngữ Anh là chủ đích.
 
 ## 1. Dự án là gì
@@ -179,6 +179,11 @@ gcloud run deploy pali-api --source backend --region asia-southeast1 --project p
 3. Sửa các bất nhất ngoài phạm vi đã ghi nhận: bổ sung nhánh chấm cho `vocab_recall`
    hoặc dọn khỏi `LLM_KINDS`, dọn dead `return` ở `drill_host.gd:243-244`, và bổ sung
    `_prompt_for` cho `conjugate`/`decline`/`identify_case`.
+   Kèm ba việc nhỏ mà review của ADR 0002 để lại: `form_choice_count == 224` là
+   exact-equality sẽ vỡ khi nội dung đổi (nên chuyển thành ngưỡng), ba khuôn mặt còn
+   yếu (mặt người chơi trùng nhánh fallback `_:`, mặt Bhikkhu nhoè thành hình chữ Y,
+   mặt Acariya đọc thành "có râu mép"), và `qa_art()` còn để lại một `World` sống qua
+   `queue_free()` — review đo không thấy tác động nên cố ý giữ nguyên.
 4. Backlog nhỏ: desktop sign-in (Google loopback flow) — hiện desktop dùng save
    cục bộ; `HINDSIGHT_API_URL` đã áp cho fix uv-flash (hiệu lực phiên ZCode kế).
 
