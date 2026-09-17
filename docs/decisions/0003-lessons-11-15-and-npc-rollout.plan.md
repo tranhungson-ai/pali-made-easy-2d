@@ -2,8 +2,8 @@
 
 Decision record: `docs/decisions/0003-lessons-11-15-and-npc-rollout.md`
 
-**Baseline:** để trống cho tới khi commit mang decision record và plan này tồn
-tại — điền SHA thật ở commit kế tiếp, đúng như `995c3ca` và `2a7f86d` đã làm.
+**Baseline:** `58a26b8` — commit mang decision record và plan này, trên nhánh
+`dely/lessons-11-15-npc`. Mọi diff của lượt này tính từ đó.
 
 ## Goal
 
