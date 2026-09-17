@@ -236,6 +236,20 @@ func _build_places() -> void:
 	_place_npc("npc", "npc_bowl", Color(0.80, 0.40, 0.10), Vector2(-420, -180), "Bhikkhu - Bài 2", 2, false, "bhikkhu")
 	# 3. Upasaka (lesson 3): standing, white attire (lay follower)
 	_place_npc("npc", "npc", Color(0.95, 0.95, 0.95), Vector2(-420, 180), "Upasaka - Bài 3", 3, true, "upasaka")
+	# 4. Samanera (lesson 4): anjali, pale saffron robe
+	_place_npc("npc", "npc_anjali", Color(0.96, 0.72, 0.28), Vector2(0, 180), "Sāmaṇera - Đại Từ Nhân Xưng", 4, false, "samanera")
+	# 5. Bhikkhuni (lesson 5): seated meditation, reddish brown robe
+	_place_npc("npc", "npc_sit", Color(0.60, 0.25, 0.18), Vector2(420, 360), "Bhikkhunī - Thì Tương Lai", 5, false, "bhikkhuni")
+	# 6. Acariya (lesson 6): anjali, bright saffron robe
+	_place_npc("npc", "npc_anjali", Color(0.92, 0.50, 0.12), Vector2(680, 500), "Ācariya - Mệnh Lệnh Cách", 6, false, "acariya")
+	# 7. Bhikkhu (lesson 7): bowl, ochre robe
+	_place_npc("npc", "npc_bowl", Color(0.78, 0.38, 0.10), Vector2(940, 460), "Bhikkhu - Mong Mỏi Cách", 7, false, "bhikkhu")
+	# 8. Acariya elder (lesson 8): bowl, deep saffron robe
+	_place_npc("npc", "npc_bowl", Color(0.65, 0.26, 0.08), Vector2(1040, 240), "Ācariya - Thì Quá Khứ", 8, false, "acariya_elder")
+	# 9. Bhikkhuni (lesson 9): standing, dark terracotta robe
+	_place_npc("npc", "npc", Color(0.52, 0.22, 0.14), Vector2(980, 0), "Bhikkhunī - Phủ Định & Nghi Vấn", 9, false, "bhikkhuni")
+	# 10. Upasaka (lesson 10): standing, white attire (lay follower)
+	_place_npc("npc", "npc", Color(0.92, 0.90, 0.85), Vector2(1040, -240), "Upāsaka - Danh Từ Nam Tánh", 10, true, "upasaka")
 	# 4. Acariya elder (cloze station): bowl, deep saffron robe
 	_place_npc("cloze", "npc_bowl", Color(0.70, 0.28, 0.08), Vector2(-220, -320), "Ācariya - Điền khuyết", 0, false, "acariya_elder")
 	# 5. Bhikkhuni (word order station): seated meditation, reddish brown robe

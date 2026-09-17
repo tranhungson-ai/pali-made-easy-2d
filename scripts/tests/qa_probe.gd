@@ -426,8 +426,31 @@ func qa_world() -> Dictionary:
 
 	var stations_exist: bool = kinds.has("cloze") and kinds.has("word_order") and kinds.has("form_choice")
 
-	# 2. Six NPCs with >= 5 distinct tints and >= 4 distinct postures
-	var npc_count_ok: bool = npc_areas.size() == 6
+	# 2. Lesson NPCs (1 per lesson for lessons 1..10) and 3 review stations
+	const EXPECTED_LESSON_NPCS := 10
+	var lesson_counts: Dictionary = {}
+	var lesson_npc_count := 0
+	var station_npc_count := 0
+	for npc in npc_areas:
+		var k := String(npc.get_meta("kind", ""))
+		if k == "npc":
+			lesson_npc_count += 1
+			var l := int(npc.get_meta("lesson", 0))
+			lesson_counts[l] = lesson_counts.get(l, 0) + 1
+		elif ["cloze", "word_order", "form_choice"].has(k):
+			station_npc_count += 1
+
+	var lesson_npcs_ok := lesson_npc_count == EXPECTED_LESSON_NPCS and station_npc_count == 3
+	for l in range(1, EXPECTED_LESSON_NPCS + 1):
+		if lesson_counts.get(l, 0) != 1:
+			lesson_npcs_ok = false
+			break
+	for l in lesson_counts.keys():
+		if not ContentDB.ready_numbers.has(l):
+			lesson_npcs_ok = false
+			break
+
+	var npc_count_ok: bool = lesson_npcs_ok and (npc_areas.size() == EXPECTED_LESSON_NPCS + 3)
 	var npc_tints: Dictionary = {}
 	var npc_postures: Dictionary = {}
 	for npc in npc_areas:
@@ -614,7 +637,7 @@ func qa_world() -> Dictionary:
 	world.queue_free()
 
 	var all_ok: bool = places >= 12 and has_player and all_present and stations_exist \
-			and npc_count_ok and npc_tints_ok and npc_postures_ok and spawn_clear \
+			and npc_count_ok and lesson_npcs_ok and npc_tints_ok and npc_postures_ok and spawn_clear \
 			and yard_extent_ok and clamp_agrees_with_yard \
 			and forest_in_bounds and camera_zoom_ok and huts_size_ok and forest_trees_ok \
 			and stations_dest_ok
@@ -627,6 +650,9 @@ func qa_world() -> Dictionary:
 		"stations_exist": stations_exist,
 		"npc_count": npc_areas.size(),
 		"npc_count_ok": npc_count_ok,
+		"lesson_npcs_ok": lesson_npcs_ok,
+		"lesson_npc_count": lesson_npc_count,
+		"expected_lesson_npcs": EXPECTED_LESSON_NPCS,
 		"distinct_tints": npc_tints.size(),
 		"npc_tints_ok": npc_tints_ok,
 		"distinct_postures": npc_postures.size(),
