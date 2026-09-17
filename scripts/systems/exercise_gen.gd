@@ -35,6 +35,7 @@ const FORM_HEADER_ALLOWLIST := [
 	"danh động từ", "nguyên thể", "phân từ", "bị động",
 	"gerund", "infinitive", "participle", "passive",
 	"đuôi", "biến đổi đuôi", "ending", "termination",
+	"dạng kết hợp",
 ]
 
 const VIETNAMESE_SPECIFIC_CHARS := "đĐáàảãạắằẳẵặấầẩẫậéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ"
@@ -210,7 +211,8 @@ static func _from_table_form_choice(t: Dictionary, tag: String) -> Array:
 				if val != "" and val != ans and _is_pali_form_cell(val) and not same_row.has(val):
 					same_row.append(val)
 
-			# Require 2 distinct from same_col and 1 from same_row, all distinct from ans and each other
+			# Require 2 distinct from same_col and 1 from same_row, all distinct from ans and each other.
+			# For single-column form tables (e.g. Sandhi), take all 3 distractors from same_col if available.
 			var d1 := ""
 			var d2 := ""
 			var d3 := ""
@@ -225,6 +227,10 @@ static func _from_table_form_choice(t: Dictionary, tag: String) -> Array:
 						d2 = sc_valid[1]
 						d3 = sr
 						break
+			elif same_col.size() >= 3 and same_row.is_empty():
+				d1 = same_col[0]
+				d2 = same_col[1]
+				d3 = same_col[2]
 
 			if d1 == "" or d2 == "" or d3 == "":
 				continue
@@ -452,6 +458,6 @@ static func _is_pali_form_cell(cell: String) -> bool:
 	for ch in VIETNAMESE_SPECIFIC_CHARS:
 		if form_part.contains(ch):
 			return false
-	if form_part.contains("?") or form_part.contains("/"):
+	if form_part.contains("?") or form_part.contains("/") or form_part.contains("+"):
 		return false
 	return true
