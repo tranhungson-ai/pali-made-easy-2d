@@ -221,6 +221,34 @@ việc `_activate` trên từng NPC mới dẫn tới đúng đích.
 repo — thêm dòng `scripts/world/`), §7 (việc kế tiếp) phải khớp trạng thái
 sau lượt này.
 
+### 5. Nét mặt cho bảy nhân vật, và đầu lên 14 px
+
+**Sinh ra từ amendment 2026-09-17 của decision record.** Chủ dự án yêu cầu
+thêm mắt/mũi/miệng và chọn mỗi nhân vật một nét riêng, chấp nhận đánh đổi
+tỉ lệ đầu.
+
+**Behaviour.** Người chơi và sáu NPC đều có mắt, mũi, miệng; bảy tổ hợp nét
+khác nhau để nhìn mặt là phân biệt được; đầu ~14 px đường kính.
+
+**Direction.** `HEAD_RADIUS` 5.5 → 7.0 ở cả `player.gd` và `place_art.gd`.
+Hiện `place_art.gd` **không vẽ một nét mặt nào** và `player.gd` chỉ có một
+chấm mắt (`player.gd:129`) — nên đây là lần đầu khuôn mặt tồn tại, không
+phải chỉnh sửa cái đã có. Giữ nguyên chiều cao 80 px, sáu màu y và bốn tư
+thế. `npc_sit` vừa được vẽ lại ở `f03a0f3` và đã được review chấp nhận —
+đừng làm hỏng nó khi thêm mặt.
+
+**Files.** `scripts/world/player.gd`, `scripts/world/place_art.gd`,
+`scripts/tests/qa_probe.gd` (vùng art).
+
+**Focused verification.** `qa_art()` phải đổi `player_head_diam` từ 11.0
+sang 14.0 và `player_proportions_ok` theo tỉ lệ mới — nếu không, gate đỏ vì
+lý do sai. Phần "bảy khuôn mặt khác nhau" **không probe nào kiểm được**: nó
+được phán bằng ảnh render, và điều đó ghi thẳng vào cột Cannot be observed
+chứ không giả vờ bằng một assertion đọc hằng số.
+
+**Document impact.** `AGENT_JOURNAL.md` §3 và §4 nhận mục mới; amendment đã
+nằm trong decision record nên không sửa lại.
+
 ## Acceptance
 
 | Requirement | Instrument | Counterexample | Observed red |

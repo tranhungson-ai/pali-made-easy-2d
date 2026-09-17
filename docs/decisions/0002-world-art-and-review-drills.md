@@ -207,3 +207,28 @@ trường `tint` là chỗ đúng.
   câu dài. Kích hoạt: sau khi ba loại này chạy ổn định.
 - **Tối ưu vẽ nếu khung hình tụt** — kích hoạt khi có số đo thật, không
   phải khi dự đoán.
+
+## Amendment — 2026-09-17: nét mặt, và đầu 14 px
+
+Chủ dự án yêu cầu thêm **mắt, mũi, miệng** cho nhân vật, và chọn **mỗi nhân
+vật một nét riêng** để nhìn mặt là phân biệt được, không phải đọc tên.
+
+Điều này sửa một con số của Decision item 1 và bổ sung một yêu cầu mới:
+
+- **Đầu từ 11 px lên ~14 px đường kính** (`HEAD_RADIUS` 5.5 → 7.0 ở cả
+  `player.gd` lẫn `place_art.gd`). Tỉ lệ đầu thành ~17,5% chiều cao, tức
+  **lệch khỏi "tỉ lệ người lớn" mà Decision 1 đã chốt** — ~5,5 đầu thay vì
+  ~7,3. Đây là đánh đổi có ý thức: ở 11 px thì hai mắt, mũi và miệng cộng
+  lại không đủ chỗ để đọc. Ghi lại đây để người đọc sau không tưởng nhầm
+  rằng item 1 vẫn đang được giữ nguyên.
+- **Bảy khuôn mặt khác nhau**: người chơi và sáu NPC, mỗi nhân vật một tổ hợp
+  mắt/mũi/miệng riêng. Đây là tiêu chí *thẩm mỹ*: không probe nào chứng minh
+  được "nhìn là phân biệt được", chỉ người đọc ảnh render mới phán được.
+
+**Hệ quả lên acceptance.** `qa_art()` đang assert `player_head_diam == 11.0`
+và `player_proportions_ok`; cả hai phải đổi theo con số mới, nếu không gate
+sẽ đỏ vì lý do sai. Phần "bảy khuôn mặt" chỉ có người đọc ảnh kiểm được —
+đúng như ghi chú "Cannot be observed" sẵn có của plan.
+
+**Không đổi:** chiều cao 80 px, sáu màu y, bốn tư thế, và mọi thứ khác của
+ADR này.
