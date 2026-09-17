@@ -1,3 +1,5 @@
+import crypto from 'node:crypto';
+
 export interface GradeRequest {
   prompt: string;
   expected: string[];
@@ -80,14 +82,24 @@ export function parseGradeResponse(content: string): GradeResult | null {
 
 // Calls one OpenAI-compatible provider and grades the answer. Returns null
 // on any failure (caller falls back to the next provider or local grading).
-async function callProvider(apiBase: string, apiKey: string, model: string, req: GradeRequest): Promise<GradeResult | null> {
+async function callProvider(
+  apiBase: string,
+  apiKey: string,
+  model: string,
+  req: GradeRequest,
+  extraHeaders?: Record<string, string>,
+): Promise<GradeResult | null> {
   const url = `${apiBase}/chat/completions`;
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), 20000);
   try {
     const response = await fetch(url, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${apiKey}`,
+        ...extraHeaders,
+      },
       body: JSON.stringify({
         model,
         messages: [
@@ -122,14 +134,17 @@ Câu trả lời của học viên: ${req.given}`,
 }
 
 // Failover chain: primary = deepseek-v4.1-flash (OpenCode GO); fallback =
-// Qwen 3.8 flash (token-plan) configured via GRADE_LLM_FALLBACK_* envs.
+// Qwen 3.8 flash (token-plan) configured via GRADE_LLM_FALLBACK_* envs;
+// third tier = OpenRouter configured via GRADE_LLM_OR_* envs.
 // null from every provider = caller serves its local verdict (503 contract).
 export async function gradeWithLLM(req: GradeRequest): Promise<GradeResult | null> {
   const apiKey = process.env.GRADE_LLM_API_KEY;
   if (apiKey) {
     const apiBase = (process.env.GRADE_LLM_API_BASE || 'https://opencode.ai/zen/go/v1').replace(/\/+$/, '');
     const model = process.env.GRADE_LLM_MODEL || 'deepseek-v4.1-flash';
-    const result = await callProvider(apiBase, apiKey, model, req);
+    const result = await callProvider(apiBase, apiKey, model, req, {
+      'x-opencode-session': crypto.randomUUID(),
+    });
     if (result) {
       return result;
     }
@@ -139,7 +154,26 @@ export async function gradeWithLLM(req: GradeRequest): Promise<GradeResult | nul
   if (fallbackKey) {
     const fallbackBase = (process.env.GRADE_LLM_FALLBACK_API_BASE || 'https://token-plan.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1').replace(/\/+$/, '');
     const fallbackModel = process.env.GRADE_LLM_FALLBACK_MODEL || 'qwen3.8-flash';
-    return callProvider(fallbackBase, fallbackKey, fallbackModel, req);
+    const fallbackResult = await callProvider(fallbackBase, fallbackKey, fallbackModel, req);
+    if (fallbackResult) {
+      return fallbackResult;
+    }
   }
+
+  const orApiKey = process.env.GRADE_LLM_OR_API_KEY;
+  if (orApiKey) {
+    const orApiBase = (process.env.GRADE_LLM_OR_API_BASE || 'https://openrouter.ai/api/v1').replace(/\/+$/, '');
+    const orModels = (process.env.GRADE_LLM_OR_MODELS || '')
+      .split(',')
+      .map((m) => m.trim())
+      .filter(Boolean);
+    for (const model of orModels) {
+      const result = await callProvider(orApiBase, orApiKey, model, req);
+      if (result) {
+        return result;
+      }
+    }
+  }
+
   return null;
 }
