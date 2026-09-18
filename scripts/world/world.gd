@@ -349,7 +349,7 @@ func _activate(area: Node) -> String:
 				return DrillScene
 			return ""
 		"cloze":
-			var lesson := GameState.pending_lesson if GameState.pending_lesson >= 0 else GameState.max_unlocked_lesson()
+			var lesson := GameState.pending_lesson if GameState.pending_lesson >= 0 else GameState.fallback_lesson()
 			if not _has_cloze_exercises(lesson):
 				_toast_msg("Trạm điền từ chưa có bài tập cho Bài %d." % lesson)
 				return ""
@@ -399,7 +399,7 @@ func _talk(area: Node) -> bool:
 
 ## Opens the cloze station with kind filter restriction set.
 func _cloze() -> void:
-	var lesson := GameState.pending_lesson if GameState.pending_lesson >= 0 else GameState.max_unlocked_lesson()
+	var lesson := GameState.pending_lesson if GameState.pending_lesson >= 0 else GameState.fallback_lesson()
 	if not _has_cloze_exercises(lesson):
 		_toast_msg("Trạm điền từ chưa có bài tập cho Bài %d." % lesson)
 		return
