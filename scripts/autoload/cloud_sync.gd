@@ -21,6 +21,7 @@ signal leaderboard_failed(reason: String)
 var _api_base: String = API_BASE
 var _current_id_token: String = ""
 var _current_uid: String = ""
+var _current_email: String = ""
 var _last_synced_at: String = ""
 var _is_busy: bool = false
 
@@ -46,6 +47,11 @@ func get_uid() -> String:
 	return _current_uid
 
 
+## Returns the authenticated user's email, or an empty string.
+func get_email() -> String:
+	return _current_email
+
+
 ## Authenticates against backend using a Google ID token.
 func sign_in_with_id_token(id_token: String) -> void:
 	if id_token.strip_edges().is_empty():
@@ -66,6 +72,7 @@ func sign_in_with_id_token(id_token: String) -> void:
 				push_warning("CloudSync: authentication failed with code %d" % response_code)
 				_current_id_token = ""
 				_current_uid = ""
+				_current_email = ""
 				sync_state_changed.emit("error")
 				return
 
@@ -84,6 +91,7 @@ func sign_in_with_id_token(id_token: String) -> void:
 				return
 
 			_current_uid = uid
+			_current_email = String(data.get("email", "")).strip_edges()
 			signed_in.emit(uid)
 			sync_state_changed.emit("synced")
 	)
@@ -303,16 +311,24 @@ func sign_in_with_auth_code(code: String) -> void:
 			http.queue_free()
 			if result != HTTPRequest.RESULT_SUCCESS or response_code != 200:
 				push_warning("CloudSync: auth code exchange failed (%d)" % response_code)
+				_current_id_token = ""
+				_current_uid = ""
+				_current_email = ""
 				sync_state_changed.emit("error")
 				return
 			var parsed: Variant = JSON.parse_string(body.get_string_from_utf8())
 			if typeof(parsed) != TYPE_DICTIONARY:
+				_current_id_token = ""
+				_current_uid = ""
+				_current_email = ""
 				sync_state_changed.emit("error")
 				return
 			var data: Dictionary = parsed
 			_current_id_token = String(data.get("id_token", ""))
 			_current_uid = String(data.get("uid", ""))
+			_current_email = String(data.get("email", "")).strip_edges()
 			if _current_uid.is_empty() or _current_id_token.is_empty():
+				_current_email = ""
 				sync_state_changed.emit("error")
 				return
 			signed_in.emit(_current_uid)

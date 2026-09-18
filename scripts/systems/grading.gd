@@ -203,10 +203,10 @@ static func _gloss_variants(text: String) -> Array:
 	var lower := text.to_lower()
 	for group in GLOSS_SYNONYM_GROUPS:
 		for phrase in group:
-			if text.to_lower().contains(phrase):
+			if lower.contains(phrase):
 				for other in group:
 					if other != phrase:
-						var v := text.replace(phrase, other)
+						var v := lower.replace(phrase, other)
 						if not variants.has(v):
 							variants.append(v)
 	return variants

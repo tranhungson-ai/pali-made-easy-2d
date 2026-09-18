@@ -144,8 +144,10 @@ func qa_palettes() -> Dictionary:
 		["ok", "ground", false],
 		["nila", "ground", false],
 		["bad", "ground", false],
+		["son", "ground", false],
 		["ink", "surface", false],
 		["ink_soft", "surface", false],
+		["son", "surface", false],
 	]
 
 	var light_fails: Array[String] = []
@@ -227,6 +229,18 @@ func qa_grading() -> Dictionary:
 	var fc_almost := Grading.grade(ex_fc, "buddha")
 	var fc_wrong := Grading.grade(ex_fc, "dhammo")
 
+	# Sentence-cased accepted answer with synonymous pronoun:
+	# "Ông ấy đi." must accept "Anh ấy đi." as correct via _gloss_variants,
+	# while a genuinely different answer must still grade wrong.
+	var ex_syn := {
+		"id": "qa_syn",
+		"kind": "translate_pali_to_en",
+		"key_status": "authored",
+		"accepted_vi": ["Ông ấy đi."],
+	}
+	var syn_swap := Grading.grade(ex_syn, "Anh ấy đi.")
+	var syn_diff := Grading.grade(ex_syn, "Ông ấy ngủ.")
+
 	return {
 		"exact": String(exact["verdict"]),
 		"pronoun_optional": String(pronoun["verdict"]),
@@ -239,6 +253,9 @@ func qa_grading() -> Dictionary:
 		"cloze_ok": String(cloze_exact["verdict"]) == "correct" and String(cloze_almost["verdict"]) == "almost" and String(cloze_wrong["verdict"]) == "wrong",
 		"wo_ok": String(wo_exact["verdict"]) == "correct" and String(wo_almost["verdict"]) == "almost" and String(wo_wrong["verdict"]) == "wrong",
 		"fc_ok": String(fc_exact["verdict"]) == "correct" and String(fc_almost["verdict"]) == "almost" and String(fc_wrong["verdict"]) == "wrong",
+		"syn_swap": String(syn_swap["verdict"]),
+		"syn_diff": String(syn_diff["verdict"]),
+		"synonym_ok": String(syn_swap["verdict"]) == "correct" and String(syn_diff["verdict"]) == "wrong",
 	}
 
 
@@ -1297,7 +1314,8 @@ func qa_run_grading() -> bool:
 			and String(g["pending"]) == "no_key" \
 			and bool(g.get("cloze_ok", false)) \
 			and bool(g.get("wo_ok", false)) \
-			and bool(g.get("fc_ok", false))
+			and bool(g.get("fc_ok", false)) \
+			and bool(g.get("synonym_ok", false))
 	return qa_ok_grading
 
 
@@ -1463,9 +1481,10 @@ func _ready() -> void:
 		qa_palettes_report = String(pal.get("report", ""))
 	print("[palettes] %s" % qa_palettes_report)
 	var g := qa_grading()
-	print("[grading] exact=%s pronoun=%s sloppy=%s marks='%s' wrong=%s pending=%s ldot=%s/%s" % [
+	print("[grading] exact=%s pronoun=%s sloppy=%s marks='%s' wrong=%s pending=%s ldot=%s/%s syn=%s/%s" % [
 		g["exact"], g["pronoun_optional"], g["sloppy"], g["sloppy_marks"],
-		g["wrong"], g["pending"], g["ldot_verdict"], g["ldot_marks"]])
+		g["wrong"], g["pending"], g["ldot_verdict"], g["ldot_marks"],
+		g.get("syn_swap", ""), g.get("syn_diff", "")])
 	var p := qa_punna()
 	print("[punna] award=%s spend=%s spent_after=%s available=%s overspend_refused=%s never_negative=%s" % [
 		p["total_after_award"], p["total_after_spend"],

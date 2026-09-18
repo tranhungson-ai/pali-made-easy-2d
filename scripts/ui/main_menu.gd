@@ -19,6 +19,50 @@ const WORLD_SCENE := "res://scenes/world/World.tscn"
 ## Set while the player is inside the web Google sign-in flow; _process polls
 ## the page shell for the credential.
 var _sign_in_requested := false
+var _cached_email := ""
+
+
+func _get_authenticated_email() -> String:
+	var email := CloudSync.get_email()
+	if not email.is_empty():
+		return email
+
+	if not _cached_email.is_empty():
+		return _cached_email
+
+	return ""
+
+
+func _update_auth_ui() -> void:
+	var vbox := $Center/VBox
+	var login_button := vbox.get_node_or_null("Buttons/LoginButton") as Button
+	var auth_notice := vbox.get_node_or_null("AuthNotice") as Label
+	if auth_notice == null or login_button == null:
+		return
+
+	if CloudSync.is_authenticated():
+		login_button.text = "Đã đăng nhập"
+		DesignTokens.apply_button_style(login_button)
+		var who := _get_authenticated_email()
+		if not who.is_empty():
+			auth_notice.text = "Đã đăng nhập: %s" % who
+		else:
+			auth_notice.text = "Đã đăng nhập"
+		auth_notice.add_theme_color_override("font_color", DesignTokens.get_color("ink_soft"))
+	else:
+		login_button.text = "Đăng nhập Google"
+		# Make signed out noticeable with son emphasis token (WCAG AA compliant on parchment ground)
+		var surface := DesignTokens.get_color("surface")
+		var son := DesignTokens.get_color("son")
+		login_button.add_theme_stylebox_override("normal", DesignTokens.button_box(surface, son))
+		login_button.add_theme_color_override("font_color", son)
+		login_button.add_theme_color_override("font_hover_color", son)
+		login_button.add_theme_color_override("font_focus_color", son)
+
+		# State the benefit: enables forgiving grading of free-form answers
+		auth_notice.text = "Chưa đăng nhập — Đăng nhập để bật chấm điểm linh hoạt cho câu tự do."
+		auth_notice.add_theme_color_override("font_color", son)
+
 
 
 func _ready() -> void:
@@ -89,6 +133,17 @@ func _apply_style() -> void:
 		var b := node as Button
 		DesignTokens.apply_button_style(b)
 
+	var auth_notice := vbox.get_node_or_null("AuthNotice") as Label
+	if auth_notice == null:
+		auth_notice = Label.new()
+		auth_notice.name = "AuthNotice"
+		auth_notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		vbox.add_child(auth_notice)
+	auth_notice.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_UI))
+	auth_notice.add_theme_font_size_override("font_size", 14)
+
+	_update_auth_ui()
+
 
 func _refresh() -> void:
 	var vbox := $Center/VBox
@@ -100,6 +155,7 @@ func _refresh() -> void:
 	if GameState.punna_total() > 0:
 		parts.append("%s: %d" % [Strings.t(Strings.PUNNA_LABEL), GameState.punna_total()])
 	vbox.get_node("Status").text = " · ".join(parts)
+	_update_auth_ui()
 
 
 func _on_start() -> void:
@@ -148,6 +204,16 @@ func _on_leaderboard_loaded(entries: Array) -> void:
 		])
 	$Center/VBox/Status.text = "\n".join(lines)
 
+	var my_uid := CloudSync.get_uid()
+	if not my_uid.is_empty():
+		for entry in entries:
+			if typeof(entry) == TYPE_DICTIONARY and String(entry.get("uid", "")) == my_uid:
+				var em := String(entry.get("email", "")).strip_edges()
+				if not em.is_empty():
+					_cached_email = em
+					_update_auth_ui()
+					break
+
 
 func _on_leaderboard_failed(reason: String) -> void:
 	$Center/VBox/Status.text = "Bảng xếp hạng: chưa tải được (%s)" % reason
@@ -155,7 +221,9 @@ func _on_leaderboard_failed(reason: String) -> void:
 
 func _on_login() -> void:
 	if CloudSync.is_authenticated():
-		$Center/VBox/Status.text = "Đã đăng nhập: %s" % CloudSync.get_uid().substr(0, 8)
+		var who := _get_authenticated_email()
+		$Center/VBox/Status.text = "Đã đăng nhập: %s" % who
+		_update_auth_ui()
 		return
 	if OS.has_feature("web"):
 		# Top-level OAuth redirect: no iframe, no FedCM, no popup dependency.
@@ -175,12 +243,8 @@ func _process(_delta: float) -> void:
 		CloudSync.sign_in_with_id_token(token)
 
 
-func _on_sync_state_changed(state: String) -> void:
-	var login_button := $Center/VBox/Buttons/LoginButton as Button
-	if CloudSync.is_authenticated():
-		login_button.text = "Đã đăng nhập"
-	elif state == "error" or state == "offline":
-		login_button.text = "Đăng nhập Google"
+func _on_sync_state_changed(_state: String) -> void:
+	_update_auth_ui()
 
 
 func _enter_game() -> void:
