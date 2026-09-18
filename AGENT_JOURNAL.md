@@ -353,7 +353,7 @@ python tools/pali_extract/validate_content.py --lessons 0 1 2 3 4 5
 cp vercel.json build/web/vercel.json && cd build/web && vercel deploy --prod --yes
 # kiểm chứng bản live khớp bản local: curl -sI .../index.pck | grep -i content-length
 # deploy backend
-gcloud run deploy pali-api --source backend --region asia-southeast1 --project pali-made-easy \n  --update-env-vars "^@^GRADE_LLM_OR_MODELS=model-a:free,model-b:free"   # xem cảnh báo bên dưới
+gcloud run deploy pali-api --source backend --region asia-southeast1 --project pali-made-easy --update-env-vars "^@^GRADE_LLM_OR_MODELS=model-a:free,model-b:free"   # xem cảnh báo bên dưới
 ```
 
 **Cảnh báo về `--set-env-vars`/`--update-env-vars`:** gcloud tách danh sách bằng
