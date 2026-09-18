@@ -29,12 +29,16 @@ UI 100% tiếng Việt. Repo: `D:\Project\Godot-Game` (git `main`, private GitHu
 3. **Nội dung**: pipeline tiếng Việt — `decode_vi.py` (font Cambria subset thiếu
    ToUnicode → giải mã bằng glyph-ID map font hệ thống, 771 trang đọc được 100%),
    `build_lessons_vi.py` → draft 36 bài (`data/lessons_vi/`), thiết kế lộ trình
-   `data/lessons_vi/PROGRAM.md`. **READY 11 bài (0–10)**:
+   `data/lessons_vi/PROGRAM.md`. **READY 16 bài (0–15)**:
    - Bài 0 GIỚI THIỆU (mẫu tự/phát âm, PDF 45–49, luôn mở)
    - Bài 1–5: nâng nguồn FINAL (`source.kind: "vi_final"`, text_vi nguyên văn sách)
    - Bài 6–10: curated bởi agy worker, đáp án **key_status "book"** nguyên văn từ
      phần Bài Giải (PDF 485–494)
-   - Validator: `python tools/pali_extract/validate_content.py --lessons 0 … 10`
+   - Bài 11–15: curated theo cùng quy trình (ADR 0003). **Bảng trang đính chính:**
+     sách FINAL in **trang EN trước trang VN**, nên mỗi bài rộng hơn một trang ở
+     mỗi đầu so với cách đo bằng tiêu đề tiếng Việt — 11: PDF 90–93, 12: 94–99,
+     13: 100–107, 14: 108–115, 15: 116–123; đáp án ở BÀI GIẢI PDF 495–509
+   - Validator: `python tools/pali_extract/validate_content.py --lessons 0 … 15`
 4. **Tính năng game**: giao diện trang đầu parchment/lotus/spine ngũ sắc (mẫu:
    `design/menu_mock.html`, đã duyệt; vẽ procedural trong `scripts/ui/menu_art.gd`);
    **Esc** → lưu + sync leaderboard rồi về menu; công đức **tổng chỉ cộng dồn**
@@ -107,6 +111,35 @@ UI 100% tiếng Việt. Repo: `D:\Project\Godot-Game` (git `main`, private GitHu
      - Assertion đổi tên `npc_faces_distinct_ok` → **`npc_identities_distinct_ok`**, vì nó kiểm **danh tính** phân biệt chứ không kiểm **hình vẽ** khác nhau. Hình dáng mặt chỉ người đọc ảnh render phán được — ghi ở cột "Cannot be observed" của plan.
    - **Ghi nhận các bất nhất ngoài phạm vi (chưa sửa):** `vocab_recall` trong `LLM_KINDS` không có nhánh xử lý trong `grade()`, lệnh `return` trùng lặp chết tại `drill_host.gd:243-244`, `_prompt_for` thiếu nhánh cho `conjugate`/`decline`/`identify_case`, `form_choice_count == 224` là exact-equality sẽ vỡ khi nội dung đổi, và ba khuôn mặt yếu đã được review ghi nhận: mặt người chơi trùng nhánh fallback `_:` của `_draw_npc_face`, mặt Bhikkhu nhoè thành hình chữ Y ở ~18 px, mặt Acariya đọc thành "có râu mép".
 
+10. **Bài 11–15 ready & 16 NPC bài học (dely/lessons-11-15-npc, ADR 0003):**
+   - **Curate bài 11–15** từ FINAL, cùng quy trình cụm 6–10, đáp án `key_status: "book"`
+     chép từ BÀI GIẢI PDF 495–509. Draft trong `data/lessons_vi/` **không dùng được**
+     (text_vi rỗng, `pages: null`, `answer_key` lệch bài) — bỏ qua, không sửa.
+   - **Đính chính bảng trang:** lần đo đầu lệch một trang ở **cả hai đầu** của cả năm
+     bài, vì sách FINAL in **trang EN trước trang VN** còn ranh giới được suy từ tiêu đề
+     tiếng Việt `BÀI HỌC n`. Bảng đúng: 11: 90–93, 12: 94–99, 13: 100–107, 14: 108–115,
+     15: 116–123.
+   - **16 NPC bài học phủ bài 0–15** (trước đó chỉ có bài 1–3). Đây là **sửa lỗi chặn
+     tiến trình**, không phải trang trí: `pending_lesson` chỉ được set trong
+     `world.gd:_talk()`, nên không có NPC nghĩa là không có đường vào — người chơi mắc
+     kẹt ở bài 3 dù bài 4–10 đã ready, và bài 0 (Mẫu tự, luôn mở) cũng không vào được.
+   - **Ba assertion của `qa_world()` được sửa** sau khi review bắt lỗi:
+     `expected_lesson_npcs` suy từ `ContentDB.ready_numbers` thay vì hằng số; thêm
+     assertion ánh xạ (đếm đủ **không** bắt được hai NPC hoán đổi bài cho nhau — mutation
+     chứng minh nó xanh); và thêm assertion khoảng cách vốn **chưa từng tồn tại** dù
+     acceptance table của plan viện dẫn nó.
+   - **Hai khiếm khuyết cũ lộ ra khi thêm nội dung:** bảng Sandhi bài 12 bị loại oan
+     (cột `Dạng kết hợp` chứa Pali thật nhưng không khớp allowlist — sửa bằng cách thêm
+     **cụm** `dạng kết hợp` **và** cho phép kiểm ô từ chối ô chứa `+`), và
+     `form_choice_exact_ok` là magic number `== 224` (đổi thành ngưỡng sàn).
+   - **Ghi nhận sau review task 3 (chưa sửa):** assertion "tập lesson bằng
+     `ready_numbers`" mà plan chỉ định làm instrument **không bắt được hoán vị** — thứ
+     thật sự bắt là các check sequence/caption mà implementer tự thêm; ngưỡng khoảng
+     cách suy từ Label khai báo 160 px trong khi **11/25 label render rộng hơn, tới
+     262 px**, nên một overlap thật vẫn xanh; và `lesson_caption_keywords` là literal
+     thủ công thứ hai phải bảo trì — thêm bài 16 hợp lệ vẫn làm gate đỏ, đúng loại lỗi
+     mà việc suy `expected_lesson_npcs` từ ContentDB tồn tại để diệt.
+
 ## 4. Cấu trúc repo quan trọng
 
 ```
@@ -117,7 +150,7 @@ scripts/autoload/  ContentDB (MIN_LESSON 0, MAX 20), SaveSystem (schema v2,
                    (local-first, API base web = Cloud Run URL)
 scripts/ui/        main_menu.gd, menu_art.gd, journal.gd, design_tokens.gd
 scripts/world/     player.gd (80 px, cam zoom 1.3), place_art.gd (figures, stupa, huts, 4 tree forms, tint),
-                   world.gd (2600x1500 yard, 36-tree forest, 6 NPCs, 3 stations)
+                   world.gd (2600x1500 yard, 36-tree forest, 16 NPC bài học (bài 0–15) + 3 NPC trạm)
 scripts/drills/    drill_host.gd (pending_kind_filter), word_order_drill.gd, form_choice_drill.gd,
                    memory_drill.gd, vocab_drill.gd, table_drill.gd
 scripts/systems/   grading.gd (local + LLM payload/merge, short kinds), punna.gd, exercise_gen.gd (cloze, word_order, form_choice)
@@ -193,12 +226,14 @@ và xoá file ngay sau khi deploy vì nó chứa secret.
    học, điều kiện unlock theo bài hoàn thành, placement trong `world.gd`/
    `place_art.gd` procedural; trình duyệt → dispatch agy curation 5 bài/lần theo
    `AGY_PLAN_CURATE_06_10.md` làm template.
-2. Curation tiếp tục các cụm 5 bài (11–15, 16–20, 21–25, … 36) cùng quy trình.
+2. Curation tiếp tục các cụm 5 bài (16–20, 21–25, … 36) cùng quy trình — 11–15 đã
+   xong ở ADR 0003. Nhớ đính chính bảng trang khi đo cụm mới: sách in trang EN trước
+   trang VN.
 3. Sửa các bất nhất ngoài phạm vi đã ghi nhận: bổ sung nhánh chấm cho `vocab_recall`
    hoặc dọn khỏi `LLM_KINDS`, dọn dead `return` ở `drill_host.gd:243-244`, và bổ sung
    `_prompt_for` cho `conjugate`/`decline`/`identify_case`.
-   Kèm ba việc nhỏ mà review của ADR 0002 để lại: `form_choice_count == 224` là
-   exact-equality sẽ vỡ khi nội dung đổi (nên chuyển thành ngưỡng), ba khuôn mặt còn
+   Kèm ba việc nhỏ mà review của ADR 0002 để lại: ~~`form_choice_count == 224`~~ (đã
+   sửa ở ADR 0003), ba khuôn mặt còn
    yếu (mặt người chơi trùng nhánh fallback `_:`, mặt Bhikkhu nhoè thành hình chữ Y,
    mặt Acariya đọc thành "có râu mép"), và `qa_art()` còn để lại một `World` sống qua
    `queue_free()` — review đo không thấy tác động nên cố ý giữ nguyên.
