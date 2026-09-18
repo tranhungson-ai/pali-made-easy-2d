@@ -23,25 +23,14 @@ var _cached_email := ""
 
 
 func _get_authenticated_email() -> String:
-	var token := String(CloudSync.get("_current_id_token"))
-	if token.contains("."):
-		var parts := token.split(".")
-		if parts.size() >= 2:
-			var b64 := parts[1].replace("-", "+").replace("_", "/")
-			while b64.length() % 4 != 0:
-				b64 += "="
-			var json_str := Marshalls.base64_to_utf8(b64)
-			var parsed: Variant = JSON.parse_string(json_str)
-			if typeof(parsed) == TYPE_DICTIONARY:
-				var em := String((parsed as Dictionary).get("email", "")).strip_edges()
-				if not em.is_empty():
-					return em
+	var email := CloudSync.get_email()
+	if not email.is_empty():
+		return email
 
 	if not _cached_email.is_empty():
 		return _cached_email
 
-	var uid := CloudSync.get_uid()
-	return uid.substr(0, 8) if not uid.is_empty() else ""
+	return ""
 
 
 func _update_auth_ui() -> void:
