@@ -132,6 +132,18 @@ UI 100% tiếng Việt. Repo: `D:\Project\Godot-Game` (git `main`, private GitHu
      (cột `Dạng kết hợp` chứa Pali thật nhưng không khớp allowlist — sửa bằng cách thêm
      **cụm** `dạng kết hợp` **và** cho phép kiểm ô từ chối ô chứa `+`), và
      `form_choice_exact_ok` là magic number `== 224` (đổi thành ngưỡng sàn).
+   - **Task 4 — bài 0 mở nhầm bài 1 (integration review bắt, Blocking).** `pending_lesson`
+     dùng `0` làm cả "bài 0" lẫn "chưa set", nên NPC bài 0 rơi vào nhánh
+     `pending_lesson > 0` và mở `max_unlocked_lesson()` — lái game thì thấy drill
+     tiêu đề "Bài 1". Đã tách sentinel `UNSET_LESSON = -1` (migration: save cũ lưu
+     `0` nay đọc thành `-1`), sửa cả **sáu** nơi đọc (`drill_host` + 5 drill), và
+     thêm `lesson_activation_ok` — assertion **đi theo đường `_activate()`** thay vì
+     đọc meta `lesson`, vì chính việc đọc meta là thứ khiến lỗi này lọt.
+     Kèm hai sửa: `spacing_ok` giờ đo bề rộng nhãn thật (`font.get_string_size`)
+     và `_place`/`_place_npc` căn giữa bằng `label.get_minimum_size().x` — 11/25
+     nhãn render rộng hơn 160 px (tới 262 px) nên tâm lệch, sửa **thế giới** chứ
+     không nới assertion; và `lesson_caption_keywords` suy từ dữ liệu thay vì
+     literal thủ công thứ ba.
    - **Ghi nhận sau review task 3 (chưa sửa):** assertion "tập lesson bằng
      `ready_numbers`" mà plan chỉ định làm instrument **không bắt được hoán vị** — thứ
      thật sự bắt là các check sequence/caption mà implementer tự thêm; ngưỡng khoảng
