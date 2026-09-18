@@ -28,6 +28,7 @@ const Punna := preload("res://scripts/systems/punna.gd")
 const FontAudit := preload("res://scripts/tests/font_audit.gd")
 const DesignTokens := preload("res://scripts/ui/design_tokens.gd")
 const ExerciseGen := preload("res://scripts/systems/exercise_gen.gd")
+const Strings := preload("res://scripts/l10n/strings_vi.gd")
 
 var qa_ok_content := false
 var qa_ok_font := false
@@ -794,7 +795,7 @@ func qa_world() -> Dictionary:
 
 		# C. Brand-new player with pending_lesson unset reaches cloze station
 		var saved_completed: Dictionary = GameState.completed_lessons.duplicate()
-		GameState.completed_lessons.clear()
+		GameState.completed_lessons = saved_completed
 		GameState.pending_lesson = GameState.UNSET_LESSON
 		GameState.pending_kind_filter = ""
 		cloze_fresh_dest = String(world._activate(cloze_npc))
@@ -812,7 +813,6 @@ func qa_world() -> Dictionary:
 		cloze_fallback_opens = cloze_fresh_dest == "res://scenes/drills/DrillHost.tscn" \
 				and cloze_fresh_kind_set \
 				and cloze_fresh_queue_size > 0
-		GameState.completed_lessons = saved_completed
 
 		wo_dest = String(world._activate(wo_npc))
 		fc_dest = String(world._activate(fc_npc))
@@ -1234,6 +1234,10 @@ func qa_lesson_bound() -> Dictionary:
 	var corrupt_allows_start := false
 	var corrupt_continue_disabled := false
 	var corrupt_recovery_visible := false
+	var corrupt_notice_survives_refresh := false
+	var status_before := ""
+	var status_after := ""
+	var status_after_sync := ""
 	if menu_scene_res != null:
 		var m_corrupt = menu_scene_res.instantiate()
 		add_child(m_corrupt)
@@ -1241,13 +1245,17 @@ func qa_lesson_bound() -> Dictionary:
 		var continue_b: Button = m_corrupt.get_node("Center/VBox/Buttons/ContinueButton")
 		corrupt_allows_start = start_b.visible
 		corrupt_continue_disabled = continue_b.disabled
-		var status_before: String = (m_corrupt.get_node("Center/VBox/Status") as Label).text
+		status_before = (m_corrupt.get_node("Center/VBox/Status") as Label).text
 		m_corrupt._on_continue()
-		var status_after: String = (m_corrupt.get_node("Center/VBox/Status") as Label).text
-		corrupt_recovery_visible = start_b.visible and not status_after.is_empty() and status_after != status_before
+		status_after = (m_corrupt.get_node("Center/VBox/Status") as Label).text
+		m_corrupt._refresh()
+		status_after_sync = (m_corrupt.get_node("Center/VBox/Status") as Label).text
+		var expected_err: String = Strings.t(Strings.ERR_SAVE_LOAD_FAILED)
+		corrupt_recovery_visible = start_b.visible and status_after == expected_err
+		corrupt_notice_survives_refresh = status_after_sync == expected_err
 		m_corrupt.queue_free()
 	SaveSystem.delete_save()
-	var corrupt_save_handled := corrupt_allows_start and corrupt_continue_disabled and corrupt_recovery_visible
+	var corrupt_save_handled := corrupt_allows_start and corrupt_continue_disabled and corrupt_recovery_visible and corrupt_notice_survives_refresh
 
 	# Fully-progressed player opening drill with unset pending_lesson -> falls back to max_ready
 	for n in ContentDB.ready_numbers:
@@ -1298,6 +1306,9 @@ func qa_lesson_bound() -> Dictionary:
 		"unready_guarded": unready_guarded,
 		"menu_wipe_prevented": menu_wipe_prevented,
 		"corrupt_save_handled": corrupt_save_handled,
+		"corrupt_notice_survives_refresh": corrupt_notice_survives_refresh,
+		"status_after": status_after,
+		"status_after_sync": status_after_sync,
 		"selected_lesson": selected_lesson,
 		"drill_lesson_ready": drill_lesson_ready,
 		"drill_queue_size": drill_queue_size,

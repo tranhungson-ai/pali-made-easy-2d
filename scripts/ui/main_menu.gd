@@ -20,6 +20,7 @@ const WORLD_SCENE := "res://scenes/world/World.tscn"
 ## the page shell for the credential.
 var _sign_in_requested := false
 var _cached_email := ""
+var _notice := ""
 
 
 func _get_authenticated_email() -> String:
@@ -156,11 +157,12 @@ func _refresh() -> void:
 	parts.append("%d bài tập có đáp án" % ContentDB.count_authored())
 	if GameState.punna_total() > 0:
 		parts.append("%s: %d" % [Strings.t(Strings.PUNNA_LABEL), GameState.punna_total()])
-	vbox.get_node("Status").text = " · ".join(parts)
+	vbox.get_node("Status").text = _notice if not _notice.is_empty() else " · ".join(parts)
 	_update_auth_ui()
 
 
 func _on_start() -> void:
+	_notice = ""
 	if GameState.has_usable_save():
 		return
 	GameState.reset_progress()
@@ -170,21 +172,24 @@ func _on_start() -> void:
 func _on_continue() -> void:
 	if not GameState.load_progress():
 		printerr("[menu] Continue pressed but the save could not be loaded")
+		_notice = Strings.t(Strings.ERR_SAVE_LOAD_FAILED)
 		_refresh()
-		$Center/VBox/Status.text = "Không thể tải dữ liệu lưu. Bắt đầu bài học mới."
 		return
 	_enter_game()
 
 
 func _on_journal() -> void:
+	_notice = ""
 	get_tree().change_scene_to_file("res://scenes/ui/Journal.tscn")
 
 
 func _on_quit() -> void:
+	_notice = ""
 	get_tree().quit()
 
 
 func _on_leaderboard() -> void:
+	_notice = ""
 	$Center/VBox/Status.text = "Đang tải bảng xếp hạng…"
 
 	# CloudSync fetches in the background; results land in
@@ -226,6 +231,7 @@ func _on_leaderboard_failed(reason: String) -> void:
 
 
 func _on_login() -> void:
+	_notice = ""
 	if CloudSync.is_authenticated():
 		var who := _get_authenticated_email()
 		$Center/VBox/Status.text = "Đã đăng nhập: %s" % who
