@@ -246,7 +246,16 @@ NPC mở sai bài, chứ không chỉ khi meta `lesson` của nó sai.
    bảng viết tay.
 
 **Files.** `scripts/autoload/game_state.gd`, `scripts/world/world.gd`,
-`scripts/drills/drill_host.gd` (chỉ phần đọc sentinel), `scripts/tests/qa_probe.gd`.
+`scripts/tests/qa_probe.gd`, và **cả sáu** drill đọc sentinel:
+`drill_host.gd`, `table_drill.gd`, `form_choice_drill.gd`, `memory_drill.gd`,
+`vocab_drill.gd`, `word_order_drill.gd` — chỉ dòng đọc sentinel ở mỗi file.
+
+Danh sách Target đầu tiên chỉ ghi `drill_host.gd`, trong khi chính constraint
+của brief nói cả năm drill kia cũng đọc sentinel. Implementer phát hiện mâu
+thuẫn và hỏi thay vì đoán; xác minh cho thấy cả năm đều đọc
+`pending_lesson > 0` (`form_choice_drill.gd:39`, `memory_drill.gd:49`,
+`table_drill.gd:43`, `vocab_drill.gd:50`, `word_order_drill.gd:42`), nên bỏ sót
+bất kỳ file nào là để lại một đường mở nhầm bài cho drill đó.
 
 **Focused verification.** Lái game (hoặc mô phỏng đường activate) và chứng minh
 NPC bài 0 mở bài 0; mutation "hoán đổi lesson của hai NPC" phải làm assertion
