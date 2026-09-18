@@ -1,6 +1,6 @@
 # AGENT JOURNAL — Pali Made Easy (bàn giao cho AI agent kế tiếp)
 
-> Cập nhật: 2026-09-17 (nhánh `dely/savatthi-art-and-review-drills` đã merge vào `main` qua PR #3, merge commit `7259d23`). Đọc file này trước khi làm bất kỳ việc gì —
+> Cập nhật: 2026-09-18 (nhánh `dely/lessons-11-15-npc` đã merge vào `main` qua PR #5, merge commit `8e3bf36`; trước đó là PR #3 `7259d23`). Đọc file này trước khi làm bất kỳ việc gì —
 > nó là hợp đồng hiện trạng + quy tắc bắt buộc. Văn phong Việt trộn thuật ngữ Anh là chủ đích.
 
 ## 1. Dự án là gì
