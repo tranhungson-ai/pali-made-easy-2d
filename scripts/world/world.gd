@@ -349,12 +349,7 @@ func _activate(area: Node) -> String:
 				return DrillScene
 			return ""
 		"cloze":
-			var lesson := GameState.pending_lesson if GameState.pending_lesson >= 0 else GameState.fallback_lesson()
-			if not _has_cloze_exercises(lesson):
-				_toast_msg("Trạm điền từ chưa có bài tập cho Bài %d." % lesson)
-				return ""
-			_cloze()
-			return DrillScene
+			return DrillScene if _cloze() else ""
 		"word_order":
 			_word_order()
 			return WordOrderScene
@@ -397,18 +392,39 @@ func _talk(area: Node) -> bool:
 	return true
 
 
+## Picks the study lesson for the cloze station.
+## Unset pending_lesson picks the lowest incomplete ready lesson with cloze;
+## if all completed, the lowest ready lesson with cloze.
+func _pick_cloze_lesson() -> int:
+	if GameState.pending_lesson >= 0:
+		return GameState.pending_lesson
+	var fallback_cloze := -1
+	for n in ContentDB.ready_numbers:
+		if n < 1:
+			continue
+		if _has_cloze_exercises(n):
+			if fallback_cloze < 0:
+				fallback_cloze = n
+			if not GameState.is_lesson_complete(n):
+				return n
+	if fallback_cloze >= 0:
+		return fallback_cloze
+	return GameState.fallback_lesson()
+
+
 ## Opens the cloze station with kind filter restriction set.
-func _cloze() -> void:
-	var lesson := GameState.pending_lesson if GameState.pending_lesson >= 0 else GameState.fallback_lesson()
+func _cloze() -> bool:
+	var lesson := _pick_cloze_lesson()
 	if not _has_cloze_exercises(lesson):
 		_toast_msg("Trạm điền từ chưa có bài tập cho Bài %d." % lesson)
-		return
+		return false
 	GameState.pending_kind_filter = "cloze"
 	GameState.pending_lesson = lesson
 	GameState.player_position = _player.position
 	GameState.save_progress()
 	if transition_scenes and get_tree() != null:
 		get_tree().change_scene_to_file(DrillScene)
+	return true
 
 
 ## Checks whether a lesson has any gradable cloze exercises.

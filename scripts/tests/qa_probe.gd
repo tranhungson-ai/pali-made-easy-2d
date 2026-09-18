@@ -733,6 +733,10 @@ func qa_world() -> Dictionary:
 	var cloze_kind_set := false
 	var cloze_arrives_filtered := false
 	var cloze_empty_lesson_guarded := false
+	var cloze_fallback_opens := false
+	var cloze_fresh_dest := ""
+	var cloze_fresh_lesson := -1
+	var cloze_fresh_queue_size := -1
 
 	if stations_found:
 		# Suppress actual scene transition inside QA runner
@@ -788,6 +792,28 @@ func qa_world() -> Dictionary:
 			cloze_arrives_filtered = active_filter == "cloze" and all_cloze
 			drill_inst.queue_free()
 
+		# C. Brand-new player with pending_lesson unset reaches cloze station
+		var saved_completed: Dictionary = GameState.completed_lessons.duplicate()
+		GameState.completed_lessons.clear()
+		GameState.pending_lesson = GameState.UNSET_LESSON
+		GameState.pending_kind_filter = ""
+		cloze_fresh_dest = String(world._activate(cloze_npc))
+		cloze_fresh_lesson = GameState.pending_lesson
+		var cloze_fresh_kind_set := GameState.pending_kind_filter == "cloze"
+		if drill_packed != null and cloze_fresh_dest != "":
+			var drill_fresh: Node = drill_packed.instantiate()
+			drill_fresh.set("lesson_number", cloze_fresh_lesson)
+			drill_fresh.set("kind_filter", "cloze")
+			add_child(drill_fresh)
+			var q: Variant = drill_fresh.get("_queue")
+			if typeof(q) == TYPE_ARRAY:
+				cloze_fresh_queue_size = (q as Array).size()
+			drill_fresh.queue_free()
+		cloze_fallback_opens = cloze_fresh_dest == "res://scenes/drills/DrillHost.tscn" \
+				and cloze_fresh_kind_set \
+				and cloze_fresh_queue_size > 0
+		GameState.completed_lessons = saved_completed
+
 		wo_dest = String(world._activate(wo_npc))
 		fc_dest = String(world._activate(fc_npc))
 
@@ -799,7 +825,8 @@ func qa_world() -> Dictionary:
 			and fc_dest == "res://scenes/drills/FormChoice.tscn" \
 			and cloze_kind_set \
 			and cloze_arrives_filtered \
-			and cloze_empty_lesson_guarded
+			and cloze_empty_lesson_guarded \
+			and cloze_fallback_opens
 
 	world.queue_free()
 
@@ -844,10 +871,14 @@ func qa_world() -> Dictionary:
 		"tree_forms_count": tree_forms_found.size(),
 		"stations_dest_ok": stations_dest_ok,
 		"cloze_dest": cloze_dest,
+		"cloze_fresh_dest": cloze_fresh_dest,
+		"cloze_fresh_lesson": cloze_fresh_lesson,
+		"cloze_fresh_queue_size": cloze_fresh_queue_size,
 		"wo_dest": wo_dest,
 		"fc_dest": fc_dest,
 		"cloze_arrives_filtered": cloze_arrives_filtered,
 		"cloze_empty_lesson_guarded": cloze_empty_lesson_guarded,
+		"cloze_fallback_opens": cloze_fallback_opens,
 		"kinds": str(kinds.keys()),
 	}
 
@@ -1210,8 +1241,10 @@ func qa_lesson_bound() -> Dictionary:
 		var continue_b: Button = m_corrupt.get_node("Center/VBox/Buttons/ContinueButton")
 		corrupt_allows_start = start_b.visible
 		corrupt_continue_disabled = continue_b.disabled
+		var status_before: String = (m_corrupt.get_node("Center/VBox/Status") as Label).text
 		m_corrupt._on_continue()
-		corrupt_recovery_visible = start_b.visible and not (m_corrupt.get_node("Center/VBox/Status") as Label).text.is_empty()
+		var status_after: String = (m_corrupt.get_node("Center/VBox/Status") as Label).text
+		corrupt_recovery_visible = start_b.visible and not status_after.is_empty() and status_after != status_before
 		m_corrupt.queue_free()
 	SaveSystem.delete_save()
 	var corrupt_save_handled := corrupt_allows_start and corrupt_continue_disabled and corrupt_recovery_visible

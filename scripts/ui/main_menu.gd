@@ -170,8 +170,8 @@ func _on_start() -> void:
 func _on_continue() -> void:
 	if not GameState.load_progress():
 		printerr("[menu] Continue pressed but the save could not be loaded")
-		$Center/VBox/Status.text = "Không thể tải dữ liệu lưu. Bắt đầu bài học mới."
 		_refresh()
+		$Center/VBox/Status.text = "Không thể tải dữ liệu lưu. Bắt đầu bài học mới."
 		return
 	_enter_game()
 
