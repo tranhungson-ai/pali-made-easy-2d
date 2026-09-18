@@ -214,6 +214,47 @@ NPC nào trỏ ra ngoài 1–15.
 **Document impact.** `AGENT_JOURNAL.md` §3 (16 bài ready, 16 NPC), §4 (bản đồ
 repo), §7 (việc kế tiếp: cụm curation 16–20).
 
+### 4. Bài 0 mở nhầm bài 1, và ba hệ quả của nó
+
+**Sinh ra từ integration review.** Một Blocking và ba Important, tất cả đều là
+hệ quả của việc delivery này chưa kiểm **hành vi**, chỉ kiểm **dữ liệu**.
+
+**Behaviour.** Bấm E vào NPC bài 0 mở đúng bài 0; và `qa_world()` đỏ khi một
+NPC mở sai bài, chứ không chỉ khi meta `lesson` của nó sai.
+
+**Direction.**
+
+1. **Blocking — `pending_lesson = 0` bị hiểu là "chưa set".** `world.gd:388`
+   gán `pending_lesson = lesson`, và với NPC bài 0 thì đó là `0`; nhưng
+   `world.gd:348,397` cùng `drill_host.gd:49` đều đọc
+   `pending_lesson if pending_lesson > 0 else max_unlocked_lesson()`, nên `0`
+   rơi vào nhánh "chưa set" và drill mở bài `max_unlocked_lesson()`. Reproduce
+   bằng cách lái game: NPC bài 0 mở drill tiêu đề "Bài 1", `lesson_number = 1`.
+   Cần một sentinel thật cho "chưa set" (ví dụ `-1`) tách khỏi bài 0 hợp lệ, và
+   **migration cho save cũ** — save hiện lưu `pending_lesson: 0` với nghĩa
+   "chưa set", nên đọc thẳng thành bài 0 sẽ mở nhầm ở chiều ngược lại.
+2. **Assertion phải đi theo đường kích hoạt.** `lesson_mapping_ok` đọc meta
+   `lesson` trên node nên xanh trong khi hành vi sai. Thêm assertion mô phỏng
+   `_activate` trên từng NPC bài học và kiểm **drill nhận đúng lesson** — đây
+   là bài học lặp lại của cả repo: kiểm dữ liệu không phải kiểm hành vi.
+3. **Ngưỡng spacing dựa trên tiền đề sai.** Nó suy từ Label khai báo 160 px,
+   nhưng 11/25 label bị clamp rộng hơn (tới 262 px) và 11 label lệch tâm tới
+   +51 px. Đo bề rộng thật rồi suy ngưỡng từ đó, hoặc thừa nhận giới hạn và
+   ghi vào cột Cannot be observed — không giữ một ngưỡng trông chặt mà sai.
+4. **`lesson_caption_keywords` là literal thủ công thứ ba.** Thêm bài 16 hợp lệ
+   làm gate đỏ. Suy nó từ dữ liệu (caption lấy từ đâu thì kiểm từ đó) thay vì
+   bảng viết tay.
+
+**Files.** `scripts/autoload/game_state.gd`, `scripts/world/world.gd`,
+`scripts/drills/drill_host.gd` (chỉ phần đọc sentinel), `scripts/tests/qa_probe.gd`.
+
+**Focused verification.** Lái game (hoặc mô phỏng đường activate) và chứng minh
+NPC bài 0 mở bài 0; mutation "hoán đổi lesson của hai NPC" phải làm assertion
+mới đỏ; save cũ với `pending_lesson: 0` không được mở nhầm bài 0.
+
+**Document impact.** `AGENT_JOURNAL.md` §3 — mục 10 hiện ghi bài 0 "đã sửa",
+điều đó **sai** và phải sửa lại cùng lượt.
+
 ## Acceptance
 
 | Requirement | Instrument | Counterexample | Observed red |
