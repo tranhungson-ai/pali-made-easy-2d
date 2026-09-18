@@ -178,5 +178,6 @@ export async function gradeWithLLM(req: GradeRequest): Promise<GradeResult | nul
     }
   }
 
+  console.log('[grade] all tiers failed');
   return null;
 }
