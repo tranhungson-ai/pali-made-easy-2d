@@ -1,0 +1,798 @@
+{
+  "schema_version": 1,
+  "id": "lesson_12",
+  "number": 12,
+  "title_en": "Adjectives [31]; Predicative use of Nouns and Adjectives [32-34]; Noun in Apposition; Word natthi [35]; Past Participle as Predicate [36]; Subjective Complement [37]; Euphonic Combination of similar Vowels [38]; Pronouns as Adjectives [39]",
+  "title_vi": "§31 Tính từ, danh từ bổ nghĩa, đại từ như tính từ",
+  "status": "ready",
+  "source": {
+    "pdf_pages": [
+      94,
+      95,
+      96,
+      97,
+      98,
+      99
+    ],
+    "kind": "vi_final"
+  },
+  "content_notes": [
+    "Answer keys are taken verbatim from BÀI GIẢI 12 (PDF page 499, Vietnamese) and ANSWER 12 (PDF page 498, English)."
+  ],
+  "grammar": [
+    {
+      "ref": "§31",
+      "text_en": "31. Adjective: An adjective agrees with the noun it qualifies in gender, number and case. Generally an adjective stands before the noun it qualifies. But if there are many adjectives qualifying the same noun, most often they may follow it.",
+      "text_vi": "31. Tính từ: Một tính từ thống nhất với danh từ mà nó bổ nghĩa về tánh, số và biến cách. Nói chung, tính từ đứng trước danh từ mà nó bổ nghĩa. Nhưng, nếu có nhiều tính từ bổ nghĩa cho cùng một danh từ đó, thì chúng thường theo sau nó.",
+      "examples": [
+        {
+          "pali": "seto asso",
+          "en": "a white horse",
+          "vi": "con ngựa trắng"
+        },
+        {
+          "pali": "setā assā",
+          "en": "white horses",
+          "vi": "các con ngựa trắng"
+        },
+        {
+          "pali": "kuṭumbiko aḍḍho mahaddhano mahābhogo",
+          "en": "a householder opulent, very wealthy and possessing much property",
+          "vi": "người gia chủ sang trọng, rất giàu và có nhiều tài sản"
+        }
+      ]
+    },
+    {
+      "ref": "§32-33",
+      "text_en": "32. Predicative use: Sometimes a noun plays the part of a predicate and it should necessarily agree with its subject in case. 33. If the predicate be an adjective, it should agree with the subject in gender, number and case.",
+      "text_vi": "32. Cách dùng vị ngữ: Đôi khi một danh từ đóng vai trò làm vị ngữ, và nó nhất thiết phải thống nhất với chủ ngữ của nó theo biến cách: Puttā manussūnaṃ vatthu (Con cái là tài sản của con người). 33. Nếu vị ngữ là tính từ thì phải thống nhất với chủ ngữ về tánh, số và biến cách.",
+      "examples": [
+        {
+          "pali": "Puttā manussūnaṃ vatthu",
+          "en": "children are men’s wealth",
+          "vi": "Con cái là tài sản của con người"
+        },
+        {
+          "pali": "Kāmā hi citrā madhurā manoharā",
+          "en": "sense-pleasures are diverse, sweet and delightful",
+          "vi": "các dục đa dạng, ngọt ngào, và làm say mê"
+        }
+      ]
+    },
+    {
+      "ref": "§34",
+      "text_en": "34. Noun in apposition: A noun in apposition, too, agrees with the noun it modifies in case, and if possible, in gender and number, too. Sometimes the particle ‘nāma’ follows the proper noun in this construction.",
+      "text_vi": "34. Danh từ bổ nghĩa: Một danh từ bổ nghĩa cũng thống nhất với danh từ mà nó bổ nghĩa theo biến cách, và nếu có thể cũng thống nhất về tánh và số. Thỉnh thoảng, trợ từ ‘nāma’ (có tên, tên là) theo sau một danh từ riêng.",
+      "examples": [
+        {
+          "pali": "suppiyo paribbājako",
+          "en": "Suppiya the wandering mendicant monk",
+          "vi": "vị du hành Suppiya"
+        },
+        {
+          "pali": "Samaṇo gotamo",
+          "en": "the recluse Gotama",
+          "vi": "vị Sa-môn Gotama"
+        },
+        {
+          "pali": "Yaññadatto nāma brāhmaṇo",
+          "en": "a brahmin named Yaññadatta",
+          "vi": "Bà-la-môn tên là Yaññadatta"
+        }
+      ]
+    },
+    {
+      "ref": "§35-37",
+      "text_en": "35. Natthi (there is not, there are not), musā (lie): these particles may stand as predicate. 36. Past Participles stand as predicate. 37. Subjective complement agrees with the subject in case and number.",
+      "text_vi": "35. Natthi (không, không có), musā (lời nói dối): những trợ từ này có thể đứng như vị ngữ. 36. Quá khứ Phân từ đóng vai trò như vị ngữ. 37. Bổ ngữ chủ từ thống nhất với chủ ngữ về biến cách và số.",
+      "examples": [
+        {
+          "pali": "Saṅkhārā sassatā natthi",
+          "en": "no conditioned things are eternal",
+          "vi": "các hành là không thường còn"
+        },
+        {
+          "pali": "Taṃ musā",
+          "en": "it is a lie",
+          "vi": "đó là một lời nói dối"
+        },
+        {
+          "pali": "Apārutā tesaṃ amatassa dvārā",
+          "en": "opened are the gates of immortality for them",
+          "vi": "những cánh cửa bất tử đã mở cho họ"
+        },
+        {
+          "pali": "Tvaṃ kiso asi",
+          "en": "you are lean",
+          "vi": "bạn ốm"
+        }
+      ]
+    },
+    {
+      "ref": "§38-39",
+      "text_en": "38. Euphonic combinations: (a) When two vowels of the same kind meet together, they blend into the long vowel: a + a = ā; i + i = ī; u + u = ū. (b) The short vowel that follows ‘o’ is elided: kiso asi = kiso'si. (c) The ‘ṃ’ followed by a vowel is changed into 'm': tvaṃ asi = tvamasi. 39. Pronouns are also used as adjectives.",
+      "text_vi": "38. Sự kết hợp âm: (a) Khi hai nguyên âm cùng loại gặp nhau thì chúng trở thành trường âm cùng loại: a + a = ā; i + i = ī; u + u = ū. (b) Nguyên âm ngắn được lược bỏ đi khi đi theo ‘o’ và một dấu phẩy đơn được đặt vào: kiso asi = kiso'si. (c) Khi ‘ṃ’ theo sau bởi một nguyên âm thì nó chuyển thành 'm': tvaṃ asi = tvamasi. 39. Đại từ cũng được sử dụng như tính từ.",
+      "examples": [
+        {
+          "pali": "na ahaṃ",
+          "en": "I am not",
+          "vi": "tôi không"
+        },
+        {
+          "pali": "nāhaṃ",
+          "en": "I am not",
+          "vi": "tôi không"
+        },
+        {
+          "pali": "muni idha",
+          "en": "the sage here",
+          "vi": "vị ẩn sĩ ở đây"
+        },
+        {
+          "pali": "munīdha",
+          "en": "the sage here",
+          "vi": "vị ẩn sĩ ở đây"
+        },
+        {
+          "pali": "kiso asi",
+          "en": "you are lean",
+          "vi": "bạn ốm"
+        },
+        {
+          "pali": "kiso’si",
+          "en": "you are lean",
+          "vi": "bạn ốm"
+        },
+        {
+          "pali": "tvaṃ asi",
+          "en": "you are",
+          "vi": "bạn là"
+        },
+        {
+          "pali": "tvamasi",
+          "en": "you are",
+          "vi": "bạn là"
+        },
+        {
+          "pali": "So puriso",
+          "en": "that man",
+          "vi": "người đàn ông này"
+        },
+        {
+          "pali": "te purisā",
+          "en": "those men",
+          "vi": "những người đàn ông này"
+        }
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table_l12_euphonic",
+      "caption_vi": "Sự kết hợp âm (Sandhi)",
+      "columns": [
+        "Quy tắc",
+        "Các từ kết hợp",
+        "Dạng kết hợp",
+        "Ý nghĩa"
+      ],
+      "rows": [
+        [
+          "a + a = ā",
+          "na + ahaṃ",
+          "nāhaṃ",
+          "tôi không"
+        ],
+        [
+          "i + i = ī",
+          "muni + idha",
+          "munīdha",
+          "vị ẩn sĩ ở đây"
+        ],
+        [
+          "Lược bỏ sau 'o'",
+          "kiso + asi",
+          "kiso’si",
+          "bạn ốm"
+        ],
+        [
+          "ṃ + nguyên âm -> m",
+          "tvaṃ + asi",
+          "tvamasi",
+          "bạn là"
+        ]
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "v_l12_magga",
+      "pali": "magga",
+      "en": "road, way, path",
+      "vi": "con đường, đạo, lộ",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l12_khela",
+      "pali": "kheḷa",
+      "en": "saliva",
+      "vi": "nước miếng, nước bọt",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l12_dhamma",
+      "pali": "dhamma",
+      "en": "teaching, truth, doctrine",
+      "vi": "lời dạy, chân lý, kinh điển, bản chất",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l12_acariya",
+      "pali": "ācariya",
+      "en": "teacher",
+      "vi": "thầy giáo",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l12_sankhara",
+      "pali": "saṅkhāra",
+      "en": "conditioned thing",
+      "vi": "hành",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l12_ayya",
+      "pali": "ayya",
+      "en": "venerable one, master",
+      "vi": "bậc tôn kính, ngài, quý ông",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l12_purisa",
+      "pali": "purisa",
+      "en": "person, man",
+      "vi": "người đàn ông, con người",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l12_bhataka",
+      "pali": "bhataka",
+      "en": "hired servant",
+      "vi": "đầy tớ nam, người làm thuê",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l12_thera",
+      "pali": "thera",
+      "en": "elderly monk",
+      "vi": "bậc trưởng lão",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l12_panha",
+      "pali": "pañha",
+      "en": "question",
+      "vi": "câu hỏi",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l12_kaya",
+      "pali": "kāya",
+      "en": "body",
+      "vi": "thân, thân thể",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l12_gutha",
+      "pali": "gūtha",
+      "en": "excrement, faeces",
+      "vi": "phân, chất cặn bã",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l12_saddhamma",
+      "pali": "saddhamma",
+      "en": "true doctrine",
+      "vi": "diệu pháp",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l12_patha",
+      "pali": "pāṭha",
+      "en": "lesson",
+      "vi": "bài học",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l12_sappurisa",
+      "pali": "sappurisa",
+      "en": "good man",
+      "vi": "bậc chân nhân, người tốt",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l12_kutumbika",
+      "pali": "kuṭumbika",
+      "en": "householder",
+      "vi": "gia chủ",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l12_dubbanna",
+      "pali": "dubbaṇṇa",
+      "en": "ugly, discoloured",
+      "vi": "xấu, xanh xao",
+      "pos": "adj",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l12_kisa",
+      "pali": "kisa",
+      "en": "lean, emaciated",
+      "vi": "ốm yếu, gầy gò, hốc hác",
+      "pos": "adj",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l12_papaka",
+      "pali": "pāpaka",
+      "en": "mean, ignoble, bad, wicked",
+      "vi": "hạ liệt, đê tiện, xấu ác",
+      "pos": "adj",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l12_sassata",
+      "pali": "sassata",
+      "en": "eternal",
+      "vi": "trường cửu, bất diệt",
+      "pos": "adj",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l12_akusala",
+      "pali": "akusala",
+      "en": "unwholesome",
+      "vi": "bất thiện",
+      "pos": "adj",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l12_dullabha",
+      "pali": "dullabha",
+      "en": "hard to find, rare",
+      "vi": "khó gặp, hiếm",
+      "pos": "adj",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l12_abhirupa",
+      "pali": "abhirūpa",
+      "en": "beautiful",
+      "vi": "đẹp, hảo tướng, phát tướng",
+      "pos": "adj",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l12_kalla",
+      "pali": "kalla",
+      "en": "clever, proper, fit",
+      "vi": "thông minh, thích hợp, vừa",
+      "pos": "adj",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l12_canda",
+      "pali": "caṇḍa",
+      "en": "wicked, violent",
+      "vi": "ác, dữ, hung tợn",
+      "pos": "adj",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l12_duggandha",
+      "pali": "duggandha",
+      "en": "ill-smelling",
+      "vi": "mùi hôi",
+      "pos": "adj",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l12_khema",
+      "pali": "khema",
+      "en": "safe",
+      "vi": "an, an ổn, an toàn",
+      "pos": "adj",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l12_bhidura",
+      "pali": "bhidura",
+      "en": "perishable, breakable",
+      "vi": "hoại diệt, lụi tàn, dễ bể",
+      "pos": "adj",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l12_sadhana",
+      "pali": "sadhana",
+      "en": "rich, wealthy",
+      "vi": "giàu có, thịnh vượng",
+      "pos": "adj",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l12_dhanika",
+      "pali": "dhanika",
+      "en": "rich",
+      "vi": "giàu có",
+      "pos": "adj",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l12_vaddhati",
+      "pali": "vaḍḍhati",
+      "en": "grows, increases",
+      "vi": "mọc, lớn lên, tăng trưởng",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l12_nikkhamati",
+      "pali": "nikkhamati",
+      "en": "departs, goes forth",
+      "vi": "khởi hành, rời khỏi, xuất gia",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l12_uppajjati",
+      "pali": "uppajjati",
+      "en": "arises, is born",
+      "vi": "sanh khởi, sanh",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l12_udahu",
+      "pali": "udāhu",
+      "en": "or",
+      "vi": "hoặc",
+      "pos": "indeclinable",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l12_evam",
+      "pali": "evaṃ",
+      "en": "thus, so",
+      "vi": "như vậy",
+      "pos": "indeclinable",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l12_hiyyo",
+      "pali": "hiyyo",
+      "en": "yesterday",
+      "vi": "ngày hôm qua",
+      "pos": "indeclinable",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l12_kasma",
+      "pali": "kasmā",
+      "en": "why?",
+      "vi": "tại sao?",
+      "pos": "indeclinable",
+      "source_verbatim": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "e_l12_a_1",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Kiso tvamasi dubbaṇṇo.",
+      "answer_vi": "Bạn ốm yếu và xanh xao.",
+      "answer_en": "You are lean and discoloured.",
+      "accepted_vi": [
+        "Bạn ốm yếu và xanh xao."
+      ],
+      "accepted_en": [
+        "You are lean and discoloured."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l12_a_2",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Maggo khemo.",
+      "answer_vi": "Con đường an toàn.",
+      "answer_en": "The road is safe.",
+      "accepted_vi": [
+        "Con đường an toàn."
+      ],
+      "accepted_en": [
+        "The road is safe."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l12_a_3",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Pāpakā akusalā dhammā uppajjanti.",
+      "answer_vi": "Các pháp hạ liệt và bất thiện sanh khởi.",
+      "answer_en": "The mean and unwholesome states (of mind) arise.",
+      "accepted_vi": [
+        "Các pháp hạ liệt và bất thiện sanh khởi."
+      ],
+      "accepted_en": [
+        "The mean and unwholesome states (of mind) arise.",
+        "The mean and unwholesome states arise."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l12_a_4",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Ayyo abhirūpo.",
+      "answer_vi": "Ngài hảo tướng.",
+      "answer_en": "The Venerable One is beautiful.",
+      "accepted_vi": [
+        "Ngài hảo tướng."
+      ],
+      "accepted_en": [
+        "The Venerable One is beautiful."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l12_a_5",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Pañho kallo.",
+      "answer_vi": "Câu hỏi thích hợp.",
+      "answer_en": "The question is proper.",
+      "accepted_vi": [
+        "Câu hỏi thích hợp."
+      ],
+      "accepted_en": [
+        "The question is proper."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l12_a_6",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Kheḷo duggandho.",
+      "answer_vi": "Nước miếng hôi (nước miếng có mùi hôi).",
+      "answer_en": "Saliva is ill-smelling.",
+      "accepted_vi": [
+        "Nước miếng hôi (nước miếng có mùi hôi).",
+        "Nước miếng hôi.",
+        "Nước miếng có mùi hôi."
+      ],
+      "accepted_en": [
+        "Saliva is ill-smelling."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l12_a_7",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Kāyo bhiduro.",
+      "answer_vi": "Thân thể hoại diệt.",
+      "answer_en": "The body is breakable.",
+      "accepted_vi": [
+        "Thân thể hoại diệt."
+      ],
+      "accepted_en": [
+        "The body is breakable."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l12_a_8",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Saṅkhārā aniccā.",
+      "answer_vi": "Các hành vô thường.",
+      "answer_en": "Conditioned things are impermanent.",
+      "accepted_vi": [
+        "Các hành vô thường."
+      ],
+      "accepted_en": [
+        "Conditioned things are impermanent."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l12_a_9",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Nāhaṃ (na ahaṃ) bhatako’smi (bhatako asmi).",
+      "answer_vi": "Tôi không phải là đầy tớ nam.",
+      "answer_en": "I am not a hired servant.",
+      "accepted_vi": [
+        "Tôi không phải là đầy tớ nam."
+      ],
+      "accepted_en": [
+        "I am not a hired servant."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l12_a_10",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Idāni kasmā so puriso ito nikkhamati?",
+      "answer_vi": "Tại sao bây giờ người đàn ông này(người đó) rời khỏi đây?",
+      "answer_en": "Why does that man depart now from here?",
+      "accepted_vi": [
+        "Tại sao bây giờ người đàn ông này(người đó) rời khỏi đây?",
+        "Tại sao bây giờ người đàn ông này rời khỏi đây?",
+        "Tại sao bây giờ người đàn ông đó rời khỏi đây?"
+      ],
+      "accepted_en": [
+        "Why does that man depart now from here?"
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l12_b_1",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Các hành (là) không trường cửu.",
+      "given_en": "Conditioned things are not eternal.",
+      "accepted_pali": [
+        "Saṅkhārā na sassatā."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l12_b_2",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Vị gia chủ tên là Sudatta.",
+      "given_en": "The householder was Sudatta by name.",
+      "accepted_pali": [
+        "Gahapati sudatto nāma āsi (ahosi).",
+        "Gahapati sudatto nāma āsi.",
+        "Gahapati sudatto nāma ahosi."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l12_b_3",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Thân lớn lên.",
+      "given_en": "The body grows.",
+      "accepted_pali": [
+        "Kāyo vaḍḍhati."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l12_b_4",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Phân hôi (phân có mùi hôi).",
+      "given_en": "Excrement is ill-smelling.",
+      "accepted_pali": [
+        "Gūtho duggandho."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l12_b_5",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Diệu pháp khó gặp.",
+      "given_en": "The true doctrine is hard to find.",
+      "accepted_pali": [
+        "Saddhammo dullabho."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l12_b_6",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Đừng là người xấu ác.",
+      "given_en": "Don’t be wicked.",
+      "accepted_pali": [
+        "Pāpako (caṇḍo) mā bhava (bhavāhi).",
+        "Pāpako mā bhava.",
+        "Caṇḍo mā bhava."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l12_b_7",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Rồi anh ấy phát tướng (đẹp trai).",
+      "given_en": "Then he was beautiful.",
+      "accepted_pali": [
+        "Tadā so abhirūpo āsi."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l12_b_8",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Khi nào con đường an toàn, khi đó chúng tôi sẽ rời khỏi đây (từ đây).",
+      "given_en": "When the road is safe, then shall we set out from here.",
+      "accepted_pali": [
+        "Yadā maggo khemo bhavissati, tadā mayaṃ ito nikkhamissāma."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l12_b_9",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Các bậc chân nhân là hiếm.",
+      "given_en": "Good men are rare.",
+      "accepted_pali": [
+        "Sappurisā dullabhā."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l12_b_10",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Họ không giàu có.",
+      "given_en": "They are not rich.",
+      "accepted_pali": [
+        "Te na sadhanā."
+      ],
+      "key_status": "book"
+    }
+  ],
+  "drills": [
+    {
+      "id": "d_l12_table",
+      "kind": "table_fill",
+      "source": "table:table_l12_euphonic"
+    },
+    {
+      "id": "d_l12_match",
+      "kind": "vocab_match",
+      "pairs": 6
+    },
+    {
+      "id": "d_l12_recall",
+      "kind": "vocab_recall",
+      "direction": "en_to_pali"
+    },
+    {
+      "id": "d_l12_memory",
+      "kind": "memory_hide",
+      "text": "Kiso tvamasi dubbaṇṇo Maggo khemo Saṅkhārā aniccā"
+    }
+  ]
+}

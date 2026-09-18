@@ -1,0 +1,961 @@
+{
+  "schema_version": 1,
+  "id": "lesson_13",
+  "number": 13,
+  "title_en": "Vocative Case (of Masculine Nouns); Some Vocative forms as he [40]; Accusative Case of Masculine Nouns [41]; Accusative of the goal of motion [42]; Particles ca and hi [43-44]",
+  "title_vi": "§40 Hô Cách, Đối Cách (dt. Nam tánh); mạo từ ca, hi",
+  "status": "ready",
+  "source": {
+    "pdf_pages": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107
+    ],
+    "kind": "vi_final"
+  },
+  "content_notes": [
+    "Answer keys are taken verbatim from BÀI GIẢI 13 (PDF pages 501, 503) and ANSWER 13 (PDF pages 500, 502).",
+    "Where English answer keys in Exercise A originally included paraphrased translations, the book's verbatim wording from PDF page 500 has been restored to accepted_en alongside the paraphrases."
+  ],
+  "grammar": [
+    {
+      "ref": "§40",
+      "text_en": "40. Vocative Case: All stems ending in ‘a’, ‘i’, 'u' or ‘o’ remain unchanged in Vocative Singular. The final long ‘ī’ and ‘ū’ become short in Vocative Singular. The Vocative Plural of all these nouns are the same as their Nominative Plural. Some special Vocative forms: Bho, he (hallo); Bhavanto (sirs, masters); Bhante (Reverend Sir; O lord); āvuso (friend); tāta (dear one); tātā (dear ones).",
+      "text_vi": "40. Hô Cách: Những danh từ căn (căn từ) kết thúc bằng ‘a’, ‘i’, 'u' hay ‘o’ giữ nguyên không đổi trong Hô Cách, Số ít. Những căn từ có âm cuối trường âm ‘ī' và 'ū’ thì trở thành đoản âm trong Hô Cách, Số ít. Hô Cách, Số nhiều của những danh từ này giống với Chủ Cách, Số nhiều. Một số hình thức Hô Cách đặc biệt: Bho, he (thưa, này, hỡi); Bhavanto (bạch ngài, thưa thầy); Bhante (Bạch Ngài); āvuso (này bạn); tāta (thưa cha yêu, này con yêu); tātā (thưa các cha yêu, này các con yêu).",
+      "examples": [
+        {
+          "pali": "Buddha",
+          "en": "O Buddha",
+          "vi": "Này Đức Phật"
+        },
+        {
+          "pali": "muni",
+          "en": "O Sage",
+          "vi": "Này vị ẩn sĩ"
+        },
+        {
+          "pali": "garu",
+          "en": "O Teacher",
+          "vi": "Này thầy giáo"
+        },
+        {
+          "pali": "senāni",
+          "en": "O General",
+          "vi": "Này tướng quân"
+        },
+        {
+          "pali": "vidu",
+          "en": "O Seer",
+          "vi": "Này bậc trí"
+        },
+        {
+          "pali": "go",
+          "en": "O cow",
+          "vi": "Này con bò"
+        }
+      ]
+    },
+    {
+      "ref": "§41-42",
+      "text_en": "41. Accusative Case: In Accusative Singular the nasal ‘ṃ’ is added to all nouns. Long ‘ī’ and ‘ū’ become short before ‘ṃ’. Examples: Buddhaṃ, muniṃ, garuṃ, senāniṃ, viduṃ. The anomalous stem ‘go’ becomes ‘gavaṃ, gāvaṃ, gāvuṃ’. In Accusative Plural the final ‘a’ of a-noun becomes ‘e’ as ‘Buddhe’. 42. Accusative of the goal of motion: The Accusative expresses the direct object of a transitive verb, and also expresses the goal of motion.",
+      "text_vi": "41. Đối Cách: Trong Đối cách, Số ít, âm mũi ‘ṃ’ được đặt sau các danh từ. Trường âm ‘ī’ và ‘ū’ trở thành đoản âm sau khi thêm ‘ṃ’. Ví dụ: Buddhaṃ, muniṃ, garuṃ, senāniṃ, viduṃ. Căn từ bất quy tắc ‘go’ trở thành ‘gavaṃ, gāvaṃ, gāvuṃ’. Trong Đối Cách, Số nhiều, chữ cuối ‘a’ trở thành ‘e’ như ‘Buddhe’. 42. Đối Cách diễn tả túc từ trực tiếp của một động từ (thể chủ động), và diễn tả nơi chốn hay con người mà người đó đi đến.",
+      "examples": [
+        {
+          "pali": "So rukkhaṃ chindati",
+          "en": "he cuts the tree",
+          "vi": "anh ấy chặt cội cây"
+        },
+        {
+          "pali": "So gāmaṃ gacchati",
+          "en": "he goes to the village",
+          "vi": "anh ấy đi đến ngôi làng"
+        },
+        {
+          "pali": "So Buddhaṃ upasaṅkamati",
+          "en": "he goes near the Buddha",
+          "vi": "vị ấy đi đến gần Đức Phật"
+        }
+      ]
+    },
+    {
+      "ref": "§43-44",
+      "text_en": "43. Ca: The conjunctive particle ‘ca’ (and) is placed after each of the connected words, or often only after the last. 44. Hi: The particle ‘hi’ is sometimes used in the sense of 'for', 'as for me', 'indeed' or 'certainly'.",
+      "text_vi": "43. Ca: Mạo từ (liên từ) ‘ca’ (và) đi sau mỗi từ để làm câu văn trở nên liên kết hơn. Đôi khi, nó chỉ theo sau một trong những từ đó, thường là từ cuối: Kodho ca māno ca = kodho māno ca. 44. Hi: Từ ghép ‘hi’ đôi khi dùng để diễn tả ý nghĩa ‘về phần (tôi)…’ hay ‘theo…, riêng đối với…’ (thật vậy).",
+      "examples": [
+        {
+          "pali": "Kodho ca māno ca",
+          "en": "anger and pride",
+          "vi": "sân hận và ngã mạn"
+        },
+        {
+          "pali": "kodho māno ca",
+          "en": "anger and pride",
+          "vi": "sân hận và ngã mạn"
+        },
+        {
+          "pali": "Ahaṃ kasāmi ca vapāmi ca",
+          "en": "I plough and sow",
+          "vi": "Tôi cày và gieo hạt"
+        },
+        {
+          "pali": "ahaṃ kasāmi vapāmi ca",
+          "en": "I plough and sow",
+          "vi": "Tôi cày và gieo hạt"
+        },
+        {
+          "pali": "Ahaṃ hi samaṇa kasāmi ca vapāmi ca",
+          "en": "as for me, O recluse, I plough and sow",
+          "vi": "về phần tôi, bạch Sa-môn, tôi cày và gieo hạt"
+        },
+        {
+          "pali": "Na hi so socati",
+          "en": "certainly he does not grieve",
+          "vi": "chắc chắn, anh ấy không sầu muộn"
+        }
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table_l13_vocative",
+      "caption_vi": "Biến cách Hô Cách (Vocative Case) của Danh từ Nam tánh",
+      "columns": [
+        "Căn từ (Stem)",
+        "Hô Cách Số ít",
+        "Hô Cách Số nhiều",
+        "Ý nghĩa"
+      ],
+      "rows": [
+        [
+          "Buddha",
+          "Buddha",
+          "Buddhā",
+          "Đức Phật"
+        ],
+        [
+          "muni",
+          "muni",
+          "munī",
+          "vị ẩn sĩ"
+        ],
+        [
+          "garu",
+          "garu",
+          "garū",
+          "thầy giáo"
+        ],
+        [
+          "senānī",
+          "senāni",
+          "senānī, senānino",
+          "vị tướng quân"
+        ],
+        [
+          "vidū",
+          "vidu",
+          "vidū",
+          "bậc trí"
+        ],
+        [
+          "go",
+          "go",
+          "gāvo",
+          "con bò"
+        ]
+      ]
+    },
+    {
+      "id": "table_l13_accusative",
+      "caption_vi": "Biến cách Đối Cách (Accusative Case) của Danh từ Nam tánh",
+      "columns": [
+        "Căn từ (Stem)",
+        "Đối Cách Số ít",
+        "Đối Cách Số nhiều",
+        "Ý nghĩa"
+      ],
+      "rows": [
+        [
+          "Buddha",
+          "Buddhaṃ",
+          "Buddhe",
+          "Đức Phật"
+        ],
+        [
+          "muni",
+          "muniṃ",
+          "munī, munayo",
+          "vị ẩn sĩ"
+        ],
+        [
+          "garu",
+          "garuṃ",
+          "garū, garavo",
+          "thầy giáo"
+        ],
+        [
+          "senānī",
+          "senāniṃ",
+          "senānī, senānino",
+          "vị tướng quân"
+        ],
+        [
+          "vidū",
+          "viduṃ",
+          "vidū, viduno",
+          "bậc trí"
+        ],
+        [
+          "go",
+          "gavaṃ, gāvaṃ, gāvuṃ",
+          "gāvo",
+          "con bò"
+        ]
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "v_l13_dhamma",
+      "pali": "dhamma",
+      "en": "doctrine, teaching, truth",
+      "vi": "kinh điển, lối sống, giáo pháp, chân lý",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l13_adhamma",
+      "pali": "adhamma",
+      "en": "unrighteousness, wrong doctrine",
+      "vi": "phi pháp, tà pháp, lối sống hèn hạ",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l13_kodha",
+      "pali": "kodha",
+      "en": "anger, wrath",
+      "vi": "phẫn nộ, sân hận",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l13_niraya",
+      "pali": "niraya",
+      "en": "hell, purgatory",
+      "vi": "địa ngục, cõi dữ, cõi ác",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l13_ratthapala",
+      "pali": "Raṭṭhapāla",
+      "en": "Raṭṭhapāla (proper name)",
+      "vi": "Tôn giả Raṭṭhapāla",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l13_kama",
+      "pali": "kāma",
+      "en": "pleasure, sensual pleasure",
+      "vi": "dục, dục lạc",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l13_mana",
+      "pali": "māna",
+      "en": "pride, conceit",
+      "vi": "ngã mạn",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l13_kulla",
+      "pali": "kulla",
+      "en": "raft",
+      "vi": "cái bè",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l13_pandita",
+      "pali": "paṇḍita",
+      "en": "wise man",
+      "vi": "bậc trí tuệ, bậc trí",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l13_brahmana",
+      "pali": "brāhmaṇa",
+      "en": "brahmin",
+      "vi": "người Bà-la-môn",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l13_mitta",
+      "pali": "mitta",
+      "en": "friend",
+      "vi": "người bạn",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l13_kumara",
+      "pali": "kumāra",
+      "en": "boy, prince",
+      "vi": "đứa bé trai",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l13_yakkha",
+      "pali": "yakkha",
+      "en": "ogre, demon",
+      "vi": "Dạ-xoa",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l13_samana",
+      "pali": "samaṇa",
+      "en": "recluse, monk",
+      "vi": "vị Sa-môn",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l13_pamada",
+      "pali": "pamāda",
+      "en": "negligence, carelessness",
+      "vi": "phóng dật, bất cẩn",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l13_sunakha",
+      "pali": "sunakha",
+      "en": "dog",
+      "vi": "con chó",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l13_vira",
+      "pali": "vīra",
+      "en": "hero, mighty man",
+      "vi": "người anh hùng, đại nhân",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l13_vihāra",
+      "pali": "vihāra",
+      "en": "monastery",
+      "vi": "tịnh xá",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l13_odana",
+      "pali": "odana",
+      "en": "boiled rice",
+      "vi": "cơm",
+      "pos": "noun",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l13_manusaka",
+      "pali": "mānusaka",
+      "en": "human",
+      "vi": "cõi người, thuộc nhân loại",
+      "pos": "adj",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l13_vata",
+      "pali": "vata",
+      "en": "alas, surely, indeed",
+      "vi": "than ôi, chắc chắn, thật sự",
+      "pos": "indeclinable",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l13_api",
+      "pali": "api",
+      "en": "also, even",
+      "vi": "cũng",
+      "pos": "indeclinable",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l13_musa",
+      "pali": "musā",
+      "en": "lie, falsehood",
+      "vi": "sự giả dối, nói dối",
+      "pos": "indeclinable",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l13_bhuñjati",
+      "pali": "bhuñjati",
+      "en": "eats, enjoys",
+      "vi": "ăn, thưởng thức",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l13_avajanati",
+      "pali": "avajānāti",
+      "en": "despises",
+      "vi": "khinh thường, phủ nhận",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l13_bhajati",
+      "pali": "bhajati",
+      "en": "associates with, follows",
+      "vi": "giao du, theo sau",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l13_jahati",
+      "pali": "jahāti",
+      "en": "abandons, gives up",
+      "vi": "từ bỏ, từ chối",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l13_pajahati",
+      "pali": "pajahati",
+      "en": "abandons",
+      "vi": "từ bỏ",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l13_vandati",
+      "pali": "vandati",
+      "en": "worships, pays homage",
+      "vi": "cung kính, đảnh lễ",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l13_vippajahati",
+      "pali": "vippajahati",
+      "en": "dispels, purges",
+      "vi": "xua tan, đuổi đi, từ bỏ",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l13_neti",
+      "pali": "neti",
+      "en": "leads, carries away",
+      "vi": "dẫn dắt, cầm đầu",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l13_nassati",
+      "pali": "nassati",
+      "en": "perishes, vanishes",
+      "vi": "hư hoại, biến mất, diệt vong",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l13_kilati",
+      "pali": "kīḷati",
+      "en": "plays",
+      "vi": "chơi đùa",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l13_parivajjeti",
+      "pali": "parivajjeti",
+      "en": "avoids",
+      "vi": "tránh xa, lánh khỏi",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l13_apabhavati",
+      "pali": "apadhāvati",
+      "en": "runs away",
+      "vi": "chạy khỏi",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l13_pivati",
+      "pali": "pivati",
+      "en": "drinks",
+      "vi": "uống",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l13_carati",
+      "pali": "carati",
+      "en": "walks, behaves, practices",
+      "vi": "du hành, cư xử, thực hành",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l13_ugganhati",
+      "pali": "uggaṇhāti",
+      "en": "learns, studies",
+      "vi": "học, nghiên cứu, tiếp thu",
+      "pos": "verb",
+      "source_verbatim": true
+    },
+    {
+      "id": "v_l13_bandhati",
+      "pali": "bandhati",
+      "en": "binds, ties",
+      "vi": "cột, buộc",
+      "pos": "verb",
+      "source_verbatim": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "e_l13_a_1",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Passāmi sadhane manusse.",
+      "answer_vi": "Tôi nhìn thấy những người giàu có.",
+      "answer_en": "I see rich men.",
+      "accepted_vi": [
+        "Tôi nhìn thấy những người giàu có."
+      ],
+      "accepted_en": [
+        "I see rich men."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l13_a_2",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Ahaṃ hi samaṇa kasāmi.",
+      "answer_vi": "Bạch Sa‑môn, về phần tôi, tôi cày.",
+      "answer_en": "As for me, O recluse, I plough.",
+      "accepted_vi": [
+        "Bạch Sa‑môn, về phần tôi, tôi cày.",
+        "Bạch Sa-môn, về phần tôi, tôi cày."
+      ],
+      "accepted_en": [
+        "As for me, O recluse, I plough.",
+        "For, O recluse, I plough."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l13_a_3",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Ehi tāta Raṭṭhapāla, bhuñja ca piva ca.",
+      "answer_vi": "Này con yêu Raṭṭhapāla, hãy đến đây, ăn và uống đi.",
+      "answer_en": "Come, dear Raṭṭhapāla, eat and drink.",
+      "accepted_vi": [
+        "Này con yêu Raṭṭhapāla, hãy đến đây, ăn và uống đi."
+      ],
+      "accepted_en": [
+        "Come, dear Raṭṭhapāla, eat and drink."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l13_a_4",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Uṭṭhehi Vīra.",
+      "answer_vi": "Hãy đứng lên, này đấng Anh hùng (Đại nhân).",
+      "answer_en": "Sand up / get up, O hero.",
+      "accepted_vi": [
+        "Hãy đứng lên, này đấng Anh hùng (Đại nhân).",
+        "Hãy đứng lên, này đấng Anh hùng."
+      ],
+      "accepted_en": [
+        "Sand up / get up, O hero.",
+        "Stand up / get up, O hero.",
+        "Stand up, O hero.",
+        "Get up, O hero.",
+        "Arise, O Hero."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l13_a_5",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Kodhaṃ jahe vippajaheyya mānaṃ.",
+      "answer_vi": "Nên từ bỏ sân hận và xua tan ngã mạn.",
+      "answer_en": "One should dispel wrath, and drive away conceit.",
+      "accepted_vi": [
+        "Nên từ bỏ sân hận và xua tan ngã mạn."
+      ],
+      "accepted_en": [
+        "One should dispel wrath, and drive away conceit.",
+        "One should abandon anger and conquer pride."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l13_a_6",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Nassati vata bho loko.",
+      "answer_vi": "Than ôi, này các bạn, thế giới sẽ bị diệt vong!",
+      "answer_en": "Alas, friends, the world will perish!",
+      "accepted_vi": [
+        "Than ôi, này các bạn, thế giới sẽ bị diệt vong!"
+      ],
+      "accepted_en": [
+        "Alas, friends, the world will perish!",
+        "Alas! Sirs, the world will perish!"
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l13_a_7",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Paṇḍitaṃ nāvajānāmi.",
+      "answer_vi": "Tôi không khinh thường bậc trí.",
+      "answer_en": "I do not despise the wise one.",
+      "accepted_vi": [
+        "Tôi không khinh thường bậc trí."
+      ],
+      "accepted_en": [
+        "I do not despise the wise one.",
+        "I do not despise a wise man."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l13_a_8",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Na bhaje pāpake mitte.",
+      "answer_vi": "(Con) Đừng giao du (theo) những bạn xấu ác.",
+      "answer_en": "Don’t follow (associate with) bad friends.",
+      "accepted_vi": [
+        "(Con) Đừng giao du (theo) những bạn xấu ác.",
+        "Đừng giao du những bạn xấu ác."
+      ],
+      "accepted_en": [
+        "Don’t follow (associate with) bad friends.",
+        "Don't follow (associate with) bad friends.",
+        "Don’t follow bad friends.",
+        "Don't follow bad friends.",
+        "Do not associate with bad friends."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l13_a_9",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Bhuñja mānusake kāme.",
+      "answer_vi": "Ngươi cứ thụ hưởng các dục lạc cõi người đi.",
+      "answer_en": "Enjoy human pleasures.",
+      "accepted_vi": [
+        "Ngươi cứ thụ hưởng các dục lạc cõi người đi."
+      ],
+      "accepted_en": [
+        "Enjoy human pleasures."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l13_a_10",
+      "part": "a",
+      "kind": "translate_pali_to_en",
+      "given": "Adhammo nirayaṃ neti.",
+      "answer_vi": "Phi pháp (bất chánh) dẫn đến địa ngục (cõi khổ).",
+      "answer_en": "Unrighteousness (injustice) leads to doom (miserable state).",
+      "accepted_vi": [
+        "Phi pháp (bất chánh) dẫn đến địa ngục (cõi khổ).",
+        "Phi pháp dẫn đến địa ngục."
+      ],
+      "accepted_en": [
+        "Unrighteousness (injustice) leads to doom (miserable state).",
+        "Unrighteousness leads to doom.",
+        "Unrighteousness leads to hell."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l13_b_1",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Những người đàn ông(mọi người) buộc cái bè.",
+      "given_en": "Men bind a raft.",
+      "accepted_pali": [
+        "Manussā kullaṃ bandhanti."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l13_b_2",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Này bạn, hãy đoạn trừ các dục.",
+      "given_en": "O friend, abandon sense-pleasures.",
+      "accepted_pali": [
+        "Bho, kāme pajaha (jaha, jahāhi, pajahāhi).",
+        "Bho, kāme pajaha.",
+        "Bho kāme pajaha."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l13_b_3",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Này Bà‑la‑môn, ông đã già.",
+      "given_en": "O brahmin, you are old.",
+      "accepted_pali": [
+        "Brāmhaṇa, tvaṃ jiṇṇo’si.",
+        "Brāhmaṇa, tvaṃ jiṇṇo’si."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l13_b_4",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Này Suvīra, (con) hãy đi đến đó.",
+      "given_en": "O Suvīra, go there.",
+      "accepted_pali": [
+        "He suvīra, tattha (tahiṃ, tatra) gaccha (gacchāhi).",
+        "He suvīra, tattha gaccha."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l13_b_5",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Người ta không nên theo (thực hành) lối sống hèn hạ (phi pháp).",
+      "given_en": "One should not follow unrighteousness.",
+      "accepted_pali": [
+        "Adhammaṃ na careyya, (hīnaṃ dhammaṃ na seveyya).",
+        "Adhammaṃ na careyya."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l13_b_6",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Anh ấy tránh xa con chó dữ.",
+      "given_en": "He avoids the fierce dog.",
+      "accepted_pali": [
+        "So caṇḍaṃ sunakhaṃ parivajjeti."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l13_b_7",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Chúng ta có thể / nên cung kính Đức Phật.",
+      "given_en": "We would worship the Buddha.",
+      "accepted_pali": [
+        "Mayaṃ Buddhaṃ vandeyyāma."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l13_b_8",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Này bạn, chúng ta hãy đi đến tịnh xá bây giờ.",
+      "given_en": "O friend, let us go to the monastery now.",
+      "accepted_pali": [
+        "He mitta, idāni mayaṃ vihāraṃ gacchāma."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l13_b_9",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Vị ẩn sĩ đã thuyết Pháp ở đó và trở về đây.",
+      "given_en": "The sage expounded the doctrine there and came here.",
+      "accepted_pali": [
+        "Muni tatra dhammaṃ desetvā idha āgacchi."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l13_b_10",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Người đàn ông nấu cơm và ăn.",
+      "given_en": "The man cooks rice and eats.",
+      "accepted_pali": [
+        "Puriso odanaṃ pacitvā bhuñjati."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l13_b_11",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Này các bé trai, hãy đi lại đây, ăn, uống và hãy vui chơi.",
+      "given_en": "Boys, come here, eat, drink and play.",
+      "accepted_pali": [
+        "He kumārā (bhavanto kumārā) idha āgacchatha, bhuñjitvā pivitvā ca kīḷatha (bhuñjatha, pivatha kīḷatha ca).",
+        "He kumārā idha āgacchatha, bhuñjitvā pivitvā ca kīḷatha."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l13_b_12",
+      "part": "b",
+      "kind": "translate_en_to_pali",
+      "given_vi": "Chúng ta không thể đi đến làng bây giờ được đâu.",
+      "given_en": "We cannot go to the village now.",
+      "accepted_pali": [
+        "Idāni mayaṃ gāmaṃ gantuṃ na sakkoma (na sakkunāma).",
+        "Idāni mayaṃ gāmaṃ gantuṃ na sakkoma."
+      ],
+      "key_status": "book"
+    },
+    {
+      "id": "e_l13_c_1",
+      "part": "c",
+      "kind": "answer_in_pali",
+      "given": "Ko idāni tatra dhammaṃ deseti?",
+      "prompt_vi": "Trả lời bằng tiếng Pāḷi:",
+      "answer": "Thero idāni tatra dhammaṃ deseti.",
+      "key_status": "book"
+    },
+    {
+      "id": "e_l13_c_2",
+      "part": "c",
+      "kind": "answer_in_pali",
+      "given": "Kiṃ tumhe ajja vihāraṃ na gacchittha?",
+      "prompt_vi": "Trả lời bằng tiếng Pāḷi:",
+      "answer": "Āma, mayaṃ ajja vihāraṃ gacchimhā, (na hi, mayaṃ ajja vihāraṃ na gacchimhā).",
+      "key_status": "book"
+    },
+    {
+      "id": "e_l13_c_3",
+      "part": "c",
+      "kind": "answer_in_pali",
+      "given": "Ahaṃ hi idha vasitvā dhammaṃ uggaṇhāmi, tumhe atra kiṃ karotha?",
+      "prompt_vi": "Trả lời bằng tiếng Pāḷi:",
+      "answer": "Mayaṃ atra vasitva kasāma ca vapāma ca.",
+      "key_status": "book"
+    },
+    {
+      "id": "e_l13_c_4",
+      "part": "c",
+      "kind": "answer_in_pali",
+      "given": "Kiṃ tumhe kumārā idha vasitvā dhammaṃ uggaṇhituṃ na icchatha?",
+      "prompt_vi": "Trả lời bằng tiếng Pāḷi:",
+      "answer": "Mayaṃ idha vasitvā dhammaṃ uggaṇhituṃ icchāma (na icchāma, na sakkoma).",
+      "key_status": "book"
+    },
+    {
+      "id": "e_l13_c_5",
+      "part": "c",
+      "kind": "answer_in_pali",
+      "given": "Api nu tumhe tatra ahiṃ passatha?",
+      "prompt_vi": "Trả lời bằng tiếng Pāḷi:",
+      "answer": "Na hi, mayaṃ tatra ahiṃ na passāma (āma, mayaṃ tatra ahiṃ passāma).",
+      "key_status": "book"
+    },
+    {
+      "id": "e_l13_c_6",
+      "part": "c",
+      "kind": "answer_in_pali",
+      "given": "Api tvaṃ yakkhaṃ disvā bhāyi?",
+      "prompt_vi": "Trả lời bằng tiếng Pāḷi:",
+      "answer": "Ahaṃ na bhāyiṃ.",
+      "key_status": "book"
+    },
+    {
+      "id": "e_l13_c_7",
+      "part": "c",
+      "kind": "answer_in_pali",
+      "given": "Kiṃ ajja mayaṃ garuṃ passituṃ tahiṃ gacchissāma?",
+      "prompt_vi": "Trả lời bằng tiếng Pāḷi:",
+      "answer": "Āma, gacchissāma.",
+      "key_status": "book"
+    },
+    {
+      "id": "e_l13_c_8",
+      "part": "c",
+      "kind": "answer_in_pali",
+      "given": "Kuhiṃ so gāvaṃ neti?",
+      "prompt_vi": "Trả lời bằng tiếng Pāḷi:",
+      "answer": "So gāvaṃ gāmaṃ (vajaṃ) neti, (ahaṃ na jānāmi).",
+      "key_status": "book"
+    },
+    {
+      "id": "e_l13_c_9",
+      "part": "c",
+      "kind": "answer_in_pali",
+      "given": "Kutra idāni senāni ca kumārā ca gacchanti?",
+      "prompt_vi": "Trả lời bằng tiếng Pāḷi:",
+      "answer": "Idāni senānī ca kumārā ca gāmaṃ (pāsādaṃ) gacchanti.",
+      "key_status": "book"
+    },
+    {
+      "id": "e_l13_c_10",
+      "part": "c",
+      "kind": "answer_in_pali",
+      "given": "Kaṃ disvā bhāyitvā kumārā tato apadhāvanti?",
+      "prompt_vi": "Trả lời bằng tiếng Pāḷi:",
+      "answer": "Caṇḍaṃ sunakhaṃ (gajaṃ, vyagghaṃ) disvā te tato apadhāvanti.",
+      "key_status": "book"
+    }
+  ],
+  "drills": [
+    {
+      "id": "d_l13_table_voc",
+      "kind": "table_fill",
+      "source": "table:table_l13_vocative"
+    },
+    {
+      "id": "d_l13_table_acc",
+      "kind": "table_fill",
+      "source": "table:table_l13_accusative"
+    },
+    {
+      "id": "d_l13_match",
+      "kind": "vocab_match",
+      "pairs": 6
+    },
+    {
+      "id": "d_l13_recall",
+      "kind": "vocab_recall",
+      "direction": "en_to_pali"
+    },
+    {
+      "id": "d_l13_memory",
+      "kind": "memory_hide",
+      "text": "Passāmi sadhane manusse Ehi tāta Raṭṭhapāla bhuñja ca piva ca"
+    }
+  ]
+}

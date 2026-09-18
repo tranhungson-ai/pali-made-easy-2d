@@ -15,7 +15,7 @@ const Punna := preload("res://scripts/systems/punna.gd")
 const Strings := preload("res://scripts/l10n/strings_vi.gd")
 const DesignTokens := preload("res://scripts/ui/design_tokens.gd")
 
-@export var lesson_number: int = 0
+@export var lesson_number: int = -1
 ## Optional: a specific table id. Empty means "the lesson's first table".
 @export var table_id: String = ""
 
@@ -39,8 +39,8 @@ var _progress: Label
 
 
 func _ready() -> void:
-	if lesson_number <= 0:
-		lesson_number = GameState.pending_lesson if GameState.pending_lesson > 0 \
+	if lesson_number < 0:
+		lesson_number = GameState.pending_lesson if GameState.pending_lesson >= 0 \
 				else GameState.max_unlocked_lesson()
 	_pick_table()
 	_build_ui()

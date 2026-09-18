@@ -17,7 +17,7 @@ const DesignTokens := preload("res://scripts/ui/design_tokens.gd")
 
 const ITEMS_PER_ROUND := 6
 
-@export var lesson_number: int = 0
+@export var lesson_number: int = -1
 ## "recall" or "match"
 @export var mode: String = "recall"
 
@@ -46,8 +46,8 @@ var _title: Label
 
 
 func _ready() -> void:
-	if lesson_number <= 0:
-		lesson_number = GameState.pending_lesson if GameState.pending_lesson > 0 \
+	if lesson_number < 0:
+		lesson_number = GameState.pending_lesson if GameState.pending_lesson >= 0 \
 				else GameState.max_unlocked_lesson()
 	_pick_items()
 	_build_ui()

@@ -46,8 +46,10 @@ var srs: Dictionary = {}                     ## vocab id -> {box,due,seen,right}
 var current_region: String = DEFAULT_REGION
 var player_position: Vector2 = Vector2.ZERO
 var last_drill_id: String = ""
+## Sentinel value indicating no pending lesson has been chosen in the world.
+const UNSET_LESSON: int = -1
 ## Lesson picked in the world; DrillHost uses it when none is set explicitly.
-var pending_lesson: int = 0
+var pending_lesson: int = UNSET_LESSON
 ## Exercise kind filter set before opening DrillHost (e.g. "cloze"); empty means no filter.
 var pending_kind_filter: String = ""
 
@@ -262,6 +264,7 @@ func to_dict() -> Dictionary:
 		"player_position": [player_position.x, player_position.y],
 		"last_drill_id": last_drill_id,
 		"pending_lesson": pending_lesson,
+		"pending_sentinel": true,
 		"pending_kind_filter": pending_kind_filter,
 	}
 
@@ -288,7 +291,14 @@ func from_dict(data: Dictionary) -> void:
 	if typeof(pos) == TYPE_ARRAY and (pos as Array).size() == 2:
 		player_position = Vector2(float(pos[0]), float(pos[1]))
 	last_drill_id = String(data.get("last_drill_id", ""))
-	pending_lesson = int(data.get("pending_lesson", 0))
+	if data.has("pending_sentinel"):
+		pending_lesson = int(data.get("pending_lesson", UNSET_LESSON))
+	else:
+		# Migration: old saves used 0 as "unset" because lesson 0 had no NPC.
+		# A stored value <= 0 maps to UNSET_LESSON (-1), while positive values
+		# (lessons 1..15) are preserved.
+		var raw_pending: int = int(data.get("pending_lesson", 0))
+		pending_lesson = raw_pending if raw_pending > 0 else UNSET_LESSON
 	pending_kind_filter = String(data.get("pending_kind_filter", ""))
 	progress_changed.emit()
 	punna_changed.emit(punna.total, 0, "")
