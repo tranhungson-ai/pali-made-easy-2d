@@ -353,14 +353,30 @@ python tools/pali_extract/validate_content.py --lessons 0 1 2 3 4 5
 cp vercel.json build/web/vercel.json && cd build/web && vercel deploy --prod --yes
 # kiểm chứng bản live khớp bản local: curl -sI .../index.pck | grep -i content-length
 # deploy backend
-gcloud run deploy pali-api --source backend --region asia-southeast1 --project pali-made-easy --set-env-vars "..."
+gcloud run deploy pali-api --source backend --region asia-southeast1 --project pali-made-easy \n  --update-env-vars "^@^GRADE_LLM_OR_MODELS=model-a:free,model-b:free"   # xem cảnh báo bên dưới
 ```
 
 **Cảnh báo về `--set-env-vars`/`--update-env-vars`:** gcloud tách danh sách bằng
 dấu phẩy, mà `GRADE_LLM_OR_MODELS` **có dấu phẩy trong giá trị** — truyền kiểu
-đó sẽ âm thầm tách thành hai biến rác và tầng OpenRouter không chạy. Dùng
-`--env-vars-file <yaml>` (liệt kê đủ mọi biến, vì cờ này thay thế toàn bộ env),
-và xoá file ngay sau khi deploy vì nó chứa secret.
+đó sẽ âm thầm tách thành hai biến rác và tầng OpenRouter không chạy.
+
+**Cách đúng (đã dùng ở PR #9, không cần file tạm chứa secret):** đặt delimiter
+tuỳ chỉnh bằng tiền tố `^X^` — gcloud dùng `X` thay dấu phẩy để ngăn cách **các
+biến**, nên dấu phẩy **trong giá trị** được giữ nguyên:
+
+```bash
+gcloud run deploy pali-api --source backend --region asia-southeast1 \
+  --project pali-made-easy \
+  --update-env-vars "^@^GRADE_LLM_OR_MODELS=nex-agi/nex-n2.5-pro:free,inclusionai/ling-3.0-flash-sante:free"
+```
+
+`--update-env-vars` chỉ đụng đúng biến được nêu, giữ nguyên các biến còn lại —
+khác `--set-env-vars`/`--env-vars-file` là **thay toàn bộ** env. Sau deploy luôn
+verify lại: `gcloud run services describe ... --format=json` rồi đếm số env var
+và kiểm tra không có biến rác (13 biến là đúng hiện nay).
+
+Chỉ dùng `--env-vars-file <yaml>` khi thật sự cần thay cả loạt; khi đó phải liệt
+kê **đủ mọi biến** và **xoá file ngay sau khi deploy** vì nó chứa secret.
 
 ## 7. Việc kế tiếp (priority order)
 
