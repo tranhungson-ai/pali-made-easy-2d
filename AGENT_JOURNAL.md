@@ -247,6 +247,40 @@ UI 100% tiếng Việt. Repo: `D:\Project\Godot-Game` (git `main`, private GitHu
      tuyên bố nhưng hẹp hơn cái tên. `ERR_SAVE_FAILED` vẫn chưa dùng; `_sign_in_requested`
      vẫn không bao giờ được gán `true` nên poll GIS token là dead code (cả hai có trước).
 
+14. **Đảo chuỗi chấm LLM, và loại model chấm sai thành đúng (PR #9, merge `cb96776`):**
+   - **Thứ tự mới:** OpenRouter → OpenCode (`deepseek-v4.1-flash`) → qwen. Lý do: qwen
+     cạn quota, nên mỗi request tới tầng 2 tốn một round-trip thất bại trước khi rơi
+     xuống model trả lời được. Thay đổi nằm ở `backend/src/grade.ts`.
+   - **Spike đo 4 model trước khi viết code** (36 mẫu/model, đúng system prompt và
+     payload của backend):
+     | model | JSON hợp lệ | verdict đúng | latency median |
+     |---|---|---|---|
+     | `nex-agi/nex-n2.5-pro:free` | 36/36 | **36/36** | 2.4s |
+     | `inclusionai/ling-3.0-flash-sante:free` | 36/36 | 31/36 | 2.2s |
+     | `nex-agi/nex-n2.5-mini:free` | 32/36 | **18/36** | 1.8s |
+     | `dots-studio/dots-3-note-preview:free` | 1/8 | 1/8 | 13.1s |
+   - **`nex-n2.5-mini` đang là model dự phòng trong production và chấm sai.** Với
+     "Con chó đang chạy ngoài sân." so đáp án "Ông ấy trú ngụ trong tịnh xá.", 12 lần
+     chạy cho ra **2 lần `correct`, 4 lần `almost`** — học viên sai hoàn toàn mà được
+     khen. `dots-3-note-preview` trả chuỗi **rỗng** 7/8 lần. Cả hai bị loại.
+     `GRADE_LLM_OR_MODELS` nay = `nex-agi/nex-n2.5-pro:free,inclusionai/ling-3.0-flash-sante:free`.
+     **Không truy hồi được** nex-mini đã chấm bao nhiêu câu sai: backend không log
+     provider trước thay đổi này.
+   - **Thêm log `[grade] served by <tier> <model>`** ở cả ba tầng — đây là instrument
+     duy nhất chứng minh tầng nào phục vụ, vì failover im lặng khiến việc đảo thứ tự
+     không kiểm chứng được ngoài production. Log **không** chạm key, nội dung request,
+     hay câu trả lời của model.
+   - **Guard 503 ở `routes.ts` chỉ kiểm hai key đầu** — với OpenRouter lên tầng 1, một
+     deployment chỉ có `GRADE_LLM_OR_API_KEY` sẽ trả 503 dù chấm được. Đã bổ sung.
+   - **Review `ACCEPT`**, tái hiện độc lập thứ tự bằng stub `fetch`: baseline
+     `opencode → qwen`, candidate `openrouter ×2 → opencode → qwen`; early return của
+     OpenRouter không rò sang tầng sau; `x-opencode-session` chỉ còn ở OpenCode.
+   - **Deploy `--update-env-vars "^@^GRADE_LLM_OR_MODELS=..."`** — delimiter `^@^` để
+     gcloud không tách giá trị chứa dấu phẩy. Đã verify: 13 env var, không có biến rác.
+   - **Ghi nhận (Minor advisory):** không có log khi **mọi** tầng fail, nên "chuỗi rơi
+     hết" không phân biệt được với "log hỏng". Thêm `console.log('[grade] all tiers
+     failed')` trước `return null` sẽ đóng lại.
+
 ## 4. Cấu trúc repo quan trọng
 
 ```
