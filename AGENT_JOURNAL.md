@@ -213,7 +213,41 @@ UI 100% tiếng Việt. Repo: `D:\Project\Godot-Game` (git `main`, private GitHu
      chứ không mở; nên chọn bài chưa xong **có** cloze, hoặc top-up như
      `word_order_drill._pick_items()`.
 
+13. **Thông báo lỗi save không bị xoá, và trạm điền từ mở được cho người mới (PR #8, merge `d1b058c`):**
+   - **Hai món nợ của PR #7.** `_on_continue()` đặt thông báo lỗi rồi gọi `_refresh()`
+     — mà `_refresh()` ghi đè `Status.text`; và trạm cloze rơi vào Bài 1 (sinh **0** câu
+     cloze) nên chỉ hiện toast. Chủ dự án chọn: trạm mở **bài ready thấp nhất chưa xong
+     mà có cloze**, phiên chơi một bài, không top-up từ bài khác.
+   - **Đảo hai dòng là chưa đủ — review bắt được.** `_on_sync_state_changed` →
+     `_refresh()` ghi lại `Status` khi có callback cloud đang bay, và bản web tự khởi
+     động một cái trong `_ready()`. Đo được ở bản trung gian: `status_after` = thông báo
+     lỗi, `status_after_sync` = chuỗi tóm tắt trở lại. Nay thông báo nằm trong field
+     `_notice` mà `_refresh()` áp lại, và **mọi writer của `Status.text` đều sở hữu
+     `_notice`**.
+   - **Assertion tự chứng nhận rỗng.** `corrupt_recovery_visible` cũ là
+     `not Status.text.is_empty()` — luôn đúng vì `_refresh()` luôn ghi tóm tắt. Nay so
+     nội dung với `Strings.t(Strings.ERR_SAVE_LOAD_FAILED)`, chuỗi đưa vào
+     `strings_vi.gd:113` nên probe không còn chứa tiếng Việt. Đúng thứ tự + sai chữ
+     trước đây **xanh**, nay đỏ (exit 1).
+   - **Vòng phải REPLAN_OR_SPLIT.** Remediation đầu sửa Minor 4 bằng cách thay
+     `completed_lessons.clear()` bằng một phép tự gán — no-op — nên Test C mất trạng thái
+     "người mới" mà comment của nó vẫn khẳng định, và **thừa hưởng** trạng thái từ thứ tự
+     chạy (hiện rỗng chỉ vì `qa_no_repeat()` tình cờ kết thúc bằng `reset_progress()`).
+     Review đo hệ quả: với `{1,2,3,4,5}` thừa hưởng, `fallback_lesson()` trả 6 — bài
+     **có** cloze — nên bản pick hỏng mở được trạm và probe **PASS, exit 0**; đúng cái
+     regression nhánh này sinh ra để chặn đi qua an toàn. Control route
+     `REPLAN_OR_SPLIT`, chủ dự án duyệt vòng mới; instrument quyết định chạy cả hai
+     chiều: trước `9898572` PASS exit 0 → sau `a9148da` FAIL exit 1.
+   - **Ba vòng review, một reviewer độc lập:** CHANGES_REQUESTED → CHANGES_REQUESTED
+     (reviewer tự rút lại Minor 4 cũ của chính nó là yếu) → **ACCEPT**. `world.gd` được
+     xác nhận byte-identical với candidate đã accept — implementer có sửa tạm file này
+     để dựng mutation rồi `git checkout`, nên đây là thứ đáng kiểm riêng.
+   - **Ghi nhận, không sửa:** `status_not_resurrected` chứng nhận đường failed-path,
+     không chứng nhận "câu trả lời bảng xếp hạng còn trên màn hình" — đúng với điều nó
+     tuyên bố nhưng hẹp hơn cái tên. `ERR_SAVE_FAILED` vẫn chưa dùng; `_sign_in_requested`
+     vẫn không bao giờ được gán `true` nên poll GIS token là dead code (cả hai có trước).
 
+## 4. Cấu trúc repo quan trọng
 
 ```
 scenes/            Boot.tscn (main), ui/MainMenu.tscn + Journal, world/World,
