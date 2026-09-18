@@ -795,7 +795,7 @@ func qa_world() -> Dictionary:
 
 		# C. Brand-new player with pending_lesson unset reaches cloze station
 		var saved_completed: Dictionary = GameState.completed_lessons.duplicate()
-		GameState.completed_lessons = saved_completed
+		GameState.completed_lessons.clear()
 		GameState.pending_lesson = GameState.UNSET_LESSON
 		GameState.pending_kind_filter = ""
 		cloze_fresh_dest = String(world._activate(cloze_npc))
@@ -813,6 +813,8 @@ func qa_world() -> Dictionary:
 		cloze_fallback_opens = cloze_fresh_dest == "res://scenes/drills/DrillHost.tscn" \
 				and cloze_fresh_kind_set \
 				and cloze_fresh_queue_size > 0
+		GameState.completed_lessons = saved_completed
+		GameState.save_progress()
 
 		wo_dest = String(world._activate(wo_npc))
 		fc_dest = String(world._activate(fc_npc))
@@ -1257,6 +1259,22 @@ func qa_lesson_bound() -> Dictionary:
 	SaveSystem.delete_save()
 	var corrupt_save_handled := corrupt_allows_start and corrupt_continue_disabled and corrupt_recovery_visible and corrupt_notice_survives_refresh
 
+	# Prove leaderboard handlers clear _notice so stale error is never resurrected (Minor #2):
+	var leaderboard_clears_notice := false
+	if menu_scene_res != null:
+		var m_lb = menu_scene_res.instantiate()
+		add_child(m_lb)
+		m_lb.set("_notice", Strings.t(Strings.ERR_SAVE_LOAD_FAILED))
+		m_lb._on_leaderboard_loaded([{"email": "qa@example.com", "punna_total": 10, "lessons_completed": 2}])
+		var notice_cleared_on_loaded: bool = String(m_lb.get("_notice")).is_empty()
+		m_lb.set("_notice", Strings.t(Strings.ERR_SAVE_LOAD_FAILED))
+		m_lb._on_leaderboard_failed("network error")
+		var notice_cleared_on_failed: bool = String(m_lb.get("_notice")).is_empty()
+		m_lb._refresh()
+		var status_not_resurrected: bool = (m_lb.get_node("Center/VBox/Status") as Label).text != Strings.t(Strings.ERR_SAVE_LOAD_FAILED)
+		leaderboard_clears_notice = notice_cleared_on_loaded and notice_cleared_on_failed and status_not_resurrected
+		m_lb.queue_free()
+
 	# Fully-progressed player opening drill with unset pending_lesson -> falls back to max_ready
 	for n in ContentDB.ready_numbers:
 		GameState.complete_lesson(n)
@@ -1307,6 +1325,7 @@ func qa_lesson_bound() -> Dictionary:
 		"menu_wipe_prevented": menu_wipe_prevented,
 		"corrupt_save_handled": corrupt_save_handled,
 		"corrupt_notice_survives_refresh": corrupt_notice_survives_refresh,
+		"leaderboard_clears_notice": leaderboard_clears_notice,
 		"status_after": status_after,
 		"status_after_sync": status_after_sync,
 		"selected_lesson": selected_lesson,
@@ -1556,6 +1575,7 @@ func qa_run_lesson_bound() -> bool:
 			and bool(lb["unready_guarded"]) \
 			and bool(lb["menu_wipe_prevented"]) \
 			and bool(lb["corrupt_save_handled"]) \
+			and bool(lb.get("leaderboard_clears_notice", false)) \
 			and bool(lb["drill_lesson_ready"]) \
 			and bool(lb["drill_queue_non_empty"]) \
 			and bool(lb.get("lesson_0_opens_lesson_0", false))

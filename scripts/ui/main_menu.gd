@@ -175,6 +175,7 @@ func _on_continue() -> void:
 		_notice = Strings.t(Strings.ERR_SAVE_LOAD_FAILED)
 		_refresh()
 		return
+	_notice = ""
 	_enter_game()
 
 
@@ -198,6 +199,7 @@ func _on_leaderboard() -> void:
 
 
 func _on_leaderboard_loaded(entries: Array) -> void:
+	_notice = ""
 	if entries.is_empty():
 		$Center/VBox/Status.text = "Bảng xếp hạng: chưa có ai đồng bộ"
 		return
@@ -227,6 +229,7 @@ func _on_leaderboard_loaded(entries: Array) -> void:
 
 
 func _on_leaderboard_failed(reason: String) -> void:
+	_notice = ""
 	$Center/VBox/Status.text = "Bảng xếp hạng: chưa tải được (%s)" % reason
 
 
