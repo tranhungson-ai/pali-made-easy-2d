@@ -233,37 +233,37 @@ func _place_npc(meta_kind: String, posture: String, robe_color: Color, pos: Vect
 func _build_places() -> void:
 	# Six visually distinct character archetypes across postures and robe colors:
 	# 0. Acariya (lesson 0): anjali, warm saffron robe (welcoming newcomer at spawn)
-	_place_npc("npc", "npc_anjali", Color(0.94, 0.58, 0.16), Vector2(0, -160), "Ācariya - GIỚI THIỆU — Mẫu tự", 0, false, "acariya")
+	_place_npc("npc", "npc_anjali", Color(0.94, 0.58, 0.16), Vector2(0, -160), "Ācariya - Bài 0 — Mẫu tự", 0, false, "acariya")
 	# 1. Acariya (lesson 1): anjali, saffron robe
-	_place_npc("npc", "npc_anjali", Color(0.95, 0.55, 0.15), Vector2(-960, -220), "Acariya - Bài 1", 1, false, "acariya")
+	_place_npc("npc", "npc_anjali", Color(0.95, 0.55, 0.15), Vector2(-960, -220), "Acariya - Bài 1 — Hiện Tại", 1, false, "acariya")
 	# 2. Bhikkhu (lesson 2): bowl, ochre robe
-	_place_npc("npc", "npc_bowl", Color(0.80, 0.40, 0.10), Vector2(-420, -180), "Bhikkhu - Bài 2", 2, false, "bhikkhu")
+	_place_npc("npc", "npc_bowl", Color(0.80, 0.40, 0.10), Vector2(-420, -180), "Bhikkhu - Bài 2 — Hiện Tại", 2, false, "bhikkhu")
 	# 3. Upasaka (lesson 3): standing, white attire (lay follower)
-	_place_npc("npc", "npc", Color(0.95, 0.95, 0.95), Vector2(-420, 180), "Upasaka - Bài 3", 3, true, "upasaka")
+	_place_npc("npc", "npc", Color(0.95, 0.95, 0.95), Vector2(-420, 180), "Upasaka - Bài 3 — Bất Quy Tắc", 3, true, "upasaka")
 	# 4. Samanera (lesson 4): anjali, pale saffron robe
-	_place_npc("npc", "npc_anjali", Color(0.96, 0.72, 0.28), Vector2(0, 180), "Sāmaṇera - Đại Từ Nhân Xưng", 4, false, "samanera")
+	_place_npc("npc", "npc_anjali", Color(0.96, 0.72, 0.28), Vector2(0, 180), "Sāmaṇera - Bài 4 — Đại Từ Nhân Xưng", 4, false, "samanera")
 	# 5. Bhikkhuni (lesson 5): seated meditation, reddish brown robe
-	_place_npc("npc", "npc_sit", Color(0.60, 0.25, 0.18), Vector2(420, 360), "Bhikkhunī - Thì Tương Lai", 5, false, "bhikkhuni")
+	_place_npc("npc", "npc_sit", Color(0.60, 0.25, 0.18), Vector2(420, 360), "Bhikkhunī - Bài 5 — Thì Tương Lai", 5, false, "bhikkhuni")
 	# 6. Acariya (lesson 6): anjali, bright saffron robe
-	_place_npc("npc", "npc_anjali", Color(0.92, 0.50, 0.12), Vector2(680, 500), "Ācariya - Mệnh Lệnh Cách", 6, false, "acariya")
+	_place_npc("npc", "npc_anjali", Color(0.92, 0.50, 0.12), Vector2(680, 500), "Ācariya - Bài 6 — Mệnh Lệnh Cách", 6, false, "acariya")
 	# 7. Bhikkhu (lesson 7): bowl, ochre robe
-	_place_npc("npc", "npc_bowl", Color(0.78, 0.38, 0.10), Vector2(940, 460), "Bhikkhu - Mong Mỏi Cách", 7, false, "bhikkhu")
+	_place_npc("npc", "npc_bowl", Color(0.78, 0.38, 0.10), Vector2(940, 460), "Bhikkhu - Bài 7 — Mong Mỏi Cách", 7, false, "bhikkhu")
 	# 8. Acariya elder (lesson 8): bowl, deep saffron robe
-	_place_npc("npc", "npc_bowl", Color(0.65, 0.26, 0.08), Vector2(1040, 240), "Ācariya - Thì Quá Khứ", 8, false, "acariya_elder")
+	_place_npc("npc", "npc_bowl", Color(0.65, 0.26, 0.08), Vector2(1040, 240), "Ācariya - Bài 8 — Thì Quá Khứ", 8, false, "acariya_elder")
 	# 9. Bhikkhuni (lesson 9): standing, dark terracotta robe
-	_place_npc("npc", "npc", Color(0.52, 0.22, 0.14), Vector2(980, 0), "Bhikkhunī - Phủ Định & Nghi Vấn", 9, false, "bhikkhuni")
+	_place_npc("npc", "npc", Color(0.52, 0.22, 0.14), Vector2(980, 0), "Bhikkhunī - Bài 9 — Phủ Định & Nghi Vấn", 9, false, "bhikkhuni")
 	# 10. Upasaka (lesson 10): standing, white attire (lay follower)
-	_place_npc("npc", "npc", Color(0.92, 0.90, 0.85), Vector2(1040, -240), "Upāsaka - Danh Từ Nam Tánh", 10, true, "upasaka")
+	_place_npc("npc", "npc", Color(0.92, 0.90, 0.85), Vector2(1040, -240), "Upāsaka - Bài 10 — Danh Từ Nam Tánh", 10, true, "upasaka")
 	# 11. Bhikkhu (lesson 11): bowl, ochre robe
-	_place_npc("npc", "npc_bowl", Color(0.76, 0.36, 0.09), Vector2(960, -480), "Bhikkhu - Chủ Ngữ", 11, false, "bhikkhu")
+	_place_npc("npc", "npc_bowl", Color(0.76, 0.36, 0.09), Vector2(960, -480), "Bhikkhu - Bài 11 — Chủ Ngữ", 11, false, "bhikkhu")
 	# 12. Samanera (lesson 12): anjali, pale saffron robe
-	_place_npc("npc", "npc_anjali", Color(0.97, 0.76, 0.32), Vector2(720, -520), "Sāmaṇera - Tính Từ", 12, false, "samanera")
+	_place_npc("npc", "npc_anjali", Color(0.97, 0.76, 0.32), Vector2(720, -520), "Sāmaṇera - Bài 12 — Tính Từ", 12, false, "samanera")
 	# 13. Upasaka (lesson 13): standing, white lay attire
-	_place_npc("npc", "npc", Color(0.90, 0.88, 0.82), Vector2(340, -520), "Upāsaka - Hô Cách", 13, true, "upasaka")
+	_place_npc("npc", "npc", Color(0.90, 0.88, 0.82), Vector2(340, -520), "Upāsaka - Bài 13 — Hô Cách", 13, true, "upasaka")
 	# 14. Bhikkhuni (lesson 14): seated meditation, reddish brown robe
-	_place_npc("npc", "npc_sit", Color(0.58, 0.24, 0.16), Vector2(60, -520), "Bhikkhunī - Sử Dụng & Xuất Xứ Cách", 14, false, "bhikkhuni")
+	_place_npc("npc", "npc_sit", Color(0.58, 0.24, 0.16), Vector2(60, -520), "Bhikkhunī - Bài 14 — Sử Dụng & Xuất Xứ Cách", 14, false, "bhikkhuni")
 	# 15. Acariya elder (lesson 15): bowl, deep saffron robe
-	_place_npc("npc", "npc_bowl", Color(0.62, 0.24, 0.07), Vector2(-380, -520), "Ācariya - Quá Khứ Phân Từ", 15, false, "acariya_elder")
+	_place_npc("npc", "npc_bowl", Color(0.62, 0.24, 0.07), Vector2(-380, -520), "Ācariya - Bài 15 — Quá Khứ Phân Từ", 15, false, "acariya_elder")
 	# Station 1: Acariya elder (cloze station): bowl, deep saffron robe
 	_place_npc("cloze", "npc_bowl", Color(0.70, 0.28, 0.08), Vector2(-220, -320), "Ācariya - Điền khuyết", 0, false, "acariya_elder")
 	# Station 2: Bhikkhuni (word order station): seated meditation, reddish brown robe
@@ -318,7 +318,8 @@ func _refresh() -> void:
 
 
 func _toast_msg(msg: String) -> void:
-	_toast.text = msg
+	if _toast != null:
+		_toast.text = msg
 	_toast_timer = 3.0
 
 
@@ -344,10 +345,11 @@ func _process(delta: float) -> void:
 func _activate(area: Node) -> String:
 	match String(area.get_meta("kind", "")):
 		"npc":
-			_talk(area)
-			return DrillScene
+			if _talk(area):
+				return DrillScene
+			return ""
 		"cloze":
-			var lesson := GameState.pending_lesson if GameState.pending_lesson >= 0 else GameState.max_unlocked_lesson()
+			var lesson := GameState.pending_lesson if GameState.pending_lesson >= 0 else GameState.fallback_lesson()
 			if not _has_cloze_exercises(lesson):
 				_toast_msg("Trạm điền từ chưa có bài tập cho Bài %d." % lesson)
 				return ""
@@ -381,22 +383,23 @@ func _activate(area: Node) -> String:
 
 
 ## Talking to a lesson NPC opens a study session for that lesson.
-func _talk(area: Node) -> void:
+func _talk(area: Node) -> bool:
 	var lesson := int(area.get_meta("lesson", 1))
 	if not GameState.is_lesson_unlocked(lesson):
-		_toast_msg("Bài %d chưa mở. Hoàn thành bài trước đã." % lesson)
-		return
+		_toast_msg("Bài %d chưa sẵn sàng." % lesson)
+		return false
 	GameState.pending_kind_filter = ""
 	GameState.pending_lesson = lesson
 	GameState.player_position = _player.position
 	GameState.save_progress()
 	if transition_scenes and get_tree() != null:
 		get_tree().change_scene_to_file(DrillScene)
+	return true
 
 
 ## Opens the cloze station with kind filter restriction set.
 func _cloze() -> void:
-	var lesson := GameState.pending_lesson if GameState.pending_lesson >= 0 else GameState.max_unlocked_lesson()
+	var lesson := GameState.pending_lesson if GameState.pending_lesson >= 0 else GameState.fallback_lesson()
 	if not _has_cloze_exercises(lesson):
 		_toast_msg("Trạm điền từ chưa có bài tập cho Bài %d." % lesson)
 		return

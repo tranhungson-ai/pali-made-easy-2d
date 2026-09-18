@@ -147,7 +147,9 @@ func _apply_style() -> void:
 
 func _refresh() -> void:
 	var vbox := $Center/VBox
-	vbox.get_node("Buttons/ContinueButton").disabled = not SaveSystem.has_save()
+	var has_save := GameState.has_usable_save()
+	vbox.get_node("Buttons/ContinueButton").disabled = not has_save
+	vbox.get_node("Buttons/StartButton").visible = not has_save
 
 	var parts: Array[String] = []
 	parts.append("%d bài học sẵn sàng" % ContentDB.ready_numbers.size())
@@ -159,6 +161,8 @@ func _refresh() -> void:
 
 
 func _on_start() -> void:
+	if GameState.has_usable_save():
+		return
 	GameState.reset_progress()
 	_enter_game()
 
@@ -166,6 +170,8 @@ func _on_start() -> void:
 func _on_continue() -> void:
 	if not GameState.load_progress():
 		printerr("[menu] Continue pressed but the save could not be loaded")
+		$Center/VBox/Status.text = "Không thể tải dữ liệu lưu. Bắt đầu bài học mới."
+		_refresh()
 		return
 	_enter_game()
 
@@ -245,6 +251,7 @@ func _process(_delta: float) -> void:
 
 func _on_sync_state_changed(_state: String) -> void:
 	_update_auth_ui()
+	_refresh()
 
 
 func _enter_game() -> void:
