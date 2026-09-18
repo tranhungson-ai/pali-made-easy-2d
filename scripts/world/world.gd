@@ -233,7 +233,7 @@ func _place_npc(meta_kind: String, posture: String, robe_color: Color, pos: Vect
 func _build_places() -> void:
 	# Six visually distinct character archetypes across postures and robe colors:
 	# 0. Acariya (lesson 0): anjali, warm saffron robe (welcoming newcomer at spawn)
-	_place_npc("npc", "npc_anjali", Color(0.94, 0.58, 0.16), Vector2(0, -160), "Ācariya - GIỚI THIỆU — Mẫu tự", 0, false, "acariya")
+	_place_npc("npc", "npc_anjali", Color(0.94, 0.58, 0.16), Vector2(0, -160), "Ācariya - Bài 0 — Mẫu tự", 0, false, "acariya")
 	# 1. Acariya (lesson 1): anjali, saffron robe
 	_place_npc("npc", "npc_anjali", Color(0.95, 0.55, 0.15), Vector2(-960, -220), "Acariya - Bài 1 — Hiện Tại", 1, false, "acariya")
 	# 2. Bhikkhu (lesson 2): bowl, ochre robe
