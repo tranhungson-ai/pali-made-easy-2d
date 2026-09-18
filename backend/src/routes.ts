@@ -80,7 +80,7 @@ router.get('/leaderboard', async (req: Request, res: Response): Promise<void> =>
 router.post(
   '/grade',
   (req: Request, res: Response, next: NextFunction) => {
-    if (!process.env.GRADE_LLM_API_KEY && !process.env.GRADE_LLM_FALLBACK_API_KEY) {
+    if (!process.env.GRADE_LLM_OR_API_KEY && !process.env.GRADE_LLM_API_KEY && !process.env.GRADE_LLM_FALLBACK_API_KEY) {
       res.status(503).json({ fallback: true });
       return;
     }
