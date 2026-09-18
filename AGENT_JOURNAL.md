@@ -1,6 +1,6 @@
 # AGENT JOURNAL — Pali Made Easy (bàn giao cho AI agent kế tiếp)
 
-> Cập nhật: 2026-09-18 (nhánh `dely/lessons-11-15-npc` đã merge vào `main` qua PR #5, merge commit `8e3bf36`; trước đó là PR #3 `7259d23`). Đọc file này trước khi làm bất kỳ việc gì —
+> Cập nhật: 2026-09-18 (PR #6 `abad621` — chấm đồng nghĩa + trạng thái đăng nhập; PR #5 `8e3bf36` — bài 11–15 + NPC; PR #3 `7259d23` — Sāvatthī). Đọc file này trước khi làm bất kỳ việc gì —
 > nó là hợp đồng hiện trạng + quy tắc bắt buộc. Văn phong Việt trộn thuật ngữ Anh là chủ đích.
 
 ## 1. Dự án là gì
@@ -151,6 +151,30 @@ UI 100% tiếng Việt. Repo: `D:\Project\Godot-Game` (git `main`, private GitHu
      262 px**, nên một overlap thật vẫn xanh; và `lesson_caption_keywords` là literal
      thủ công thứ hai phải bảo trì — thêm bài 16 hợp lệ vẫn làm gate đỏ, đúng loại lỗi
      mà việc suy `expected_lesson_npcs` từ ContentDB tồn tại để diệt.
+
+11. **Chấm đồng nghĩa tiếng Việt & trạng thái đăng nhập (PR #6, merge `abad621`):**
+   - **Bug chấm sai đồng nghĩa (một dòng).** `grading.gd:_gloss_variants` kiểm
+     `text.to_lower().contains(phrase)` nhưng `replace` trên **chuỗi gốc**, nên
+     `answer_vi` viết hoa đầu câu ("Ông ấy trú ngụ.") **không sinh được biến thể
+     nào** — người trả lời "Anh ấy trú ngụ." bị chấm `wrong`. Sửa: `lower.replace`.
+     Đo được: **737/737** hoán đổi đại từ trên 170 gloss chấm `correct`, và
+     **410/410** bài giữ nguyên exact/almost/wrong.
+   - **Trạng thái đăng nhập.** Chưa đăng nhập giờ được nhấn bằng token `son` kèm
+     một dòng nói rõ ích lợi (đăng nhập mở đường chấm dễ dãi hơn cho câu trả lời
+     tự do); đã đăng nhập hiện **email thật** (lưu trên `CloudSync.get_email()`,
+     không còn tự giải mã JWT hay với vào biến private). Email **không** vào save,
+     không vào log, không gửi lên server (canary test của review).
+   - **Hai gate mới, đã chứng minh biết đỏ:** `son`/`ground` + `son`/`surface`
+     vào `text_pairs` của `qa_palettes()` (7 → 9 cặp); và một case chấm đồng nghĩa
+     trong `qa_run_grading()` (`syn=correct/wrong`).
+   - **Quyết định sản phẩm (không đổi):** LLM **không** chấm mọi câu. Chỉ gọi khi
+     chấm cục bộ trả `wrong` **và** đã đăng nhập — nên người chưa đăng nhập vẫn
+     chơi trọn vẹn, chỉ không có LLM đỡ các câu diễn đạt tự do.
+   - **Ghi nhận chưa sửa:** khớp đại từ theo **substring** nên `'Họ đi học.'`
+     không nhận `'Bọn họ đi học.'` (đo được 0/737 hiện nay) — đổi sang khớp theo
+     ranh giới từ sẽ đổi hành vi cả bốn nhóm, cần thiết kế riêng. Và một ghi chú
+     hành vi: trao đổi `/auth/code` thất bại nay xoá phiên cũ còn hiệu lực
+     (tự phục hồi bằng một cú bấm), review xếp non-blocking.
 
 ## 4. Cấu trúc repo quan trọng
 
