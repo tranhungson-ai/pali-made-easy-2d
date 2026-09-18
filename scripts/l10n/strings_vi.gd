@@ -64,6 +64,7 @@ const ACTION_PAUSE := "action_pause"
 # --- errors ---
 const ERR_NO_CONTENT := "err_no_content"
 const ERR_SAVE_FAILED := "err_save_failed"
+const ERR_SAVE_LOAD_FAILED := "err_save_load_failed"
 
 const STRINGS := {
 	TITLE: "Pali Made Easy",
@@ -109,6 +110,7 @@ const STRINGS := {
 
 	ERR_NO_CONTENT: "Không tìm thấy nội dung bài học trong data/lessons.",
 	ERR_SAVE_FAILED: "Không lưu được tiến độ.",
+	ERR_SAVE_LOAD_FAILED: "Không thể tải dữ liệu lưu. Bắt đầu bài học mới.",
 }
 
 
