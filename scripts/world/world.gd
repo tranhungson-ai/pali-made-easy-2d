@@ -181,13 +181,14 @@ func _place(kind: String, pos: Vector2, caption: String, lesson: int = 0) -> Are
 
 	var label := Label.new()
 	label.text = caption
-	label.position = Vector2(-80, PlaceArt.LABEL_TOP)
-	label.size = Vector2(160, 24)
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.add_theme_font_size_override("font_size", 14)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	area.add_child(label)
-
 	add_child(area)
+
+	var label_w := maxf(160.0, label.get_minimum_size().x)
+	label.size = Vector2(label_w, 24)
+	label.position = Vector2(-label_w * 0.5, PlaceArt.LABEL_TOP)
 	return area
 
 
@@ -218,13 +219,14 @@ func _place_npc(meta_kind: String, posture: String, robe_color: Color, pos: Vect
 
 	var label := Label.new()
 	label.text = caption
-	label.position = Vector2(-80, PlaceArt.LABEL_TOP)
-	label.size = Vector2(160, 24)
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.add_theme_font_size_override("font_size", 14)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	area.add_child(label)
-
 	add_child(area)
+
+	var label_w := maxf(160.0, label.get_minimum_size().x)
+	label.size = Vector2(label_w, 24)
+	label.position = Vector2(-label_w * 0.5, PlaceArt.LABEL_TOP)
 	return area
 
 
@@ -345,7 +347,7 @@ func _activate(area: Node) -> String:
 			_talk(area)
 			return DrillScene
 		"cloze":
-			var lesson := GameState.pending_lesson if GameState.pending_lesson > 0 else GameState.max_unlocked_lesson()
+			var lesson := GameState.pending_lesson if GameState.pending_lesson >= 0 else GameState.max_unlocked_lesson()
 			if not _has_cloze_exercises(lesson):
 				_toast_msg("Trạm điền từ chưa có bài tập cho Bài %d." % lesson)
 				return ""
@@ -394,7 +396,7 @@ func _talk(area: Node) -> void:
 
 ## Opens the cloze station with kind filter restriction set.
 func _cloze() -> void:
-	var lesson := GameState.pending_lesson if GameState.pending_lesson > 0 else GameState.max_unlocked_lesson()
+	var lesson := GameState.pending_lesson if GameState.pending_lesson >= 0 else GameState.max_unlocked_lesson()
 	if not _has_cloze_exercises(lesson):
 		_toast_msg("Trạm điền từ chưa có bài tập cho Bài %d." % lesson)
 		return
@@ -464,7 +466,7 @@ func _memory() -> void:
 ## Open a study scene, resetting filters and remembering player position.
 func _go(scene_path: String) -> void:
 	GameState.pending_kind_filter = ""
-	GameState.pending_lesson = 0
+	GameState.pending_lesson = GameState.UNSET_LESSON
 	GameState.player_position = _player.position
 	GameState.save_progress()
 	if transition_scenes and get_tree() != null:

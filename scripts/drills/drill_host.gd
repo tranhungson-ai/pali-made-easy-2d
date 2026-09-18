@@ -18,7 +18,7 @@ const Strings := preload("res://scripts/l10n/strings_vi.gd")
 const DesignTokens := preload("res://scripts/ui/design_tokens.gd")
 
 ## Which lesson to drill. Defaults to the first unlocked lesson.
-@export var lesson_number: int = 0
+@export var lesson_number: int = -1
 ## Restrict to one exercise kind; empty means "all translatable items".
 @export var kind_filter: String = ""
 ## Longest session to serve; 0 means "everything in the pool". The pool now runs to
@@ -45,8 +45,8 @@ var _next_button: Button
 
 
 func _ready() -> void:
-	if lesson_number <= 0:
-		lesson_number = GameState.pending_lesson if GameState.pending_lesson > 0 else GameState.max_unlocked_lesson()
+	if lesson_number < 0:
+		lesson_number = GameState.pending_lesson if GameState.pending_lesson >= 0 else GameState.max_unlocked_lesson()
 	if not GameState.pending_kind_filter.is_empty():
 		kind_filter = GameState.pending_kind_filter
 		GameState.pending_kind_filter = ""

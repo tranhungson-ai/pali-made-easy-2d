@@ -20,7 +20,7 @@ const MEMORISE_SECONDS := 5.0
 ## One more word disappears every this many seconds.
 const HIDE_EVERY := 1.6
 
-@export var lesson_number: int = 0
+@export var lesson_number: int = -1
 
 var _phrases: Array[String] = []
 var _index := 0
@@ -45,8 +45,8 @@ var _next: Button
 
 
 func _ready() -> void:
-	if lesson_number <= 0:
-		lesson_number = GameState.pending_lesson if GameState.pending_lesson > 0 \
+	if lesson_number < 0:
+		lesson_number = GameState.pending_lesson if GameState.pending_lesson >= 0 \
 				else GameState.max_unlocked_lesson()
 	_build_ui()
 	_collect_phrases()
