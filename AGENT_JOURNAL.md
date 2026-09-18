@@ -1,6 +1,6 @@
 # AGENT JOURNAL — Pali Made Easy (bàn giao cho AI agent kế tiếp)
 
-> Cập nhật: 2026-09-18 (PR #7 `3e1a44a` — mở tiến trình, bỏ xoá phước, caption bài cho NPC; PR #6 `abad621` — chấm đồng nghĩa + trạng thái đăng nhập; PR #5 `8e3bf36` — bài 11–15 + NPC; PR #3 `7259d23` — Sāvatthī). Đọc file này trước khi làm bất kỳ việc gì —
+> Cập nhật: 2026-09-18 (PR #9 `cb96776` — đảo chuỗi chấm LLM + loại model chấm sai; PR #8 `d1b058c` — thông báo save hỏng + trạm cloze; PR #7 `3e1a44a` — mở tiến trình, bỏ xoá phước, caption bài cho NPC; PR #6 `abad621` — chấm đồng nghĩa + trạng thái đăng nhập; PR #5 `8e3bf36` — bài 11–15 + NPC; PR #3 `7259d23` — Sāvatthī). Đọc file này trước khi làm bất kỳ việc gì —
 > nó là hợp đồng hiện trạng + quy tắc bắt buộc. Văn phong Việt trộn thuật ngữ Anh là chủ đích.
 
 ## 1. Dự án là gì
