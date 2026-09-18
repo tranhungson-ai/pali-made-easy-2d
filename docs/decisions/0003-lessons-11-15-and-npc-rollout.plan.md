@@ -173,8 +173,12 @@ thiếu NPC), và có một assertion khoảng cách thật sự tồn tại.
    không đè công trình hay nhau" ghi *"`qa_world()` kiểm khoảng cách ≥ 200 px"*,
    nhưng chưa từng có assertion khoảng cách nào được yêu cầu hay viết ra. Đó là
    một hàng acceptance tự bịa instrument — đúng lỗi mà plan này đi bắt ở nơi
-   khác. Viết assertion thật, và **chọn ngưỡng có căn cứ hình học** (Area2D
-   bán kính 26, Label rộng 160 căn giữa) chứ không phải một số tròn tuỳ ý.
+   khác. Assertion thật đã được viết ở task 4b, và **ngưỡng cuối cùng là 180 px,
+   không phải 200** — 200 là con số tròn plan này tự đặt ra mà chưa từng kiểm
+   rằng nó khả thi với bố cục sẵn có. Cặp `Acariya — Bài 1` ↔ `Sāmaṇera — Biến
+   tố` vốn cách đúng 180 px từ trước delivery, nên 200 sẽ đỏ ngay. 180 có căn cứ:
+   Label rộng 160 px cộng biên, và vượt xa khoảng cách cần cho hai vòng va chạm
+   (bán kính 26 mỗi bên). Assertion còn siết thêm ba check bề rộng đo thật.
    Lưu ý: cặp `Acariya — Bài 1` ↔ `Sāmaṇera — Biến tố` chỉ **180 px** và **có
    từ trước delivery này** — ngưỡng phải xử lý nó một cách có lý (dời một
    trong hai, hoặc đặt ngưỡng thấp hơn kèm lý do), không phải nới cho vừa.

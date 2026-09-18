@@ -162,7 +162,8 @@ scripts/autoload/  ContentDB (MIN_LESSON 0, MAX 20), SaveSystem (schema v2,
                    (local-first, API base web = Cloud Run URL)
 scripts/ui/        main_menu.gd, menu_art.gd, journal.gd, design_tokens.gd
 scripts/world/     player.gd (80 px, cam zoom 1.3), place_art.gd (figures, stupa, huts, 4 tree forms, tint),
-                   world.gd (2600x1500 yard, 36-tree forest, 16 NPC bài học (bài 0–15) + 3 NPC trạm)
+                   world.gd (2600x1500 yard, 36-tree forest, 16 NPC bài học (bài 0–15) + 3 NPC trạm
+                   = 19 NPC; với 6 công trình là 25 điểm tương tác)
 scripts/drills/    drill_host.gd (pending_kind_filter), word_order_drill.gd, form_choice_drill.gd,
                    memory_drill.gd, vocab_drill.gd, table_drill.gd
 scripts/systems/   grading.gd (local + LLM payload/merge, short kinds), punna.gd, exercise_gen.gd (cloze, word_order, form_choice)

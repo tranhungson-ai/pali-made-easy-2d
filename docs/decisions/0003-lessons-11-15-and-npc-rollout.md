@@ -48,7 +48,8 @@ về việc suy ranh giới từ một đầu thay vì đo cả hai.
 **Bố cục sân hiện tại.** Sân trong 2600 × 1500 (biên ±1260 / ±710) đang có 12
 điểm: 6 NPC (3 bài học + 3 trạm) và 6 công trình (Cetiya, giảng đường, thư
 viện, chợ, cổng, rừng tịnh). Vùng còn trống: dải bắc, đông bắc, nam và đông
-nam — đủ chỗ cho 12 NPC nữa nếu xếp cách nhau ≥ 200 px.
+nam — đủ chỗ cho 12 NPC nữa nếu xếp cách nhau ≥ 180 px (ngưỡng thật dùng trong
+assertion; xem phần đính chính ngưỡng bên dưới).
 
 ## Decision
 
@@ -72,14 +73,24 @@ trọn dải `ready_numbers` (0–15), assertion ánh xạ ở task 3 so với *
 `ContentDB.ready_numbers`, không trừ bài nào — nên một bài ready mà thiếu NPC
 sẽ đỏ mà không cần ai nhớ cập nhật con số.
 
-**3. Xếp NPC theo thứ tự bài, không rải ngẫu nhiên.** Bài 1–15 đi theo một
+**3. Xếp NPC theo thứ tự bài, không rải ngẫu nhiên.** Bài 0–15 đi theo một
 tuyến đọc được trong sân, để người chơi thấy mình đang tiến ở đâu. Mỗi NPC
-giữ đủ khoảng cách với nhau và với công trình sẵn có (≥ 200 px), và không NPC
-nào đè lên vùng tương tác của công trình khác.
+giữ đủ khoảng cách với nhau và với công trình sẵn có, và không NPC nào đè lên
+vùng tương tác của công trình khác.
 
-**4. `qa_world()` phải đếm được 15 NPC bài học, và biết fail.** Assertion hiện
-tại đếm 6 NPC tổng; nó phải phân biệt NPC bài học với NPC trạm, và đỏ lên khi
-một bài trong 1–15 thiếu NPC.
+**Đính chính ngưỡng khoảng cách.** Bản đầu của item này ghi **≥ 200 px**, một
+con số tròn chưa từng được kiểm là khả thi với bố cục sẵn có — cặp
+`Acariya — Bài 1` ↔ `Sāmaṇera — Biến tố` vốn cách đúng **180 px** từ trước
+delivery, nên 200 sẽ đỏ ngay. Ngưỡng cuối cùng là **180 px**, suy từ hình học
+(Label rộng 160 px cộng biên, và vượt xa khoảng cách cần cho hai vòng va chạm
+bán kính 26), cộng ba phép kiểm bề rộng nhãn đo thật bằng
+`font.get_string_size`.
+
+**4. `qa_world()` phải đếm được 16 NPC bài học, và biết fail.** Assertion hiện
+tại đếm 6 NPC tổng; nó phải phân biệt NPC bài học với NPC trạm, đỏ lên khi một
+bài trong `ready_numbers` thiếu NPC, **và đỏ khi hai NPC tráo bài cho nhau** —
+đếm đủ số không bắt được hoán vị, và phải đi theo đường `_activate()` chứ
+không chỉ đọc meta `lesson` trên node.
 
 ## Alternatives considered
 
@@ -108,9 +119,10 @@ riêng, không chặn được gì ở đây.
   lập: từ bài 3, người chơi phải đi được tới bài 15 mà không gặp NPC nào trỏ
   vào bài không tồn tại.
 - **`qa_world()` là chỗ dễ hỏng nhất.** Nó đang đếm 6 NPC; nếu chỉ đổi con số
-  thành 15 mà không phân biệt bài học với trạm, nó sẽ xanh trong khi một bài
-  thiếu NPC.
-- **Sân trở nên đông.** 24 điểm tương tác trên 2600 × 1500 là mật độ cao; nếu
+  mà không phân biệt bài học với trạm, nó sẽ xanh trong khi một bài thiếu NPC —
+  và nếu chỉ đếm số mà không so ánh xạ, nó sẽ xanh khi hai NPC tráo bài. Cả hai
+  đã xảy ra thật trong lượt này.
+- **Sân trở nên đông.** 25 điểm tương tác trên 2600 × 1500 là mật độ cao; nếu
   nhìn rối thì cách xử lý là giãn bố cục, không phải bỏ NPC.
 - **Không cải thiện:** chất lượng curation. Task 1 tuân theo quy trình đã dùng
   cho 6–10 và validator quyết định; nó không làm nội dung 11–15 tốt hơn hay
