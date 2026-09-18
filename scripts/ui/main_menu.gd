@@ -147,7 +147,9 @@ func _apply_style() -> void:
 
 func _refresh() -> void:
 	var vbox := $Center/VBox
-	vbox.get_node("Buttons/ContinueButton").disabled = not SaveSystem.has_save()
+	var has_save := SaveSystem.has_save()
+	vbox.get_node("Buttons/ContinueButton").disabled = not has_save
+	vbox.get_node("Buttons/StartButton").visible = not has_save
 
 	var parts: Array[String] = []
 	parts.append("%d bài học sẵn sàng" % ContentDB.ready_numbers.size())
@@ -159,6 +161,8 @@ func _refresh() -> void:
 
 
 func _on_start() -> void:
+	if SaveSystem.has_save():
+		return
 	GameState.reset_progress()
 	_enter_game()
 

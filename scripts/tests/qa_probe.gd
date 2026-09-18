@@ -1105,12 +1105,69 @@ func qa_lesson_bound() -> Dictionary:
 	var out_of_bounds_unlocked := GameState.is_lesson_unlocked(out_of_bounds_lesson)
 	var lesson_1_unlocked := GameState.is_lesson_unlocked(1)
 
-	# Progression check: for fresh player, lesson 2 is locked until lesson 1 complete
+	# Progression check (open progression contract): every ready lesson is unlocked from a fresh save;
+	# unready / out-of-bounds lessons remain locked; max_unlocked_lesson returns max_ready.
 	GameState.reset_progress()
-	var fresh_max_unlocked_is_1 := GameState.max_unlocked_lesson() == 1
-	var l2_locked_initially := not GameState.is_lesson_unlocked(2)
+	var fresh_max_unlocked_is_max_ready := GameState.max_unlocked_lesson() == max_ready
+	var all_ready_unlocked := true
+	for n in ContentDB.ready_numbers:
+		if not GameState.is_lesson_unlocked(n):
+			all_ready_unlocked = false
+			break
+
+	# Prove lesson 12 opens from a fresh save (predecessor lesson 11 incomplete)
+	var l11_incomplete_fresh := not GameState.is_lesson_complete(11)
+	var l12_unlocked_fresh := GameState.is_lesson_unlocked(12)
+	var l12_opens_drill := false
+	var world_scene_res: PackedScene = load("res://scenes/world/World.tscn")
+	if world_scene_res != null:
+		var w_inst = world_scene_res.instantiate()
+		w_inst.set("transition_scenes", false)
+		add_child(w_inst)
+		for c in w_inst.get_children():
+			if c is Area2D and int(c.get_meta("lesson", -1)) == 12:
+				var dest_l12: String = w_inst._activate(c)
+				l12_opens_drill = (dest_l12 == "res://scenes/drills/DrillHost.tscn") and (GameState.pending_lesson == 12)
+				break
+		w_inst.queue_free()
+	var l12_fresh_opens := l11_incomplete_fresh and l12_unlocked_fresh and l12_opens_drill
+
+	# Prove an unready lesson is still refused
+	var unready_lesson_locked := not GameState.is_lesson_unlocked(out_of_bounds_lesson)
+	var unready_refused := false
+	if world_scene_res != null:
+		var w_inst = world_scene_res.instantiate()
+		w_inst.set("transition_scenes", false)
+		add_child(w_inst)
+		var fake_npc := Area2D.new()
+		fake_npc.set_meta("kind", "npc")
+		fake_npc.set_meta("lesson", out_of_bounds_lesson)
+		w_inst.add_child(fake_npc)
+		var dest_unready: String = w_inst._activate(fake_npc)
+		unready_refused = (dest_unready == "")
+		w_inst.queue_free()
+	var unready_guarded := unready_lesson_locked and unready_refused
+
+	# Prove the wipe is gone: with a save present, Start button is hidden, Continue button is enabled,
+	# and nothing reachable from the menu calls reset_progress()
+	GameState.reset_progress()
 	GameState.complete_lesson(1)
-	var l2_unlocked_after_l1 := GameState.is_lesson_unlocked(2)
+	GameState.save_progress()
+	var menu_scene_res: PackedScene = load("res://scenes/ui/MainMenu.tscn")
+	var menu_start_hidden := false
+	var menu_continue_enabled := false
+	var menu_no_reset := false
+	if menu_scene_res != null:
+		var m_inst = menu_scene_res.instantiate()
+		add_child(m_inst)
+		var start_btn: Button = m_inst.get_node("Center/VBox/Buttons/StartButton")
+		var continue_btn: Button = m_inst.get_node("Center/VBox/Buttons/ContinueButton")
+		menu_start_hidden = not start_btn.visible
+		menu_continue_enabled = not continue_btn.disabled
+		m_inst._on_start()
+		menu_no_reset = GameState.is_lesson_complete(1)
+		m_inst.queue_free()
+	var menu_wipe_prevented := menu_start_hidden and menu_continue_enabled and menu_no_reset
 
 	# Fully-progressed player opening drill with unset pending_lesson -> falls back to max_unlocked_lesson
 	for n in ContentDB.ready_numbers:
@@ -1154,8 +1211,12 @@ func qa_lesson_bound() -> Dictionary:
 		"out_of_bounds_lesson": out_of_bounds_lesson,
 		"out_of_bounds_locked": not out_of_bounds_unlocked,
 		"lesson_1_unlocked": lesson_1_unlocked,
-		"fresh_max_unlocked_is_1": fresh_max_unlocked_is_1,
-		"progression_works": l2_locked_initially and l2_unlocked_after_l1,
+		"fresh_max_unlocked_is_max_ready": fresh_max_unlocked_is_max_ready,
+		"all_ready_unlocked": all_ready_unlocked,
+		"progression_works": all_ready_unlocked and unready_lesson_locked,
+		"l12_fresh_opens": l12_fresh_opens,
+		"unready_guarded": unready_guarded,
+		"menu_wipe_prevented": menu_wipe_prevented,
 		"selected_lesson": selected_lesson,
 		"drill_lesson_ready": drill_lesson_ready,
 		"drill_queue_size": drill_queue_size,
@@ -1397,8 +1458,11 @@ func qa_run_lesson_bound() -> bool:
 	qa_ok_lesson_bound = bool(lb["max_unlocked_ready"]) \
 			and bool(lb["out_of_bounds_locked"]) \
 			and bool(lb["lesson_1_unlocked"]) \
-			and bool(lb["fresh_max_unlocked_is_1"]) \
+			and bool(lb["fresh_max_unlocked_is_max_ready"]) \
 			and bool(lb["progression_works"]) \
+			and bool(lb["l12_fresh_opens"]) \
+			and bool(lb["unready_guarded"]) \
+			and bool(lb["menu_wipe_prevented"]) \
 			and bool(lb["drill_lesson_ready"]) \
 			and bool(lb["drill_queue_non_empty"]) \
 			and bool(lb.get("lesson_0_opens_lesson_0", false))

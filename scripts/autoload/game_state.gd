@@ -124,9 +124,7 @@ func register_drill_result(drill_id: String, correct: int, total: int,
 # ---------------------------------------------------------------- lessons
 
 func is_lesson_unlocked(n: int) -> bool:
-	if not ContentDB.ready_numbers.has(n):
-		return false
-	return n <= 1 or completed_lessons.has(n - 1)
+	return ContentDB.ready_numbers.has(n)
 
 
 func is_lesson_complete(n: int) -> bool:
