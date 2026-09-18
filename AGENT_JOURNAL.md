@@ -277,9 +277,12 @@ UI 100% tiếng Việt. Repo: `D:\Project\Godot-Game` (git `main`, private GitHu
      OpenRouter không rò sang tầng sau; `x-opencode-session` chỉ còn ở OpenCode.
    - **Deploy `--update-env-vars "^@^GRADE_LLM_OR_MODELS=..."`** — delimiter `^@^` để
      gcloud không tách giá trị chứa dấu phẩy. Đã verify: 13 env var, không có biến rác.
-   - **Ghi nhận (Minor advisory):** không có log khi **mọi** tầng fail, nên "chuỗi rơi
-     hết" không phân biệt được với "log hỏng". Thêm `console.log('[grade] all tiers
-     failed')` trước `return null` sẽ đóng lại.
+   - **Đã đóng ở PR #10 (`6a480a8`):** thêm `console.log('[grade] all tiers failed')`
+     trước `return null`. Trước đó không có log khi **mọi** tầng fail, nên "chuỗi rơi
+     hết" không phân biệt được với "log hỏng". `--numstat` là `1 0` — một dòng thêm,
+     không dòng nào xoá. Review đo bằng stub `fetch`: mọi tier fail → **đúng 1 dòng**
+     cho 4 lần gọi provider (đặt trong nhánh fail của từng tầng sẽ thành 4 dòng), và
+     dòng này **không bao giờ** xuất hiện cùng `served by`.
 
 ## 4. Cấu trúc repo quan trọng
 
