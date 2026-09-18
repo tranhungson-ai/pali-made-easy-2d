@@ -170,6 +170,11 @@ UI 100% tiếng Việt. Repo: `D:\Project\Godot-Game` (git `main`, private GitHu
    - **Quyết định sản phẩm (không đổi):** LLM **không** chấm mọi câu. Chỉ gọi khi
      chấm cục bộ trả `wrong` **và** đã đăng nhập — nên người chưa đăng nhập vẫn
      chơi trọn vẹn, chỉ không có LLM đỡ các câu diễn đạt tự do.
+   - **Đã deploy web (`pali-made-easy.vercel.app`)** cùng lượt: export từ `main`
+     `7f566a2`, `index.pck` **2.222.700 bytes** (bản cũ 17/09 là 2.087.144), Vercel
+     alias vào domain chính, và bản live khớp byte-for-byte với bản local. Trước đó
+     bản live là build **17/09** nên menu vẫn ghi "11 bài học sẵn sàng" dù
+     `ContentDB` đã có 16 — con số đó đến từ build cũ, **không** phải hardcode.
    - **Ghi nhận chưa sửa:** khớp đại từ theo **substring** nên `'Họ đi học.'`
      không nhận `'Bọn họ đi học.'` (đo được 0/737 hiện nay) — đổi sang khớp theo
      ranh giới từ sẽ đổi hành vi cả bốn nhóm, cần thiết kế riêng. Và một ghi chú
@@ -243,9 +248,10 @@ deploy/README.md   checklist human-gated từng bước
 "D:/Project/tools/godot/Godot_v4.7.2-stable_win64_console.exe" --headless --path "D:/Project/Godot-Game" --quit-after 40
 # chấm nội dung
 python tools/pali_extract/validate_content.py --lessons 0 1 2 3 4 5
-# deploy web (editor đóng)
+# deploy web (editor PHẢI đóng — kiểm bằng: tasklist | grep -i godot)
 ... --export-release "Web" "D:/Project/Godot-Game/build/web/index.html"
 cp vercel.json build/web/vercel.json && cd build/web && vercel deploy --prod --yes
+# kiểm chứng bản live khớp bản local: curl -sI .../index.pck | grep -i content-length
 # deploy backend
 gcloud run deploy pali-api --source backend --region asia-southeast1 --project pali-made-easy --set-env-vars "..."
 ```
