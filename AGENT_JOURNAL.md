@@ -1,6 +1,6 @@
 # AGENT JOURNAL — Pali Made Easy (bàn giao cho AI agent kế tiếp)
 
-> Cập nhật: 2026-09-18 (PR #6 `abad621` — chấm đồng nghĩa + trạng thái đăng nhập; PR #5 `8e3bf36` — bài 11–15 + NPC; PR #3 `7259d23` — Sāvatthī). Đọc file này trước khi làm bất kỳ việc gì —
+> Cập nhật: 2026-09-18 (PR #7 `3e1a44a` — mở tiến trình, bỏ xoá phước, caption bài cho NPC; PR #6 `abad621` — chấm đồng nghĩa + trạng thái đăng nhập; PR #5 `8e3bf36` — bài 11–15 + NPC; PR #3 `7259d23` — Sāvatthī). Đọc file này trước khi làm bất kỳ việc gì —
 > nó là hợp đồng hiện trạng + quy tắc bắt buộc. Văn phong Việt trộn thuật ngữ Anh là chủ đích.
 
 ## 1. Dự án là gì
@@ -181,7 +181,39 @@ UI 100% tiếng Việt. Repo: `D:\Project\Godot-Game` (git `main`, private GitHu
      hành vi: trao đổi `/auth/code` thất bại nay xoá phiên cũ còn hiệu lực
      (tự phục hồi bằng một cú bấm), review xếp non-blocking.
 
-## 4. Cấu trúc repo quan trọng
+12. **Mở tiến trình, không còn xoá phước, và NPC nói rõ bài (PR #7, merge `3e1a44a`):**
+   - **Bỏ cổng tuần tự.** `is_lesson_unlocked` từ `n <= 1 or completed_lessons.has(n-1)`
+     xuống còn `ContentDB.ready_numbers.has(n)`; người chơi vào thẳng bài 12 từ save mới
+     được. Cổng *readiness* giữ nguyên — bài chưa ready vẫn bị từ chối (`unready_guarded`).
+   - **Nút "Bắt đầu" ẩn khi đã có save** (chủ dự án chọn bỏ hẳn đường chơi lại, không
+     thêm hộp thoại xác nhận). `_on_start()` gọi `reset_progress()` là đường duy nhất
+     còn lại, nay bị chặn bởi `has_usable_save()`; `menu_wipe_prevented` chứng minh bài
+     đã hoàn thành sống sót qua `_on_start()`.
+   - **16 NPC bài học có caption nêu số bài** (`"Ācariya - Bài 0 — Mẫu tự"`, …). Lần đầu
+     chỉ ra 15 vì caption bài 0 không khớp khuôn `"X - Bài N"` mà 15 cái kia được viết
+     lại từ đó — sửa ở `044d144`. `spacing_ok` vẫn xanh dù nhãn dài ra.
+   - **Hồi quy do chính thay đổi này gây ra, review bắt được (Important 1).**
+     `max_unlocked_lesson()` đi lên qua `is_lesson_unlocked` nên trả **15**, mà **bảy**
+     call site dùng nó làm fallback khi không có bài pending — nên mọi trạm dưới sân mở
+     **Bài 15** cho người đã hoàn thành **không gì**. Đo được: baseline bài 1 vs candidate
+     bài 15. Sửa ở `49741b8` bằng `fallback_lesson()` = bài ready thấp nhất **chưa hoàn
+     thành**, `max_unlocked_lesson()` uỷ quyền lại kèm comment. Probe nay báo
+     `fresh_fallback_lesson: 1` / `mid_course_fallback_lesson: 6`.
+     **Bài học brief:** brief nêu tên hàm nhưng **không** liệt kê call site của nó.
+   - **Save đọc không được từng khoá cứng menu (Important 2).** `has_save()` là
+     `FileAccess.file_exists`, nên save hỏng vẫn ẩn Start **và** `_on_continue()` trả về
+     im lặng — không đường vào, không đường lùi. Nay save không load được coi như **không
+     có save** (`has_usable_save()`) và `_on_continue()` có đường thất bại hiện ra.
+   - **Còn nợ, cố ý không sửa lượt này (review xếp non-blocking):**
+     `_on_continue()` đặt thông báo lỗi **rồi** gọi `_refresh()` nên bị ghi đè — người
+     chơi được vào nhưng không được nói vì sao; assertion `corrupt_recovery_visible`
+     hiện **tự chứng nhận rỗng**, đúng loại "gate xanh không đo gì" đã ghi ở mục 10.
+     Sửa là đảo hai dòng, nên đi kèm lần chạm tới file đó. Và fallback của **trạm cloze**
+     giờ đưa người mới về Bài 1 — bài này sinh **0** câu cloze nên trạm chỉ báo toast
+     chứ không mở; nên chọn bài chưa xong **có** cloze, hoặc top-up như
+     `word_order_drill._pick_items()`.
+
+
 
 ```
 scenes/            Boot.tscn (main), ui/MainMenu.tscn + Journal, world/World,
@@ -280,7 +312,12 @@ và xoá file ngay sau khi deploy vì nó chứa secret.
    yếu (mặt người chơi trùng nhánh fallback `_:`, mặt Bhikkhu nhoè thành hình chữ Y,
    mặt Acariya đọc thành "có râu mép"), và `qa_art()` còn để lại một `World` sống qua
    `queue_free()` — review đo không thấy tác động nên cố ý giữ nguyên.
-4. Backlog nhỏ: desktop sign-in (Google loopback flow) — hiện desktop dùng save
+4. **Nợ của PR #7, sửa khi chạm tới file (review xếp non-blocking):** đảo hai dòng
+   trong `_on_continue()` (`main_menu.gd`) để thông báo lỗi không bị `_refresh()`
+   ghi đè, và làm `corrupt_recovery_visible` thật sự đo thứ nó tên; fallback của
+   trạm cloze nên chọn bài chưa xong **có** cloze thay vì Bài 1 (Bài 1 sinh 0 cloze
+   nên trạm chỉ toast).
+5. Backlog nhỏ: desktop sign-in (Google loopback flow) — hiện desktop dùng save
    cục bộ; `HINDSIGHT_API_URL` đã áp cho fix uv-flash (hiệu lực phiên ZCode kế).
 
 ## 8. Liên hệ trạng thái
