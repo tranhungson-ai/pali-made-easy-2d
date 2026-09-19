@@ -283,6 +283,21 @@ UI 100% tiếng Việt. Repo: `D:\Project\Godot-Game` (git `main`, private GitHu
      không dòng nào xoá. Review đo bằng stub `fetch`: mọi tier fail → **đúng 1 dòng**
      cho 4 lần gọi provider (đặt trong nhánh fail của từng tầng sẽ thành 4 dòng), và
      dòng này **không bao giờ** xuất hiện cùng `served by`.
+   - **Đổi model tầng 1 lần nữa (2026-09-19, revision `pali-api-00013-xvv`):**
+     `GRADE_LLM_OR_MODELS` = `deepseek/deepseek-v4-flash-0731:free,nex-agi/nex-n2.5-pro:free`
+     — `sante` bị thay, deepseek lên trên nex. Đo được deepseek **chậm hơn** (`median
+     9.1s` so với `2.4s` của nex) và có **~14% lần lỗi kết nối** (`URLError` ở 19.1s,
+     không phải HTTP), nhưng nó **vẫn trả 200 đúng lúc nex và sante trả 429** — tức
+     không nằm chung nhóm hạn mức `free-models-per-day-high-balance`. Chủ dự án chọn
+     đổi lấy khả năng sống sót khi hai model kia cạn quota.
+   - **Hạn mức thật của OpenRouter free: `1000 request/ngày`, reset `00:00 UTC`.**
+     Đo được lúc cạn (`X-RateLimit-Remaining: 0`). Đây là con số cần theo dõi: nếu
+     người chơi thật dùng hết, mọi request rơi xuống tầng 2 và **dòng log
+     `served by openrouter` sẽ vắng mặt** — đó là dấu hiệu nhận biết, không cần đọc
+     dashboard. Log production đầu tiên (19/09) cho thấy 5× `opencode`, 1× `qwen`,
+     1× `all tiers failed`, **0× openrouter** vì quota đã cạn.
+   - **Các spike cũng đốt quota này** (~160–200 request cho 4 vòng đo). Khi đo model
+     OpenRouter, nhớ rằng mỗi lần chạy 36 mẫu là 36 request trừ vào 1000/ngày.
 
 ## 4. Cấu trúc repo quan trọng
 
