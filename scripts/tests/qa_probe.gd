@@ -1460,7 +1460,7 @@ func qa_touch() -> Dictionary:
 			get_tree().current_scene = w_inst
 
 		GameState.return_to_menu()
-		for _i in range(3):
+		for _i in range(2):
 			await get_tree().process_frame
 
 		var cur_scene: Node = get_tree().current_scene
@@ -1504,10 +1504,112 @@ func qa_touch() -> Dictionary:
 		GameState.reset_progress()
 		SaveSystem.delete_save()
 
-	var ok := choke_returns_to_menu_ok and pref_persist_ok
+	# -------------------------------------------------- row 2: pad_actions_ok
+	# 8 angles quantized by TouchControls.pad_actions_for(offset) -> exactly 1 or 2 move_* actions
+	var pad_actions_ok := false
+	var touch_node: Node = get_node_or_null("/root/TouchControls")
+	if touch_node != null and touch_node.has_method("pad_actions_for"):
+		var angles_test: Array[Dictionary] = [
+			{"offset": Vector2(100, 0), "expected": ["move_right"]},
+			{"offset": Vector2(100, 100), "expected": ["move_down", "move_right"]},
+			{"offset": Vector2(0, 100), "expected": ["move_down"]},
+			{"offset": Vector2(-100, 100), "expected": ["move_down", "move_left"]},
+			{"offset": Vector2(-100, 0), "expected": ["move_left"]},
+			{"offset": Vector2(-100, -100), "expected": ["move_up", "move_left"]},
+			{"offset": Vector2(0, -100), "expected": ["move_up"]},
+			{"offset": Vector2(100, -100), "expected": ["move_up", "move_right"]},
+		]
+		var all_angles_match := true
+		for item in angles_test:
+			var acts: PackedStringArray = touch_node.pad_actions_for(item["offset"])
+			var exp_acts: Array = item["expected"]
+			if acts.size() != exp_acts.size():
+				all_angles_match = false
+				break
+			for exp_act in exp_acts:
+				if not acts.has(exp_act):
+					all_angles_match = false
+					break
+		var zero_acts: PackedStringArray = touch_node.pad_actions_for(Vector2.ZERO)
+		var zero_ok := zero_acts.is_empty()
+		pad_actions_ok = all_angles_match and zero_ok
+
+	# -------------------------------------------------- row 3: interact_pulse_ok
+	# TouchControls.pulse_action("interact") triggers Input.is_action_just_pressed("interact")
+	# exactly once across frames with >= 1 frame release separation.
+	var interact_pulse_ok := false
+	if touch_node != null and touch_node.has_method("pulse_action"):
+		Input.action_release("interact")
+		await get_tree().process_frame
+
+		touch_node.pulse_action("interact")
+		await get_tree().process_frame
+		var pressed_frame_1 := Input.is_action_just_pressed("interact")
+		var is_down_frame_1 := Input.is_action_pressed("interact")
+
+		await get_tree().process_frame
+		var pressed_frame_2 := Input.is_action_just_pressed("interact")
+		var is_down_frame_2 := Input.is_action_pressed("interact")
+
+		interact_pulse_ok = pressed_frame_1 and is_down_frame_1 and (not pressed_frame_2) and (not is_down_frame_2)
+
+	# -------------------------------------------------- row 4: visibility_matrix_ok
+	# Headless: DisplayServer.is_touchscreen_available() == false
+	# Matrix: AUTO(0) -> inactive, ON(1) -> active, OFF(2) -> inactive
+	var visibility_matrix_ok := false
+	if touch_node != null and touch_node.has_method("is_touch_active"):
+		GameState.touch_ui = 0
+		var auto_inactive: bool = not touch_node.is_touch_active()
+		GameState.touch_ui = 1
+		var on_active: bool = touch_node.is_touch_active()
+		GameState.touch_ui = 2
+		var off_inactive: bool = not touch_node.is_touch_active()
+		GameState.touch_ui = 0
+		visibility_matrix_ok = auto_inactive and on_active and off_inactive
+
+	# -------------------------------------------------- row 5: renderer_ok
+	# RenderingServer.get_current_rendering_method() == "gl_compatibility"
+	var renderer_ok: bool = (RenderingServer.get_current_rendering_method() == "gl_compatibility")
+
+	# -------------------------------------------------- row 7: hud_layout_ok
+	# In World with touch visibility forced ON: rect(_prompt) and rect(pad) must NOT intersect.
+	var hud_layout_ok := false
+	if touch_node != null and touch_node.has_method("get_pad_rect"):
+		GameState.touch_ui = 1
+		var orig_scene: Node = get_tree().current_scene
+		var world_scene_res: PackedScene = load("res://scenes/world/World.tscn")
+		var w_inst: Node = world_scene_res.instantiate() if world_scene_res != null else null
+		if w_inst != null:
+			w_inst.set("transition_scenes", false)
+			get_tree().root.add_child(w_inst)
+			get_tree().current_scene = w_inst
+			if touch_node.has_method("update_visibility"):
+				touch_node.update_visibility()
+			await get_tree().process_frame
+			var prompt_node: Control = w_inst.get("_prompt") as Control
+			if prompt_node != null:
+				var prompt_rect: Rect2 = prompt_node.get_global_rect()
+				var pad_rect: Rect2 = touch_node.get_pad_rect()
+				var pad_valid := pad_rect.size.x >= 200.0 and pad_rect.size.y >= 200.0
+				var prompt_valid := prompt_rect.size.x > 0.0 and prompt_rect.size.y > 0.0
+				var no_overlap := not prompt_rect.intersects(pad_rect)
+				hud_layout_ok = pad_valid and prompt_valid and no_overlap
+			w_inst.queue_free()
+		get_tree().current_scene = orig_scene
+		GameState.touch_ui = 0
+		if touch_node.has_method("update_visibility"):
+			touch_node.update_visibility()
+
+
+	var ok := choke_returns_to_menu_ok and pref_persist_ok and pad_actions_ok and interact_pulse_ok and visibility_matrix_ok and renderer_ok and hud_layout_ok
 	return {
 		"choke_returns_to_menu_ok": choke_returns_to_menu_ok,
 		"pref_persist_ok": pref_persist_ok,
+		"pad_actions_ok": pad_actions_ok,
+		"interact_pulse_ok": interact_pulse_ok,
+		"visibility_matrix_ok": visibility_matrix_ok,
+		"renderer_ok": renderer_ok,
+		"hud_layout_ok": hud_layout_ok,
 		"ok": ok,
 	}
 
