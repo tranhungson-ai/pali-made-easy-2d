@@ -123,12 +123,14 @@ func _build_ui() -> void:
 	_next_button.pressed.connect(_on_next)
 	_next_button.disabled = true
 	DesignTokens.apply_button_style(_next_button)
+	DesignTokens.apply_min_touch_size(_next_button)
 	row.add_child(_next_button)
 
 	var back := Button.new()
 	back.text = Strings.t(Strings.BACK)
 	back.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/world/World.tscn"))
 	DesignTokens.apply_button_style(back)
+	DesignTokens.apply_min_touch_size(back)
 	row.add_child(back)
 
 	_feedback = Label.new()
@@ -164,6 +166,7 @@ func _show_current() -> void:
 		var choice_str := String(c)
 		btn.text = choice_str
 		DesignTokens.apply_button_style(btn)
+		DesignTokens.apply_min_touch_size(btn)
 		btn.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_PALI))
 		btn.add_theme_font_size_override("font_size", 20)
 		btn.pressed.connect(_on_choice_clicked.bind(btn, choice_str))

@@ -133,6 +133,7 @@ func _build_ui() -> void:
 	_check.text = Strings.t(Strings.CHECK)
 	_check.pressed.connect(_on_check)
 	DesignTokens.apply_button_style(_check)
+	DesignTokens.apply_min_touch_size(_check)
 	row.add_child(_check)
 
 	_next = Button.new()
@@ -140,12 +141,14 @@ func _build_ui() -> void:
 	_next.disabled = true
 	_next.pressed.connect(_on_next)
 	DesignTokens.apply_button_style(_next)
+	DesignTokens.apply_min_touch_size(_next)
 	row.add_child(_next)
 
 	var back := Button.new()
 	back.text = Strings.t(Strings.BACK)
 	back.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/world/World.tscn"))
 	DesignTokens.apply_button_style(back)
+	DesignTokens.apply_min_touch_size(back)
 	row.add_child(back)
 
 	_feedback = Label.new()

@@ -1440,6 +1440,15 @@ func qa_art() -> Dictionary:
 	}
 
 
+static func _qa_collect_buttons(root: Node) -> Array[Button]:
+	var result: Array[Button] = []
+	if root is Button:
+		result.append(root as Button)
+	for child in root.get_children():
+		result.append_array(_qa_collect_buttons(child))
+	return result
+
+
 ## Touch controls and mobile support assertions.
 func qa_touch() -> Dictionary:
 	# -------------------------------------------------- row 1: choke_returns_to_menu_ok
@@ -1572,13 +1581,16 @@ func qa_touch() -> Dictionary:
 	var renderer_ok: bool = (RenderingServer.get_current_rendering_method() == "gl_compatibility")
 
 	# -------------------------------------------------- row 7: hud_layout_ok
-	# In World with touch visibility forced ON: rect(_prompt) and rect(pad) must NOT intersect.
+	# In World with touch visibility forced ON: rect(_prompt) and rect(pad) must NOT intersect,
+	# and every Button across the six drills and Journal must have custom_minimum_size >= (48, 48).
 	var hud_layout_ok := false
+	var failed_drills: Array[String] = []
 	if touch_node != null and touch_node.has_method("get_pad_rect"):
 		GameState.touch_ui = 1
 		var orig_scene: Node = get_tree().current_scene
 		var world_scene_res: PackedScene = load("res://scenes/world/World.tscn")
 		var w_inst: Node = world_scene_res.instantiate() if world_scene_res != null else null
+		var world_hud_ok := false
 		if w_inst != null:
 			w_inst.set("transition_scenes", false)
 			get_tree().root.add_child(w_inst)
@@ -1593,9 +1605,47 @@ func qa_touch() -> Dictionary:
 				var pad_valid := pad_rect.size.x >= 200.0 and pad_rect.size.y >= 200.0
 				var prompt_valid := prompt_rect.size.x > 0.0 and prompt_rect.size.y > 0.0
 				var no_overlap := not prompt_rect.intersects(pad_rect)
-				hud_layout_ok = pad_valid and prompt_valid and no_overlap
+				world_hud_ok = pad_valid and prompt_valid and no_overlap
 			w_inst.queue_free()
 		get_tree().current_scene = orig_scene
+
+		# Measure touch targets across all drill screens and journal
+		var saved_drill_state := GameState.to_dict()
+		var drill_targets: Dictionary = {
+			"DrillHost": "res://scenes/drills/DrillHost.tscn",
+			"FormChoice": "res://scenes/drills/FormChoice.tscn",
+			"WordOrder": "res://scenes/drills/WordOrder.tscn",
+			"VocabRecall": "res://scenes/drills/VocabRecall.tscn",
+			"VocabMatch": "res://scenes/drills/VocabMatch.tscn",
+			"Memory": "res://scenes/drills/MemoryDrill.tscn",
+			"Table": "res://scenes/drills/TableDrill.tscn",
+			"Journal": "res://scenes/ui/Journal.tscn",
+		}
+		for drill_name in drill_targets:
+			var sc_path: String = drill_targets[drill_name]
+			var packed: PackedScene = load(sc_path)
+			if packed == null:
+				failed_drills.append(drill_name + ":load_failed")
+				continue
+			var inst: Node = packed.instantiate()
+			if "lesson_number" in inst:
+				inst.set("lesson_number", 1)
+			add_child(inst)
+			var btns := _qa_collect_buttons(inst)
+			if btns.is_empty():
+				failed_drills.append(drill_name + ":no_buttons")
+			else:
+				for btn in btns:
+					if btn.custom_minimum_size.x < 48.0 or btn.custom_minimum_size.y < 48.0:
+						failed_drills.append(drill_name)
+						break
+			inst.queue_free()
+
+		GameState.reset_progress()
+		GameState.from_dict(saved_drill_state)
+
+		hud_layout_ok = world_hud_ok and failed_drills.is_empty()
+
 		GameState.touch_ui = 0
 		if touch_node.has_method("update_visibility"):
 			touch_node.update_visibility()
@@ -1610,6 +1660,7 @@ func qa_touch() -> Dictionary:
 		"visibility_matrix_ok": visibility_matrix_ok,
 		"renderer_ok": renderer_ok,
 		"hud_layout_ok": hud_layout_ok,
+		"failed_drills": failed_drills,
 		"ok": ok,
 	}
 

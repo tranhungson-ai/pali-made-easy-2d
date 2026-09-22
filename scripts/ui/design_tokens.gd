@@ -267,6 +267,20 @@ static func apply_button_style(button: Button, is_dark: Variant = null) -> void:
 	button.add_theme_stylebox_override("disabled", get_button_stylebox("disabled", is_dark))
 
 
+# -----------------------------------------------------------------------------
+# Touch Target Tokens & Helpers (ADR 0004)
+# -----------------------------------------------------------------------------
+const MIN_TOUCH_SIZE := Vector2(48, 48)
+
+
+## Ensures a Button honours the minimum touch target size (48x48) for mobile play.
+static func apply_min_touch_size(button: Button) -> void:
+	button.custom_minimum_size = Vector2(
+		maxf(button.custom_minimum_size.x, MIN_TOUCH_SIZE.x),
+		maxf(button.custom_minimum_size.y, MIN_TOUCH_SIZE.y)
+	)
+
+
 ## Applies label styling (font, size, color) to a Label node.
 static func apply_label_style(
 	label: Label,

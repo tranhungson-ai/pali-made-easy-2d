@@ -123,3 +123,8 @@ Tính từ bản này, các điều sau là hợp đồng:
 - **`for_mobile=true` + VRAM compression** — trigger: khi nào game có texture
   đầu tiên.
 - **Preset Android** — trigger: khi nào sản phẩm yêu cầu phát hành qua store.
+- **Chuyển các nút Back cũ về `GameState.return_to_menu()`** — các nút Back cũ ở
+  `scripts/drills/drill_host.gd:138` và `scripts/ui/journal.gd:63` trở về menu bằng
+  `change_scene_to_file` trần, bỏ qua chokepoint `GameState.return_to_menu()` (không
+  `save_progress()` trước). Giữ nguyên không đổi trong đợt này vì nằm ngoài scope.
+  Trigger: một đợt chuẩn hoá tính nhất quán lưu trữ (bank-consistency pass) trong tương lai.
