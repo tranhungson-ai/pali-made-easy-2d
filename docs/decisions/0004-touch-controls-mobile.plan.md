@@ -2,7 +2,7 @@
 
 Decision record: `docs/decisions/0004-touch-controls-mobile.md`
 
-**Baseline:** (để trống — điền SHA của commit mang decision record + plan này sau khi commit; mọi diff của lượt này tính từ đó, trên nhánh `dely/touch-controls`.)
+**Baseline:** `695df25` — commit mang decision record + plan này, trên nhánh `dely/touch-controls`. Mọi diff của lượt này tính từ đó.
 
 ## Goal
 
