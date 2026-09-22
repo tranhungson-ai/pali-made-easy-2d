@@ -42,6 +42,7 @@ var qa_ok_world := false
 var qa_ok_pool := false
 var qa_ok_lesson_bound := false
 var qa_ok_art := false
+var qa_ok_touch := false
 var qa_summary := ""
 var qa_font_roles_report := ""
 var qa_palettes_report := ""
@@ -50,6 +51,8 @@ var qa_world_report := ""
 var qa_pool_report := ""
 var qa_lesson_bound_report := ""
 var qa_art_report := ""
+var qa_touch_report := ""
+
 
 
 # ------------------------------------------------------------- observations
@@ -1437,6 +1440,78 @@ func qa_art() -> Dictionary:
 	}
 
 
+## Touch controls and mobile support assertions.
+func qa_touch() -> Dictionary:
+	# -------------------------------------------------- row 1: choke_returns_to_menu_ok
+	# Live World tree: calling GameState.return_to_menu() must transition current scene
+	# to MainMenu AND ensure progress was saved (save file touched on disk).
+	var choke_returns_to_menu_ok := false
+	if GameState.has_method("return_to_menu"):
+		SaveSystem.delete_save()
+		GameState.reset_progress()
+		GameState.last_drill_id = "qa_touch_menu_test"
+
+		var world_scene_res: PackedScene = load("res://scenes/world/World.tscn")
+		var w_inst: Node = world_scene_res.instantiate() if world_scene_res != null else null
+		var orig_current: Node = get_tree().current_scene
+		if w_inst != null:
+			w_inst.set("transition_scenes", false)
+			get_tree().root.add_child(w_inst)
+			get_tree().current_scene = w_inst
+
+		GameState.return_to_menu()
+		for _i in range(3):
+			await get_tree().process_frame
+
+		var cur_scene: Node = get_tree().current_scene
+		var is_main_menu := (cur_scene != null and cur_scene.scene_file_path == "res://scenes/ui/MainMenu.tscn")
+		var save_file_touched := FileAccess.file_exists(SaveSystem.SAVE_PATH)
+		if save_file_touched:
+			var loaded_data := SaveSystem.load_game()
+			if String(loaded_data.get("last_drill_id", "")) != "qa_touch_menu_test":
+				save_file_touched = false
+		choke_returns_to_menu_ok = is_main_menu and save_file_touched
+
+		# Clean up instantiated MainMenu and restore current_scene
+		if cur_scene != null and cur_scene != orig_current and cur_scene != w_inst:
+			cur_scene.queue_free()
+		if w_inst != null and is_instance_valid(w_inst):
+			w_inst.queue_free()
+		get_tree().current_scene = orig_current
+		SaveSystem.delete_save()
+		GameState.reset_progress()
+
+	# -------------------------------------------------- row 6: pref_persist_ok
+	# touch_ui: 0=auto, 1=on, 2=off.
+	# Persists across save/load round-trip, and legacy saves lacking the key default to 0.
+	var pref_persist_ok := false
+	if "touch_ui" in GameState:
+		GameState.reset_progress()
+		GameState.touch_ui = 2
+		var wrote_pref: bool = GameState.save_progress()
+		GameState.touch_ui = 0
+		var reloaded_pref: bool = GameState.load_progress()
+		var roundtrip_ok: bool = (GameState.touch_ui == 2)
+
+		# Dict without "touch_ui" key loads as 0
+		var legacy_dict: Dictionary = GameState.to_dict()
+		legacy_dict.erase("touch_ui")
+		GameState.touch_ui = 1
+		GameState.from_dict(legacy_dict)
+		var legacy_ok: bool = (GameState.touch_ui == 0)
+
+		pref_persist_ok = wrote_pref and reloaded_pref and roundtrip_ok and legacy_ok
+		GameState.reset_progress()
+		SaveSystem.delete_save()
+
+	var ok := choke_returns_to_menu_ok and pref_persist_ok
+	return {
+		"choke_returns_to_menu_ok": choke_returns_to_menu_ok,
+		"pref_persist_ok": pref_persist_ok,
+		"ok": ok,
+	}
+
+
 # ---------------------------------------------------------------- runners
 #
 # One fast runner per requirement. Each publishes its verdict as a property and
@@ -1589,18 +1664,27 @@ func qa_run_art() -> bool:
 	return qa_ok_art
 
 
+func qa_run_touch() -> bool:
+	var t = await qa_touch()
+	qa_touch_report = str(t)
+	qa_ok_touch = bool(t.get("ok", false))
+	return qa_ok_touch
+
+
 func qa_ok_all() -> bool:
 	return qa_ok_content and qa_ok_font and qa_ok_font_roles and qa_ok_palettes \
 			and qa_ok_grading and qa_ok_punna and qa_ok_save and qa_ok_drills \
-			and qa_ok_world and qa_ok_pool and qa_ok_lesson_bound and qa_ok_art
+			and qa_ok_world and qa_ok_pool and qa_ok_lesson_bound and qa_ok_art \
+			and qa_ok_touch
 
 
 func _qa_summary() -> String:
 	qa_summary = ("content=%s font=%s font_roles=%s palettes=%s grading=%s punna=%s save=%s drills=%s "
-			+ "world=%s pool=%s lesson_bound=%s art=%s") % [
+			+ "world=%s pool=%s lesson_bound=%s art=%s touch=%s") % [
 		qa_ok_content, qa_ok_font, qa_ok_font_roles, qa_ok_palettes,
 		qa_ok_grading, qa_ok_punna, qa_ok_save,
-		qa_ok_drills, qa_ok_world, qa_ok_pool, qa_ok_lesson_bound, qa_ok_art]
+		qa_ok_drills, qa_ok_world, qa_ok_pool, qa_ok_lesson_bound, qa_ok_art,
+		qa_ok_touch]
 	return qa_summary
 
 
@@ -1618,6 +1702,7 @@ func qa_run_all() -> Dictionary:
 	qa_run_pool()
 	qa_run_lesson_bound()
 	qa_run_art()
+	await qa_run_touch()
 	_qa_summary()
 	SaveSystem.delete_save()
 	return {
@@ -1627,6 +1712,7 @@ func qa_run_all() -> Dictionary:
 		"drills": qa_ok_drills, "world": qa_ok_world, "pool": qa_ok_pool,
 		"lesson_bound": qa_ok_lesson_bound,
 		"art": qa_ok_art,
+		"touch": qa_ok_touch,
 		"summary": qa_summary,
 	}
 
@@ -1641,7 +1727,11 @@ func _ready() -> void:
 	if DisplayServer.get_name() != "headless":
 		print("[qa] interactive play: awaiting scenario calls")
 		return
-	qa_run_all()
+	_run_headless.call_deferred()
+
+
+func _run_headless() -> void:
+	await qa_run_all()
 	print("=== QA probe ===")
 	var c := qa_content()
 	print("[content] lessons=%s exercises=%s authored=%s load_errors=%s" % [
@@ -1672,6 +1762,7 @@ func _ready() -> void:
 	print("[pool] %s" % qa_pool_report)
 	print("[lesson_bound] %s" % qa_lesson_bound_report)
 	print("[art] %s" % qa_art_report)
+	print("[touch] %s" % qa_touch_report)
 	print("=== %s ===" % qa_summary)
 	print("QA PROBE %s" % ("PASS" if qa_ok_all() else "FAIL"))
 	SaveSystem.delete_save()
