@@ -16,7 +16,7 @@
 	window.__godotImeShim = true;
 	var composing = false;
 	var syntheticComposition = false;
-	var deleteHandledInBeforeInput = false;
+	var pendingNonEmptyDelete = false;
 
 	function isImeTarget(t) {
 		if (!t || !t.classList) return false;
@@ -49,18 +49,22 @@
 	}
 
 	document.addEventListener('focusin', function (e) {
+		pendingNonEmptyDelete = false;
 		if (isImeTarget(e.target)) applyHostAttributes(e.target);
 	}, true);
 	document.addEventListener('touchstart', function (e) {
+		pendingNonEmptyDelete = false;
 		if (isImeTarget(e.target)) applyHostAttributes(e.target);
 	}, true);
 
 	document.addEventListener('compositionstart', function () {
+		pendingNonEmptyDelete = false;
 		if (!syntheticComposition) composing = true;
 	}, true);
 	document.addEventListener('compositionend', function (e) {
 		if (syntheticComposition) return;
 		composing = false;
+		pendingNonEmptyDelete = false;
 		if (e && e.target) {
 			applyHostAttributes(e.target);
 			if (e.target.textContent) e.target.textContent = '';
@@ -87,16 +91,18 @@
 		var hostText = e.target.textContent || '';
 		if (hostText === '') {
 			/* Browser will no-op and fire NO input event when host is empty.
-			 * Call preventDefault() and dispatch synthetic key. */
+			 * Call preventDefault() and dispatch synthetic key immediately.
+			 * Any late input event arriving for this gesture must NOT double-delete. */
 			e.preventDefault();
-			deleteHandledInBeforeInput = true;
+			pendingNonEmptyDelete = false;
 			if (it === 'deleteContentBackward') { synthKey('Backspace', 'Backspace', 8); }
 			else if (it === 'deleteWordBackward') { synthKey('Backspace', 'Backspace', 8, { ctrlKey: true }); }
 			else if (it === 'deleteContentForward') { synthKey('Delete', 'Delete', 46); }
 			else if (it === 'deleteWordForward') { synthKey('Delete', 'Delete', 46, { ctrlKey: true }); }
-			setTimeout(function () { deleteHandledInBeforeInput = false; }, 0);
+		} else {
+			/* If host is not empty, do NOT preventDefault; browser fires input event and input listener handles it. */
+			pendingNonEmptyDelete = true;
 		}
-		/* If host is not empty, do NOT preventDefault; browser fires input event and input listener handles it. */
 	}, true);
 
 	/* Bridge input events & enforce stateless host */
@@ -109,11 +115,12 @@
 		var isDel = (it === 'deleteContentBackward' || it === 'deleteWordBackward' ||
 		             it === 'deleteContentForward' || it === 'deleteWordForward');
 		if (isDel) {
-			if (deleteHandledInBeforeInput) {
-				deleteHandledInBeforeInput = false;
+			if (!pendingNonEmptyDelete) {
+				/* Drop late input delete for already-handled empty-host deletion. */
 				e.target.textContent = '';
 				return;
 			}
+			pendingNonEmptyDelete = false;
 			if (it === 'deleteContentBackward') {
 				synthKey('Backspace', 'Backspace', 8);
 			} else if (it === 'deleteWordBackward') {
@@ -126,6 +133,9 @@
 			e.target.textContent = '';
 			return;
 		}
+
+
+		pendingNonEmptyDelete = false;
 
 		if (it === 'insertParagraph' || it === 'insertLineBreak') {
 			synthKey('Enter', 'Enter', 13);
