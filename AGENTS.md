@@ -6,6 +6,6 @@ delivery run.
 
 | Phase | Harness | Model | Effort |
 | --- | --- | --- | --- |
-| `implement` | codex | alitp-intl/qwen3.8-flash | high |
-| `review` | claude | default | max |
+| `implement` | agy | gemini-3.8-flash | high |
+| `review` | codex | alitp-intl/qwen3.8-flash | high |
 <!-- dely:end -->
