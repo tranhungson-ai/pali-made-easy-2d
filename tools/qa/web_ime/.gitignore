@@ -1,0 +1,7 @@
+.godot/
+build/
+repro/build/
+repro/.godot/
+*.png
+*.txt
+*.uid

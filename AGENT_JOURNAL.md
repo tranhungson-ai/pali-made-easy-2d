@@ -314,6 +314,39 @@ UI 100% tiếng Việt. Repo: `D:\Project\Godot-Game` (git `main`, private GitHu
      `vercel deploy --prod` verify khớp byte-for-byte với local
      (`sha256 969b8f7d…`). Bản live nay có đủ touch controls + Compatibility.
 
+16. **Bridge IME web mobile — bàn phím điện thoại gõ được vào ô trả lời (dely/mobile-ime-bridge):**
+   - **Bug người dùng báo (Android + GBoard):** bàn phím ảo mở, gõ không hiện ký tự.
+     Root cause tái hiện headless (Playwright + CDP, Pixel 7 emulation): Godot 4.7.2
+     web export focus một `div.ime` ẩn (contenteditable) cho bàn phím ảo nhưng chỉ
+     bridge **composition** events vào `LineEdit`; các `input` events commit trực tiếp
+     của bàn phím mobile (`insertText`, `deleteContentBackward`, `deleteWordBackward`,
+     `insertParagraph`, `insertFromPaste`) bị rơi — chữ nằm lại trong div rồi bị xoá.
+   - **Fix không đụng engine:** shim JS (nguồn duy nhất `tools/qa/web_ime/ime_shim.js`)
+     nhúng vào `html/head_include` của `export_presets.cfg` (script Google Sign-In giữ
+     byte-nguyên vẹn): insert* → phát lại composition sequence trên chính div;
+     delete* → synthetic `Backspace`/`Delete` keydown+keyup trên canvas (biến thể xoá
+     từ kèm Ctrl); `insertParagraph` → synthetic `Enter` (= `ui_accept` **toàn cục** —
+     Minor residual risk, review ghi nhận). Listener capture mức document, guard chống
+     double-insert (cờ `composing` + skip `insertCompositionText`) — mutation bỏ guard
+     đã quan sát RED đúng assertion `B_composition_no_double` (double-insert
+     `…sáchsách`, exit 1) ở cả implementer lẫn reviewer độc lập.
+   - **Harness QA versioned `tools/qa/web_ime/`** (`.gdignore` — pck game grep
+     `web_ime` = 0 hit): repro project Godot cùng options export với game, server
+     COOP/COEP, driver Playwright hai chế độ `--expect stock` (đỏ: 1/7, xác nhận bug
+     hiện diện) / `--expect shim` (xanh: 7/7 + focus), `check_embedded.py`,
+     `--boot-check` (game boot 0 pageerror). Driver re-query `div.ime` mỗi dispatch —
+     bài học: Godot rebuild div sau `text_submitted`, reference cũ hoá stale (một
+     FAIL giả trong bản nháp v4 do chính hiệu ứng này).
+   - **Review ACCEPT** (codex `oc/mimo-v2.6-flash-free` qua 9Router, effort high —
+     delivery đầu của cặp pin mới implement=agy / review=codex): reviewer tái hiện độc
+     lập R1–R6, mọi gate pass (`QA PROBE PASS`, boot headless 0 lỗi). Findings:
+     Minor — synthetic Enter nhắm `ui_accept` toàn cục; Out of scope — noise
+     `ERROR: 22 resources still in use` lúc exporter teardown (exit vẫn 0).
+   - **Giới hạn instrument (ghi ở cả hai báo cáo):** headless Chromium không đo được
+     GBoard candidate-bar / iOS autofill trên thiết bị thật — verify thủ công sau
+     deploy bởi chủ dự án là bước BẮT BUỘC (xem §7 mục 7). **Chưa deploy** tại thời
+     điểm ghi dòng này.
+
 ## 4. Cấu trúc repo quan trọng
 
 ```
@@ -335,6 +368,9 @@ data/lessons/      lesson_NN.json READY (game chỉ đọc sẵn .json; .draft b
 data/raw_vi/       pages.jsonl — toàn sách FINAL decoded (771 trang)
 tools/pali_extract/  extract.py (bản Anh), decode_vi.py, build_lessons_vi.py,
                      validate_content.py, SCHEMA.md
+tools/qa/          run_headless.ps1 (QA gate) + web_ime/ (harness bridge IME mobile:
+                     repro project, server COOP/COEP, driver Playwright --expect
+                     stock|shim, ime_shim.js = nguồn shim duy nhất, .gdignore)
 design/            menu_mock.html (bản nháp giao diện đã duyệt)
 deploy/README.md   checklist human-gated từng bước
 ```
@@ -440,15 +476,24 @@ kê **đủ mọi biến** và **xoá file ngay sau khi deploy** vì nó chứa 
 6. **Phát hiện từ đợt cảm ứng ADR 0004 (để lại cho cleanup/bank-consistency pass):**
    - **Bốn input actions chết (dead actions):** phát hiện `open_journal`, `pause`, `submit_answer`, `reveal_answer` được đăng ký trong `scripts/systems/input_setup.gd:19-29` nhưng không có nơi nào poll hoặc lắng nghe. Cần dọn dẹp trong đợt cleanup tương lai (theo ADR 0004 Non-goals).
    - **Các nút Back cũ bỏ qua chokepoint `return_to_menu()`:** nút Back tại `scripts/drills/drill_host.gd:138` và `scripts/ui/journal.gd:63` hiện gọi thẳng `change_scene_to_file("res://scenes/ui/MainMenu.tscn")` trần mà không lưu tiến trình trước qua `GameState.return_to_menu()`. Cần chuẩn hoá trong đợt bank-consistency pass tương lai (theo ADR 0004 Deferred).
+7. **Verify thiết bị thật cho fix IME (sau khi deploy PR của dely/mobile-ime-bridge):**
+   chủ dự án thử trên Android + GBoard (thiết bị đã báo lỗi): gõ thường, gõ Telex có
+   dấu, chọn từ candidate bar, backspace, xoá từ, Enter/"done" phải bấm được
+   "Kiểm tra", paste nếu tiện. iOS Safari nếu có thiết bị. Harness headless KHÔNG
+   thay được bước này (Limits trong cả handoff implementer lẫn review — xem §3.16).
+   Nếu device vẫn lỗi: thu thập thiết bị/bàn phím/trieệu chứng trước khi sửa tiếp.
 
 ## 8. Liên hệ trạng thái
 
-- Hindsight, hai initiative:
+- Hindsight, ba initiative:
   - `kp-cb4103113cdb492d9c4d8e8d2c4a52b3` — "Pali Made Easy web deployment
     (Vercel + Cloud Run)", verify 2026-09-16.
   - `kp-7008cb9bf906484b947ab16b043cc929` — "Sāvatthī at human proportion, with
     three review stations": delivery của ADR 0002, merge `7259d23` ngày
     2026-09-17.
+  - `kp-b8cb7908731143f5a6c1d53a5fc58551` — "Mobile web IME bridge delivery
+    (dely/mobile-ime-bridge)", capture 2026-09-23 — fix bàn phím điện thoại
+    không hiện ký tự + harness `tools/qa/web_ime/` (xem §3.16).
 - Hindsight document `finding-in-this-repo-the-dangerous-defect-is-a-probe-that-
   cannot-fail` — lớp lỗi nguy hiểm nhất ở repo này không phải code hỏng mà là
   **assertion xanh không thể chuyển đỏ**. Ghi lại năm ví dụ thật (hằng số chết
