@@ -222,6 +222,132 @@ def run_probe(url: str, out_path: str, timeout_sec: int) -> int:
                 {"initial": "abc", "after_r1": text_ce_r1, "after_r2": text_ce_r2, "expected": "a"}
             )
 
+            # =================================================================
+            # Row R1: Blocking 1: genuine input-only delete still deletes once
+            # Requirement: Engine receives exactly 1 Backspace (from "ab" -> "a").
+            # Flaw in cafedf4: pendingNonEmptyDelete is false when no beforeinput
+            # preceded this input event, swallowing the deletion completely.
+            # =================================================================
+            clear_input(page)
+            cdp.send("Input.insertText", {"text": "ab"})
+            time.sleep(0.4)
+            kb_init_r1 = page.evaluate("window.__kb")
+            if kb_init_r1.get("text") != "ab":
+                safe_print(f"Setup error for R1: expected 'ab', got {kb_init_r1.get('text')}")
+                return 1
+
+            page.evaluate("""(function(){
+                var a = document.querySelector('div.ime');
+                if (!a) return;
+                a.dispatchEvent(new InputEvent('input', {bubbles: true, inputType: 'deleteContentBackward'}));
+            })()""")
+            time.sleep(0.4)
+
+            kb_after_r1 = page.evaluate("window.__kb")
+            text_r1 = kb_after_r1.get("text", "")
+            r1_passed = (text_r1 == "a")
+            results["R1_input_only_delete"] = r1_passed
+            logger.log(
+                f"{'PASS' if r1_passed else 'FAIL'} R1_input_only_delete",
+                {"initial": "ab", "expected": "a", "actual": text_r1, "deletions_observed": 2 - len(text_r1)}
+            )
+
+            # =================================================================
+            # Row R2: Blocking 2: interleaved insert does not cause later delete to be swallowed
+            # Requirement: Insert is preserved and delete still reaches the engine.
+            # Flaw in cafedf4: An interleaved insert resets pendingNonEmptyDelete to false,
+            # so the subsequent input delete is swallowed.
+            # =================================================================
+            clear_input(page)
+            cdp.send("Input.insertText", {"text": "ab"})
+            time.sleep(0.4)
+            kb_init_r2 = page.evaluate("window.__kb")
+            if kb_init_r2.get("text") != "ab":
+                safe_print(f"Setup error for R2: expected 'ab', got {kb_init_r2.get('text')}")
+                return 1
+
+            # Populated beforeinput delete
+            page.evaluate("""(function(){
+                var a = document.querySelector('div.ime');
+                if (!a) return;
+                a.textContent = 'z';
+                a.dispatchEvent(new InputEvent('beforeinput', {bubbles: true, cancelable: true, inputType: 'deleteContentBackward'}));
+            })()""")
+            time.sleep(0.1)
+
+            # Interleaved insert: adds 'x'
+            page.evaluate("""(function(){
+                var a = document.querySelector('div.ime');
+                if (!a) return;
+                a.dispatchEvent(new InputEvent('input', {bubbles: true, inputType: 'insertText', data: 'x'}));
+            })()""")
+            time.sleep(0.1)
+
+            # Delete input event corresponding to the beforeinput delete
+            page.evaluate("""(function(){
+                var a = document.querySelector('div.ime');
+                if (!a) return;
+                a.dispatchEvent(new InputEvent('input', {bubbles: true, inputType: 'deleteContentBackward'}));
+            })()""")
+            time.sleep(0.4)
+
+            kb_after_r2 = page.evaluate("window.__kb")
+            text_r2 = kb_after_r2.get("text", "")
+            # Deletion: "ab" -> "a", insert 'x' -> "ax"
+            # In cafedf4, deletion was swallowed so actual is "abx"
+            r2_passed = (text_r2 == "ax")
+            results["R2_interleaved_insert_delete"] = r2_passed
+            logger.log(
+                f"{'PASS' if r2_passed else 'FAIL'} R2_interleaved_insert_delete",
+                {"initial": "ab", "expected": "ax", "actual": text_r2}
+            )
+
+            # =================================================================
+            # Row R3: Important 3: populated beforeinput with no input plus a later
+            # empty-host delete loses nothing (expected 'a' after 2 deletions, got 'ab' in cafedf4).
+            # Gesture 1: populated beforeinput delete with missing input (intended to delete 'c')
+            # Gesture 2: empty-host delete (intended to delete 'b')
+            # In cafedf4: Gesture 1 deletion is lost, empty-host delete removes 'c'
+            # leaving 'ab' (one deletion lost: got 'ab', expected 'a').
+            # =================================================================
+            clear_input(page)
+            cdp.send("Input.insertText", {"text": "abc"})
+            time.sleep(0.4)
+            kb_init_r3 = page.evaluate("window.__kb")
+            if kb_init_r3.get("text") != "abc":
+                safe_print(f"Setup error for R3: expected 'abc', got {kb_init_r3.get('text')}")
+                return 1
+
+            # Gesture 1: populated beforeinput delete with missing input
+            page.evaluate("""(function(){
+                var a = document.querySelector('div.ime');
+                if (!a) return;
+                a.textContent = 'c';
+                a.dispatchEvent(new InputEvent('beforeinput', {bubbles: true, cancelable: true, inputType: 'deleteContentBackward'}));
+            })()""")
+            time.sleep(0.1)
+
+            # Gesture 2: empty-host delete with late input
+            page.evaluate("""(function(){
+                var a = document.querySelector('div.ime');
+                if (!a) return;
+                a.textContent = '';
+                a.dispatchEvent(new InputEvent('beforeinput', {bubbles: true, cancelable: true, inputType: 'deleteContentBackward'}));
+                a.dispatchEvent(new InputEvent('input', {bubbles: true, inputType: 'deleteContentBackward'}));
+            })()""")
+            time.sleep(0.4)
+
+            kb_after_r3 = page.evaluate("window.__kb")
+            text_r3 = kb_after_r3.get("text", "")
+            # Both gestures should bridge: "abc" -> "ab" -> "a"
+            # In cafedf4: gesture 1 lost, only gesture 2 bridges -> "ab" (one deletion lost)
+            r3_passed = (text_r3 == "a")
+            results["R3_missing_input_empty_host_delete"] = r3_passed
+            logger.log(
+                f"{'PASS' if r3_passed else 'FAIL'} R3_missing_input_empty_host_delete",
+                {"initial": "abc", "expected": "a", "actual": text_r3, "deletions_observed": 3 - len(text_r3)}
+            )
+
             browser.close()
 
     except Exception as e:
