@@ -1,6 +1,6 @@
 # AGENT JOURNAL — Pali Made Easy (bàn giao cho AI agent kế tiếp)
 
-> Cập nhật: 2026-09-23 (ADR 0004 — điều khiển cảm ứng trên màn hình + chuyển renderer Compatibility + 48px touch targets; PR #9 `cb96776` — đảo chuỗi chấm LLM + loại model chấm sai; PR #8 `d1b058c` — thông báo save hỏng + trạm cloze; PR #7 `3e1a44a` — mở tiến trình, bỏ xoá phước, caption bài cho NPC; PR #6 `abad621` — chấm đồng nghĩa + trạng thái đăng nhập; PR #5 `8e3bf36` — bài 11–15 + NPC; PR #3 `7259d23` — Sāvatthī). Đọc file này trước khi làm bất kỳ việc gì —
+> Cập nhật: 2026-09-23 (PR #12 `c4edfbf` — bridge bàn phím điện thoại trên web: IME shim trong head_include + harness `tools/qa/web_ime/`, đã deploy, chờ verify thiết bị thật; ADR 0004 — điều khiển cảm ứng trên màn hình + chuyển renderer Compatibility + 48px touch targets; PR #9 `cb96776` — đảo chuỗi chấm LLM + loại model chấm sai; PR #8 `d1b058c` — thông báo save hỏng + trạm cloze; PR #7 `3e1a44a` — mở tiến trình, bỏ xoá phước, caption bài cho NPC; PR #6 `abad621` — chấm đồng nghĩa + trạng thái đăng nhập; PR #5 `8e3bf36` — bài 11–15 + NPC; PR #3 `7259d23` — Sāvatthī). Đọc file này trước khi làm bất kỳ việc gì —
 > nó là hợp đồng hiện trạng + quy tắc bắt buộc. Văn phong Việt trộn thuật ngữ Anh là chủ đích.
 
 ## 1. Dự án là gì
@@ -314,7 +314,7 @@ UI 100% tiếng Việt. Repo: `D:\Project\Godot-Game` (git `main`, private GitHu
      `vercel deploy --prod` verify khớp byte-for-byte với local
      (`sha256 969b8f7d…`). Bản live nay có đủ touch controls + Compatibility.
 
-16. **Bridge IME web mobile — bàn phím điện thoại gõ được vào ô trả lời (dely/mobile-ime-bridge):**
+16. **Bridge IME web mobile — bàn phím điện thoại gõ được vào ô trả lời (dely/mobile-ime-bridge, PR #12, merge `c4edfbf`):**
    - **Bug người dùng báo (Android + GBoard):** bàn phím ảo mở, gõ không hiện ký tự.
      Root cause tái hiện headless (Playwright + CDP, Pixel 7 emulation): Godot 4.7.2
      web export focus một `div.ime` ẩn (contenteditable) cho bàn phím ảo nhưng chỉ
@@ -344,8 +344,13 @@ UI 100% tiếng Việt. Repo: `D:\Project\Godot-Game` (git `main`, private GitHu
      `ERROR: 22 resources still in use` lúc exporter teardown (exit vẫn 0).
    - **Giới hạn instrument (ghi ở cả hai báo cáo):** headless Chromium không đo được
      GBoard candidate-bar / iOS autofill trên thiết bị thật — verify thủ công sau
-     deploy bởi chủ dự án là bước BẮT BUỘC (xem §7 mục 7). **Chưa deploy** tại thời
-     điểm ghi dòng này.
+     deploy bởi chủ dự án là bước BẮT BUỘC (xem §7 mục 7).
+   - **Đã merge (PR #12, `c4edfbf`, 2026-09-23) + deploy web cùng lượt:** export từ
+     main đã merge, `check_embedded.py` PASS; `index.pck` **2.238.776 bytes** sha256
+     khớp bản deploy buổi sáng (mọi thay đổi của delivery nằm trong
+     `index.html`/head_include nên pck không đổi); live `index.html` khớp
+     byte-for-byte với local (sha256 `44c7882f…`, chứa `__godotImeShim`),
+     Last-Modified 07:58 GMT. **Còn nợ: verify GBoard thiết bị thật (§7 mục 7).**
 
 ## 4. Cấu trúc repo quan trọng
 
