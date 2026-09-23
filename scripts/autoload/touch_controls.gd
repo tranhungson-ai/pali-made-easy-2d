@@ -31,8 +31,8 @@ func _init() -> void:
 func _ready() -> void:
 	_build_ui()
 	get_tree().root.size_changed.connect(_on_viewport_resized)
-	get_tree().tree_changed.connect(_update_visibility)
-	_update_visibility()
+	get_tree().tree_changed.connect(update_visibility)
+	update_visibility()
 
 
 # ---------------------------------------------------------------- visibility
@@ -51,7 +51,7 @@ func is_touch_enabled() -> bool:
 	return is_touch_active()
 
 
-func _update_visibility() -> void:
+func update_visibility() -> void:
 	if not is_inside_tree() or get_tree() == null:
 		return
 	var active := is_touch_active()
@@ -80,7 +80,7 @@ func _update_visibility() -> void:
 
 func _process(_delta: float) -> void:
 	# Continuously verify scene visibility state in case current_scene changed without signal
-	_update_visibility()
+	update_visibility()
 
 
 # ---------------------------------------------------------------- direction fn
@@ -173,13 +173,13 @@ func _build_ui() -> void:
 	_btn_menu = Button.new()
 	_btn_menu.name = "MenuButton"
 	_btn_menu.text = "Menu"
-	_btn_menu.custom_minimum_size = Vector2(88, 44)
-	_btn_menu.size = Vector2(88, 44)
+	_btn_menu.custom_minimum_size = Vector2(88, 48)
+	_btn_menu.size = Vector2(88, 48)
 	_btn_menu.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_KEEP_SIZE)
 	_btn_menu.offset_right = -20.0
 	_btn_menu.offset_top = 18.0
 	_btn_menu.offset_left = -108.0
-	_btn_menu.offset_bottom = 62.0
+	_btn_menu.offset_bottom = 66.0
 	_btn_menu.add_theme_font_size_override("font_size", 16)
 	_style_menu_button(_btn_menu)
 	_btn_menu.pressed.connect(func(): GameState.return_to_menu())
@@ -217,7 +217,7 @@ func _style_menu_button(btn: Button) -> void:
 
 
 func _on_viewport_resized() -> void:
-	_update_visibility()
+	update_visibility()
 
 
 # ---------------------------------------------------------------- D-pad input & draw

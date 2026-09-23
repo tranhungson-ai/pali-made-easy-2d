@@ -1582,7 +1582,8 @@ func qa_touch() -> Dictionary:
 
 	# -------------------------------------------------- row 7: hud_layout_ok
 	# In World with touch visibility forced ON: rect(_prompt) and rect(pad) must NOT intersect,
-	# and every Button across the six drills and Journal must have custom_minimum_size >= (48, 48).
+	# and every Button across the six drills, Journal, MainMenu and the TouchControls
+	# layer itself must have custom_minimum_size >= DesignTokens.MIN_TOUCH_SIZE.
 	var hud_layout_ok := false
 	var failed_drills: Array[String] = []
 	if touch_node != null and touch_node.has_method("get_pad_rect"):
@@ -1620,6 +1621,7 @@ func qa_touch() -> Dictionary:
 			"Memory": "res://scenes/drills/MemoryDrill.tscn",
 			"Table": "res://scenes/drills/TableDrill.tscn",
 			"Journal": "res://scenes/ui/Journal.tscn",
+			"MainMenu": "res://scenes/ui/MainMenu.tscn",
 		}
 		for drill_name in drill_targets:
 			var sc_path: String = drill_targets[drill_name]
@@ -1636,10 +1638,22 @@ func qa_touch() -> Dictionary:
 				failed_drills.append(drill_name + ":no_buttons")
 			else:
 				for btn in btns:
-					if btn.custom_minimum_size.x < 48.0 or btn.custom_minimum_size.y < 48.0:
-						failed_drills.append(drill_name)
+					if btn.custom_minimum_size.x < DesignTokens.MIN_TOUCH_SIZE.x \
+							or btn.custom_minimum_size.y < DesignTokens.MIN_TOUCH_SIZE.y:
+						failed_drills.append("%s:%s" % [drill_name, btn.name])
 						break
 			inst.queue_free()
+
+		# The TouchControls layer is itself a button surface (E + Menu), so it is
+		# measured against the same token instead of being assumed correct.
+		# Its visibility refresh must be callable from outside the layer: a private
+		# name makes every caller's has_method() guard skip silently.
+		if not touch_node.has_method("update_visibility"):
+			failed_drills.append("TouchControls:update_visibility_not_public")
+		for tc_btn in _qa_collect_buttons(touch_node):
+			if tc_btn.custom_minimum_size.x < DesignTokens.MIN_TOUCH_SIZE.x \
+					or tc_btn.custom_minimum_size.y < DesignTokens.MIN_TOUCH_SIZE.y:
+				failed_drills.append("TouchControls:%s" % tc_btn.name)
 
 		GameState.reset_progress()
 		GameState.from_dict(saved_drill_state)

@@ -151,6 +151,7 @@ func _apply_style() -> void:
 	for node in vbox.get_node("Buttons").get_children():
 		var b := node as Button
 		DesignTokens.apply_button_style(b)
+		DesignTokens.apply_min_touch_size(b)
 
 	var auth_notice := vbox.get_node_or_null("AuthNotice") as Label
 	if auth_notice == null:
