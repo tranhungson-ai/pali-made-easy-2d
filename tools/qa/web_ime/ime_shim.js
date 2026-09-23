@@ -1,12 +1,14 @@
-/* IME bridge shim cho Godot 4.7 web export (mobile) - v3.
+/* IME bridge shim cho Godot 4.7 web export (mobile) - v3 remediation.
  * Godot chỉ bridge composition events từ div.ime vào LineEdit; các bàn phím
  * mobile commit text qua input events (insertText/deleteContentBackward/
  * insertParagraph...) bị bỏ rơi.
- * Shim v3:
+ * Shim v3 remediation:
  *   (a) Bridge deletions in beforeinput phase khi host RỖNG (browser no-op & drops input event).
  *       Khi host KHÔNG rỗng, để browser tự sửa DOM và xử lý ở pha input (không double-delete).
- *   (b) Shadow mirror: theo dõi chuỗi text, ghi ngược lại div.ime.textContent sau khi Godot
- *       xử lý xong (đặt caret ở cuối), không can thiệp khi composing === true.
+ *   (b) Stateless host discipline: không duy trì shadow mirror để tránh stale drift
+ *       khi engine thay đổi độc lập (external clear, submit retain). div.ime luôn được reset rỗng.
+ *   (c) Host attributes: áp dụng autocapitalize="none", autocorrect="off", spellcheck="false",
+ *       autocomplete="off" lên div.ime để ngăn sentence-context drift từ bàn phím ảo.
  * Không đụng engine, không fork; nhúng qua html/head_include của export preset.
  */
 (function () {
@@ -14,7 +16,44 @@
 	window.__godotImeShim = true;
 	var composing = false;
 	var syntheticComposition = false;
-	var shadow = '';
+	var deleteHandledInBeforeInput = false;
+
+	function isImeTarget(t) {
+		if (!t || !t.classList) return false;
+		return t.classList.contains('ime') || t.isContentEditable === true;
+	}
+
+	function applyHostAttributes(t) {
+		if (!t || !t.setAttribute) return;
+		t.setAttribute('autocapitalize', 'none');
+		t.setAttribute('autocorrect', 'off');
+		t.setAttribute('spellcheck', 'false');
+		t.setAttribute('autocomplete', 'off');
+	}
+
+	if (typeof MutationObserver !== 'undefined') {
+		var observer = new MutationObserver(function (mutations) {
+			for (var i = 0; i < mutations.length; i++) {
+				var m = mutations[i];
+				if (m.type === 'childList') {
+					for (var j = 0; j < m.addedNodes.length; j++) {
+						var n = m.addedNodes[j];
+						if (isImeTarget(n)) applyHostAttributes(n);
+					}
+				}
+			}
+		});
+		if (document.documentElement) {
+			observer.observe(document.documentElement, { childList: true, subtree: true });
+		}
+	}
+
+	document.addEventListener('focusin', function (e) {
+		if (isImeTarget(e.target)) applyHostAttributes(e.target);
+	}, true);
+	document.addEventListener('touchstart', function (e) {
+		if (isImeTarget(e.target)) applyHostAttributes(e.target);
+	}, true);
 
 	document.addEventListener('compositionstart', function () {
 		if (!syntheticComposition) composing = true;
@@ -22,16 +61,11 @@
 	document.addEventListener('compositionend', function (e) {
 		if (syntheticComposition) return;
 		composing = false;
-		if (e && e.data) {
-			shadow += e.data;
-			syncMirror(e.target);
+		if (e && e.target) {
+			applyHostAttributes(e.target);
+			if (e.target.textContent) e.target.textContent = '';
 		}
 	}, true);
-
-	function isImeTarget(t) {
-		if (!t || !t.classList) return false;
-		return t.classList.contains('ime') || t.isContentEditable === true;
-	}
 
 	function synthKey(key, code, keyCode, extra) {
 		var o = { key: key, code: code, keyCode: keyCode, which: keyCode, bubbles: true, cancelable: true };
@@ -41,45 +75,10 @@
 		tgt.dispatchEvent(new KeyboardEvent('keyup', o));
 	}
 
-	function deleteWord(s) {
-		var i = s.length;
-		while (i > 0 && s.charAt(i - 1) === ' ') { i--; }
-		while (i > 0 && s.charAt(i - 1) !== ' ') { i--; }
-		return s.slice(0, i);
-	}
-
-	function applyDelete(it) {
-		if (it === 'deleteContentBackward') {
-			shadow = shadow.slice(0, -1);
-		} else if (it === 'deleteWordBackward' || it === 'deleteWordForward') {
-			shadow = deleteWord(shadow);
-		} else if (it === 'deleteContentForward') {
-			shadow = shadow.slice(0, -1);
-		}
-	}
-
-	function syncMirror(target) {
-		setTimeout(function () {
-			if (composing) return;
-			var tgt = target || document.querySelector('div.ime');
-			if (!tgt) return;
-			tgt.textContent = shadow;
-			try {
-				var sel = window.getSelection();
-				if (sel) {
-					var range = document.createRange();
-					range.selectNodeContents(tgt);
-					range.collapse(false);
-					sel.removeAllRanges();
-					sel.addRange(range);
-				}
-			} catch (err) {}
-		}, 0);
-	}
-
 	/* (a) Bridge deletions in beforeinput when host is EMPTY */
 	document.addEventListener('beforeinput', function (e) {
 		if (composing || !isImeTarget(e.target)) return;
+		applyHostAttributes(e.target);
 		var it = e.inputType || '';
 		var isDel = (it === 'deleteContentBackward' || it === 'deleteWordBackward' ||
 		             it === 'deleteContentForward' || it === 'deleteWordForward');
@@ -90,55 +89,52 @@
 			/* Browser will no-op and fire NO input event when host is empty.
 			 * Call preventDefault() and dispatch synthetic key. */
 			e.preventDefault();
-			if (it === 'deleteContentBackward') { synthKey('Backspace', 'Backspace', 8); applyDelete(it); }
-			else if (it === 'deleteWordBackward') { synthKey('Backspace', 'Backspace', 8, { ctrlKey: true }); applyDelete(it); }
-			else if (it === 'deleteContentForward') { synthKey('Delete', 'Delete', 46); applyDelete(it); }
-			else if (it === 'deleteWordForward') { synthKey('Delete', 'Delete', 46, { ctrlKey: true }); applyDelete(it); }
-			syncMirror(e.target);
+			deleteHandledInBeforeInput = true;
+			if (it === 'deleteContentBackward') { synthKey('Backspace', 'Backspace', 8); }
+			else if (it === 'deleteWordBackward') { synthKey('Backspace', 'Backspace', 8, { ctrlKey: true }); }
+			else if (it === 'deleteContentForward') { synthKey('Delete', 'Delete', 46); }
+			else if (it === 'deleteWordForward') { synthKey('Delete', 'Delete', 46, { ctrlKey: true }); }
+			setTimeout(function () { deleteHandledInBeforeInput = false; }, 0);
 		}
 		/* If host is not empty, do NOT preventDefault; browser fires input event and input listener handles it. */
 	}, true);
 
-	/* Bridge input events & shadow mirror writes */
+	/* Bridge input events & enforce stateless host */
 	document.addEventListener('input', function (e) {
 		if (composing || !isImeTarget(e.target)) return;
+		applyHostAttributes(e.target);
 		var it = e.inputType || '';
 		if (it.indexOf('insertCompositionText') === 0) return; /* Godot tự xử */
 
-		if (it === 'deleteContentBackward') {
-			synthKey('Backspace', 'Backspace', 8);
-			applyDelete(it);
-			syncMirror(e.target);
+		var isDel = (it === 'deleteContentBackward' || it === 'deleteWordBackward' ||
+		             it === 'deleteContentForward' || it === 'deleteWordForward');
+		if (isDel) {
+			if (deleteHandledInBeforeInput) {
+				deleteHandledInBeforeInput = false;
+				e.target.textContent = '';
+				return;
+			}
+			if (it === 'deleteContentBackward') {
+				synthKey('Backspace', 'Backspace', 8);
+			} else if (it === 'deleteWordBackward') {
+				synthKey('Backspace', 'Backspace', 8, { ctrlKey: true });
+			} else if (it === 'deleteContentForward') {
+				synthKey('Delete', 'Delete', 46);
+			} else if (it === 'deleteWordForward') {
+				synthKey('Delete', 'Delete', 46, { ctrlKey: true });
+			}
+			e.target.textContent = '';
 			return;
 		}
-		if (it === 'deleteWordBackward') {
-			synthKey('Backspace', 'Backspace', 8, { ctrlKey: true });
-			applyDelete(it);
-			syncMirror(e.target);
-			return;
-		}
-		if (it === 'deleteContentForward') {
-			synthKey('Delete', 'Delete', 46);
-			applyDelete(it);
-			syncMirror(e.target);
-			return;
-		}
-		if (it === 'deleteWordForward') {
-			synthKey('Delete', 'Delete', 46, { ctrlKey: true });
-			applyDelete(it);
-			syncMirror(e.target);
-			return;
-		}
+
 		if (it === 'insertParagraph' || it === 'insertLineBreak') {
-			shadow = '';
 			synthKey('Enter', 'Enter', 13);
-			syncMirror(e.target);
+			e.target.textContent = '';
 			return;
 		}
 		if (it.indexOf('insert') === 0) {
 			var data = e.data || (e.target.textContent || '');
 			if (!data) return;
-			shadow += data;
 			e.target.textContent = '';
 			syntheticComposition = true;
 			try {
@@ -147,8 +143,8 @@
 				e.target.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true, data: data }));
 			} finally {
 				syntheticComposition = false;
+				e.target.textContent = '';
 			}
-			syncMirror(e.target);
 		}
 	}, true);
 })();

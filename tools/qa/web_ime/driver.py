@@ -135,6 +135,31 @@ def run_ime_test(url: str, expect_mode: str, out_path: str, shot_path: str, time
             cur = kb.get("text", "")
             record_check("E_enter_submits", (bool(sub) and sub == cur), kb)
 
+            # Post-Enter teardown and next insert: engine retains text across submit
+            # Re-tap to activate div.ime after submit rebuild (as driver line 139 / F does)
+            page.touchscreen.tap(206, 116)
+            time.sleep(0.5)
+            cdp.send("Input.insertText", {"text": "x"})
+            time.sleep(0.5)
+            kb_enter_insert = page.evaluate("window.__kb")
+            host_enter_insert = page.evaluate("""(function(){
+                var a = document.querySelector('div.ime');
+                return a ? (a.textContent || '') : '';
+            })()""")
+            engine_enter_insert = kb_enter_insert.get("text", "")
+            # The host must not drift from the engine:
+            # It must not hold orphaned/stale text different from engine.
+            # Host must either be empty (stateless shim) or exactly match engine.
+            post_enter_pass = (
+                (host_enter_insert == "" or host_enter_insert == engine_enter_insert)
+                and "x" in engine_enter_insert
+            )
+            record_check("post_enter_no_drift", post_enter_pass, {
+                "engine": engine_enter_insert,
+                "host": host_enter_insert,
+                "submitted": kb_enter_insert.get("submitted", "")
+            })
+
             # F) insertFromPaste (re-tap to activate div.ime after submit rebuild, then fresh div query)
             page.touchscreen.tap(206, 116)
             time.sleep(0.5)
@@ -147,6 +172,35 @@ def run_ime_test(url: str, expect_mode: str, out_path: str, shot_path: str, time
             time.sleep(0.5)
             kb = page.evaluate("window.__kb")
             record_check("F_paste", "pasted" in kb.get("text", ""), kb)
+
+            # Post-clear test: external clear via canvas key event (select all + backspace)
+            page.evaluate("""() => {
+                var tgt = document.getElementById('canvas');
+                if (!tgt) return;
+                tgt.dispatchEvent(new KeyboardEvent('keydown', {key: 'a', code: 'KeyA', ctrlKey: true, bubbles: true}));
+                tgt.dispatchEvent(new KeyboardEvent('keyup', {key: 'a', code: 'KeyA', ctrlKey: true, bubbles: true}));
+                tgt.dispatchEvent(new KeyboardEvent('keydown', {key: 'Backspace', code: 'Backspace', keyCode: 8, which: 8, bubbles: true}));
+                tgt.dispatchEvent(new KeyboardEvent('keyup', {key: 'Backspace', code: 'Backspace', keyCode: 8, which: 8, bubbles: true}));
+            }""")
+            time.sleep(0.4)
+            cdp.send("Input.insertText", {"text": "x"})
+            time.sleep(0.5)
+            kb_post_clear = page.evaluate("window.__kb")
+            host_post_clear = page.evaluate("""(function(){
+                var a = document.querySelector('div.ime');
+                return a ? (a.textContent || '') : '';
+            })()""")
+            engine_post_clear = kb_post_clear.get("text", "")
+            # Engine must be 'x'. Host must not hold stale pre-clear text (e.g. 'pasted', 'Buddho').
+            # Host must either be empty (stateless shim) or equal to engine.
+            post_clear_pass = (
+                engine_post_clear == "x"
+                and (host_post_clear == "" or host_post_clear == engine_post_clear)
+            )
+            record_check("post_clear_no_drift", post_clear_pass, {
+                "engine": engine_post_clear,
+                "host": host_post_clear
+            })
 
             # --- G suite: device-flow checks (v3) ---
 
@@ -172,32 +226,29 @@ def run_ime_test(url: str, expect_mode: str, out_path: str, shot_path: str, time
             kb = page.evaluate("window.__kb")
             record_check("G1_telex_undo_empty_host", kb.get("text") == "â", kb)
 
-            # G2) Shadow mirror context and caret position
+            # G2) Host attributes preventing sentence-context drift
             g2_info = page.evaluate("""(function(){
                 var a = document.querySelector('div.ime');
                 if (!a) return {ok: false, reason: 'no-ime'};
+                var autocap = a.getAttribute('autocapitalize') || a.autocapitalize || '';
+                var autocor = a.getAttribute('autocorrect') || '';
+                var spell = a.getAttribute('spellcheck') || '';
                 var text = a.textContent || '';
-                var sel = window.getSelection();
-                var caretAtEnd = false;
-                if (sel && sel.rangeCount > 0) {
-                    var r = sel.getRangeAt(0);
-                    if (r.endContainer === a) {
-                        caretAtEnd = (r.endOffset === text.length || r.endOffset === a.childNodes.length);
-                    } else if (r.endContainer.parentNode === a) {
-                        caretAtEnd = (r.endOffset === text.length);
-                    }
-                }
                 return {
+                    autocapitalize: autocap,
+                    autocorrect: autocor,
+                    spellcheck: spell,
                     text: text,
-                    nonEmpty: text.length > 0,
-                    caretAtEnd: caretAtEnd,
                     kbText: window.__kb ? window.__kb.text : ''
                 };
             })()""")
-            g2_pass = bool(g2_info.get("nonEmpty") and
-                           g2_info.get("text") == g2_info.get("kbText") and
-                           g2_info.get("caretAtEnd"))
-            record_check("G2_shadow_mirror_context", g2_pass, g2_info)
+            g2_pass = bool(
+                g2_info.get("autocapitalize") == "none"
+                and g2_info.get("autocorrect") == "off"
+                and str(g2_info.get("spellcheck")).lower() in ("false", "off")
+                and (g2_info.get("text") == "" or g2_info.get("text") == g2_info.get("kbText"))
+            )
+            record_check("G2_ime_host_attributes", g2_pass, g2_info)
 
             # G3a) Tone mark case: 'a' + delete + 'à' => 'à'
             for _ in range(5):
@@ -276,15 +327,19 @@ def run_ime_test(url: str, expect_mode: str, out_path: str, shot_path: str, time
     logger.close()
 
     # Evaluate against expectation
-    # 11 behaviour checks: A, A2, B, D, W, E, F, G1, G2, G3a, G3b
+    # 13 behaviour checks: A, A2, B, D, W, E, post_enter, F, post_clear, G1, G2, G3a, G3b
     behaviour_checks = [
         "A_insertText", "A2_insertText_diacritics", "B_composition_no_double",
-        "D_backspace", "W_deleteWord", "E_enter_submits", "F_paste",
-        "G1_telex_undo_empty_host", "G2_shadow_mirror_context", "G3_tone_mark", "G3_no_double_delete"
+        "D_backspace", "W_deleteWord", "E_enter_submits", "post_enter_no_drift",
+        "F_paste", "post_clear_no_drift",
+        "G1_telex_undo_empty_host", "G2_ime_host_attributes", "G3_tone_mark", "G3_no_double_delete"
     ]
-    dropped_checks = ["A_insertText", "A2_insertText_diacritics", "D_backspace",
-                      "W_deleteWord", "E_enter_submits", "F_paste",
-                      "G1_telex_undo_empty_host", "G2_shadow_mirror_context", "G3_tone_mark"]
+    dropped_checks = [
+        "A_insertText", "A2_insertText_diacritics", "D_backspace",
+        "W_deleteWord", "E_enter_submits", "post_enter_no_drift",
+        "F_paste", "post_clear_no_drift",
+        "G1_telex_undo_empty_host", "G2_ime_host_attributes", "G3_tone_mark"
+    ]
 
     pass_count = sum(1 for k in behaviour_checks if checks.get(k))
     total_behaviour = len(behaviour_checks)
