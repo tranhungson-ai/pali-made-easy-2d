@@ -148,6 +148,115 @@ def run_ime_test(url: str, expect_mode: str, out_path: str, shot_path: str, time
             kb = page.evaluate("window.__kb")
             record_check("F_paste", "pasted" in kb.get("text", ""), kb)
 
+            # --- G suite: device-flow checks (v3) ---
+
+            # Reset LineEdit to empty for G-checks
+            for _ in range(10):
+                if not page.evaluate("window.__kb ? window.__kb.text : ''"):
+                    break
+                fire_input(page, "deleteWordBackward")
+                time.sleep(0.1)
+
+            # G1) Telex undo with beforeinput-only delete on EMPTY host
+            cdp.send("Input.insertText", {"text": "a"})
+            time.sleep(0.4)
+            page.evaluate("""(function(){
+                var a = document.querySelector('div.ime');
+                if (!a) return;
+                a.textContent = '';
+                a.dispatchEvent(new InputEvent('beforeinput', {bubbles: true, cancelable: true, inputType: 'deleteContentBackward'}));
+            })()""")
+            time.sleep(0.4)
+            cdp.send("Input.insertText", {"text": "â"})
+            time.sleep(0.5)
+            kb = page.evaluate("window.__kb")
+            record_check("G1_telex_undo_empty_host", kb.get("text") == "â", kb)
+
+            # G2) Shadow mirror context and caret position
+            g2_info = page.evaluate("""(function(){
+                var a = document.querySelector('div.ime');
+                if (!a) return {ok: false, reason: 'no-ime'};
+                var text = a.textContent || '';
+                var sel = window.getSelection();
+                var caretAtEnd = false;
+                if (sel && sel.rangeCount > 0) {
+                    var r = sel.getRangeAt(0);
+                    if (r.endContainer === a) {
+                        caretAtEnd = (r.endOffset === text.length || r.endOffset === a.childNodes.length);
+                    } else if (r.endContainer.parentNode === a) {
+                        caretAtEnd = (r.endOffset === text.length);
+                    }
+                }
+                return {
+                    text: text,
+                    nonEmpty: text.length > 0,
+                    caretAtEnd: caretAtEnd,
+                    kbText: window.__kb ? window.__kb.text : ''
+                };
+            })()""")
+            g2_pass = bool(g2_info.get("nonEmpty") and
+                           g2_info.get("text") == g2_info.get("kbText") and
+                           g2_info.get("caretAtEnd"))
+            record_check("G2_shadow_mirror_context", g2_pass, g2_info)
+
+            # G3a) Tone mark case: 'a' + delete + 'à' => 'à'
+            for _ in range(5):
+                if not page.evaluate("window.__kb ? window.__kb.text : ''"):
+                    break
+                fire_input(page, "deleteWordBackward")
+                time.sleep(0.1)
+
+            cdp.send("Input.insertText", {"text": "a"})
+            time.sleep(0.4)
+            page.evaluate("""(function(){
+                var a = document.querySelector('div.ime');
+                if (!a) return;
+                a.textContent = '';
+                a.dispatchEvent(new InputEvent('beforeinput', {bubbles: true, cancelable: true, inputType: 'deleteContentBackward'}));
+            })()""")
+            time.sleep(0.4)
+            cdp.send("Input.insertText", {"text": "à"})
+            time.sleep(0.5)
+            kb = page.evaluate("window.__kb")
+            record_check("G3_tone_mark", kb.get("text") == "à", kb)
+
+            # G3b) No double-delete on non-empty host
+            cdp.send("Input.insertText", {"text": "b"})
+            time.sleep(0.5)
+            kb_before_del = page.evaluate("window.__kb")
+            text_before_del = kb_before_del.get("text", "")
+
+            del_flow_res = page.evaluate("""(function(){
+                var a = document.querySelector('div.ime');
+                if (!a) return {ok: false, reason: 'no-ime'};
+                a.textContent = 'àb';
+                var ev1 = new InputEvent('beforeinput', {bubbles: true, cancelable: true, inputType: 'deleteContentBackward'});
+                a.dispatchEvent(ev1);
+                var defaultPrevented = ev1.defaultPrevented;
+                a.textContent = 'à';
+                var ev2 = new InputEvent('input', {bubbles: true, inputType: 'deleteContentBackward'});
+                a.dispatchEvent(ev2);
+                return {
+                    defaultPrevented: defaultPrevented
+                };
+            })()""")
+            time.sleep(0.5)
+            kb_after_del = page.evaluate("window.__kb")
+            text_after_del = kb_after_del.get("text", "")
+
+            expected_after = text_before_del[:-1] if text_before_del else ""
+            no_double_del = bool(
+                not del_flow_res.get("defaultPrevented", True)
+                and text_after_del == expected_after
+                and len(text_after_del) == len(text_before_del) - 1
+            )
+            record_check("G3_no_double_delete", no_double_del, {
+                "before": text_before_del,
+                "after": text_after_del,
+                "expected": expected_after,
+                "prevented": del_flow_res.get("defaultPrevented")
+            })
+
             if shot_path:
                 try:
                     page.screenshot(path=shot_path)
@@ -167,11 +276,15 @@ def run_ime_test(url: str, expect_mode: str, out_path: str, shot_path: str, time
     logger.close()
 
     # Evaluate against expectation
-    # 7 behaviour checks: A, A2, B, D, W, E, F
-    behaviour_checks = ["A_insertText", "A2_insertText_diacritics", "B_composition_no_double",
-                        "D_backspace", "W_deleteWord", "E_enter_submits", "F_paste"]
+    # 11 behaviour checks: A, A2, B, D, W, E, F, G1, G2, G3a, G3b
+    behaviour_checks = [
+        "A_insertText", "A2_insertText_diacritics", "B_composition_no_double",
+        "D_backspace", "W_deleteWord", "E_enter_submits", "F_paste",
+        "G1_telex_undo_empty_host", "G2_shadow_mirror_context", "G3_tone_mark", "G3_no_double_delete"
+    ]
     dropped_checks = ["A_insertText", "A2_insertText_diacritics", "D_backspace",
-                      "W_deleteWord", "E_enter_submits", "F_paste"]
+                      "W_deleteWord", "E_enter_submits", "F_paste",
+                      "G1_telex_undo_empty_host", "G2_shadow_mirror_context", "G3_tone_mark"]
 
     pass_count = sum(1 for k in behaviour_checks if checks.get(k))
     total_behaviour = len(behaviour_checks)
@@ -181,7 +294,7 @@ def run_ime_test(url: str, expect_mode: str, out_path: str, shot_path: str, time
         safe_print(f"  {k}: {'PASS' if checks.get(k) else 'FAIL'}")
 
     if expect_mode == "stock":
-        # Asserts A, A2, D, W, E, F FAIL (bug present)
+        # Asserts dropped checks FAIL (bug present)
         bug_present = all(not checks.get(k, False) for k in dropped_checks)
         if bug_present:
             safe_print(f"VERDICT PASS: Stock export dropped all direct input events as expected ({pass_count}/{total_behaviour} pass, bug baseline confirmed)")
