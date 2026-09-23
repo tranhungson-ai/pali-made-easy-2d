@@ -103,6 +103,7 @@ def run_ime_test(url: str, expect_mode: str, out_path: str, shot_path: str, time
                 a.dispatchEvent(new CompositionEvent('compositionstart', {bubbles: true, data: ''}));
                 a.dispatchEvent(new CompositionEvent('compositionupdate', {bubbles: true, data: 'sa'}));
                 a.dispatchEvent(new CompositionEvent('compositionend', {bubbles: true, data: 'sách'}));
+                a.dispatchEvent(new InputEvent('input', {bubbles: true, inputType: 'insertCompositionText', data: 'sách'}));
             })()""")
             time.sleep(0.5)
             kb = page.evaluate("window.__kb")
@@ -134,7 +135,9 @@ def run_ime_test(url: str, expect_mode: str, out_path: str, shot_path: str, time
             cur = kb.get("text", "")
             record_check("E_enter_submits", (bool(sub) and sub == cur), kb)
 
-            # F) insertFromPaste (re-query div.ime to avoid stale ref after Enter rebuild)
+            # F) insertFromPaste (re-tap to activate div.ime after submit rebuild, then fresh div query)
+            page.touchscreen.tap(206, 116)
+            time.sleep(0.5)
             page.evaluate("""(function(){
                 var a = document.querySelector('div.ime');
                 if (!a) return;
