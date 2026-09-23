@@ -306,6 +306,13 @@ UI 100% tiếng Việt. Repo: `D:\Project\Godot-Game` (git `main`, private GitHu
    - **Tùy chọn cảm ứng (cộng dồn save):** Thêm key `"touch_ui"` (0=auto, 1=bật, 2=tắt) trong save dictionary round-trip, kèm nút cycle chuyển đổi trực quan tại MainMenu.
    - **Điểm chạm tối thiểu 48px:** Thêm token `MIN_TOUCH_SIZE := Vector2(48, 48)` và helper `apply_min_touch_size` trong `design_tokens.gd`, áp dụng cơ học cho toàn bộ nút tại 6 drill (`DrillHost`, `FormChoice`, `WordOrder`, `VocabRecall`, `VocabMatch`, `Memory`, `Table`), `Journal`, và — theo đúng chữ "menu" của decision 8, bổ sung ở bản remediation integration review — bảy nút MainMenu (vòng lặp `_apply_style`, phủ cả nút TouchUiButton thêm lúc chạy); riêng nút Menu của lớp cảm ứng được nâng tối thiểu lên 88×48.
    - **QA gate thứ 13 (`qa_ok_touch`):** Kiểm chứng toàn bộ 7 assertion trong `qa_touch()` (chokepoint menu, d-pad actions, interact pulse, ma trận visibility, renderer compatibility, save persistence, và bố cục HUD không đè D-pad + nút đủ 48px — từ bản remediation, row 7 dựng thêm `MainMenu.tscn` và đo cả nút E/Menu của layer TouchControls, báo tên đúng nút vi phạm trong `failed_drills`). Đã kiểm chứng chuyển đỏ và mutation testing chỉ đúng drill/nút bị thiếu helper.
+   - **Deploy web (2026-09-23):** sau merge PR #11 bản live vẫn là build 18/09 (thời
+     PR #8) — phát hiện bằng đường dẫn file `autoload/TouchControls` (grep identifier
+     trong pck luôn 0, không được đọc absence làm bằng chứng — memory `godot-pck-inventory`).
+     Export headless từ `17380d9` (tree identical với `16f7b78` — hai commit
+     proposal/revert triệt tiêu nhau), `index.pck` **2.238.776 bytes**,
+     `vercel deploy --prod` verify khớp byte-for-byte với local
+     (`sha256 969b8f7d…`). Bản live nay có đủ touch controls + Compatibility.
 
 ## 4. Cấu trúc repo quan trọng
 
