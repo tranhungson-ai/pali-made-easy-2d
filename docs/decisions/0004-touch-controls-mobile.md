@@ -44,8 +44,12 @@ Tính từ bản này, các điều sau là hợp đồng:
    Lượng hoá tách thành hàm thuần `pad_actions_for(offset) -> PackedStringArray`
    để đo được headless.
 2. **Một autoload CanvasLayer `TouchControls`** (`scripts/autoload/touch_controls.gd`,
-   dựng bằng code), đăng ký sau `GameState` trong `[autoload]`. Ẩn/hiện theo
-   `SceneTree.current_scene_changed`: D-pad + nút E **chỉ trong World**; nút
+   dựng bằng code), đăng ký sau `GameState` trong `[autoload]`. Ẩn/hiện qua
+   `update_visibility()` (public, bản remediation của integration review — trước
+   đó là `_update_visibility` private nên các call site ngoài class là no-op
+   im lặng), nối `SceneTree.tree_changed` và được `_process` kiểm lại mỗi frame
+   như lưới an toàn chủ định — **không** dùng `current_scene_changed` như bản
+   kế hoạch ban đầu ghi: D-pad + nút E **chỉ trong World**; nút
    Menu ở **mọi cảnh trừ MainMenu/Boot**. Layer trên HUD của World.
 3. **Nút E phát xung action qua `Input.parse_input_event(InputEventAction)`**
    — pressed, release chậm nhất một frame sau — đóng gói thành
