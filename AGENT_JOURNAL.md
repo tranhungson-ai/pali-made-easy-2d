@@ -1,6 +1,6 @@
 # AGENT JOURNAL — Pali Made Easy (bàn giao cho AI agent kế tiếp)
 
-> Cập nhật: 2026-09-18 (PR #9 `cb96776` — đảo chuỗi chấm LLM + loại model chấm sai; PR #8 `d1b058c` — thông báo save hỏng + trạm cloze; PR #7 `3e1a44a` — mở tiến trình, bỏ xoá phước, caption bài cho NPC; PR #6 `abad621` — chấm đồng nghĩa + trạng thái đăng nhập; PR #5 `8e3bf36` — bài 11–15 + NPC; PR #3 `7259d23` — Sāvatthī). Đọc file này trước khi làm bất kỳ việc gì —
+> Cập nhật: 2026-09-23 (ADR 0004 — điều khiển cảm ứng trên màn hình + chuyển renderer Compatibility + 48px touch targets; PR #9 `cb96776` — đảo chuỗi chấm LLM + loại model chấm sai; PR #8 `d1b058c` — thông báo save hỏng + trạm cloze; PR #7 `3e1a44a` — mở tiến trình, bỏ xoá phước, caption bài cho NPC; PR #6 `abad621` — chấm đồng nghĩa + trạng thái đăng nhập; PR #5 `8e3bf36` — bài 11–15 + NPC; PR #3 `7259d23` — Sāvatthī). Đọc file này trước khi làm bất kỳ việc gì —
 > nó là hợp đồng hiện trạng + quy tắc bắt buộc. Văn phong Việt trộn thuật ngữ Anh là chủ đích.
 
 ## 1. Dự án là gì
@@ -299,14 +299,23 @@ UI 100% tiếng Việt. Repo: `D:\Project\Godot-Game` (git `main`, private GitHu
    - **Các spike cũng đốt quota này** (~160–200 request cho 4 vòng đo). Khi đo model
      OpenRouter, nhớ rằng mỗi lần chạy 36 mẫu là 36 request trừ vào 1000/ngày.
 
+15. **Điều khiển cảm ứng trên màn hình & chuyển renderer Compatibility (dely/touch-controls, ADR 0004):**
+   - **Chơi được trên điện thoại qua trình duyệt web:** World bổ sung D-pad 8 hướng neo góc trái dưới (~240×240 px, lượng hoá góc thành action qua hàm thuần `TouchControls.pad_actions_for`), nút E góc phải dưới gửi xung action qua `Input.parse_input_event` (giữ 1 frame trước khi thả); nút Menu ở góc trên phải xuất hiện ở mọi cảnh trừ MainMenu/Boot, gọi chokepoint `GameState.return_to_menu()`. Desktop mặc định ẩn toàn bộ lớp cảm ứng (`auto-hide`).
+   - **Chuyển renderer sang Compatibility (WebGL2):** Cấu hình `[rendering] renderer/rendering_method="gl_compatibility"` trong `project.godot`, xoá bỏ rào cản WebGPU trên Safari iOS (trước đó mặc định Forward Plus). Toàn bộ hình ảnh vẽ bằng thủ tục `_draw()` nên không đổi pixel nào.
+   - **Neo HUD World (responsive):** Chuyển `_prompt` sang neo đáy-giữa (`Control.PRESET_CENTER_BOTTOM`), `_toast` phía trên prompt, punna giữ nguyên trên-trái, khắc phục lỗi vỡ bố cục trên màn hình dọc độc lập với cảm ứng.
+   - **Tùy chọn cảm ứng (cộng dồn save):** Thêm key `"touch_ui"` (0=auto, 1=bật, 2=tắt) trong save dictionary round-trip, kèm nút cycle chuyển đổi trực quan tại MainMenu.
+   - **Điểm chạm tối thiểu 48px:** Thêm token `MIN_TOUCH_SIZE := Vector2(48, 48)` và helper `apply_min_touch_size` trong `design_tokens.gd`, áp dụng cơ học cho toàn bộ nút tại 6 drill (`DrillHost`, `FormChoice`, `WordOrder`, `VocabRecall`, `VocabMatch`, `Memory`, `Table`), `Journal`, và — theo đúng chữ "menu" của decision 8, bổ sung ở bản remediation integration review — bảy nút MainMenu (vòng lặp `_apply_style`, phủ cả nút TouchUiButton thêm lúc chạy); riêng nút Menu của lớp cảm ứng được nâng tối thiểu lên 88×48.
+   - **QA gate thứ 13 (`qa_ok_touch`):** Kiểm chứng toàn bộ 7 assertion trong `qa_touch()` (chokepoint menu, d-pad actions, interact pulse, ma trận visibility, renderer compatibility, save persistence, và bố cục HUD không đè D-pad + nút đủ 48px — từ bản remediation, row 7 dựng thêm `MainMenu.tscn` và đo cả nút E/Menu của layer TouchControls, báo tên đúng nút vi phạm trong `failed_drills`). Đã kiểm chứng chuyển đỏ và mutation testing chỉ đúng drill/nút bị thiếu helper.
+
 ## 4. Cấu trúc repo quan trọng
 
 ```
 scenes/            Boot.tscn (main), ui/MainMenu.tscn + Journal, world/World,
                    drills/DrillHost + 4 drill cũ + WordOrder + FormChoice, tests/QaProbe
 scripts/autoload/  ContentDB (MIN_LESSON 0, MAX 20), SaveSystem (schema v2,
-                   user://save_v1.json), GameState (punna/srs/pending_kind_filter/Esc), CloudSync
-                   (local-first, API base web = Cloud Run URL)
+                   user://save_v1.json), GameState (punna/srs/pending_kind_filter/return_to_menu),
+                   TouchControls (d-pad 8 hướng/pulse interact/menu btn/touch_ui),
+                   CloudSync (local-first, API base web = Cloud Run URL)
 scripts/ui/        main_menu.gd, menu_art.gd, journal.gd, design_tokens.gd
 scripts/world/     player.gd (80 px, cam zoom 1.3), place_art.gd (figures, stupa, huts, 4 tree forms, tint),
                    world.gd (2600x1500 yard, 36-tree forest, 16 NPC bài học (bài 0–15) + 3 NPC trạm
@@ -421,6 +430,9 @@ kê **đủ mọi biến** và **xoá file ngay sau khi deploy** vì nó chứa 
    nên trạm chỉ toast).
 5. Backlog nhỏ: desktop sign-in (Google loopback flow) — hiện desktop dùng save
    cục bộ; `HINDSIGHT_API_URL` đã áp cho fix uv-flash (hiệu lực phiên ZCode kế).
+6. **Phát hiện từ đợt cảm ứng ADR 0004 (để lại cho cleanup/bank-consistency pass):**
+   - **Bốn input actions chết (dead actions):** phát hiện `open_journal`, `pause`, `submit_answer`, `reveal_answer` được đăng ký trong `scripts/systems/input_setup.gd:19-29` nhưng không có nơi nào poll hoặc lắng nghe. Cần dọn dẹp trong đợt cleanup tương lai (theo ADR 0004 Non-goals).
+   - **Các nút Back cũ bỏ qua chokepoint `return_to_menu()`:** nút Back tại `scripts/drills/drill_host.gd:138` và `scripts/ui/journal.gd:63` hiện gọi thẳng `change_scene_to_file("res://scenes/ui/MainMenu.tscn")` trần mà không lưu tiến trình trước qua `GameState.return_to_menu()`. Cần chuẩn hoá trong đợt bank-consistency pass tương lai (theo ADR 0004 Deferred).
 
 ## 8. Liên hệ trạng thái
 

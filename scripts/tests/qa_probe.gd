@@ -42,6 +42,7 @@ var qa_ok_world := false
 var qa_ok_pool := false
 var qa_ok_lesson_bound := false
 var qa_ok_art := false
+var qa_ok_touch := false
 var qa_summary := ""
 var qa_font_roles_report := ""
 var qa_palettes_report := ""
@@ -50,6 +51,8 @@ var qa_world_report := ""
 var qa_pool_report := ""
 var qa_lesson_bound_report := ""
 var qa_art_report := ""
+var qa_touch_report := ""
+
 
 
 # ------------------------------------------------------------- observations
@@ -1437,6 +1440,245 @@ func qa_art() -> Dictionary:
 	}
 
 
+static func _qa_collect_buttons(root: Node) -> Array[Button]:
+	var result: Array[Button] = []
+	if root is Button:
+		result.append(root as Button)
+	for child in root.get_children():
+		result.append_array(_qa_collect_buttons(child))
+	return result
+
+
+## Touch controls and mobile support assertions.
+func qa_touch() -> Dictionary:
+	# -------------------------------------------------- row 1: choke_returns_to_menu_ok
+	# Live World tree: calling GameState.return_to_menu() must transition current scene
+	# to MainMenu AND ensure progress was saved (save file touched on disk).
+	var choke_returns_to_menu_ok := false
+	if GameState.has_method("return_to_menu"):
+		SaveSystem.delete_save()
+		GameState.reset_progress()
+		GameState.last_drill_id = "qa_touch_menu_test"
+
+		var world_scene_res: PackedScene = load("res://scenes/world/World.tscn")
+		var w_inst: Node = world_scene_res.instantiate() if world_scene_res != null else null
+		var orig_current: Node = get_tree().current_scene
+		if w_inst != null:
+			w_inst.set("transition_scenes", false)
+			get_tree().root.add_child(w_inst)
+			get_tree().current_scene = w_inst
+
+		GameState.return_to_menu()
+		for _i in range(2):
+			await get_tree().process_frame
+
+		var cur_scene: Node = get_tree().current_scene
+		var is_main_menu := (cur_scene != null and cur_scene.scene_file_path == "res://scenes/ui/MainMenu.tscn")
+		var save_file_touched := FileAccess.file_exists(SaveSystem.SAVE_PATH)
+		if save_file_touched:
+			var loaded_data := SaveSystem.load_game()
+			if String(loaded_data.get("last_drill_id", "")) != "qa_touch_menu_test":
+				save_file_touched = false
+		choke_returns_to_menu_ok = is_main_menu and save_file_touched
+
+		# Clean up instantiated MainMenu and restore current_scene
+		if cur_scene != null and cur_scene != orig_current and cur_scene != w_inst:
+			cur_scene.queue_free()
+		if w_inst != null and is_instance_valid(w_inst):
+			w_inst.queue_free()
+		get_tree().current_scene = orig_current
+		SaveSystem.delete_save()
+		GameState.reset_progress()
+
+	# -------------------------------------------------- row 6: pref_persist_ok
+	# touch_ui: 0=auto, 1=on, 2=off.
+	# Persists across save/load round-trip, and legacy saves lacking the key default to 0.
+	var pref_persist_ok := false
+	if "touch_ui" in GameState:
+		GameState.reset_progress()
+		GameState.touch_ui = 2
+		var wrote_pref: bool = GameState.save_progress()
+		GameState.touch_ui = 0
+		var reloaded_pref: bool = GameState.load_progress()
+		var roundtrip_ok: bool = (GameState.touch_ui == 2)
+
+		# Dict without "touch_ui" key loads as 0
+		var legacy_dict: Dictionary = GameState.to_dict()
+		legacy_dict.erase("touch_ui")
+		GameState.touch_ui = 1
+		GameState.from_dict(legacy_dict)
+		var legacy_ok: bool = (GameState.touch_ui == 0)
+
+		pref_persist_ok = wrote_pref and reloaded_pref and roundtrip_ok and legacy_ok
+		GameState.reset_progress()
+		SaveSystem.delete_save()
+
+	# -------------------------------------------------- row 2: pad_actions_ok
+	# 8 angles quantized by TouchControls.pad_actions_for(offset) -> exactly 1 or 2 move_* actions
+	var pad_actions_ok := false
+	var touch_node: Node = get_node_or_null("/root/TouchControls")
+	if touch_node != null and touch_node.has_method("pad_actions_for"):
+		var angles_test: Array[Dictionary] = [
+			{"offset": Vector2(100, 0), "expected": ["move_right"]},
+			{"offset": Vector2(100, 100), "expected": ["move_down", "move_right"]},
+			{"offset": Vector2(0, 100), "expected": ["move_down"]},
+			{"offset": Vector2(-100, 100), "expected": ["move_down", "move_left"]},
+			{"offset": Vector2(-100, 0), "expected": ["move_left"]},
+			{"offset": Vector2(-100, -100), "expected": ["move_up", "move_left"]},
+			{"offset": Vector2(0, -100), "expected": ["move_up"]},
+			{"offset": Vector2(100, -100), "expected": ["move_up", "move_right"]},
+		]
+		var all_angles_match := true
+		for item in angles_test:
+			var acts: PackedStringArray = touch_node.pad_actions_for(item["offset"])
+			var exp_acts: Array = item["expected"]
+			if acts.size() != exp_acts.size():
+				all_angles_match = false
+				break
+			for exp_act in exp_acts:
+				if not acts.has(exp_act):
+					all_angles_match = false
+					break
+		var zero_acts: PackedStringArray = touch_node.pad_actions_for(Vector2.ZERO)
+		var zero_ok := zero_acts.is_empty()
+		pad_actions_ok = all_angles_match and zero_ok
+
+	# -------------------------------------------------- row 3: interact_pulse_ok
+	# TouchControls.pulse_action("interact") triggers Input.is_action_just_pressed("interact")
+	# exactly once across frames with >= 1 frame release separation.
+	var interact_pulse_ok := false
+	if touch_node != null and touch_node.has_method("pulse_action"):
+		Input.action_release("interact")
+		await get_tree().process_frame
+
+		touch_node.pulse_action("interact")
+		await get_tree().process_frame
+		var pressed_frame_1 := Input.is_action_just_pressed("interact")
+		var is_down_frame_1 := Input.is_action_pressed("interact")
+
+		await get_tree().process_frame
+		var pressed_frame_2 := Input.is_action_just_pressed("interact")
+		var is_down_frame_2 := Input.is_action_pressed("interact")
+
+		interact_pulse_ok = pressed_frame_1 and is_down_frame_1 and (not pressed_frame_2) and (not is_down_frame_2)
+
+	# -------------------------------------------------- row 4: visibility_matrix_ok
+	# Headless: DisplayServer.is_touchscreen_available() == false
+	# Matrix: AUTO(0) -> inactive, ON(1) -> active, OFF(2) -> inactive
+	var visibility_matrix_ok := false
+	if touch_node != null and touch_node.has_method("is_touch_active"):
+		GameState.touch_ui = 0
+		var auto_inactive: bool = not touch_node.is_touch_active()
+		GameState.touch_ui = 1
+		var on_active: bool = touch_node.is_touch_active()
+		GameState.touch_ui = 2
+		var off_inactive: bool = not touch_node.is_touch_active()
+		GameState.touch_ui = 0
+		visibility_matrix_ok = auto_inactive and on_active and off_inactive
+
+	# -------------------------------------------------- row 5: renderer_ok
+	# RenderingServer.get_current_rendering_method() == "gl_compatibility"
+	var renderer_ok: bool = (RenderingServer.get_current_rendering_method() == "gl_compatibility")
+
+	# -------------------------------------------------- row 7: hud_layout_ok
+	# In World with touch visibility forced ON: rect(_prompt) and rect(pad) must NOT intersect,
+	# and every Button across the six drills, Journal, MainMenu and the TouchControls
+	# layer itself must have custom_minimum_size >= DesignTokens.MIN_TOUCH_SIZE.
+	var hud_layout_ok := false
+	var failed_drills: Array[String] = []
+	if touch_node != null and touch_node.has_method("get_pad_rect"):
+		GameState.touch_ui = 1
+		var orig_scene: Node = get_tree().current_scene
+		var world_scene_res: PackedScene = load("res://scenes/world/World.tscn")
+		var w_inst: Node = world_scene_res.instantiate() if world_scene_res != null else null
+		var world_hud_ok := false
+		if w_inst != null:
+			w_inst.set("transition_scenes", false)
+			get_tree().root.add_child(w_inst)
+			get_tree().current_scene = w_inst
+			if touch_node.has_method("update_visibility"):
+				touch_node.update_visibility()
+			await get_tree().process_frame
+			var prompt_node: Control = w_inst.get("_prompt") as Control
+			if prompt_node != null:
+				var prompt_rect: Rect2 = prompt_node.get_global_rect()
+				var pad_rect: Rect2 = touch_node.get_pad_rect()
+				var pad_valid := pad_rect.size.x >= 200.0 and pad_rect.size.y >= 200.0
+				var prompt_valid := prompt_rect.size.x > 0.0 and prompt_rect.size.y > 0.0
+				var no_overlap := not prompt_rect.intersects(pad_rect)
+				world_hud_ok = pad_valid and prompt_valid and no_overlap
+			w_inst.queue_free()
+		get_tree().current_scene = orig_scene
+
+		# Measure touch targets across all drill screens and journal
+		var saved_drill_state := GameState.to_dict()
+		var drill_targets: Dictionary = {
+			"DrillHost": "res://scenes/drills/DrillHost.tscn",
+			"FormChoice": "res://scenes/drills/FormChoice.tscn",
+			"WordOrder": "res://scenes/drills/WordOrder.tscn",
+			"VocabRecall": "res://scenes/drills/VocabRecall.tscn",
+			"VocabMatch": "res://scenes/drills/VocabMatch.tscn",
+			"Memory": "res://scenes/drills/MemoryDrill.tscn",
+			"Table": "res://scenes/drills/TableDrill.tscn",
+			"Journal": "res://scenes/ui/Journal.tscn",
+			"MainMenu": "res://scenes/ui/MainMenu.tscn",
+		}
+		for drill_name in drill_targets:
+			var sc_path: String = drill_targets[drill_name]
+			var packed: PackedScene = load(sc_path)
+			if packed == null:
+				failed_drills.append(drill_name + ":load_failed")
+				continue
+			var inst: Node = packed.instantiate()
+			if "lesson_number" in inst:
+				inst.set("lesson_number", 1)
+			add_child(inst)
+			var btns := _qa_collect_buttons(inst)
+			if btns.is_empty():
+				failed_drills.append(drill_name + ":no_buttons")
+			else:
+				for btn in btns:
+					if btn.custom_minimum_size.x < DesignTokens.MIN_TOUCH_SIZE.x \
+							or btn.custom_minimum_size.y < DesignTokens.MIN_TOUCH_SIZE.y:
+						failed_drills.append("%s:%s" % [drill_name, btn.name])
+						break
+			inst.queue_free()
+
+		# The TouchControls layer is itself a button surface (E + Menu), so it is
+		# measured against the same token instead of being assumed correct.
+		# Its visibility refresh must be callable from outside the layer: a private
+		# name makes every caller's has_method() guard skip silently.
+		if not touch_node.has_method("update_visibility"):
+			failed_drills.append("TouchControls:update_visibility_not_public")
+		for tc_btn in _qa_collect_buttons(touch_node):
+			if tc_btn.custom_minimum_size.x < DesignTokens.MIN_TOUCH_SIZE.x \
+					or tc_btn.custom_minimum_size.y < DesignTokens.MIN_TOUCH_SIZE.y:
+				failed_drills.append("TouchControls:%s" % tc_btn.name)
+
+		GameState.reset_progress()
+		GameState.from_dict(saved_drill_state)
+
+		hud_layout_ok = world_hud_ok and failed_drills.is_empty()
+
+		GameState.touch_ui = 0
+		if touch_node.has_method("update_visibility"):
+			touch_node.update_visibility()
+
+
+	var ok := choke_returns_to_menu_ok and pref_persist_ok and pad_actions_ok and interact_pulse_ok and visibility_matrix_ok and renderer_ok and hud_layout_ok
+	return {
+		"choke_returns_to_menu_ok": choke_returns_to_menu_ok,
+		"pref_persist_ok": pref_persist_ok,
+		"pad_actions_ok": pad_actions_ok,
+		"interact_pulse_ok": interact_pulse_ok,
+		"visibility_matrix_ok": visibility_matrix_ok,
+		"renderer_ok": renderer_ok,
+		"hud_layout_ok": hud_layout_ok,
+		"failed_drills": failed_drills,
+		"ok": ok,
+	}
+
+
 # ---------------------------------------------------------------- runners
 #
 # One fast runner per requirement. Each publishes its verdict as a property and
@@ -1589,18 +1831,27 @@ func qa_run_art() -> bool:
 	return qa_ok_art
 
 
+func qa_run_touch() -> bool:
+	var t = await qa_touch()
+	qa_touch_report = str(t)
+	qa_ok_touch = bool(t.get("ok", false))
+	return qa_ok_touch
+
+
 func qa_ok_all() -> bool:
 	return qa_ok_content and qa_ok_font and qa_ok_font_roles and qa_ok_palettes \
 			and qa_ok_grading and qa_ok_punna and qa_ok_save and qa_ok_drills \
-			and qa_ok_world and qa_ok_pool and qa_ok_lesson_bound and qa_ok_art
+			and qa_ok_world and qa_ok_pool and qa_ok_lesson_bound and qa_ok_art \
+			and qa_ok_touch
 
 
 func _qa_summary() -> String:
 	qa_summary = ("content=%s font=%s font_roles=%s palettes=%s grading=%s punna=%s save=%s drills=%s "
-			+ "world=%s pool=%s lesson_bound=%s art=%s") % [
+			+ "world=%s pool=%s lesson_bound=%s art=%s touch=%s") % [
 		qa_ok_content, qa_ok_font, qa_ok_font_roles, qa_ok_palettes,
 		qa_ok_grading, qa_ok_punna, qa_ok_save,
-		qa_ok_drills, qa_ok_world, qa_ok_pool, qa_ok_lesson_bound, qa_ok_art]
+		qa_ok_drills, qa_ok_world, qa_ok_pool, qa_ok_lesson_bound, qa_ok_art,
+		qa_ok_touch]
 	return qa_summary
 
 
@@ -1618,6 +1869,7 @@ func qa_run_all() -> Dictionary:
 	qa_run_pool()
 	qa_run_lesson_bound()
 	qa_run_art()
+	await qa_run_touch()
 	_qa_summary()
 	SaveSystem.delete_save()
 	return {
@@ -1627,6 +1879,7 @@ func qa_run_all() -> Dictionary:
 		"drills": qa_ok_drills, "world": qa_ok_world, "pool": qa_ok_pool,
 		"lesson_bound": qa_ok_lesson_bound,
 		"art": qa_ok_art,
+		"touch": qa_ok_touch,
 		"summary": qa_summary,
 	}
 
@@ -1641,7 +1894,11 @@ func _ready() -> void:
 	if DisplayServer.get_name() != "headless":
 		print("[qa] interactive play: awaiting scenario calls")
 		return
-	qa_run_all()
+	_run_headless.call_deferred()
+
+
+func _run_headless() -> void:
+	await qa_run_all()
 	print("=== QA probe ===")
 	var c := qa_content()
 	print("[content] lessons=%s exercises=%s authored=%s load_errors=%s" % [
@@ -1672,6 +1929,7 @@ func _ready() -> void:
 	print("[pool] %s" % qa_pool_report)
 	print("[lesson_bound] %s" % qa_lesson_bound_report)
 	print("[art] %s" % qa_art_report)
+	print("[touch] %s" % qa_touch_report)
 	print("=== %s ===" % qa_summary)
 	print("QA PROBE %s" % ("PASS" if qa_ok_all() else "FAIL"))
 	SaveSystem.delete_save()

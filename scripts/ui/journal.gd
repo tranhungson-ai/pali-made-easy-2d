@@ -61,6 +61,7 @@ func _build_ui() -> void:
 	back.text = Strings.t(Strings.BACK)
 	back.pressed.connect(_on_back)
 	DesignTokens.apply_button_style(back)
+	DesignTokens.apply_min_touch_size(back)
 	col.add_child(back)
 
 

@@ -46,6 +46,7 @@ var srs: Dictionary = {}                     ## vocab id -> {box,due,seen,right}
 var current_region: String = DEFAULT_REGION
 var player_position: Vector2 = Vector2.ZERO
 var last_drill_id: String = ""
+var touch_ui: int = 0
 ## Sentinel value indicating no pending lesson has been chosen in the world.
 const UNSET_LESSON: int = -1
 ## Lesson picked in the world; DrillHost uses it when none is set explicitly.
@@ -257,6 +258,7 @@ func reset_progress() -> void:
 	current_region = DEFAULT_REGION
 	player_position = Vector2.ZERO
 	last_drill_id = ""
+	touch_ui = 0
 	progress_changed.emit()
 	punna_changed.emit(0, 0, "")
 	streak_changed.emit(0)
@@ -273,6 +275,7 @@ func to_dict() -> Dictionary:
 		"current_region": current_region,
 		"player_position": [player_position.x, player_position.y],
 		"last_drill_id": last_drill_id,
+		"touch_ui": touch_ui,
 		"pending_lesson": pending_lesson,
 		"pending_sentinel": true,
 		"pending_kind_filter": pending_kind_filter,
@@ -301,6 +304,7 @@ func from_dict(data: Dictionary) -> void:
 	if typeof(pos) == TYPE_ARRAY and (pos as Array).size() == 2:
 		player_position = Vector2(float(pos[0]), float(pos[1]))
 	last_drill_id = String(data.get("last_drill_id", ""))
+	touch_ui = int(data.get("touch_ui", 0))
 	if data.has("pending_sentinel"):
 		pending_lesson = int(data.get("pending_lesson", UNSET_LESSON))
 	else:
@@ -346,11 +350,16 @@ func has_usable_save() -> bool:
 func _now() -> int:
 	return int(Time.get_unix_time_from_system())
 
+func return_to_menu() -> void:
+	save_progress()
+	get_tree().change_scene_to_file("res://scenes/ui/MainMenu.tscn")
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	# Esc anywhere returns to the main menu (ui_cancel is the built-in
 	# Escape action registered by the engine).
 	if event.is_action_pressed("ui_cancel"):
 		# Persist and sync before leaving: Esc always banks the session's
 		# learning results to the local save and the leaderboard.
-		save_progress()
-		get_tree().change_scene_to_file("res://scenes/ui/MainMenu.tscn")
+		return_to_menu()
+

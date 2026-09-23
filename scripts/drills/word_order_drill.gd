@@ -127,12 +127,14 @@ func _build_ui() -> void:
 	_check_button.text = Strings.t(Strings.CHECK)
 	_check_button.pressed.connect(_on_check)
 	DesignTokens.apply_button_style(_check_button)
+	DesignTokens.apply_min_touch_size(_check_button)
 	row.add_child(_check_button)
 
 	_reset_button = Button.new()
 	_reset_button.text = "Xếp lại"
 	_reset_button.pressed.connect(_on_reset)
 	DesignTokens.apply_button_style(_reset_button)
+	DesignTokens.apply_min_touch_size(_reset_button)
 	row.add_child(_reset_button)
 
 	_next_button = Button.new()
@@ -140,12 +142,14 @@ func _build_ui() -> void:
 	_next_button.pressed.connect(_on_next)
 	_next_button.disabled = true
 	DesignTokens.apply_button_style(_next_button)
+	DesignTokens.apply_min_touch_size(_next_button)
 	row.add_child(_next_button)
 
 	var back := Button.new()
 	back.text = Strings.t(Strings.BACK)
 	back.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/world/World.tscn"))
 	DesignTokens.apply_button_style(back)
+	DesignTokens.apply_min_touch_size(back)
 	row.add_child(back)
 
 	_feedback = Label.new()
@@ -184,6 +188,7 @@ func _show_current() -> void:
 		var word_str := String(w)
 		btn.text = word_str
 		DesignTokens.apply_button_style(btn)
+		DesignTokens.apply_min_touch_size(btn)
 		btn.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_PALI))
 		btn.add_theme_font_size_override("font_size", 20)
 		btn.pressed.connect(_on_word_clicked.bind(btn, word_str))

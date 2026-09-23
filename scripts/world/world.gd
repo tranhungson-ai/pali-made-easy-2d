@@ -293,24 +293,40 @@ func _build_hud() -> void:
 	add_child(layer)
 
 	_punna_label = Label.new()
-	_punna_label.position = Vector2(24, 18)
+	_punna_label.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	_punna_label.offset_left = 24.0
+	_punna_label.offset_top = 18.0
 	_punna_label.add_theme_font_size_override("font_size", 20)
 	layer.add_child(_punna_label)
 
 	_prompt = Label.new()
-	_prompt.position = Vector2(24, 640)
-	_prompt.size = Vector2(900, 30)
+	_prompt.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_prompt.offset_left = -300.0
+	_prompt.offset_right = 300.0
+	_prompt.offset_top = -54.0
+	_prompt.offset_bottom = -24.0
+	_prompt.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_prompt.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_prompt.add_theme_font_size_override("font_size", 19)
 	layer.add_child(_prompt)
 
 	_toast = Label.new()
-	_toast.position = Vector2(24, 600)
-	_toast.size = Vector2(1100, 30)
+	_toast.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_KEEP_SIZE)
+	_toast.size = Vector2(700, 32)
+	_toast.offset_left = -350.0
+	_toast.offset_right = 350.0
+	_toast.offset_top = -92.0
+	_toast.offset_bottom = -60.0
+	_toast.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_toast.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_toast.add_theme_font_size_override("font_size", 19)
 	layer.add_child(_toast)
 
 	GameState.punna_changed.connect(func(_t, _d, _s): _refresh())
 	_refresh()
+
 
 
 func _refresh() -> void:

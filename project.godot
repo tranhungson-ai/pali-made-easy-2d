@@ -21,6 +21,7 @@ HeraGameInspector="*uid://c4ug7a211oav8"
 ContentDB="*res://scripts/autoload/content_db.gd"
 SaveSystem="*res://scripts/autoload/save_system.gd"
 GameState="*res://scripts/autoload/game_state.gd"
+TouchControls="*res://scripts/autoload/touch_controls.gd"
 CloudSync="*res://scripts/autoload/cloud_sync.gd"
 
 [debug]
@@ -41,3 +42,7 @@ enabled=PackedStringArray("res://addons/hera_agent_godot/plugin.cfg")
 [gui]
 
 theme/custom="res://resources/theme/main_theme.tres"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"

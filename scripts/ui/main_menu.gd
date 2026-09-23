@@ -85,9 +85,27 @@ func _ready() -> void:
 	vbox.get_node("Buttons/LoginButton").pressed.connect(_on_login)
 	vbox.get_node("Buttons/QuitButton").pressed.connect(_on_quit)
 
+	var touch_btn := Button.new()
+	touch_btn.name = "TouchUiButton"
+	_update_touch_btn_text(touch_btn)
+	touch_btn.pressed.connect(func():
+		GameState.touch_ui = (GameState.touch_ui + 1) % 3
+		GameState.save_progress()
+		_update_touch_btn_text(touch_btn)
+		var tc := get_node_or_null("/root/TouchControls")
+		if tc != null and tc.has_method("update_visibility"):
+			tc.update_visibility()
+	)
+	var buttons_box := vbox.get_node("Buttons")
+	var quit_node := buttons_box.get_node_or_null("QuitButton")
+	buttons_box.add_child(touch_btn)
+	if quit_node != null:
+		buttons_box.move_child(touch_btn, quit_node.get_index())
+
 	CloudSync.leaderboard_loaded.connect(_on_leaderboard_loaded)
 	CloudSync.leaderboard_failed.connect(_on_leaderboard_failed)
 	CloudSync.sync_state_changed.connect(_on_sync_state_changed)
+
 
 	_refresh()
 	_apply_style()
@@ -133,6 +151,7 @@ func _apply_style() -> void:
 	for node in vbox.get_node("Buttons").get_children():
 		var b := node as Button
 		DesignTokens.apply_button_style(b)
+		DesignTokens.apply_min_touch_size(b)
 
 	var auth_notice := vbox.get_node_or_null("AuthNotice") as Label
 	if auth_notice == null:
@@ -151,6 +170,9 @@ func _refresh() -> void:
 	var has_save := GameState.has_usable_save()
 	vbox.get_node("Buttons/ContinueButton").disabled = not has_save
 	vbox.get_node("Buttons/StartButton").visible = not has_save
+	var touch_btn := vbox.get_node_or_null("Buttons/TouchUiButton") as Button
+	if touch_btn != null:
+		_update_touch_btn_text(touch_btn)
 
 	var parts: Array[String] = []
 	parts.append("%d bài học sẵn sàng" % ContentDB.ready_numbers.size())
@@ -270,3 +292,13 @@ func _enter_game() -> void:
 		# The world is built in a later phase; say so rather than doing nothing.
 		print("[menu] world scene not built yet: %s" % WORLD_SCENE)
 		_refresh()
+
+
+func _update_touch_btn_text(btn: Button) -> void:
+	match GameState.touch_ui:
+		1:
+			btn.text = "Cảm ứng: Bật"
+		2:
+			btn.text = "Cảm ứng: Tắt"
+		_:
+			btn.text = "Cảm ứng: Tự động"
