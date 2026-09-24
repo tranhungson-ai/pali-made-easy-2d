@@ -5,3 +5,4 @@ repro/.godot/
 *.png
 *.txt
 *.uid
+__pycache__/

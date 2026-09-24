@@ -46,7 +46,7 @@ def configure(mode: str, preset_path: str = DEFAULT_PRESET, shim_path: str = DEF
         print("Error: html/head_include not found in preset file", file=sys.stderr)
         sys.exit(1)
 
-    updated = re.sub(pattern, new_head, content)
+    updated = re.sub(pattern, lambda _: new_head, content)
     with open(preset_path, "w", encoding="utf-8") as f:
         f.write(updated)
 

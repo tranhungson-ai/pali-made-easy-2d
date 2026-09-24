@@ -352,6 +352,45 @@ UI 100% tiếng Việt. Repo: `D:\Project\Godot-Game` (git `main`, private GitHu
      byte-for-byte với local (sha256 `44c7882f…`, chứa `__godotImeShim`),
      Last-Modified 07:58 GMT. **Còn nợ: verify GBoard thiết bị thật (§7 mục 7).**
 
+17. **Bridge IME v3.1–v3.2 — sửa double-delete và nuốt xoá (dely/ime-shim-v3):**
+   - **Hai triệu chứng mới báo trên thiết bị (Android + GBoard) sau PR #12:** Telex
+     mất ký tự trước (`aa` → `aâ`), và mọi từ viết cách nhau bằng dấu cách đều bị
+     tự động viết hoa. Cả hai đều do bàn phím ảo và `div.ime` tranh nhau quyền sở
+     hữu vùng text.
+   - **Host attributes:** shim áp `autocapitalize="none"`, `autocorrect="off"`,
+     `spellcheck="false"`, `autocomplete="off"` lên `div.ime` (qua MutationObserver,
+     `focusin`, `touchstart`) — chặn auto-cap theo ngữ cảnh câu.
+   - **Stateless host:** bỏ shadow mirror (drift khi Godot tự clear hoặc submit),
+     `div.ime` luôn được làm rỗng sau mỗi thao tác đã bridge.
+   - **Ba thiết kế bị review bác, cùng một nguyên nhân cấu trúc:** cờ reset bằng
+     `setTimeout(0)` (timer, không phải sự kiện) → cờ event-scoped bị stale → cờ +
+     reset từ `focusin`. Nguyên nhân gốc: *"input delete không có `beforeinput` thì
+     phải bridge"* và *"input delete sau một `beforeinput` đã bridge thì phải bỏ"*
+     không thể cùng đúng nếu không có biến nhớ lịch sử gesture — mà mọi biến như
+     vậy đều drift.
+   - **Bài học instrument:** hai row probe đầu tiên mô phỏng bằng `dispatchEvent`
+     tổng hợp một chuỗi browser thật **không bao giờ phát ra** (một `input` delete
+     sau `beforeinput` đã `preventDefault`). Phải dùng CDP `Input.dispatchKeyEvent`
+     (phím thật) mới xác lập được tiền đề — xem `finding-in-this-repo-the-dangerous-
+     defect-is-a-probe-that-cannot-fail`, đây là ví dụ thứ sáu.
+   - **v3.2 — browser-faithful, không còn biến trạng thái nào:** `beforeinput`
+     delete **luôn** `preventDefault()` + synthetic key + clear host (rỗng hay đầy);
+     `input` delete **luôn** synthetic key + clear host. Sau `preventDefault()` trình
+     duyệt không phát `input` cho gesture đó, nên mọi `input` delete quan sát được
+     là gesture độc lập. `composing`/`syntheticComposition` giữ nguyên (không phải
+     state của delete).
+   - **A0 (tiền đề) chứng minh trên browser thật:** `WITH_SHIM_SEQUENCE=[beforeinput]`
+     `defaultPrevented=True`, không có `input`; `WITHOUT_SHIM_SEQUENCE=[beforeinput,input]`.
+     Reviewer tái hiện độc lập bằng CDP.
+   - **Probe hồi quy:** `tools/qa/web_ime/probe_late_delete.py` viết lại theo chuỗi
+     browser-faithful; candidate `5/5` xanh, baseline `9b30e5e` `1/5` (A2–A5 đỏ),
+     mutation-test từng row đỏ đúng kỳ vọng. Driver 13/13 (shim) và 1/13 (stock),
+     embedding, `--boot-check`, `run_headless.ps1` đều exit 0.
+   - **Review ACCEPT** (codex `oc/mimo-v2.6-flash-free`, effort high): không Blocking,
+     không Important. Một Minor: host orphan nhân tạo bị xoá khi engine rỗng — dưới
+     hợp đồng stateless host không có đường insert/composition nào tạo ra trạng thái
+     đó. Out of scope: GBoard candidate-bar và auto-cap trên thiết bị thật.
+
 ## 4. Cấu trúc repo quan trọng
 
 ```
@@ -481,11 +520,14 @@ kê **đủ mọi biến** và **xoá file ngay sau khi deploy** vì nó chứa 
 6. **Phát hiện từ đợt cảm ứng ADR 0004 (để lại cho cleanup/bank-consistency pass):**
    - **Bốn input actions chết (dead actions):** phát hiện `open_journal`, `pause`, `submit_answer`, `reveal_answer` được đăng ký trong `scripts/systems/input_setup.gd:19-29` nhưng không có nơi nào poll hoặc lắng nghe. Cần dọn dẹp trong đợt cleanup tương lai (theo ADR 0004 Non-goals).
    - **Các nút Back cũ bỏ qua chokepoint `return_to_menu()`:** nút Back tại `scripts/drills/drill_host.gd:138` và `scripts/ui/journal.gd:63` hiện gọi thẳng `change_scene_to_file("res://scenes/ui/MainMenu.tscn")` trần mà không lưu tiến trình trước qua `GameState.return_to_menu()`. Cần chuẩn hoá trong đợt bank-consistency pass tương lai (theo ADR 0004 Deferred).
-7. **Verify thiết bị thật cho fix IME (sau khi deploy PR của dely/mobile-ime-bridge):**
+7. **Verify thiết bị thật cho fix IME (sau khi deploy PR của dely/ime-shim-v3):**
    chủ dự án thử trên Android + GBoard (thiết bị đã báo lỗi): gõ thường, gõ Telex có
    dấu, chọn từ candidate bar, backspace, xoá từ, Enter/"done" phải bấm được
    "Kiểm tra", paste nếu tiện. iOS Safari nếu có thiết bị. Harness headless KHÔNG
    thay được bước này (Limits trong cả handoff implementer lẫn review — xem §3.16).
+   **Ba mục PHẢI kiểm riêng, đây là lý do delivery này tồn tại:** `aa` phải ra `â`
+   (không mất ký tự trước); backspace/xoá từ phải xoá **đúng một** ký tự mỗi lần
+   (không double, không nuốt); và **không tự động viết hoa** từng từ sau dấu cách.
    Nếu device vẫn lỗi: thu thập thiết bị/bàn phím/trieệu chứng trước khi sửa tiếp.
 
 ## 8. Liên hệ trạng thái
@@ -498,7 +540,9 @@ kê **đủ mọi biến** và **xoá file ngay sau khi deploy** vì nó chứa 
     2026-09-17.
   - `kp-b8cb7908731143f5a6c1d53a5fc58551` — "Mobile web IME bridge delivery
     (dely/mobile-ime-bridge)", capture 2026-09-23 — fix bàn phím điện thoại
-    không hiện ký tự + harness `tools/qa/web_ime/` (xem §3.16).
+    không hiện ký tự + harness `tools/qa/web_ime/` (xem §3.16). Đã mở rộng
+    2026-09-24 cho `dely/ime-shim-v3` (mô hình browser-faithful, không gesture
+    state — xem §3.17); id giữ nguyên vì Hindsight hợp nhất vào page cũ.
 - Hindsight document `finding-in-this-repo-the-dangerous-defect-is-a-probe-that-
   cannot-fail` — lớp lỗi nguy hiểm nhất ở repo này không phải code hỏng mà là
   **assertion xanh không thể chuyển đỏ**. Ghi lại năm ví dụ thật (hằng số chết
