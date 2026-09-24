@@ -38,8 +38,11 @@ def fire_input(page, input_type: str, data: str = None) -> str:
     return page.evaluate("""([it, d]) => {
         var a = document.querySelector('div.ime');
         if (!a) return 'no-ime';
-        a.dispatchEvent(new InputEvent('beforeinput', {bubbles: true, cancelable: true, inputType: it, data: d}));
-        a.dispatchEvent(new InputEvent('input', {bubbles: true, inputType: it, data: d}));
+        var ev = new InputEvent('beforeinput', {bubbles: true, cancelable: true, inputType: it, data: d});
+        a.dispatchEvent(ev);
+        if (!ev.defaultPrevented) {
+            a.dispatchEvent(new InputEvent('input', {bubbles: true, inputType: it, data: d}));
+        }
         return 'fired';
     }""", [input_type, data])
 
@@ -284,9 +287,11 @@ def run_ime_test(url: str, expect_mode: str, out_path: str, shot_path: str, time
                 var ev1 = new InputEvent('beforeinput', {bubbles: true, cancelable: true, inputType: 'deleteContentBackward'});
                 a.dispatchEvent(ev1);
                 var defaultPrevented = ev1.defaultPrevented;
-                a.textContent = 'à';
-                var ev2 = new InputEvent('input', {bubbles: true, inputType: 'deleteContentBackward'});
-                a.dispatchEvent(ev2);
+                if (!defaultPrevented) {
+                    a.textContent = 'à';
+                    var ev2 = new InputEvent('input', {bubbles: true, inputType: 'deleteContentBackward'});
+                    a.dispatchEvent(ev2);
+                }
                 return {
                     defaultPrevented: defaultPrevented
                 };
@@ -297,7 +302,7 @@ def run_ime_test(url: str, expect_mode: str, out_path: str, shot_path: str, time
 
             expected_after = text_before_del[:-1] if text_before_del else ""
             no_double_del = bool(
-                not del_flow_res.get("defaultPrevented", True)
+                del_flow_res.get("defaultPrevented", False) is True
                 and text_after_del == expected_after
                 and len(text_after_del) == len(text_before_del) - 1
             )

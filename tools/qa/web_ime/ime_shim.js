@@ -1,17 +1,21 @@
-/* IME bridge shim cho Godot 4.7 web export (mobile) - v3.1 remediation.
+/* IME bridge shim cho Godot 4.7 web export (mobile) - v3.2 browser-faithful remediation.
  * Godot chỉ bridge composition events từ div.ime vào LineEdit; các bàn phím
  * mobile commit text qua input events (insertText/deleteContentBackward/
  * insertParagraph...) bị bỏ rơi.
- * Shim v3.1 remediation:
- *   (a) Bridge genuine deletions immediately in beforeinput phase (for both empty and non-empty host).
- *       Empty host: preventDefault() to avoid no-op browser drops.
- *       Non-empty host: do NOT preventDefault() to preserve DOM mutation & defaultPrevented=false flow.
- *       Event-scoped duplicate consumption: beforeinput sets deleteHandledInBeforeInput;
- *       the corresponding late input delete consumes the flag without any timer or state drift.
- *       Input-only genuine deletes find the flag false and are bridged directly.
- *   (b) Stateless host discipline: không duy trì shadow mirror để tránh stale drift
- *       khi engine thay đổi độc lập (external clear, submit retain). div.ime luôn được reset rỗng.
- *   (c) Host attributes: áp dụng autocapitalize="none", autocorrect="off", spellcheck="false",
+ * Shim v3.2 browser-faithful remediation (no gesture state):
+ *   (a) Browser-faithful deletion: trong trình duyệt thật, beforeinput delete
+ *       (deleteContentBackward) là cancelable; nếu gọi preventDefault(), browser
+ *       không thay đổi DOM và không phát sinh sự kiện input cho cử chỉ đó.
+ *       Do đó:
+ *       - beforeinput delete: LUÔN LUÔN e.preventDefault(), synthKey(...), clear host.
+ *         Áp dụng đồng nhất cho cả empty host và populated host.
+ *       - input delete: LUÔN LUÔN synthKey(...), clear host.
+ *   (b) Không lưu trạng thái cử chỉ (no gesture state): loại bỏ hoàn toàn
+ *       deleteHandledInBeforeInput, không dùng cờ, không dùng window thời gian,
+ *       không setTimeout hay Date.now(). Sau preventDefault(), không có input
+ *       nào thuộc về cử chỉ đã bridge; mọi input delete đến đều là cử chỉ độc lập.
+ *   (c) Stateless host discipline: div.ime luôn được reset rỗng (textContent = '').
+ *   (d) Host attributes: áp dụng autocapitalize="none", autocorrect="off", spellcheck="false",
  *       autocomplete="off" lên div.ime để ngăn sentence-context drift từ bàn phím ảo.
  * Không đụng engine, không fork; nhúng qua html/head_include của export preset.
  */
@@ -20,7 +24,6 @@
 	window.__godotImeShim = true;
 	var composing = false;
 	var syntheticComposition = false;
-	var deleteHandledInBeforeInput = false;
 
 	function isImeTarget(t) {
 		if (!t || !t.classList) return false;
@@ -53,23 +56,19 @@
 	}
 
 	document.addEventListener('focusin', function (e) {
-		deleteHandledInBeforeInput = false;
 		if (isImeTarget(e.target)) applyHostAttributes(e.target);
 	}, true);
 	document.addEventListener('touchstart', function (e) {
-		deleteHandledInBeforeInput = false;
 		if (isImeTarget(e.target)) applyHostAttributes(e.target);
 	}, true);
 
 	document.addEventListener('compositionstart', function () {
 		if (syntheticComposition) return;
-		deleteHandledInBeforeInput = false;
 		composing = true;
 	}, true);
 	document.addEventListener('compositionend', function (e) {
 		if (syntheticComposition) return;
 		composing = false;
-		deleteHandledInBeforeInput = false;
 		if (e && e.target) {
 			applyHostAttributes(e.target);
 			if (e.target.textContent) e.target.textContent = '';
@@ -84,7 +83,7 @@
 		tgt.dispatchEvent(new KeyboardEvent('keyup', o));
 	}
 
-	/* Bridge deletions in beforeinput immediately for both empty and populated host */
+	/* Bridge deletions in beforeinput: always preventDefault, synthKey, clear host */
 	document.addEventListener('beforeinput', function (e) {
 		if (composing || !isImeTarget(e.target)) return;
 		applyHostAttributes(e.target);
@@ -93,16 +92,12 @@
 		             it === 'deleteContentForward' || it === 'deleteWordForward');
 		if (!isDel) return;
 
-		var hostText = e.target.textContent || '';
-		if (hostText === '') {
-			/* Empty host: preventDefault to stop browser no-op */
-			e.preventDefault();
-		}
-		deleteHandledInBeforeInput = true;
+		e.preventDefault();
 		if (it === 'deleteContentBackward') { synthKey('Backspace', 'Backspace', 8); }
 		else if (it === 'deleteWordBackward') { synthKey('Backspace', 'Backspace', 8, { ctrlKey: true }); }
 		else if (it === 'deleteContentForward') { synthKey('Delete', 'Delete', 46); }
 		else if (it === 'deleteWordForward') { synthKey('Delete', 'Delete', 46, { ctrlKey: true }); }
+		e.target.textContent = '';
 	}, true);
 
 	/* Bridge input events & enforce stateless host */
@@ -115,12 +110,7 @@
 		var isDel = (it === 'deleteContentBackward' || it === 'deleteWordBackward' ||
 		             it === 'deleteContentForward' || it === 'deleteWordForward');
 		if (isDel) {
-			if (deleteHandledInBeforeInput) {
-				deleteHandledInBeforeInput = false;
-				e.target.textContent = '';
-				return;
-			}
-			/* Genuine input-only delete */
+			/* Independent input delete: always synthKey and clear host */
 			if (it === 'deleteContentBackward') {
 				synthKey('Backspace', 'Backspace', 8);
 			} else if (it === 'deleteWordBackward') {
