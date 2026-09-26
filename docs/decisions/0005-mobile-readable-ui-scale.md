@@ -106,6 +106,27 @@ trên Pixel 7.
    ≤ 2 px so với tâm viewport. Khi tổng chiều cao nội dung vượt viewport thì phải
    cuộn được chứ không được cắt.
 
+   **Làm rõ (chốt 2026-09-27, sau khi đo thật ở `d1caa20`):** hai vế trên **không
+   thể cùng đúng** khi khối nội dung cao hơn viewport — tâm một khối cao hơn cửa
+   sổ thì nằm ngoài cửa sổ, không kéo về được. Đo thật ở `366×300`: FormChoice cao
+   593 px, tâm lệch 153,5 px; VocabMatch lệch 176,5 px. Quy ước đã chọn:
+
+   - **Nội dung vừa viewport** → tâm lệch ≤ 2 px ở **cả hai trục**, đây là yêu cầu
+     đầy đủ và phải có assertion phân biệt được.
+   - **Nội dung tràn** → yêu cầu về căn giữa **được coi là đạt**; chỉ assert nội
+     dung cuộn tới đáy được và cửa sổ scroll không lệch **ngang**.
+
+   Vì sao dùng hai nhánh, không dùng một đại lượng "tâm vùng nhìn thấy": khi tràn,
+   các phần tử con lấp kín cửa sổ scroll, nên union của chúng **đã clip theo cửa
+   sổ** luôn bằng đúng `scroll_rect` và tâm nó trùng tâm viewport **với mọi giá trị
+   `alignment`**. Đại lượng đó bằng 0 px **theo cấu trúc**, kể cả khi bố cục hỏng —
+   đo được, nhưng không phân biệt được. Đó là lỗi ADR 0004 mục 9 ở dạng âm thầm:
+   một assertion luôn xanh.
+
+   `366×300` là **viewport thấp giả lập** do delivery này chọn để tạo tình huống
+   tràn, thấp hơn mọi điện thoại thật (điện thoại nằm ngang đo được 457 px cao).
+   Nó là bài test cho hành vi cuộn, không phải chuẩn bố cục.
+
 5. **Metric đo được, không chỉ cảm nhận.** `UiScale` publish
    `window.__uiMetrics` khi chạy web (`content_scale_factor`, `viewport`,
    `window`, `devicePixelRatio`, và `font_css_px` / `touch_css_px` suy ra từ các

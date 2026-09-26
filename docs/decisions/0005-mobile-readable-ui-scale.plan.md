@@ -127,7 +127,9 @@ thêm assertion mới: mọi `Button` **và cả `LineEdit`** trong chín scene 
 
 **Behaviour.** Ở sáu drill và MainMenu, tâm khối nội dung chính lệch tâm
 viewport không quá 2 px theo cả hai trục, và nội dung cao hơn viewport thì cuộn
-được chứ không bị cắt.
+được chứ không bị cắt. **Hai vế này loại trừ nhau khi khối cao hơn viewport** — xem
+mục làm rõ ở ADR 0005 mục 4: khi tràn, yêu cầu căn giữa được coi là đạt và chỉ
+assert cuộn được + cửa sổ scroll không lệch ngang.
 
 **Direction.** Cả bảy màn đang xếp `MarginContainer → VBoxContainer` từ trên
 xuống, nên phần dư rơi hết dưới. Canh giữa bằng cách cho khối co theo
@@ -153,7 +155,7 @@ cho `?imelog=1`; cần một mục mới cho đợt này ở release, không s�
 | Chữ thân bài đạt ~18 CSS px trên điện thoại | `tools/qa/ui_scale.py` đọc `window.__uiMetrics` trên Pixel 7, assert `font_css_px ∈ [17,19]` | Implementer đặt `content_scale_factor` theo chiều **cao** thay vì chiều rộng, nên viewport cao lớn lên mà `font_css_px` vẫn 5.1 — probe vẫn xanh vì nó chỉ nhìn `font_css_px`? **Không**: `font_css_px` tính từ `viewport.x` nên nó đỏ. Ghi lại sau khi chạy. | Chạy driver trên `main` trước task 1 |
 | Nút chạm nhỏ nhất ≥ 44 CSS px | `ui_scale.py` assert `touch_css_px >= 48` + `qa_probe.gd` assert `custom_minimum_size >= 48` cho Button và LineEdit | Implementer chỉ sửa `apply_min_touch_size` mà quên bốn `LineEdit` — assertion `LineEdit` vẫn xanh vì nó lọc sai kiểu node | Chạy `qa_probe.gd` ở commit trước task 2 |
 | Margin co theo viewport | `qa_probe.gd` assert margin helper tại viewport 366 và tại 1280 (≤ 20 và ≥ 50) | Implementer hard-code margin 16 thay vì theo viewport — xanh ở 366 nhưng đỏ ở 720 | Chạy ở commit trước task 2 |
-| Câu hỏi giữa màn hình | `qa_probe.gd` đo tâm khối chính, lệch tâm viewport ≤ 2 px, ở viewport rộng và viewport thấp giả lập | Implementer dùng `alignment` nhưng để con `SIZE_FILL` — khối kéo giãn hết chiều cao, `alignment` là no-op im lặng, tâm vẫn lệch | Chạy ở commit trước task 3 |
+| Câu hỏi giữa màn hình | `qa_probe.gd` đo tâm khối chính, lệch tâm viewport ≤ 2 px. **Hai nhánh** (xem mục làm rõ ở ADR 0005 mục 4): nội dung **vừa** viewport → assert cả X và Y ≤ 2 px; nội dung **tràn** → coi như đạt về căn giữa, chỉ assert cuộn tới đáy được và cửa sổ scroll không lệch ngang | (i) Implementer dùng `alignment` nhưng để con `SIZE_FILL` — khối kéo giãn hết chiều cao, `alignment` là no-op im lặng, tâm vẫn lệch. (ii) Implementer đo bằng tâm *vùng nhìn thấy đã clip* — luôn bằng 0 px ở nhánh tràn bất kể `alignment`, nên xanh trên cả bản thật lẫn mutant | Chạy ở commit trước task 3; (ii) dựng mutant `alignment → BEGIN` ở nhánh trần |
 | Nội dung tràn thì cuộn, không cắt | `qa_probe.gd` với viewport thấp giả lập: chiều cao nội dung ≤ chiều cao viewport, hoặc có `ScrollContainer` bao ngoài | Implementer bọc `CenterContainer` mà không cho cuộn — tràn thì bị cắt, chữ cuối mất | Chạy ở commit trước task 3 |
 | Desktop không đổi | `ui_scale.py` profile desktop: `content_scale_factor == 1.0`; `run_headless.ps1` xanh | Implementer áp công thức vô điều kiện, desktop 1280 cũng bị scale 1.125 | Chạy driver ở commit trước task 1 |
 | Không phá IME đang chạy | `check_embedded.py` trên `index.html` build + `git diff` không chạm `tools/qa/web_ime/**` | — | Diff `main..HEAD` không có đường dẫn nào trong `tools/qa/web_ime/` |
