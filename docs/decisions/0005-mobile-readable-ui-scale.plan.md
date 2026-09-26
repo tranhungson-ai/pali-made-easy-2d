@@ -2,7 +2,7 @@
 
 Decision record: `docs/decisions/0005-mobile-readable-ui-scale.md`
 
-**Baseline:** (để trống — điền sau khi commit mang ADR + plan này tồn tại)
+**Baseline:** `c9ed1ca`
 
 ## Goal
 
