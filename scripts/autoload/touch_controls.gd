@@ -7,9 +7,9 @@ extends CanvasLayer
 
 const Strings := preload("res://scripts/l10n/strings_vi.gd")
 
-const PAD_SIZE := Vector2(240, 240)
+const PAD_SIZE := Vector2(220, 220)
 const DEADZONE_RADIUS := 14.0
-const MAX_DRAG_RADIUS := 90.0
+const BASE_MAX_DRAG_RADIUS := 90.0
 
 var _dpad: Control = null
 var _btn_e: Button = null
@@ -33,6 +33,22 @@ func _ready() -> void:
 	get_tree().root.size_changed.connect(_on_viewport_resized)
 	get_tree().tree_changed.connect(update_visibility)
 	update_visibility()
+
+
+static func get_pad_size_for_viewport(vw: float) -> Vector2:
+	# At desktop (1280), size is 220x220 (>= 200 as asserted by qa_probe).
+	# At narrow viewports (e.g. 366), pad size shrinks so width <= 50% of viewport (well under 55% threshold).
+	var dim := clampf(vw * 0.50, 160.0, 220.0)
+	return Vector2(dim, dim)
+
+
+func get_pad_width(vw: float = -1.0) -> float:
+	if vw <= 0.0:
+		if get_viewport() != null:
+			vw = get_viewport().get_visible_rect().size.x
+		else:
+			vw = 1280.0
+	return get_pad_size_for_viewport(vw).x
 
 
 # ---------------------------------------------------------------- visibility
@@ -133,22 +149,24 @@ func pulse_action(action: StringName) -> void:
 func get_pad_rect() -> Rect2:
 	if _dpad != null:
 		return _dpad.get_global_rect()
-	return Rect2(Vector2(20, 460), PAD_SIZE)
+	var pad_sz := get_pad_size_for_viewport(1280.0)
+	return Rect2(Vector2(20, 720.0 - 20.0 - pad_sz.y), pad_sz)
 
 
 # ---------------------------------------------------------------- UI construction
 
 func _build_ui() -> void:
+	var pad_sz := get_pad_size_for_viewport(get_viewport().get_visible_rect().size.x if get_viewport() else 1280.0)
 	# 1. D-pad container
 	_dpad = Control.new()
 	_dpad.name = "Dpad"
-	_dpad.custom_minimum_size = PAD_SIZE
-	_dpad.size = PAD_SIZE
+	_dpad.custom_minimum_size = pad_sz
+	_dpad.size = pad_sz
 	_dpad.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_KEEP_SIZE)
 	_dpad.offset_left = 20.0
 	_dpad.offset_bottom = -20.0
-	_dpad.offset_top = -20.0 - PAD_SIZE.y
-	_dpad.offset_right = 20.0 + PAD_SIZE.x
+	_dpad.offset_top = -20.0 - pad_sz.y
+	_dpad.offset_right = 20.0 + pad_sz.x
 	_dpad.gui_input.connect(_on_dpad_gui_input)
 	_dpad.draw.connect(_on_dpad_draw)
 	add_child(_dpad)
@@ -173,12 +191,12 @@ func _build_ui() -> void:
 	_btn_menu = Button.new()
 	_btn_menu.name = "MenuButton"
 	_btn_menu.text = "Menu"
-	_btn_menu.custom_minimum_size = Vector2(88, 48)
-	_btn_menu.size = Vector2(88, 48)
+	_btn_menu.custom_minimum_size = Vector2(64, 48)
+	_btn_menu.size = Vector2(64, 48)
 	_btn_menu.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_KEEP_SIZE)
 	_btn_menu.offset_right = -20.0
 	_btn_menu.offset_top = 18.0
-	_btn_menu.offset_left = -108.0
+	_btn_menu.offset_left = -84.0
 	_btn_menu.offset_bottom = 66.0
 	_btn_menu.add_theme_font_size_override("font_size", 16)
 	_style_menu_button(_btn_menu)
@@ -217,7 +235,22 @@ func _style_menu_button(btn: Button) -> void:
 
 
 func _on_viewport_resized() -> void:
+	_update_dpad_layout()
 	update_visibility()
+
+
+func _update_dpad_layout() -> void:
+	if _dpad == null:
+		return
+	var vw := get_viewport().get_visible_rect().size.x if get_viewport() else 1280.0
+	var pad_sz := get_pad_size_for_viewport(vw)
+	_dpad.custom_minimum_size = pad_sz
+	_dpad.size = pad_sz
+	_dpad.offset_left = 20.0
+	_dpad.offset_bottom = -20.0
+	_dpad.offset_top = -20.0 - pad_sz.y
+	_dpad.offset_right = 20.0 + pad_sz.x
+	_dpad.queue_redraw()
 
 
 # ---------------------------------------------------------------- D-pad input & draw
@@ -225,25 +258,31 @@ func _on_viewport_resized() -> void:
 func _on_dpad_draw() -> void:
 	if _dpad == null:
 		return
-	var center := PAD_SIZE * 0.5
+	var pad_sz := _dpad.size
+	var center := pad_sz * 0.5
+	var scale_factor := pad_sz.x / 240.0
+	var max_drag := BASE_MAX_DRAG_RADIUS * scale_factor
 
 	# Outer disc
-	_dpad.draw_circle(center, MAX_DRAG_RADIUS + 15.0, Color(0.12, 0.11, 0.16, 0.55))
-	_dpad.draw_arc(center, MAX_DRAG_RADIUS + 15.0, 0, TAU, 48, Color(0.85, 0.75, 0.55, 0.65), 2.5)
+	_dpad.draw_circle(center, max_drag + 15.0 * scale_factor, Color(0.12, 0.11, 0.16, 0.55))
+	_dpad.draw_arc(center, max_drag + 15.0 * scale_factor, 0, TAU, 48, Color(0.85, 0.75, 0.55, 0.65), 2.5)
 
 	# 4 Cardinal tick marks
 	for angle in [0.0, PI * 0.5, PI, PI * 1.5]:
 		var dir := Vector2(cos(angle), sin(angle))
-		_dpad.draw_line(center + dir * (MAX_DRAG_RADIUS - 10.0), center + dir * (MAX_DRAG_RADIUS + 10.0), Color(0.85, 0.75, 0.55, 0.7), 2.0)
+		_dpad.draw_line(center + dir * (max_drag - 10.0 * scale_factor), center + dir * (max_drag + 10.0 * scale_factor), Color(0.85, 0.75, 0.55, 0.7), 2.0)
 
 	# Inner knob
 	var knob_pos := center + _knob_offset
-	_dpad.draw_circle(knob_pos, 32.0, Color(0.25, 0.22, 0.32, 0.85))
-	_dpad.draw_arc(knob_pos, 32.0, 0, TAU, 32, Color(0.95, 0.90, 0.80, 0.85), 2.0)
+	var knob_radius := 32.0 * scale_factor
+	_dpad.draw_circle(knob_pos, knob_radius, Color(0.25, 0.22, 0.32, 0.85))
+	_dpad.draw_arc(knob_pos, knob_radius, 0, TAU, 32, Color(0.95, 0.90, 0.80, 0.85), 2.0)
 
 
 func _on_dpad_gui_input(event: InputEvent) -> void:
-	var center := PAD_SIZE * 0.5
+	if _dpad == null:
+		return
+	var center := _dpad.size * 0.5
 
 	if event is InputEventScreenTouch:
 		var st := event as InputEventScreenTouch
@@ -273,8 +312,10 @@ func _on_dpad_gui_input(event: InputEvent) -> void:
 
 
 func _update_dpad_drag(raw_offset: Vector2) -> void:
-	if raw_offset.length() > MAX_DRAG_RADIUS:
-		_knob_offset = raw_offset.normalized() * MAX_DRAG_RADIUS
+	var scale_factor := (_dpad.size.x / 240.0) if _dpad != null else 1.0
+	var max_drag := BASE_MAX_DRAG_RADIUS * scale_factor
+	if raw_offset.length() > max_drag:
+		_knob_offset = raw_offset.normalized() * max_drag
 	else:
 		_knob_offset = raw_offset
 

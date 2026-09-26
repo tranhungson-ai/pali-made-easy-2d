@@ -1449,6 +1449,15 @@ static func _qa_collect_buttons(root: Node) -> Array[Button]:
 	return result
 
 
+static func _qa_collect_line_edits(root: Node) -> Array[LineEdit]:
+	var result: Array[LineEdit] = []
+	if root is LineEdit:
+		result.append(root as LineEdit)
+	for child in root.get_children():
+		result.append_array(_qa_collect_line_edits(child))
+	return result
+
+
 ## Touch controls and mobile support assertions.
 func qa_touch() -> Dictionary:
 	# -------------------------------------------------- row 1: choke_returns_to_menu_ok
@@ -1642,6 +1651,13 @@ func qa_touch() -> Dictionary:
 							or btn.custom_minimum_size.y < DesignTokens.MIN_TOUCH_SIZE.y:
 						failed_drills.append("%s:%s" % [drill_name, btn.name])
 						break
+			var line_edit_expected_drills: Array[String] = ["DrillHost", "VocabRecall", "Table", "Memory"]
+			var line_edits := _qa_collect_line_edits(inst)
+			if line_edit_expected_drills.has(drill_name) and line_edits.is_empty():
+				failed_drills.append("%s:missing_line_edit" % drill_name)
+			for le in line_edits:
+				if le.custom_minimum_size.y < 48.0:
+					failed_drills.append("%s:%s:y=%.0f<48" % [drill_name, le.name, le.custom_minimum_size.y])
 			inst.queue_free()
 
 		# The TouchControls layer is itself a button surface (E + Menu), so it is
@@ -1664,8 +1680,21 @@ func qa_touch() -> Dictionary:
 		if touch_node.has_method("update_visibility"):
 			touch_node.update_visibility()
 
+	# Responsive horizontal margin helper assertions:
+	# At desktop (1280), margin >= 50. At mobile (366), margin <= 20.
+	var margin_1280 := DesignTokens.get_responsive_horizontal_margin(1280.0)
+	var margin_366 := DesignTokens.get_responsive_horizontal_margin(366.0)
+	var margin_responsive_ok := (margin_1280 >= 50 and margin_366 <= 20)
 
-	var ok := choke_returns_to_menu_ok and pref_persist_ok and pad_actions_ok and interact_pulse_ok and visibility_matrix_ok and renderer_ok and hud_layout_ok
+	# D-pad proportion assertion:
+	# D-pad must not exceed 55% of viewport width (specifically tested at 366 mobile viewport)
+	var dpad_ratio_ok := false
+	if touch_node != null:
+		var dpad_w_366: float = touch_node.get_pad_width(366.0) if touch_node.has_method("get_pad_width") else touch_node.PAD_SIZE.x
+		var dpad_ratio := dpad_w_366 / 366.0
+		dpad_ratio_ok = (dpad_ratio <= 0.55)
+
+	var ok := choke_returns_to_menu_ok and pref_persist_ok and pad_actions_ok and interact_pulse_ok and visibility_matrix_ok and renderer_ok and hud_layout_ok and margin_responsive_ok and dpad_ratio_ok
 	return {
 		"choke_returns_to_menu_ok": choke_returns_to_menu_ok,
 		"pref_persist_ok": pref_persist_ok,
@@ -1674,6 +1703,10 @@ func qa_touch() -> Dictionary:
 		"visibility_matrix_ok": visibility_matrix_ok,
 		"renderer_ok": renderer_ok,
 		"hud_layout_ok": hud_layout_ok,
+		"margin_responsive_ok": margin_responsive_ok,
+		"margin_1280": margin_1280,
+		"margin_366": margin_366,
+		"dpad_ratio_ok": dpad_ratio_ok,
 		"failed_drills": failed_drills,
 		"ok": ok,
 	}

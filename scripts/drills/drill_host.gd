@@ -67,10 +67,12 @@ func _build_ui() -> void:
 
 	var margin := MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
-	margin.add_theme_constant_override("margin_left", 64)
-	margin.add_theme_constant_override("margin_right", 64)
-	margin.add_theme_constant_override("margin_top", 48)
-	margin.add_theme_constant_override("margin_bottom", 48)
+	var h_margin := DesignTokens.get_responsive_horizontal_margin()
+	var v_margin := roundi(h_margin * 48.0 / 64.0)
+	margin.add_theme_constant_override("margin_left", h_margin)
+	margin.add_theme_constant_override("margin_right", h_margin)
+	margin.add_theme_constant_override("margin_top", v_margin)
+	margin.add_theme_constant_override("margin_bottom", v_margin)
 	add_child(margin)
 
 	var col := VBoxContainer.new()
@@ -104,6 +106,8 @@ func _build_ui() -> void:
 	col.add_child(_given)
 
 	_input = LineEdit.new()
+	_input.name = "Input"
+	_input.custom_minimum_size = Vector2(0, 48)
 	_input.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_PALI))
 	_input.add_theme_font_size_override("font_size", 22)
 	_input.add_theme_color_override("font_color", DesignTokens.get_color("ink"))
