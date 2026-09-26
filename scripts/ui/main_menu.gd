@@ -65,8 +65,30 @@ func _update_auth_ui() -> void:
 		auth_notice.add_theme_color_override("font_color", son)
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_RESIZED:
+		_update_responsive_margins()
+
+
+func _update_responsive_margins() -> void:
+	var center := get_node_or_null("Center") as ScrollContainer
+	if center == null or not is_inside_tree():
+		return
+	var v_bar := center.get_v_scroll_bar()
+	var v_bar_w := 0
+	if v_bar != null and v_bar.is_visible():
+		v_bar_w = roundi(v_bar.size.x)
+	center.offset_left = v_bar_w
+
 
 func _ready() -> void:
+	var center := get_node_or_null("Center") as ScrollContainer
+	if center != null:
+		var v_bar := center.get_v_scroll_bar()
+		if v_bar != null:
+			v_bar.visibility_changed.connect(_update_responsive_margins)
+	_update_responsive_margins()
+
 	var vbox := $Center/VBox
 	vbox.get_node("Title").text = Strings.t(Strings.TITLE)
 	vbox.get_node("Subtitle").text = Strings.t(Strings.SUBTITLE)
