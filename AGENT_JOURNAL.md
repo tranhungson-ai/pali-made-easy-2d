@@ -432,9 +432,23 @@ UI 100% tiếng Việt. Repo: `D:\Project\Godot-Game` (git `main`, private GitHu
      `run_headless.ps1` `QA PROBE PASS`. Review re-review **ACCEPT** (codex
      `oc/mimo-v2.6-flash-free`, effort high), không Blocking, không Important, một Minor
      về độ nhạy của `M1`. Ứng viên `a121a30`.
-   - **Còn lại, chỉ thiết bị thật mới trả lời được:** tiền đề của v8. Người dùng phải
-     đọc counter và danh sách `inputType` trên overlay `?imelog=1` khi gõ thật. Đó là
-     manual check của owner, không instrument nào trong repo thay được.
+   - **Đã merge và deploy (PR #14 → `0a53dfd`, 2026-09-26):** boot gate 16 bài /
+     410 bài tập / 9 input actions / 0 lỗi; export exit 0; shim embed byte-accurate
+     và Google Sign-In nguyên vẹn; `check_embedded.py` trên `index.html` tải từ
+     production PASS; `index.pck` live 2240056 byte — khớp chính xác bản local, và
+     `/`, `index.js`, `index.wasm` đều 200.
+   - **✅ Xác nhận trên thiết bị (chủ dự án, 2026-09-26, sau deploy):** thử trên
+     điện thoại và **không thấy lỗi nào** — Telex giữ được ký tự trước, backspace xoá
+     đúng một ký tự, không còn tự viết hoa theo từ. Cả hai triệu chứng đã báo đều
+     hết. Chuỗi v4–v8 đóng được ở đây.
+   - **Còn lại, chỉ thiết bị thật mới trả lời được:** tiền đề của v8. Bốn mục hành
+     vi đã được xác nhận, nhưng người dùng **chưa báo đã đọc counter** trên overlay
+     `?imelog=1`. Nên ghi đúng mức: hành vi đúng, tiền đề thì *chưa* được kiểm
+     chứng — không phải đã xác nhận. Nếu sau này gặp lỗi backspace nuốt, mở
+     `?imelog=1` và đọc dòng `[independent-del: N types=…]`: `N > 0` nghĩa là có
+     `input` delete không kèm `beforeinput` và keystroke đó **đang bị bỏ rơi** — lúc
+     đó phải đổi thiết kế bridge chứ **không** sửa counter, vì counter đã được chứng
+     minh đúng. Không có instrument nào trong repo thay được manual check này.
 
 ## 4. Cấu trúc repo quan trọng
 
@@ -579,6 +593,10 @@ kê **đủ mọi biến** và **xoá file ngay sau khi deploy** vì nó chứa 
    giữ được trên GBoard thật; nếu `N > 0` thì có `input` delete không kèm
    `beforeinput` và keystroke đó **đang bị bỏ rơi** — khi đó đổi lại thiết kế bridge,
    đừng sửa counter (xem mục 18).
+   **Trạng thái 2026-09-26 (sau deploy PR #14 → `0a53dfd`):** ba mục hành vi đầu đã
+   được chủ dự án xác nhận là hết lỗi. **Mục thứ tư vẫn mở** — chưa có ai đọc
+   counter trên máy thật, nên hành vi đúng chưa đồng nghĩa tiền đề của v8 đã được
+   xác nhận. iOS Safari và candidate-bar vẫn chưa ai thử.
 
 ## 8. Liên hệ trạng thái
 
