@@ -44,6 +44,7 @@ var _check: Button
 var _next: Button
 var _margin: MarginContainer
 var _scroll: ScrollContainer
+var _col: VBoxContainer
 
 
 func _notification(what: int) -> void:
@@ -66,6 +67,9 @@ func _update_responsive_margins() -> void:
 	_margin.add_theme_constant_override("margin_right", h_margin)
 	_margin.add_theme_constant_override("margin_top", v_margin)
 	_margin.add_theme_constant_override("margin_bottom", v_margin)
+	if _col != null:
+		var col_sep := 12 if vp_w <= 400.0 else 16
+		_col.add_theme_constant_override("separation", col_sep)
 
 
 func _ready() -> void:
@@ -106,12 +110,15 @@ func _build_ui() -> void:
 	if v_bar != null:
 		v_bar.visibility_changed.connect(_update_responsive_margins)
 
-	var col := VBoxContainer.new()
-	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	col.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	col.alignment = BoxContainer.ALIGNMENT_CENTER
-	col.add_theme_constant_override("separation", 16)
-	_scroll.add_child(col)
+	_col = VBoxContainer.new()
+	_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_col.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_col.alignment = BoxContainer.ALIGNMENT_CENTER
+	var col_sep := 12 if vp_w <= 400.0 else 16
+	_col.add_theme_constant_override("separation", col_sep)
+	_scroll.add_child(_col)
+
+	var col := _col
 
 	_title = Label.new()
 	_title.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_DISPLAY))

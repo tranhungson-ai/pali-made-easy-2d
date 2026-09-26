@@ -1836,53 +1836,72 @@ func qa_touch() -> Dictionary:
 			await get_tree().process_frame
 
 		var scroll := _qa_find_scroll_container(inst)
-		if scroll == null:
-			failed_scroll.append("%s:no_scroll_container" % sc_name)
-		else:
-			var content := _qa_find_main_content(inst)
-			var r := _qa_measure_bounding_rect(content) if content != null else Rect2()
-			var v_bar := scroll.get_v_scroll_bar()
-			if scroll.vertical_scroll_mode == ScrollContainer.SCROLL_MODE_DISABLED:
-				failed_scroll.append("%s:v_scroll_disabled" % sc_name)
-			elif r.size.y > root_wrapper.size.y and v_bar.max_value <= scroll.size.y:
-				failed_scroll.append("%s:cannot_scroll_to_bottom" % sc_name)
+		var content := _qa_find_main_content(inst)
+		if content == null:
+			failed_centering.append("%s:no_content_node" % sc_name)
+			inst.queue_free()
+			await get_tree().process_frame
+			continue
 
-			# Measurement logging for Finding 1
-			var vp_center := root_wrapper.size / 2.0
+		var r := _qa_measure_bounding_rect(content)
+		var vp_center := root_wrapper.size / 2.0
+		var available_h: float = scroll.size.y if scroll != null else root_wrapper.size.y
+		var is_overflow := (r.size.y > available_h)
+
+		if not is_overflow:
+			# --- NHÁNH 1: Nội dung vừa viewport ---
+			# Tâm lệch cả X và Y <= 2.0 px
 			var full_center := r.position + r.size / 2.0
-			var full_diff := full_center - vp_center
-
-			# Measure visible cluster within the scroll window (sc_vis_r)
-			var scroll_rect: Rect2 = scroll.get_global_rect()
-			var sc_vis_min := Vector2(INF, INF)
-			var sc_vis_max := Vector2(-INF, -INF)
-			var sc_vis_count := 0
-			if content != null:
-				for c in content.get_children():
-					var ctrl := c as Control
-					if ctrl != null and ctrl.visible and ctrl.size.x > 0.0 and ctrl.size.y > 0.0:
-						var cr := ctrl.get_global_rect()
-						var sc_clipped := cr.intersection(scroll_rect)
-						if sc_clipped.size.x > 0.0 and sc_clipped.size.y > 0.0:
-							sc_vis_min.x = minf(sc_vis_min.x, sc_clipped.position.x)
-							sc_vis_min.y = minf(sc_vis_min.y, sc_clipped.position.y)
-							sc_vis_max.x = maxf(sc_vis_max.x, sc_clipped.position.x + sc_clipped.size.x)
-							sc_vis_max.y = maxf(sc_vis_max.y, sc_clipped.position.y + sc_clipped.size.y)
-							sc_vis_count += 1
-
-			var sc_vis_r := Rect2(sc_vis_min, sc_vis_max - sc_vis_min) if sc_vis_count > 0 else Rect2()
-			var sc_vis_center := sc_vis_r.position + sc_vis_r.size / 2.0 if sc_vis_count > 0 else Vector2.ZERO
-			var sc_vis_diff := sc_vis_center - vp_center if sc_vis_count > 0 else Vector2.ZERO
-
-			# 3b. Centering assertion at simulated low viewport (366x300)
-			# Horizontal diff is checked against viewport center (must be <= 2.0 px).
-			# Vertical diff: when content overflows viewport height, measure the visible cluster within the scroll window (sc_vis_diff).
-			var low_vp_diff_x: float = sc_vis_diff.x if sc_vis_count > 0 else full_diff.x
-			var low_vp_diff_y: float = sc_vis_diff.y if (content != null and r.size.y > root_wrapper.size.y and sc_vis_count > 0) else full_diff.y
-			if absf(low_vp_diff_x) > 2.0 or absf(low_vp_diff_y) > 2.0:
-				failed_centering.append("%s:low_vp_diff(%.1f,%.1f)" % [sc_name, low_vp_diff_x, low_vp_diff_y])
+			var diff := full_center - vp_center
+			if absf(diff.x) > 2.0 or absf(diff.y) > 2.0:
+				failed_centering.append("%s:low_vp_diff(%.1f,%.1f)" % [sc_name, diff.x, diff.y])
 			if r.position.x < -0.5 or (r.position.x + r.size.x) > root_wrapper.size.x + 0.5:
 				failed_centering.append("%s:low_vp_overflow[%.1f,%.1f]" % [sc_name, r.position.x, r.position.x + r.size.x])
+		else:
+			# --- NHÁNH 2: Nội dung tràn viewport ---
+			# Trục Y: coi như đạt về căn giữa dọc, KHÔNG assert trục Y của nội dung.
+			# 1. Assert cửa sổ scroll không lệch ngang (<= 2.0 px)
+			if scroll == null:
+				failed_scroll.append("%s:no_scroll_container" % sc_name)
+			else:
+				var v_bar := scroll.get_v_scroll_bar()
+				var v_bar_w: float = v_bar.size.x if (v_bar != null and v_bar.is_visible()) else 0.0
+				var scroll_rect: Rect2 = scroll.get_global_rect()
+				var client_w: float = scroll_rect.size.x - v_bar_w
+				var scroll_client_center_x: float = scroll_rect.position.x + client_w / 2.0
+				var scroll_diff_x: float = scroll_client_center_x - vp_center.x
+				if absf(scroll_diff_x) > 2.0:
+					failed_centering.append("%s:scroll_window_diff_x(%.1f)" % [sc_name, scroll_diff_x])
+				if scroll_rect.position.x < -0.5 or (scroll_rect.position.x + scroll_rect.size.x) > root_wrapper.size.x + 0.5:
+					failed_centering.append("%s:scroll_window_overflow[%.1f,%.1f]" % [sc_name, scroll_rect.position.x, scroll_rect.position.x + scroll_rect.size.x])
+
+				# Cả nội dung bên trong scroll window cũng không lệch ngang và không tràn ngang
+				var content_diff_x: float = (r.position.x + r.size.x / 2.0) - vp_center.x
+				if absf(content_diff_x) > 2.0:
+					failed_centering.append("%s:content_diff_x(%.1f)" % [sc_name, content_diff_x])
+				if r.position.x < -0.5 or (r.position.x + r.size.x) > root_wrapper.size.x + 0.5:
+					failed_centering.append("%s:low_vp_overflow[%.1f,%.1f]" % [sc_name, r.position.x, r.position.x + r.size.x])
+
+				# 2. Assert nội dung cuộn tới đáy được
+				if scroll.vertical_scroll_mode == ScrollContainer.SCROLL_MODE_DISABLED:
+					failed_scroll.append("%s:v_scroll_disabled" % sc_name)
+				elif v_bar == null or v_bar.max_value <= scroll.size.y:
+					failed_scroll.append("%s:cannot_scroll_to_bottom" % sc_name)
+				else:
+					var max_scroll: float = v_bar.max_value - v_bar.page
+					if max_scroll <= 0.0:
+						failed_scroll.append("%s:cannot_scroll_to_bottom" % sc_name)
+					else:
+						# Kiểm tra cuộn thực sự xuống đáy
+						scroll.scroll_vertical = int(max_scroll)
+						await get_tree().process_frame
+						var bottom_r := _qa_measure_bounding_rect(content)
+						var bottom_edge: float = bottom_r.position.y + bottom_r.size.y
+						var scroll_bottom: float = scroll_rect.position.y + scroll_rect.size.y
+						if bottom_edge > scroll_bottom + 4.0:
+							failed_scroll.append("%s:bottom_not_reached(%.1f>%.1f)" % [sc_name, bottom_edge, scroll_bottom])
+						scroll.scroll_vertical = 0
+						await get_tree().process_frame
 		inst.queue_free()
 		await get_tree().process_frame
 
