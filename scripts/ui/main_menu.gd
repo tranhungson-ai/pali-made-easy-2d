@@ -158,6 +158,7 @@ func _apply_style() -> void:
 		auth_notice = Label.new()
 		auth_notice.name = "AuthNotice"
 		auth_notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		auth_notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		vbox.add_child(auth_notice)
 	auth_notice.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_UI))
 	auth_notice.add_theme_font_size_override("font_size", 14)

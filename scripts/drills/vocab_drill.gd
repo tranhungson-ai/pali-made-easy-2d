@@ -43,6 +43,18 @@ var _pairs_left := 0
 var _feedback: Label
 var _progress: Label
 var _title: Label
+var _margin: MarginContainer
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_RESIZED and _margin != null and is_inside_tree():
+		var vp_w := size.x if size.x > 0 else get_viewport_rect().size.x
+		var h_margin := DesignTokens.get_responsive_horizontal_margin(vp_w)
+		var v_margin := roundi(h_margin * 48.0 / 64.0)
+		_margin.add_theme_constant_override("margin_left", h_margin)
+		_margin.add_theme_constant_override("margin_right", h_margin)
+		_margin.add_theme_constant_override("margin_top", v_margin)
+		_margin.add_theme_constant_override("margin_bottom", v_margin)
 
 
 func _ready() -> void:
@@ -82,19 +94,30 @@ func _build_ui() -> void:
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 
-	var margin := MarginContainer.new()
-	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
-	var h_margin := DesignTokens.get_responsive_horizontal_margin()
+	_margin = MarginContainer.new()
+	_margin.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var vp_w := size.x if size.x > 0 else (get_viewport_rect().size.x if is_inside_tree() else -1.0)
+	var h_margin := DesignTokens.get_responsive_horizontal_margin(vp_w)
 	var v_margin := roundi(h_margin * 48.0 / 64.0)
-	margin.add_theme_constant_override("margin_left", h_margin)
-	margin.add_theme_constant_override("margin_right", h_margin)
-	margin.add_theme_constant_override("margin_top", v_margin)
-	margin.add_theme_constant_override("margin_bottom", v_margin)
-	add_child(margin)
+	_margin.add_theme_constant_override("margin_left", h_margin)
+	_margin.add_theme_constant_override("margin_right", h_margin)
+	_margin.add_theme_constant_override("margin_top", v_margin)
+	_margin.add_theme_constant_override("margin_bottom", v_margin)
+	add_child(_margin)
+
+	var scroll := ScrollContainer.new()
+	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
+	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_margin.add_child(scroll)
 
 	var col := VBoxContainer.new()
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	col.alignment = BoxContainer.ALIGNMENT_CENTER
 	col.add_theme_constant_override("separation", 16)
-	margin.add_child(col)
+	scroll.add_child(col)
 
 	_title = Label.new()
 	_title.text = ("Từ vựng - nối cặp" if mode == "match" else "Từ vựng - nhớ lại") \
@@ -102,18 +125,21 @@ func _build_ui() -> void:
 	_title.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_DISPLAY))
 	_title.add_theme_font_size_override("font_size", 26)
 	_title.add_theme_color_override("font_color", DesignTokens.get_color("ink"))
+	_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(_title)
 
 	_progress = Label.new()
 	_progress.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_UI))
 	_progress.add_theme_font_size_override("font_size", 15)
 	_progress.add_theme_color_override("font_color", DesignTokens.get_color("ink_soft"))
+	_progress.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(_progress)
 
 	_prompt = Label.new()
 	_prompt.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_PALI))
 	_prompt.add_theme_font_size_override("font_size", 28)
 	_prompt.add_theme_color_override("font_color", DesignTokens.get_color("ink"))
+	_prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(_prompt)
 
 	_input = LineEdit.new()
@@ -131,11 +157,18 @@ func _build_ui() -> void:
 	col.add_child(_input)
 
 	_match_box = HBoxContainer.new()
-	_match_box.add_theme_constant_override("separation", 80)
+	var match_sep := clampi(roundi(h_margin * 20.0 / 58.0), 6, 40)
+	_match_box.add_theme_constant_override("separation", match_sep)
+	_match_box.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_match_box.alignment = BoxContainer.ALIGNMENT_CENTER
 	col.add_child(_match_box)
 
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
+	var row := HFlowContainer.new()
+	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.alignment = FlowContainer.ALIGNMENT_CENTER
+	row.last_wrap_alignment = FlowContainer.LAST_WRAP_ALIGNMENT_CENTER
+	row.add_theme_constant_override("h_separation", 12)
+	row.add_theme_constant_override("v_separation", 8)
 	col.add_child(row)
 
 	_check = Button.new()

@@ -36,6 +36,18 @@ var _check: Button
 var _next: Button
 var _feedback: Label
 var _progress: Label
+var _margin: MarginContainer
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_RESIZED and _margin != null and is_inside_tree():
+		var vp_w := size.x if size.x > 0 else get_viewport_rect().size.x
+		var h_margin := DesignTokens.get_responsive_horizontal_margin(vp_w)
+		var v_margin := roundi(h_margin * 48.0 / 64.0)
+		_margin.add_theme_constant_override("margin_left", h_margin)
+		_margin.add_theme_constant_override("margin_right", h_margin)
+		_margin.add_theme_constant_override("margin_top", v_margin)
+		_margin.add_theme_constant_override("margin_bottom", v_margin)
 
 
 func _ready() -> void:
@@ -70,31 +82,44 @@ func _build_ui() -> void:
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 
-	var margin := MarginContainer.new()
-	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
-	var h_margin := DesignTokens.get_responsive_horizontal_margin()
+	_margin = MarginContainer.new()
+	_margin.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var vp_w := size.x if size.x > 0 else (get_viewport_rect().size.x if is_inside_tree() else -1.0)
+	var h_margin := DesignTokens.get_responsive_horizontal_margin(vp_w)
 	var v_margin := roundi(h_margin * 48.0 / 64.0)
-	margin.add_theme_constant_override("margin_left", h_margin)
-	margin.add_theme_constant_override("margin_right", h_margin)
-	margin.add_theme_constant_override("margin_top", v_margin)
-	margin.add_theme_constant_override("margin_bottom", v_margin)
-	add_child(margin)
+	_margin.add_theme_constant_override("margin_left", h_margin)
+	_margin.add_theme_constant_override("margin_right", h_margin)
+	_margin.add_theme_constant_override("margin_top", v_margin)
+	_margin.add_theme_constant_override("margin_bottom", v_margin)
+	add_child(_margin)
+
+	var scroll := ScrollContainer.new()
+	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
+	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_margin.add_child(scroll)
 
 	var col := VBoxContainer.new()
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	col.alignment = BoxContainer.ALIGNMENT_CENTER
 	col.add_theme_constant_override("separation", 14)
-	margin.add_child(col)
+	scroll.add_child(col)
 
 	var title := Label.new()
 	title.text = "Bảng chia · " + Strings.tf(Strings.LESSON_LABEL, [lesson_number])
 	title.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_DISPLAY))
 	title.add_theme_font_size_override("font_size", 26)
 	title.add_theme_color_override("font_color", DesignTokens.get_color("ink"))
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(title)
 
 	_progress = Label.new()
 	_progress.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_UI))
 	_progress.add_theme_font_size_override("font_size", 15)
 	_progress.add_theme_color_override("font_color", DesignTokens.get_color("ink_soft"))
+	_progress.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(_progress)
 
 	_caption = Label.new()
@@ -102,11 +127,14 @@ func _build_ui() -> void:
 	_caption.add_theme_font_size_override("font_size", 18)
 	_caption.add_theme_color_override("font_color", DesignTokens.get_color("ink_soft"))
 	_caption.text = String(_table.get("caption_vi", ""))
+	_caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(_caption)
 
 	_grid = GridContainer.new()
 	_grid.columns = maxi(1, (_table.get("columns", []) as Array).size())
-	_grid.add_theme_constant_override("h_separation", 28)
+	_grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	var grid_sep := clampi(roundi(h_margin * 20.0 / 58.0), 8, 28)
+	_grid.add_theme_constant_override("h_separation", grid_sep)
 	_grid.add_theme_constant_override("v_separation", 10)
 	col.add_child(_grid)
 
@@ -130,8 +158,12 @@ func _build_ui() -> void:
 	_input.text_changed.connect(func(t: String): _publish_ime_text(t))
 	col.add_child(_input)
 
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
+	var row := HFlowContainer.new()
+	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.alignment = FlowContainer.ALIGNMENT_CENTER
+	row.last_wrap_alignment = FlowContainer.LAST_WRAP_ALIGNMENT_CENTER
+	row.add_theme_constant_override("h_separation", 12)
+	row.add_theme_constant_override("v_separation", 8)
 	col.add_child(row)
 
 	_check = Button.new()

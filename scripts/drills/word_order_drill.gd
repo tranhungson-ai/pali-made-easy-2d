@@ -35,6 +35,18 @@ var _check_button: Button
 var _reset_button: Button
 var _next_button: Button
 var _feedback: Label
+var _margin: MarginContainer
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_RESIZED and _margin != null and is_inside_tree():
+		var vp_w := size.x if size.x > 0 else get_viewport_rect().size.x
+		var h_margin := DesignTokens.get_responsive_horizontal_margin(vp_w)
+		var v_margin := roundi(h_margin * 48.0 / 64.0)
+		_margin.add_theme_constant_override("margin_left", h_margin)
+		_margin.add_theme_constant_override("margin_right", h_margin)
+		_margin.add_theme_constant_override("margin_top", v_margin)
+		_margin.add_theme_constant_override("margin_bottom", v_margin)
 
 
 func _ready() -> void:
@@ -75,19 +87,30 @@ func _build_ui() -> void:
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 
-	var margin := MarginContainer.new()
-	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
-	var h_margin := DesignTokens.get_responsive_horizontal_margin()
+	_margin = MarginContainer.new()
+	_margin.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var vp_w := size.x if size.x > 0 else (get_viewport_rect().size.x if is_inside_tree() else -1.0)
+	var h_margin := DesignTokens.get_responsive_horizontal_margin(vp_w)
 	var v_margin := roundi(h_margin * 48.0 / 64.0)
-	margin.add_theme_constant_override("margin_left", h_margin)
-	margin.add_theme_constant_override("margin_right", h_margin)
-	margin.add_theme_constant_override("margin_top", v_margin)
-	margin.add_theme_constant_override("margin_bottom", v_margin)
-	add_child(margin)
+	_margin.add_theme_constant_override("margin_left", h_margin)
+	_margin.add_theme_constant_override("margin_right", h_margin)
+	_margin.add_theme_constant_override("margin_top", v_margin)
+	_margin.add_theme_constant_override("margin_bottom", v_margin)
+	add_child(_margin)
+
+	var scroll := ScrollContainer.new()
+	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
+	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_margin.add_child(scroll)
 
 	var col := VBoxContainer.new()
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	col.alignment = BoxContainer.ALIGNMENT_CENTER
 	col.add_theme_constant_override("separation", 16)
-	margin.add_child(col)
+	scroll.add_child(col)
 
 	_title = Label.new()
 	_title.text = "Sắp xếp câu · " + Strings.tf(Strings.LESSON_LABEL, [lesson_number])
@@ -117,12 +140,19 @@ func _build_ui() -> void:
 	col.add_child(_assembled_label)
 
 	_words_container = HFlowContainer.new()
+	_words_container.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_words_container.alignment = FlowContainer.ALIGNMENT_CENTER
+	_words_container.last_wrap_alignment = FlowContainer.LAST_WRAP_ALIGNMENT_CENTER
 	_words_container.add_theme_constant_override("h_separation", 10)
 	_words_container.add_theme_constant_override("v_separation", 10)
 	col.add_child(_words_container)
 
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
+	var row := HFlowContainer.new()
+	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.alignment = FlowContainer.ALIGNMENT_CENTER
+	row.last_wrap_alignment = FlowContainer.LAST_WRAP_ALIGNMENT_CENTER
+	row.add_theme_constant_override("h_separation", 12)
+	row.add_theme_constant_override("v_separation", 8)
 	col.add_child(row)
 
 	_check_button = Button.new()

@@ -1458,6 +1458,57 @@ static func _qa_collect_line_edits(root: Node) -> Array[LineEdit]:
 	return result
 
 
+static func _qa_collect_vboxes(root: Node, out: Array[VBoxContainer]) -> void:
+	if root is VBoxContainer:
+		out.append(root as VBoxContainer)
+	for child in root.get_children():
+		_qa_collect_vboxes(child, out)
+
+
+static func _qa_find_main_content(root: Node) -> Control:
+	if root.scene_file_path.ends_with("MainMenu.tscn"):
+		return root.find_child("VBox", true, false) as Control
+	var candidates: Array[VBoxContainer] = []
+	_qa_collect_vboxes(root, candidates)
+	for vb in candidates:
+		var has_interactive := false
+		for c in vb.get_children():
+			if c is Button or c is LineEdit or (c is HBoxContainer and c.get_child_count() > 0 and c.get_child(0) is Button) or (c is HFlowContainer and c.get_child_count() > 0 and c.get_child(0) is Button):
+				has_interactive = true
+				break
+		if has_interactive:
+			return vb
+	return null
+
+
+static func _qa_find_scroll_container(root: Node) -> ScrollContainer:
+	if root is ScrollContainer:
+		return root as ScrollContainer
+	for child in root.get_children():
+		var sc := _qa_find_scroll_container(child)
+		if sc != null:
+			return sc
+	return null
+
+
+static func _qa_measure_bounding_rect(content: Control) -> Rect2:
+	var min_pos := Vector2(INF, INF)
+	var max_pos := Vector2(-INF, -INF)
+	var count := 0
+	for c in content.get_children():
+		var ctrl := c as Control
+		if ctrl != null and ctrl.visible and ctrl.size.x > 0.0 and ctrl.size.y > 0.0:
+			var r: Rect2 = ctrl.get_global_rect()
+			min_pos.x = minf(min_pos.x, r.position.x)
+			min_pos.y = minf(min_pos.y, r.position.y)
+			max_pos.x = maxf(max_pos.x, r.position.x + r.size.x)
+			max_pos.y = maxf(max_pos.y, r.position.y + r.size.y)
+			count += 1
+	if count == 0:
+		return Rect2()
+	return Rect2(min_pos, max_pos - min_pos)
+
+
 ## Touch controls and mobile support assertions.
 func qa_touch() -> Dictionary:
 	# -------------------------------------------------- row 1: choke_returns_to_menu_ok
@@ -1694,7 +1745,115 @@ func qa_touch() -> Dictionary:
 		var dpad_ratio := dpad_w_366 / 366.0
 		dpad_ratio_ok = (dpad_ratio <= 0.55)
 
-	var ok := choke_returns_to_menu_ok and pref_persist_ok and pad_actions_ok and interact_pulse_ok and visibility_matrix_ok and renderer_ok and hud_layout_ok and margin_responsive_ok and dpad_ratio_ok
+	# -------------------------------------------------- row 8 & 9: centering & scroll
+	# Center content (<= 2px diff on both axes) and scroll on overflow (low viewport height).
+	var failed_centering: Array[String] = []
+	var failed_scroll: Array[String] = []
+
+	var root_wrapper := Control.new()
+	add_child(root_wrapper)
+
+	var center_scroll_targets: Dictionary = {
+		"DrillHost": "res://scenes/drills/DrillHost.tscn",
+		"FormChoice": "res://scenes/drills/FormChoice.tscn",
+		"WordOrder": "res://scenes/drills/WordOrder.tscn",
+		"VocabRecall": "res://scenes/drills/VocabRecall.tscn",
+		"VocabMatch": "res://scenes/drills/VocabMatch.tscn",
+		"Memory": "res://scenes/drills/MemoryDrill.tscn",
+		"Table": "res://scenes/drills/TableDrill.tscn",
+		"MainMenu": "res://scenes/ui/MainMenu.tscn",
+	}
+
+	# 1. Centering test at Desktop (1280x720)
+	root_wrapper.size = Vector2(1280, 720)
+	for sc_name in center_scroll_targets:
+		var sc_res: PackedScene = load(center_scroll_targets[sc_name])
+		if sc_res == null:
+			failed_centering.append("%s:load_failed" % sc_name)
+			continue
+		var inst: Control = sc_res.instantiate()
+		if "lesson_number" in inst:
+			inst.set("lesson_number", 1)
+		root_wrapper.add_child(inst)
+		inst.set_anchors_preset(Control.PRESET_FULL_RECT)
+		for _f in range(3):
+			await get_tree().process_frame
+
+		var content := _qa_find_main_content(inst)
+		if content == null:
+			failed_centering.append("%s:no_content_node" % sc_name)
+		else:
+			var r := _qa_measure_bounding_rect(content)
+			var actual_center := r.position + r.size / 2.0
+			var vp_center := root_wrapper.size / 2.0
+			var diff := actual_center - vp_center
+			if absf(diff.x) > 2.0 or absf(diff.y) > 2.0:
+				failed_centering.append("%s:desk_diff(%.1f,%.1f)" % [sc_name, diff.x, diff.y])
+		inst.queue_free()
+		await get_tree().process_frame
+
+	# 2. Centering & horizontal boundary test at Mobile (366x813)
+	root_wrapper.size = Vector2(366, 813)
+	for sc_name in center_scroll_targets:
+		var sc_res: PackedScene = load(center_scroll_targets[sc_name])
+		if sc_res == null:
+			continue
+		var inst: Control = sc_res.instantiate()
+		if "lesson_number" in inst:
+			inst.set("lesson_number", 1)
+		root_wrapper.add_child(inst)
+		inst.set_anchors_preset(Control.PRESET_FULL_RECT)
+		for _f in range(3):
+			await get_tree().process_frame
+
+		var content := _qa_find_main_content(inst)
+		if content != null:
+			var r := _qa_measure_bounding_rect(content)
+			var actual_center := r.position + r.size / 2.0
+			var vp_center := root_wrapper.size / 2.0
+			var diff := actual_center - vp_center
+			if absf(diff.x) > 2.0 or absf(diff.y) > 2.0:
+				failed_centering.append("%s:mobile_diff(%.1f,%.1f)" % [sc_name, diff.x, diff.y])
+			if r.position.x < -0.5 or (r.position.x + r.size.x) > root_wrapper.size.x + 0.5:
+				failed_centering.append("%s:mobile_overflow[%.1f,%.1f]" % [sc_name, r.position.x, r.position.x + r.size.x])
+		inst.queue_free()
+		await get_tree().process_frame
+
+	# 3. Scroll on overflow test at Simulated Low Viewport (366x300)
+	root_wrapper.size = Vector2(366, 300)
+	for sc_name in center_scroll_targets:
+		var sc_res: PackedScene = load(center_scroll_targets[sc_name])
+		if sc_res == null:
+			continue
+		var inst: Control = sc_res.instantiate()
+		if "lesson_number" in inst:
+			inst.set("lesson_number", 1)
+		root_wrapper.add_child(inst)
+		inst.set_anchors_preset(Control.PRESET_FULL_RECT)
+		for _f in range(3):
+			await get_tree().process_frame
+
+		var scroll := _qa_find_scroll_container(inst)
+		if scroll == null:
+			failed_scroll.append("%s:no_scroll_container" % sc_name)
+		else:
+			var content := _qa_find_main_content(inst)
+			var r := _qa_measure_bounding_rect(content) if content != null else Rect2()
+			var v_bar := scroll.get_v_scroll_bar()
+			if scroll.vertical_scroll_mode == ScrollContainer.SCROLL_MODE_DISABLED:
+				failed_scroll.append("%s:v_scroll_disabled" % sc_name)
+			elif r.size.y > root_wrapper.size.y and v_bar.max_value <= scroll.size.y:
+				failed_scroll.append("%s:cannot_scroll_to_bottom" % sc_name)
+		inst.queue_free()
+		await get_tree().process_frame
+
+	root_wrapper.queue_free()
+	await get_tree().process_frame
+
+	var center_alignment_ok := failed_centering.is_empty()
+	var scroll_on_overflow_ok := failed_scroll.is_empty()
+
+	var ok := choke_returns_to_menu_ok and pref_persist_ok and pad_actions_ok and interact_pulse_ok and visibility_matrix_ok and renderer_ok and hud_layout_ok and margin_responsive_ok and dpad_ratio_ok and center_alignment_ok and scroll_on_overflow_ok
 	return {
 		"choke_returns_to_menu_ok": choke_returns_to_menu_ok,
 		"pref_persist_ok": pref_persist_ok,
@@ -1708,6 +1867,10 @@ func qa_touch() -> Dictionary:
 		"margin_366": margin_366,
 		"dpad_ratio_ok": dpad_ratio_ok,
 		"failed_drills": failed_drills,
+		"center_alignment_ok": center_alignment_ok,
+		"failed_centering": failed_centering,
+		"scroll_on_overflow_ok": scroll_on_overflow_ok,
+		"failed_scroll": failed_scroll,
 		"ok": ok,
 	}
 
