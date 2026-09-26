@@ -112,6 +112,7 @@ func _build_ui() -> void:
 	_input.add_theme_stylebox_override("focus", DesignTokens.button_box(DesignTokens.get_color("surface"), DesignTokens.get_color("kim")))
 	_input.placeholder_text = Strings.t(Strings.TYPING_HINT)
 	_input.text_submitted.connect(func(_t): _on_check())
+	_input.text_changed.connect(func(t: String): _publish_ime_text(t))
 	col.add_child(_input)
 
 	var row := HBoxContainer.new()
@@ -203,6 +204,7 @@ func _show_current() -> void:
 	_prompt.text = _prompt_for(e)
 	_given.text = _stimulus_for(e)
 	_input.text = ""
+	_publish_ime_text("")
 	_input.editable = true
 	_input.grab_focus()
 	_check_button.disabled = false
@@ -376,3 +378,9 @@ func _finish() -> void:
 			Strings.t(Strings.BACK),
 		]
 	_progress.text = "%s: %d" % [Strings.t(Strings.PUNNA_LABEL), GameState.punna_total()]
+
+
+func _publish_ime_text(t: String) -> void:
+	if not OS.has_feature("web"):
+		return
+	JavaScriptBridge.eval("window.__imeEngineText=" + JSON.stringify(t) + ";")

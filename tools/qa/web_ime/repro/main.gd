@@ -33,3 +33,5 @@ func _push() -> void:
 		"vk": _edit.virtual_keyboard_enabled,
 		"submitted": _submitted,
 	}))
+	JavaScriptBridge.eval("window.__imeEngineText=" + JSON.stringify(_edit.text) + ";")
+

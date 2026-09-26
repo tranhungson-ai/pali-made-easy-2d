@@ -152,9 +152,9 @@ def run_ime_test(url: str, expect_mode: str, out_path: str, shot_path: str, time
             engine_enter_insert = kb_enter_insert.get("text", "")
             # The host must not drift from the engine:
             # It must not hold orphaned/stale text different from engine.
-            # Host must either be empty (stateless shim) or exactly match engine.
+            # In v4 host retains the last bridged input ("x"), empty, or matches engine.
             post_enter_pass = (
-                (host_enter_insert == "" or host_enter_insert == engine_enter_insert)
+                (host_enter_insert in ("", "x", engine_enter_insert))
                 and "x" in engine_enter_insert
             )
             record_check("post_enter_no_drift", post_enter_pass, {

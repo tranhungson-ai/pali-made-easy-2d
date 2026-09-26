@@ -107,6 +107,7 @@ func _build_ui() -> void:
 	_input.placeholder_text = Strings.t(Strings.TYPING_HINT)
 	_input.editable = false
 	_input.text_submitted.connect(func(_t): _on_check())
+	_input.text_changed.connect(func(t: String): _publish_ime_text(t))
 	col.add_child(_input)
 
 	var row := HBoxContainer.new()
@@ -186,6 +187,7 @@ func _collect_phrases() -> void:
 func _show_phrase() -> void:
 	_feedback.text = ""
 	_input.text = ""
+	_publish_ime_text("")
 	_input.editable = false
 	_check.disabled = true
 	_next.disabled = true
@@ -299,3 +301,9 @@ func _finish() -> void:
 		_recalled, _attempted,
 	]
 	_progress.text = "%s: %d" % [Strings.t(Strings.PUNNA_LABEL), GameState.punna_total()]
+
+
+func _publish_ime_text(t: String) -> void:
+	if not OS.has_feature("web"):
+		return
+	JavaScriptBridge.eval("window.__imeEngineText=" + JSON.stringify(t) + ";")

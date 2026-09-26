@@ -391,6 +391,51 @@ UI 100% tiếng Việt. Repo: `D:\Project\Godot-Game` (git `main`, private GitHu
      hợp đồng stateless host không có đường insert/composition nào tạo ra trạng thái
      đó. Out of scope: GBoard candidate-bar và auto-cap trên thiết bị thật.
 
+18. **Bridge IME v4–v8 + counter replan — Telex giữ ký tự trước (dely/ime-telemetry):**
+   - **Phần auto-cap đã merge và deploy** (PR #13, `26fc814`): bốn host attribute ở
+     mục 17 chặn được việc tự động viết hoa theo ngữ cảnh câu. Nửa còn lại của lỗi —
+     Telex mất ký tự trước — là phần ghi ở đây.
+   - **Chẩn đoán quyết định (`?imeshim=0`, contenteditable trần):** GBoard vốn đã làm
+     đúng. Với host trần nó phát `beforeinput insertText d=a` → `deleteContentBackward
+     tr=0:1` → `input insertText data=â`. `getTargetRanges()` là chính cơ chế GBoard
+     dùng cho thay thế Telex, và nó chỉ có giá trị khi `div.ime` còn giữ *đủ ngữ cảnh
+     từ*. Vòng lặp tự bridge của shim đã làm rỗng `div.ime`, nên GBoard không còn gì
+     để thay và `tr` suy ra về `0:0`. Lỗi nằm ở shim, không ở GBoard.
+   - **Bốn thế kế bridge-delete liên tiếp bị bác, cùng một lỗi:** mỗi cái *đoán* trạng
+     thái thay vì *đọc* nó. v5 bridge ở cả hai pha → hai Backspace, mất ký tự trước
+     (`xaa` → `â`). v6 dùng cờ boolean → rò sang gesture sau, rồi reset quá tay sinh
+     bản trùng. v7 so host với `hostAfterBridge` → host không đổi thì so sánh vô
+     nghĩa. v8 chỉ bridge ở `beforeinput`, không bao giờ bridge `input` delete.
+   - **Tiền đề của v8 là quan sát từ thiết bị, không phải từ probe:** mọi log GBoard
+     thật đều cho thấy mỗi `input` delete đi kèm `beforeinput` delete ngay trước.
+     "Standalone input delete" mà suite yêu cầu là cấu trúc tổng hợp. Đổi lại được
+     chấp nhận một cách tường minh: nếu có `input`-only delete thật thì mất keystroke
+     đó, thà bỏ một ký tự khác.
+   - **Counter là dụng cụ falsify tiền đề đó, và nó bị tìm ra thiếu hai lần** vì sống
+     *bên trong* các handler đang bridge — nên nó thừa hưởng mọi guard của chúng, mỗi
+     guard thêm vào logic bridge âm thầm trừ khỏi counter. Vá lại counter chỉ chuyển
+     lỗ hổng đi đâu đó khác. Cách sửa được duyệt là **tách quan sát khỏi can thiệp**:
+     hai listener capture-phase khai báo *trước* handler bridge, không mang guard nào
+     (không `composing`, không `isImeTarget`, không `noShim`, không whitelist loại).
+   - **Review chặn vì chính observer vi phạm hợp đồng của nó:** nó gọi `logEvent` +
+     `updateOverlay`, tức ghi `overlay.textContent` — "không được sửa DOM" trong khi
+     đo chính thứ nó sắp đo. Thêm nữa, listener capture trên `window` gọi
+     `stopPropagation()` chặn event trước khi tới `document`. Sửa: chuyển observer
+     lên `window` capture, bỏ hết side effect ra khỏi nó, chuyển vẽ overlay sang
+     ticker 100 ms. Bằng chứng trước/sau: `mutationCount 3 → 0`, `delta 0 → 1`.
+   - **Bài học instrument (lần thứ ba trong chuỗi này):** một row có thể xanh trên cả
+     một mutant đã xóa hẳn tín hiệu. Row `M1` đo mutation *đồng bộ* nên vẫn xanh khi
+     ticker bị xoá hoặc hỏng; phải đọc trực tiếp overlay mới chứng minh được tín hiệu
+     còn sống cho người đọc trên điện thoại (99.5 ms, log cap 41 dòng).
+   - **Kết quả cuối:** probe 28/28 exit 0 (baseline 27/28 exit 1, `M2` đỏ), stock red
+     1/13, shim 13/13 + G1–G4, embedding 3/3 byte-accurate, `--boot-check` exit 0,
+     `run_headless.ps1` `QA PROBE PASS`. Review re-review **ACCEPT** (codex
+     `oc/mimo-v2.6-flash-free`, effort high), không Blocking, không Important, một Minor
+     về độ nhạy của `M1`. Ứng viên `a121a30`.
+   - **Còn lại, chỉ thiết bị thật mới trả lời được:** tiền đề của v8. Người dùng phải
+     đọc counter và danh sách `inputType` trên overlay `?imelog=1` khi gõ thật. Đó là
+     manual check của owner, không instrument nào trong repo thay được.
+
 ## 4. Cấu trúc repo quan trọng
 
 ```
@@ -529,6 +574,11 @@ kê **đủ mọi biến** và **xoá file ngay sau khi deploy** vì nó chứa 
    (không mất ký tự trước); backspace/xoá từ phải xoá **đúng một** ký tự mỗi lần
    (không double, không nuốt); và **không tự động viết hoa** từng từ sau dấu cách.
    Nếu device vẫn lỗi: thu thập thiết bị/bàn phím/trieệu chứng trước khi sửa tiếp.
+   **Mục thứ tư, chỉ đọc được trên máy:** mở `?imelog=1` và gõ thật, rồi đọc dòng
+   `[independent-del: N types=…]` trên overlay. Nếu `N` vẫn 0 thì tiền đề của v8
+   giữ được trên GBoard thật; nếu `N > 0` thì có `input` delete không kèm
+   `beforeinput` và keystroke đó **đang bị bỏ rơi** — khi đó đổi lại thiết kế bridge,
+   đừng sửa counter (xem mục 18).
 
 ## 8. Liên hệ trạng thái
 
@@ -542,7 +592,9 @@ kê **đủ mọi biến** và **xoá file ngay sau khi deploy** vì nó chứa 
     (dely/mobile-ime-bridge)", capture 2026-09-23 — fix bàn phím điện thoại
     không hiện ký tự + harness `tools/qa/web_ime/` (xem §3.16). Đã mở rộng
     2026-09-24 cho `dely/ime-shim-v3` (mô hình browser-faithful, không gesture
-    state — xem §3.17); id giữ nguyên vì Hindsight hợp nhất vào page cũ.
+    state — xem §3.17), rồi 2026-09-26 cho `dely/ime-telemetry` (v4–v8 + counter
+    tách khỏi logic bridge — xem §3.18); id giữ nguyên vì Hindsight hợp nhất vào page
+    cũ.
 - Hindsight document `finding-in-this-repo-the-dangerous-defect-is-a-probe-that-
   cannot-fail` — lớp lỗi nguy hiểm nhất ở repo này không phải code hỏng mà là
   **assertion xanh không thể chuyển đỏ**. Ghi lại năm ví dụ thật (hằng số chết

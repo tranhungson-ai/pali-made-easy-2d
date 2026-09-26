@@ -123,6 +123,7 @@ func _build_ui() -> void:
 	_input.add_theme_stylebox_override("focus", DesignTokens.button_box(DesignTokens.get_color("surface"), DesignTokens.get_color("kim")))
 	_input.placeholder_text = Strings.t(Strings.TYPING_HINT)
 	_input.text_submitted.connect(func(_t): _on_check())
+	_input.text_changed.connect(func(t: String): _publish_ime_text(t))
 	col.add_child(_input)
 
 	var row := HBoxContainer.new()
@@ -200,6 +201,7 @@ func _show_cell() -> void:
 	_feedback.text = ""
 	_next.disabled = true
 	_input.text = ""
+	_publish_ime_text("")
 	_input.editable = true
 	_check.disabled = false
 	_render_grid()
@@ -267,3 +269,9 @@ func _finish() -> void:
 	_feedback.text = "%s  (%d/%d)" % [
 		Strings.tf(Strings.MERIT_EARNED, [int(reward["award"])]), _right, _asked]
 	_refresh_progress()
+
+
+func _publish_ime_text(t: String) -> void:
+	if not OS.has_feature("web"):
+		return
+	JavaScriptBridge.eval("window.__imeEngineText=" + JSON.stringify(t) + ";")
