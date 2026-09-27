@@ -1498,8 +1498,6 @@ static func _qa_measure_bounding_rect(content: Control) -> Rect2:
 	for c in content.get_children():
 		var ctrl := c as Control
 		if ctrl != null and ctrl.visible and ctrl.size.x > 0.0 and ctrl.size.y > 0.0:
-			if (ctrl.size_flags_vertical & Control.SIZE_EXPAND) != 0:
-				continue
 			var r: Rect2 = ctrl.get_global_rect()
 			min_pos.x = minf(min_pos.x, r.position.x)
 			min_pos.y = minf(min_pos.y, r.position.y)
@@ -1846,7 +1844,8 @@ func qa_touch() -> Dictionary:
 		var r := _qa_measure_bounding_rect(content)
 		var vp_center := root_wrapper.size / 2.0
 		var available_h: float = scroll.size.y if scroll != null else root_wrapper.size.y
-		var is_overflow := (r.size.y > available_h)
+		var content_h: float = maxf(r.size.y, content.get_combined_minimum_size().y)
+		var is_overflow := (content_h > available_h)
 
 		if not is_overflow:
 			# --- NHÁNH 1: Nội dung vừa viewport ---
@@ -1898,7 +1897,7 @@ func qa_touch() -> Dictionary:
 						var bottom_r := _qa_measure_bounding_rect(content)
 						var bottom_edge: float = bottom_r.position.y + bottom_r.size.y
 						var scroll_bottom: float = scroll_rect.position.y + scroll_rect.size.y
-						if bottom_edge > scroll_bottom + 4.0:
+						if bottom_edge > scroll_bottom + 0.5:
 							failed_scroll.append("%s:bottom_not_reached(%.1f>%.1f)" % [sc_name, bottom_edge, scroll_bottom])
 						scroll.scroll_vertical = 0
 						await get_tree().process_frame
