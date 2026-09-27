@@ -1909,10 +1909,11 @@ func qa_touch() -> Dictionary:
 					failed_centering.append("%s:scroll_window_overflow[%.1f,%.1f]" % [sc_name, scroll_rect.position.x, scroll_rect.position.x + scroll_rect.size.x])
 
 				# Cả nội dung bên trong scroll window cũng không lệch ngang và không tràn ngang
-				var full_r := _qa_measure_full_layout_rect(content)
-				var content_diff_x: float = (full_r.position.x + full_r.size.x / 2.0) - vp_center.x
+				var visual_r := _qa_measure_visual_rect(content)
+				var content_diff_x: float = (visual_r.position.x + visual_r.size.x / 2.0) - vp_center.x
 				if absf(content_diff_x) > 2.0:
 					failed_centering.append("%s:content_diff_x(%.1f)" % [sc_name, content_diff_x])
+				var full_r := _qa_measure_full_layout_rect(content)
 				if full_r.position.x < -0.5 or (full_r.position.x + full_r.size.x) > root_wrapper.size.x + 0.5:
 					failed_centering.append("%s:low_vp_overflow[%.1f,%.1f]" % [sc_name, full_r.position.x, full_r.position.x + full_r.size.x])
 
