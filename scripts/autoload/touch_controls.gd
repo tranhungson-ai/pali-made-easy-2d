@@ -37,8 +37,9 @@ func _ready() -> void:
 
 static func get_pad_size_for_viewport(vw: float) -> Vector2:
 	# At desktop (1280), size is 220x220 (>= 200 as asserted by qa_probe).
-	# At narrow viewports (e.g. 366), pad size shrinks so width <= 50% of viewport (well under 55% threshold).
-	var dim := clampf(vw * 0.50, 160.0, 220.0)
+	# At narrow viewports (e.g. 366), pad size is at least 200x200 (ADR 0004 contract)
+	# while remaining within the 55% viewport width bound (200 / 366 = 54.6% <= 55%).
+	var dim := clampf(vw * 0.50, 200.0, 220.0)
 	return Vector2(dim, dim)
 
 

@@ -1684,21 +1684,67 @@ func qa_touch() -> Dictionary:
 		var world_scene_res: PackedScene = load("res://scenes/world/World.tscn")
 		var w_inst: Node = world_scene_res.instantiate() if world_scene_res != null else null
 		var world_hud_ok := false
+		var ui_scale_node: Node = get_node_or_null("/root/UiScale")
 		if w_inst != null:
 			w_inst.set("transition_scenes", false)
 			get_tree().root.add_child(w_inst)
 			get_tree().current_scene = w_inst
 			if touch_node.has_method("update_visibility"):
 				touch_node.update_visibility()
+
+			# 1. Desktop Profile (1280x720, unscaled / factor = 1.0)
+			get_tree().root.size = Vector2i(1280, 720)
+			if ui_scale_node != null and ui_scale_node.has_method("update_scale"):
+				ui_scale_node.update_scale()
 			await get_tree().process_frame
+			await get_tree().process_frame
+
 			var prompt_node: Control = w_inst.get("_prompt") as Control
-			if prompt_node != null:
-				var prompt_rect: Rect2 = prompt_node.get_global_rect()
-				var pad_rect: Rect2 = touch_node.get_pad_rect()
-				var pad_valid := pad_rect.size.x >= 200.0 and pad_rect.size.y >= 200.0
-				var prompt_valid := prompt_rect.size.x > 0.0 and prompt_rect.size.y > 0.0
-				var no_overlap := not prompt_rect.intersects(pad_rect)
-				world_hud_ok = pad_valid and prompt_valid and no_overlap
+			var prompt_rect_desk: Rect2 = prompt_node.get_global_rect() if prompt_node != null else Rect2()
+			var pad_rect_desk: Rect2 = touch_node.get_pad_rect()
+			var pad_valid_desk: bool = pad_rect_desk.size.x >= 200.0 and pad_rect_desk.size.y >= 200.0
+			var prompt_valid_desk: bool = prompt_rect_desk.size.x > 0.0 and prompt_rect_desk.size.y > 0.0
+			var no_overlap_desk: bool = not prompt_rect_desk.intersects(pad_rect_desk)
+
+			if not pad_valid_desk:
+				failed_drills.append("WorldHUD:desk_pad_invalid(%.1f<200)" % pad_rect_desk.size.x)
+			if not prompt_valid_desk:
+				failed_drills.append("WorldHUD:desk_prompt_invalid")
+			if not no_overlap_desk:
+				failed_drills.append("WorldHUD:desk_overlap")
+
+			# 2. Mobile Profile (Pixel 7: window 412x915, content_scale_size=1280x720, scale_factor ~3.495)
+			get_tree().root.size = Vector2i(412, 915)
+			if ui_scale_node != null and ui_scale_node.has_method("update_scale"):
+				ui_scale_node.update_scale()
+			await get_tree().process_frame
+			await get_tree().process_frame
+
+			var prompt_rect_mob: Rect2 = prompt_node.get_global_rect() if prompt_node != null else Rect2()
+			var pad_rect_mob: Rect2 = touch_node.get_pad_rect()
+			var mob_vw: float = get_tree().root.get_visible_rect().size.x
+			var pad_valid_mob: bool = pad_rect_mob.size.x >= 200.0 and pad_rect_mob.size.y >= 200.0
+			var prompt_valid_mob: bool = prompt_rect_mob.size.x > 0.0 and prompt_rect_mob.size.y > 0.0
+			var no_overlap_mob: bool = not prompt_rect_mob.intersects(pad_rect_mob)
+			var pad_ratio_mob: bool = (pad_rect_mob.size.x / mob_vw <= 0.55) if mob_vw > 0.0 else false
+
+			if not pad_valid_mob:
+				failed_drills.append("WorldHUD:mob_pad_invalid(%.1f<200)" % pad_rect_mob.size.x)
+			if not prompt_valid_mob:
+				failed_drills.append("WorldHUD:mob_prompt_invalid")
+			if not no_overlap_mob:
+				failed_drills.append("WorldHUD:mob_overlap")
+			if not pad_ratio_mob:
+				failed_drills.append("WorldHUD:mob_pad_ratio_exceeded(%.2f>0.55)" % (pad_rect_mob.size.x / mob_vw))
+
+			# 3. Restore Desktop Profile for subsequent probe tests
+			get_tree().root.size = Vector2i(1280, 720)
+			if ui_scale_node != null and ui_scale_node.has_method("update_scale"):
+				ui_scale_node.update_scale()
+			await get_tree().process_frame
+			await get_tree().process_frame
+
+			world_hud_ok = pad_valid_desk and prompt_valid_desk and no_overlap_desk and pad_valid_mob and prompt_valid_mob and no_overlap_mob and pad_ratio_mob
 			w_inst.queue_free()
 		get_tree().current_scene = orig_scene
 
