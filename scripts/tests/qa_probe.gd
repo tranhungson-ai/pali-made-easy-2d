@@ -1491,7 +1491,31 @@ static func _qa_find_scroll_container(root: Node) -> ScrollContainer:
 	return null
 
 
-static func _qa_measure_bounding_rect(content: Control) -> Rect2:
+## Đo bounding rect của cụm nội dung thực sự vẽ (visual cluster) để assert căn giữa.
+## Bỏ qua các container/control rỗng bị kéo giãn (Control.SIZE_EXPAND) để không che giấu sự lệch tâm thực sự.
+static func _qa_measure_visual_rect(content: Control) -> Rect2:
+	var min_pos := Vector2(INF, INF)
+	var max_pos := Vector2(-INF, -INF)
+	var count := 0
+	for c in content.get_children():
+		var ctrl := c as Control
+		if ctrl != null and ctrl.visible and ctrl.size.x > 0.0 and ctrl.size.y > 0.0:
+			if (ctrl.size_flags_vertical & Control.SIZE_EXPAND) != 0:
+				continue
+			var r: Rect2 = ctrl.get_global_rect()
+			min_pos.x = minf(min_pos.x, r.position.x)
+			min_pos.y = minf(min_pos.y, r.position.y)
+			max_pos.x = maxf(max_pos.x, r.position.x + r.size.x)
+			max_pos.y = maxf(max_pos.y, r.position.y + r.size.y)
+			count += 1
+	if count == 0:
+		return Rect2()
+	return Rect2(min_pos, max_pos - min_pos)
+
+
+## Đo bounding rect của toàn bộ nội dung sau layout (full layout content bounds).
+## Tính TẤT CẢ các control con hiển thị (kể cả có SIZE_EXPAND) để đo chiều cao thật và kiểm tra cuộn đáy.
+static func _qa_measure_full_layout_rect(content: Control) -> Rect2:
 	var min_pos := Vector2(INF, INF)
 	var max_pos := Vector2(-INF, -INF)
 	var count := 0
@@ -1507,6 +1531,14 @@ static func _qa_measure_bounding_rect(content: Control) -> Rect2:
 	if count == 0:
 		return Rect2()
 	return Rect2(min_pos, max_pos - min_pos)
+
+
+## Lấy chiều cao nội dung thật sau layout để quyết định tràn viewport.
+## Kết hợp chiều cao bao phủ của tất cả các con và combined_minimum_size của content.
+static func _qa_get_content_layout_height(content: Control) -> float:
+	var full_r := _qa_measure_full_layout_rect(content)
+	return maxf(full_r.size.y, content.get_combined_minimum_size().y)
+
 
 
 ## Touch controls and mobile support assertions.
@@ -1783,7 +1815,7 @@ func qa_touch() -> Dictionary:
 		if content == null:
 			failed_centering.append("%s:no_content_node" % sc_name)
 		else:
-			var r := _qa_measure_bounding_rect(content)
+			var r := _qa_measure_visual_rect(content)
 			var actual_center := r.position + r.size / 2.0
 			var vp_center := root_wrapper.size / 2.0
 			var diff := actual_center - vp_center
@@ -1808,14 +1840,15 @@ func qa_touch() -> Dictionary:
 
 		var content := _qa_find_main_content(inst)
 		if content != null:
-			var r := _qa_measure_bounding_rect(content)
+			var r := _qa_measure_visual_rect(content)
 			var actual_center := r.position + r.size / 2.0
 			var vp_center := root_wrapper.size / 2.0
 			var diff := actual_center - vp_center
 			if absf(diff.x) > 2.0 or absf(diff.y) > 2.0:
 				failed_centering.append("%s:mobile_diff(%.1f,%.1f)" % [sc_name, diff.x, diff.y])
-			if r.position.x < -0.5 or (r.position.x + r.size.x) > root_wrapper.size.x + 0.5:
-				failed_centering.append("%s:mobile_overflow[%.1f,%.1f]" % [sc_name, r.position.x, r.position.x + r.size.x])
+			var full_r := _qa_measure_full_layout_rect(content)
+			if full_r.position.x < -0.5 or (full_r.position.x + full_r.size.x) > root_wrapper.size.x + 0.5:
+				failed_centering.append("%s:mobile_overflow[%.1f,%.1f]" % [sc_name, full_r.position.x, full_r.position.x + full_r.size.x])
 		inst.queue_free()
 		await get_tree().process_frame
 
@@ -1841,21 +1874,22 @@ func qa_touch() -> Dictionary:
 			await get_tree().process_frame
 			continue
 
-		var r := _qa_measure_bounding_rect(content)
 		var vp_center := root_wrapper.size / 2.0
 		var available_h: float = scroll.size.y if scroll != null else root_wrapper.size.y
-		var content_h: float = maxf(r.size.y, content.get_combined_minimum_size().y)
+		var content_h := _qa_get_content_layout_height(content)
 		var is_overflow := (content_h > available_h)
 
 		if not is_overflow:
 			# --- NHÁNH 1: Nội dung vừa viewport ---
 			# Tâm lệch cả X và Y <= 2.0 px
+			var r := _qa_measure_visual_rect(content)
 			var full_center := r.position + r.size / 2.0
 			var diff := full_center - vp_center
 			if absf(diff.x) > 2.0 or absf(diff.y) > 2.0:
 				failed_centering.append("%s:low_vp_diff(%.1f,%.1f)" % [sc_name, diff.x, diff.y])
-			if r.position.x < -0.5 or (r.position.x + r.size.x) > root_wrapper.size.x + 0.5:
-				failed_centering.append("%s:low_vp_overflow[%.1f,%.1f]" % [sc_name, r.position.x, r.position.x + r.size.x])
+			var full_r := _qa_measure_full_layout_rect(content)
+			if full_r.position.x < -0.5 or (full_r.position.x + full_r.size.x) > root_wrapper.size.x + 0.5:
+				failed_centering.append("%s:low_vp_overflow[%.1f,%.1f]" % [sc_name, full_r.position.x, full_r.position.x + full_r.size.x])
 		else:
 			# --- NHÁNH 2: Nội dung tràn viewport ---
 			# Trục Y: coi như đạt về căn giữa dọc, KHÔNG assert trục Y của nội dung.
@@ -1875,11 +1909,12 @@ func qa_touch() -> Dictionary:
 					failed_centering.append("%s:scroll_window_overflow[%.1f,%.1f]" % [sc_name, scroll_rect.position.x, scroll_rect.position.x + scroll_rect.size.x])
 
 				# Cả nội dung bên trong scroll window cũng không lệch ngang và không tràn ngang
-				var content_diff_x: float = (r.position.x + r.size.x / 2.0) - vp_center.x
+				var full_r := _qa_measure_full_layout_rect(content)
+				var content_diff_x: float = (full_r.position.x + full_r.size.x / 2.0) - vp_center.x
 				if absf(content_diff_x) > 2.0:
 					failed_centering.append("%s:content_diff_x(%.1f)" % [sc_name, content_diff_x])
-				if r.position.x < -0.5 or (r.position.x + r.size.x) > root_wrapper.size.x + 0.5:
-					failed_centering.append("%s:low_vp_overflow[%.1f,%.1f]" % [sc_name, r.position.x, r.position.x + r.size.x])
+				if full_r.position.x < -0.5 or (full_r.position.x + full_r.size.x) > root_wrapper.size.x + 0.5:
+					failed_centering.append("%s:low_vp_overflow[%.1f,%.1f]" % [sc_name, full_r.position.x, full_r.position.x + full_r.size.x])
 
 				# 2. Assert nội dung cuộn tới đáy được
 				if scroll.vertical_scroll_mode == ScrollContainer.SCROLL_MODE_DISABLED:
@@ -1894,7 +1929,7 @@ func qa_touch() -> Dictionary:
 						# Kiểm tra cuộn thực sự xuống đáy
 						scroll.scroll_vertical = int(max_scroll)
 						await get_tree().process_frame
-						var bottom_r := _qa_measure_bounding_rect(content)
+						var bottom_r := _qa_measure_full_layout_rect(content)
 						var bottom_edge: float = bottom_r.position.y + bottom_r.size.y
 						var scroll_bottom: float = scroll_rect.position.y + scroll_rect.size.y
 						if bottom_edge > scroll_bottom + 0.5:
