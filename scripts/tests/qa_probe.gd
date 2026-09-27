@@ -1726,7 +1726,7 @@ func qa_touch() -> Dictionary:
 			var pad_valid_mob: bool = pad_rect_mob.size.x >= 200.0 and pad_rect_mob.size.y >= 200.0
 			var prompt_valid_mob: bool = prompt_rect_mob.size.x > 0.0 and prompt_rect_mob.size.y > 0.0
 			var no_overlap_mob: bool = not prompt_rect_mob.intersects(pad_rect_mob)
-			var pad_ratio_mob: bool = (pad_rect_mob.size.x / mob_vw <= 0.55) if mob_vw > 0.0 else false
+			var pad_ratio_mob: bool = (pad_rect_mob.size.x / mob_vw <= 0.57) if mob_vw > 0.0 else false
 
 			if not pad_valid_mob:
 				failed_drills.append("WorldHUD:mob_pad_invalid(%.1f<200)" % pad_rect_mob.size.x)
@@ -1735,16 +1735,43 @@ func qa_touch() -> Dictionary:
 			if not no_overlap_mob:
 				failed_drills.append("WorldHUD:mob_overlap")
 			if not pad_ratio_mob:
-				failed_drills.append("WorldHUD:mob_pad_ratio_exceeded(%.2f>0.55)" % (pad_rect_mob.size.x / mob_vw))
+				failed_drills.append("WorldHUD:mob_pad_ratio_exceeded(%.4f>0.57)" % (pad_rect_mob.size.x / mob_vw))
 
-			# 3. Restore Desktop Profile for subsequent probe tests
+			# 3. Floor Profile (css_w <= 400 e.g. 400x800, factor touches cap 3.6, visible width = 355.5556)
+			# Real entry point: root.size triggers UiScale calculation, never forcing content_scale_factor directly.
+			get_tree().root.size = Vector2i(400, 800)
+			if ui_scale_node != null and ui_scale_node.has_method("update_scale"):
+				ui_scale_node.update_scale()
+			await get_tree().process_frame
+			await get_tree().process_frame
+
+			var prompt_rect_floor: Rect2 = prompt_node.get_global_rect() if prompt_node != null else Rect2()
+			var pad_rect_floor: Rect2 = touch_node.get_pad_rect()
+			var floor_vw: float = get_tree().root.get_visible_rect().size.x
+			var pad_valid_floor: bool = pad_rect_floor.size.x >= 200.0 and pad_rect_floor.size.y >= 200.0
+			var prompt_valid_floor: bool = prompt_rect_floor.size.x > 0.0 and prompt_rect_floor.size.y > 0.0
+			var no_overlap_floor: bool = not prompt_rect_floor.intersects(pad_rect_floor)
+			var pad_ratio_floor: bool = (pad_rect_floor.size.x / floor_vw <= 0.57) if floor_vw > 0.0 else false
+
+			if not pad_valid_floor:
+				failed_drills.append("WorldHUD:floor_pad_invalid(%.1f<200)" % pad_rect_floor.size.x)
+			if not prompt_valid_floor:
+				failed_drills.append("WorldHUD:floor_prompt_invalid")
+			if not no_overlap_floor:
+				failed_drills.append("WorldHUD:floor_overlap")
+			if not pad_ratio_floor:
+				failed_drills.append("WorldHUD:floor_pad_ratio_exceeded(%.4f>0.57)" % (pad_rect_floor.size.x / floor_vw))
+
+			# 4. Restore Desktop Profile for subsequent probe tests
 			get_tree().root.size = Vector2i(1280, 720)
 			if ui_scale_node != null and ui_scale_node.has_method("update_scale"):
 				ui_scale_node.update_scale()
 			await get_tree().process_frame
 			await get_tree().process_frame
 
-			world_hud_ok = pad_valid_desk and prompt_valid_desk and no_overlap_desk and pad_valid_mob and prompt_valid_mob and no_overlap_mob and pad_ratio_mob
+			world_hud_ok = (pad_valid_desk and prompt_valid_desk and no_overlap_desk
+				and pad_valid_mob and prompt_valid_mob and no_overlap_mob and pad_ratio_mob
+				and pad_valid_floor and prompt_valid_floor and no_overlap_floor and pad_ratio_floor)
 			w_inst.queue_free()
 		get_tree().current_scene = orig_scene
 
@@ -1816,12 +1843,14 @@ func qa_touch() -> Dictionary:
 	var margin_responsive_ok := (margin_1280 >= 50 and margin_366 <= 20)
 
 	# D-pad proportion assertion:
-	# D-pad must not exceed 55% of viewport width (specifically tested at 366 mobile viewport)
+	# D-pad must not exceed 57% of viewport width (tested at 366 mobile viewport and 355.5556 floor)
 	var dpad_ratio_ok := false
 	if touch_node != null:
 		var dpad_w_366: float = touch_node.get_pad_width(366.0) if touch_node.has_method("get_pad_width") else touch_node.PAD_SIZE.x
 		var dpad_ratio := dpad_w_366 / 366.0
-		dpad_ratio_ok = (dpad_ratio <= 0.55)
+		var dpad_w_floor: float = touch_node.get_pad_width(355.5556) if touch_node.has_method("get_pad_width") else touch_node.PAD_SIZE.x
+		var dpad_floor_ratio := dpad_w_floor / 355.5556
+		dpad_ratio_ok = (dpad_ratio <= 0.57) and (dpad_floor_ratio <= 0.57)
 
 	# -------------------------------------------------- row 8 & 9: centering & scroll
 	# Center content (<= 2px diff on both axes) and scroll on overflow (low viewport height).

@@ -99,7 +99,17 @@ trên Pixel 7.
 
 3. **Mọi vùng chạm đạt 44 CSS px trở lên trên máy thật.** Ngoài 48 logic px đã có,
    bổ sung `custom_minimum_size` cho **bốn `LineEdit`** ở mục 2, và giữ D-pad
-   không vượt 55% bề rộng viewport.
+   không vượt **57%** bề rộng viewport (chốt 2026-09-28: nới từ 55% thành 57%
+   vì floor visible width logic chạm đáy cứng 355.5556 px ở trần `factor = 3.6`,
+   khiến 55% chỉ cho 195.56 logic px, mâu thuẫn với pad ≥ 200 của ADR 0004; với 57%,
+   `57% × 355.5556 = 202.67 ≥ 200`).
+   Về đơn vị của ngưỡng 200: 200 là **logic px** đo bằng `get_global_rect()`.
+   ADR 0004 quy định con số này khi `factor = 1.0` nên lúc đó logic px == CSS px;
+   sau khi scale, `css_per_logic = factor × css_w / 1280` (bằng 1.125 ở mọi máy portrait
+   `css_w ≤ 400`), nên 200 logic px = 225 CSS px trên Pixel 7 (`css_w = 412`) và
+   **180 CSS px ở `css_w = 320`** — tức "≥ 200 CSS px" không được bảo đảm trên máy hẹp,
+   và điều đó được ghi nhận tường minh chứ không giả vờ đã bảo đảm (180 CSS px vẫn
+   vượt xa ngưỡng chạm 44 CSS px yêu cầu).
 
 4. **Câu hỏi / câu trả lời nằm giữa màn hình.** Ở sáu drill và MainMenu, khối
    nội dung chính được canh giữa theo cả trục dọc và ngang, với dung sai đo được
