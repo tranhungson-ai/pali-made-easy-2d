@@ -1550,6 +1550,46 @@ static func _qa_get_content_layout_height(content: Control) -> float:
 	return maxf(full_r.size.y, content.get_combined_minimum_size().y)
 
 
+## Phát hiện lỗi con trực tiếp dùng SIZE_EXPAND ngang khiến bố cục bị kéo giãn lệch tâm hoặc tràn ngoài cửa sổ cuộn.
+static func _qa_detect_child_size_expand(scroll: ScrollContainer, content: Control, visual_r: Rect2, full_r: Rect2) -> bool:
+	# 1. Visual rect rỗng do mọi con đều mang cờ SIZE_EXPAND dọc
+	if visual_r.size.x <= 0.0:
+		return true
+
+	# 2. Con trực tiếp của ScrollContainer (chính là content) mang SIZE_EXPAND ngang nhưng thiếu SIZE_FILL
+	if (content.size_flags_horizontal & Control.SIZE_EXPAND) != 0 and (content.size_flags_horizontal & Control.SIZE_FILL) == 0:
+		return true
+
+	# 3. Bất kỳ con trực tiếp nào của content mang SIZE_EXPAND ngang nhưng thiếu SIZE_FILL
+	var has_expand_child := false
+	for child in content.get_children():
+		var ctrl := child as Control
+		if ctrl != null and ctrl.visible:
+			var sf := ctrl.size_flags_horizontal
+			if (sf & Control.SIZE_EXPAND) != 0:
+				has_expand_child = true
+				if (sf & Control.SIZE_FILL) == 0:
+					return true
+
+	# 4. Con trực tiếp mang SIZE_EXPAND ngang khiến nó tràn ra ngoài cửa sổ scroll
+	if scroll != null:
+		var scroll_r := scroll.get_global_rect()
+		for child in content.get_children():
+			var ctrl := child as Control
+			if ctrl != null and ctrl.visible and ((ctrl.size_flags_horizontal & Control.SIZE_EXPAND) != 0):
+				var cr := ctrl.get_global_rect()
+				if cr.position.x < scroll_r.position.x - 0.5 or (cr.position.x + cr.size.x) > (scroll_r.position.x + scroll_r.size.x + 0.5):
+					return true
+
+	# 5. Sự lệch tâm ngang đáng kể giữa visual cluster và full layout bounds khi có con mang cờ expand
+	if has_expand_child and full_r.size.x > 0.0 and visual_r.size.x > 0.0:
+		var visual_center_x := visual_r.position.x + visual_r.size.x / 2.0
+		var full_center_x := full_r.position.x + full_r.size.x / 2.0
+		if absf(visual_center_x - full_center_x) > 2.0:
+			return true
+
+	return false
+
 
 ## Touch controls and mobile support assertions.
 func qa_touch() -> Dictionary:
@@ -2062,16 +2102,15 @@ func qa_touch() -> Dictionary:
 					failed_centering.append("%s:scroll_window_diff_x(%.1f)" % [sc_name, scroll_diff_x])
 				if scroll_rect.position.x < -0.5 or (scroll_rect.position.x + scroll_rect.size.x) > root_wrapper.size.x + 0.5:
 					failed_centering.append("%s:scroll_window_overflow[%.1f,%.1f]" % [sc_name, scroll_rect.position.x, scroll_rect.position.x + scroll_rect.size.x])
-
 				# Cả nội dung bên trong scroll window cũng không lệch ngang và không tràn ngang
 				var visual_r := _qa_measure_visual_rect(content)
-				if visual_r.size.x <= 0.0:
+				var full_r := _qa_measure_full_layout_rect(content)
+				if _qa_detect_child_size_expand(scroll, content, visual_r, full_r):
 					failed_centering.append("%s:child_size_expand" % sc_name)
 				else:
 					var content_diff_x: float = (visual_r.position.x + visual_r.size.x / 2.0) - vp_center.x
 					if absf(content_diff_x) > 2.0:
 						failed_centering.append("%s:content_diff_x(%.1f)" % [sc_name, content_diff_x])
-				var full_r := _qa_measure_full_layout_rect(content)
 				if full_r.position.x < -0.5 or (full_r.position.x + full_r.size.x) > root_wrapper.size.x + 0.5:
 					failed_centering.append("%s:low_vp_overflow[%.1f,%.1f]" % [sc_name, full_r.position.x, full_r.position.x + full_r.size.x])
 
