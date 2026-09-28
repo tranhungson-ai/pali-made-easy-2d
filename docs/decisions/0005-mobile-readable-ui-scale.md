@@ -97,12 +97,19 @@ trên Pixel 7.
    một helper, co theo bề rộng viewport, kẹp `[12, 64]` logic px — giữ được
    ~64 trên desktop nên không đổi cảm giác thiết kế cũ.
 
-3. **Mọi vùng chạm đạt 44 CSS px trở lên trên máy thật.** Ngoài 48 logic px đã có,
+3. **Vùng chạm đạt 44 CSS px trở lên trên máy `css_w ≥ 327`.** Ngoài 48 logic px đã có,
    bổ sung `custom_minimum_size` cho **bốn `LineEdit`** ở mục 2, và giữ D-pad
    không vượt **57%** bề rộng viewport (chốt 2026-09-28: nới từ 55% thành 57%
    vì floor visible width logic chạm đáy cứng 355.5556 px ở trần `factor = 3.6`,
    khiến 55% chỉ cho 195.56 logic px, mâu thuẫn với pad ≥ 200 của ADR 0004; với 57%,
    `57% × 355.5556 = 202.67 ≥ 200`).
+   Với `css_per_logic = factor × css_w / 1280`, ngưỡng 44 CSS px (tương ứng 48 logic px)
+   được bảo đảm khi và chỉ khi `css_w ≥ 326.6` (chặn ở trần `factor = CAP = 3.6`). Ở màn hình
+   rất hẹp `css_w = 320`, touch đo được 43.2 CSS px (thấp hơn ngưỡng 1.8%), ghi nhận tường
+   minh chứ không giả vờ đã bảo đảm. Mục tiêu font ~18 CSS px đạt được khi và chỉ khi
+   `css_w ≥ 400`, và ở `css_w = 320` là 14.4 CSS px — vẫn gấp 2.8× baseline 5.1 CSS px.
+   Nguyên nhân là trần `CAP = 3.6`, và việc đổi `CAP` là quyết định của người dùng đã
+   **từ chối** trong đợt này.
    Về đơn vị của ngưỡng 200: 200 là **logic px** đo bằng `get_global_rect()`.
    ADR 0004 quy định con số này khi `factor = 1.0` nên lúc đó logic px == CSS px;
    sau khi scale, `css_per_logic = factor × css_w / 1280` (bằng 1.125 ở mọi máy portrait
@@ -167,10 +174,12 @@ trên Pixel 7.
 
 ## Consequences
 
-- Chữ thân bài lên ~18 CSS px trên điện thoại (từ 5.1), Pali lớn nhất lên ~31 CSS
-  px; nút chạm nhỏ nhất lên ~54 CSS px. Bề rộng viewport logic trên Pixel 7 rơi
-  từ 1280 xuống ~366, nên câu Pali dài sẽ xuống nhiều dòng hơn — đây là cái giá
-  đã chọn, và lý do margin phải co theo (quyết định 2).
+- Chữ thân bài lên ~18 CSS px trên điện thoại `css_w ≥ 400` (đạt 14.4 CSS px ở `css_w = 320`,
+  gấp 2.8× so với baseline 5.1); nút chạm nhỏ nhất đạt ~54 CSS px trên Pixel 7 và ≥ 44 CSS px
+  với `css_w ≥ 327` (ở `css_w = 320` đo được 43.2 CSS px, thấp hơn ngưỡng 1.8% do `CAP = 3.6`).
+  Pali lớn nhất lên ~31 CSS px. Bề rộng viewport logic trên Pixel 7 rơi từ 1280 xuống ~366, nên
+  câu Pali dài sẽ xuống nhiều dòng hơn — đây là cái giá đã chọn, và lý do margin phải co theo
+  (quyết định 2).
 - Desktop **không đổi một pixel nào**: cổng scale đóng, `content_scale_factor`
   bằng 1.0, margin helper trả về ~58 thay vì 64 — chênh dưới 6 logic px.
 - Mọi assertion cũ về `custom_minimum_size >= 48` và pad ≥ 200×200 trong

@@ -100,7 +100,7 @@ sở hữu nào cần hoà giải.
 ### 2. Chữ và nút đủ lớn ở mọi màn
 
 **Behaviour.** Trên điện thoại, mọi nút và cả bốn `LineEdit` đạt ≥ 44 CSS px ở
-cạnh nhỏ nhất; margin co theo viewport; D-pad không vượt 55% bề rộng viewport.
+cạnh nhỏ nhất; margin co theo viewport; D-pad không vượt 57% bề rộng viewport.
 Desktop giữ nguyên.
 
 **Direction.** Thay `MarginContainer` margin cứng (64 / 56) bằng helper của task 1
@@ -117,7 +117,7 @@ vì sao 48 logic px là ~54 CSS px sau khi scale, và đổi nó sẽ phá asser
 
 **Focused verification.** `pwsh -File tools/qa/run_headless.ps1` phải xanh, và có
 thêm assertion mới: mọi `Button` **và cả `LineEdit`** trong chín scene đó có
-`custom_minimum_size.y >= 48`; D-pad không vượt 55% bề rộng viewport. Bằng chứng
+`custom_minimum_size.y >= 48`; D-pad không vượt 57% bề rộng viewport. Bằng chứng
 đỏ: chạy probe trên commit trước task này, `LineEdit` đỏ vì thiếu
 `custom_minimum_size` y.
 

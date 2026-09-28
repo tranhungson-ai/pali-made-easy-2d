@@ -1491,6 +1491,16 @@ static func _qa_find_scroll_container(root: Node) -> ScrollContainer:
 	return null
 
 
+static func _qa_find_margin_container(root: Node) -> MarginContainer:
+	if root is MarginContainer:
+		return root as MarginContainer
+	for child in root.get_children():
+		var mc := _qa_find_margin_container(child)
+		if mc != null:
+			return mc
+	return null
+
+
 ## Đo bounding rect của cụm nội dung thực sự vẽ (visual cluster) để assert căn giữa.
 ## Bỏ qua các container/control rỗng bị kéo giãn (Control.SIZE_EXPAND) để không che giấu sự lệch tâm thực sự.
 static func _qa_measure_visual_rect(content: Control) -> Rect2:
@@ -1836,11 +1846,81 @@ func qa_touch() -> Dictionary:
 		if touch_node.has_method("update_visibility"):
 			touch_node.update_visibility()
 
-	# Responsive horizontal margin helper assertions:
-	# At desktop (1280), margin >= 50. At mobile (366), margin <= 20.
+	# -------------------------------------------------- row 6: margin_responsive_ok
+	# Responsive horizontal margin assertions measured on live scenes:
+	# Both viewports (1280x720 desktop and 366x813 mobile) must match
+	# DesignTokens.get_responsive_horizontal_margin across all 8 screens using MarginContainer.
+	var ui_scale_node: Node = get_node_or_null("/root/UiScale")
+	var failed_margins: Array[String] = []
+	var margin_scene_paths: Dictionary = {
+		"DrillHost": "res://scenes/drills/DrillHost.tscn",
+		"FormChoice": "res://scenes/drills/FormChoice.tscn",
+		"WordOrder": "res://scenes/drills/WordOrder.tscn",
+		"VocabRecall": "res://scenes/drills/VocabRecall.tscn",
+		"VocabMatch": "res://scenes/drills/VocabMatch.tscn",
+		"Memory": "res://scenes/drills/MemoryDrill.tscn",
+		"Table": "res://scenes/drills/TableDrill.tscn",
+		"Journal": "res://scenes/ui/Journal.tscn",
+	}
+
+	var m_wrapper := Control.new()
+	add_child(m_wrapper)
+
+	var margin_viewports: Array[Dictionary] = [
+		{"name": "desk", "size": Vector2i(1280, 720), "expected": DesignTokens.get_responsive_horizontal_margin(1280.0)},
+		{"name": "mobile", "size": Vector2i(366, 813), "expected": DesignTokens.get_responsive_horizontal_margin(366.0)},
+	]
+
+	for vp in margin_viewports:
+		var vp_size: Vector2i = vp["size"]
+		var vp_expected: int = vp["expected"]
+		var vp_name: String = vp["name"]
+
+		get_tree().root.size = vp_size
+		if ui_scale_node != null and ui_scale_node.has_method("update_scale"):
+			ui_scale_node.update_scale()
+		m_wrapper.size = Vector2(vp_size.x, vp_size.y)
+		await get_tree().process_frame
+		await get_tree().process_frame
+
+		for sc_name in margin_scene_paths:
+			var p_res: PackedScene = load(margin_scene_paths[sc_name])
+			if p_res == null:
+				failed_margins.append("%s:%s_load_failed" % [sc_name, vp_name])
+				continue
+			var inst: Control = p_res.instantiate()
+			if "lesson_number" in inst:
+				inst.set("lesson_number", 1)
+			m_wrapper.add_child(inst)
+			inst.set_anchors_preset(Control.PRESET_FULL_RECT)
+			for _f in range(3):
+				await get_tree().process_frame
+
+			var mc := _qa_find_margin_container(inst)
+			if mc == null:
+				failed_margins.append("%s:%s_no_margin_container" % [sc_name, vp_name])
+			else:
+				var m_left := mc.get_theme_constant("margin_left")
+				var m_right := mc.get_theme_constant("margin_right")
+				if m_left != vp_expected:
+					failed_margins.append("%s:%s_margin_left(%d!=%d)" % [sc_name, vp_name, m_left, vp_expected])
+				elif m_right != vp_expected:
+					failed_margins.append("%s:%s_margin_right(%d!=%d)" % [sc_name, vp_name, m_right, vp_expected])
+			inst.queue_free()
+			await get_tree().process_frame
+
+	m_wrapper.queue_free()
+
+	# Restore Desktop Profile
+	get_tree().root.size = Vector2i(1280, 720)
+	if ui_scale_node != null and ui_scale_node.has_method("update_scale"):
+		ui_scale_node.update_scale()
+	await get_tree().process_frame
+	await get_tree().process_frame
+
 	var margin_1280 := DesignTokens.get_responsive_horizontal_margin(1280.0)
 	var margin_366 := DesignTokens.get_responsive_horizontal_margin(366.0)
-	var margin_responsive_ok := (margin_1280 >= 50 and margin_366 <= 20)
+	var margin_responsive_ok := (margin_1280 >= 50 and margin_366 <= 20) and failed_margins.is_empty()
 
 	# D-pad proportion assertion:
 	# D-pad must not exceed 57% of viewport width (tested at 366 mobile viewport and 355.5556 floor)
@@ -1985,9 +2065,12 @@ func qa_touch() -> Dictionary:
 
 				# Cả nội dung bên trong scroll window cũng không lệch ngang và không tràn ngang
 				var visual_r := _qa_measure_visual_rect(content)
-				var content_diff_x: float = (visual_r.position.x + visual_r.size.x / 2.0) - vp_center.x
-				if absf(content_diff_x) > 2.0:
-					failed_centering.append("%s:content_diff_x(%.1f)" % [sc_name, content_diff_x])
+				if visual_r.size.x <= 0.0:
+					failed_centering.append("%s:child_size_expand" % sc_name)
+				else:
+					var content_diff_x: float = (visual_r.position.x + visual_r.size.x / 2.0) - vp_center.x
+					if absf(content_diff_x) > 2.0:
+						failed_centering.append("%s:content_diff_x(%.1f)" % [sc_name, content_diff_x])
 				var full_r := _qa_measure_full_layout_rect(content)
 				if full_r.position.x < -0.5 or (full_r.position.x + full_r.size.x) > root_wrapper.size.x + 0.5:
 					failed_centering.append("%s:low_vp_overflow[%.1f,%.1f]" % [sc_name, full_r.position.x, full_r.position.x + full_r.size.x])
@@ -2033,6 +2116,7 @@ func qa_touch() -> Dictionary:
 		"margin_responsive_ok": margin_responsive_ok,
 		"margin_1280": margin_1280,
 		"margin_366": margin_366,
+		"failed_margins": failed_margins,
 		"dpad_ratio_ok": dpad_ratio_ok,
 		"failed_drills": failed_drills,
 		"center_alignment_ok": center_alignment_ok,
