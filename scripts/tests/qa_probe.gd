@@ -1570,7 +1570,15 @@ static func _qa_detect_child_size_expand(scroll: ScrollContainer, content: Contr
 					return true
 
 	# 3. Kiểm tra hình học: sự lệch tâm ngang đáng kể giữa visual cluster và full layout bounds (> 2 px)
-	if full_r.size.x > 0.0 and visual_r.size.x > 0.0:
+	var has_expand_child := false
+	for child in content.get_children():
+		var ctrl := child as Control
+		if ctrl != null and ctrl.visible:
+			if (ctrl.size_flags_horizontal & Control.SIZE_EXPAND) != 0:
+				has_expand_child = true
+				break
+
+	if has_expand_child and full_r.size.x > 0.0 and visual_r.size.x > 0.0:
 		var visual_center_x := visual_r.position.x + visual_r.size.x / 2.0
 		var full_center_x := full_r.position.x + full_r.size.x / 2.0
 		if absf(visual_center_x - full_center_x) > 2.0:
@@ -1580,6 +1588,13 @@ static func _qa_detect_child_size_expand(scroll: ScrollContainer, content: Contr
 	# Con trực tiếp của ScrollContainer (chính là content) mang SIZE_EXPAND ngang nhưng thiếu SIZE_FILL
 	if (content.size_flags_horizontal & Control.SIZE_EXPAND) != 0 and (content.size_flags_horizontal & Control.SIZE_FILL) == 0:
 		return true
+
+	for child in content.get_children():
+		var ctrl := child as Control
+		if ctrl != null and ctrl.visible and ctrl.size.x > 0.0 and ctrl.size.y > 0.0:
+			var sf := ctrl.size_flags_horizontal
+			if (sf & Control.SIZE_EXPAND) != 0 and (sf & Control.SIZE_FILL) == 0:
+				return true
 
 	return false
 
@@ -1943,7 +1958,6 @@ func qa_touch() -> Dictionary:
 					if v_bar != null and v_bar.is_visible():
 						v_bar_w = roundi(v_bar.size.x)
 				var expected_left := vp_expected + v_bar_w
-				print("[margin_measure] %s %s: left=%d right=%d expected=%d v_bar_w=%d" % [sc_name, vp_name, m_left, m_right, vp_expected, v_bar_w])
 				if m_left != expected_left:
 					failed_margins.append("%s:%s_margin_left(%d!=%d)" % [sc_name, vp_name, m_left, expected_left])
 				elif m_right != vp_expected:
