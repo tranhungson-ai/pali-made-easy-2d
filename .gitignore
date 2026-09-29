@@ -13,3 +13,6 @@ backend/dist/
 # Copyrighted source material - never upload
 tools/pali_extract/source/*.pdf
 .tmp_shots/
+# QA run output (regenerate: python tools/qa/ui_scale.py)
+tools/qa/ui_scale_result.txt
+__pycache__/
