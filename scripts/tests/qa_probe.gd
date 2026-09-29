@@ -1897,7 +1897,7 @@ func qa_touch() -> Dictionary:
 	# -------------------------------------------------- row 6: margin_responsive_ok
 	# Responsive horizontal margin assertions measured on live scenes:
 	# Both viewports (1280x720 desktop and 366x813 mobile) must match
-	# DesignTokens.get_responsive_horizontal_margin across all 8 screens using MarginContainer.
+	# DesignTokens.get_responsive_horizontal_margin across all 9 screens using MarginContainer.
 	var ui_scale_node: Node = get_node_or_null("/root/UiScale")
 	var failed_margins: Array[String] = []
 	var margin_scene_paths: Dictionary = {
