@@ -472,14 +472,23 @@ UI 100% tiếng Việt. Repo: `D:\Project\Godot-Game` (git `main`, private GitHu
      false-green. Cùng một mutant chạy trên detector cũ đỏ, trên detector mới xanh.
      Khắc phục ở `0d4c743`. **Bài học chung: yêu cầu "đảo thứ tự" phải kèm ràng buộc
      "không xoá" — nếu không, cách rẻ nhất để làm xanh là xoá điều kiện.**
-   - **Giới hạn đã ghi, không giấu:** `desk_diff` / `mobile_diff` đo tâm khối chính
-     trên **cả trục y** với ngưỡng 2 px, nên thêm bất kỳ hàng con nào vào một
-     `VBoxContainer` (kể cả `Control` rỗng chỉ `SIZE_EXPAND` ngang, không nội dung)
-     làm dịch cụm 8 px theo chiều dọc và assertion đỏ. Đây là assertion **có sẵn từ
-     trước task 8**, task 8 không đụng tới; reviewer ghi nhận Minor, không mở
-     remediation. Ngoài ra chưa có profile `WebKit`/`iOS Safari`, chưa kiểm trên
-     thiết bị thật, và harness headless không render được ảnh — số geometry đo
-     được không thay cho cảm giác đọc thật.
+   - **`desk_diff` / `mobile_diff` đo trục y — đã đo lại 2026-09-29, KHÔNG phải
+     lỗi, đừng nới.** Reviewer task 8 và Control đều tưởng ngưỡng 2 px trục y quá
+     nhạy, vì `Control` rỗng chỉ `SIZE_EXPAND` ngang thêm vào `VBoxContainer` sẽ dịch
+     cụm nội dung **8 px** theo chiều dọc (`separation` 16 px, `ALIGNMENT_CENTER`
+     chia đôi) và assertion đỏ. Đo thật trên cả 8 màn × 2 viewport: **không màn nào
+     tràn** (`content_h` lớn nhất là FormChoice 579 px trong 785 px ở mobile, còn
+     206 px dự phòng), và mọi `diff.y` chỉ dao động **−0.5 … 0.0 px** — biên thật
+     cách ngưỡng 2 px **bốn lần**. Kết luận: thêm một hàng con **là** thay đổi bố cục
+     dọc, và dịch 8 px là trung thực. Assertion đang bắt đúng thứ cần bắt. **Khi
+     thêm UI vào một màn và thấy `desk_diff` đỏ, đó là tín hiệu thật — sửa bố cục,
+     đừng nới ngưỡng.** Nhánh "nội dung tràn thì coi như đạt" đã có sẵn và đúng ở
+     profile `366×300` (`low_vp_diff`), nên **không** thêm nhánh vào block 1280/366 —
+     đó sẽ là code chết, vì tràn không thể xảy ra ở hai viewport đó.
+   - **Giới hạn còn thật (chỉ thiết bị thật mới trả lời được):** chưa có profile
+     `WebKit`/`iOS Safari`; chưa kiểm trên điện thoại thật; harness headless không
+     render được ảnh, nên số geometry đo được (MainMenu hẹp lại 116 logic px ở 1280,
+     31 px ở 366) **không** thay cho cảm giác đọc. Đây là phần còn nợ của chủ dự án.
    - **Đã merge và deploy (PR #15 → `6b6db87`, 2026-09-29):** boot headless 0 lỗi;
      export web exit 0; `check_embedded.py` PASS — shim IME embed nguyên vẹn;
      `index.pck` live **2269468** byte, khớp chính xác bản local; `/`, `index.js`,
@@ -490,7 +499,9 @@ UI 100% tiếng Việt. Repo: `D:\Project\Godot-Game` (git `main`, private GitHu
      `build/web/.env.local` còn `VERCEL_OIDC_TOKEN` **cũ từ 2026-09-15** — CLI ưu
      tiên token đó hơn phiên đăng nhập. Sửa: `env -u VERCEL_OIDC_TOKEN vercel deploy
      --prod`. Cần làm lại lần thứ hai dạng `vercel deploy --prod` (không `--yes`) để
-     promote. **Đừng xoá file `.env.local` của dự án khác trong repo.**
+     promote. **Đã xử lý 2026-09-29:** xoá dòng `VERCEL_OIDC_TOKEN`, giữ lại dòng
+     `# Created by Vercel CLI`. `vercel ls` chạy sạch sau đó, không cần `env -u`. File
+     nằm trong `build/` (đã gitignore) nên thay đổi này chỉ là local.
 
 ## 4. Cấu trúc repo quan trọng
 
