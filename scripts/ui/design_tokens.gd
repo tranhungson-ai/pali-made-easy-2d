@@ -293,3 +293,27 @@ static func apply_label_style(
 	label.add_theme_font_override("font", get_font(role, bold))
 	label.add_theme_font_size_override("font_size", size)
 	label.add_theme_color_override("font_color", get_color(color_token, is_dark))
+
+
+# -----------------------------------------------------------------------------
+# Responsive Layout Tokens (ADR 0005)
+# -----------------------------------------------------------------------------
+
+## Returns horizontal margin scaled to viewport width, clamped to [12, 64] logic px.
+## Returns ~58 at 1280 logic px width and <= 20 at 366 logic px width.
+static func get_responsive_horizontal_margin(viewport_width: float = -1.0) -> int:
+	var w := viewport_width
+	if w <= 0.0:
+		var main_loop := Engine.get_main_loop()
+		if main_loop is SceneTree and (main_loop as SceneTree).root:
+			w = (main_loop as SceneTree).root.get_visible_rect().size.x
+		else:
+			w = 1280.0
+	var margin := 18.0 + (w - 366.0) * (58.0 - 18.0) / (1280.0 - 366.0)
+	return roundi(clampf(margin, 12.0, 64.0))
+
+
+## Alias for get_responsive_horizontal_margin.
+static func responsive_horizontal_margin(viewport_width: float = -1.0) -> int:
+	return get_responsive_horizontal_margin(viewport_width)
+

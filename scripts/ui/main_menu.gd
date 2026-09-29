@@ -35,7 +35,7 @@ func _get_authenticated_email() -> String:
 
 
 func _update_auth_ui() -> void:
-	var vbox := $Center/VBox
+	var vbox := $Margin/Center/VBox
 	var login_button := vbox.get_node_or_null("Buttons/LoginButton") as Button
 	var auth_notice := vbox.get_node_or_null("AuthNotice") as Label
 	if auth_notice == null or login_button == null:
@@ -65,9 +65,39 @@ func _update_auth_ui() -> void:
 		auth_notice.add_theme_color_override("font_color", son)
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_RESIZED:
+		_update_responsive_margins()
+
+
+func _update_responsive_margins() -> void:
+	var margin := get_node_or_null("Margin") as MarginContainer
+	if margin == null or not is_inside_tree():
+		return
+	var vp_w := size.x if size.x > 0 else get_viewport_rect().size.x
+	var h_margin := DesignTokens.get_responsive_horizontal_margin(vp_w)
+	var v_margin := roundi(h_margin * 48.0 / 64.0)
+	var v_bar_w := 0
+	var center := get_node_or_null("Margin/Center") as ScrollContainer
+	if center != null:
+		var v_bar := center.get_v_scroll_bar()
+		if v_bar != null and v_bar.is_visible():
+			v_bar_w = roundi(v_bar.size.x)
+	margin.add_theme_constant_override("margin_left", h_margin + v_bar_w)
+	margin.add_theme_constant_override("margin_right", h_margin)
+	margin.add_theme_constant_override("margin_top", v_margin)
+	margin.add_theme_constant_override("margin_bottom", v_margin)
+
 
 func _ready() -> void:
-	var vbox := $Center/VBox
+	var center := get_node_or_null("Margin/Center") as ScrollContainer
+	if center != null:
+		var v_bar := center.get_v_scroll_bar()
+		if v_bar != null:
+			v_bar.visibility_changed.connect(_update_responsive_margins)
+	_update_responsive_margins()
+
+	var vbox := $Margin/Center/VBox
 	vbox.get_node("Title").text = Strings.t(Strings.TITLE)
 	vbox.get_node("Subtitle").text = Strings.t(Strings.SUBTITLE)
 	vbox.get_node("PaliSample").text = PALI_SAMPLE
@@ -113,7 +143,7 @@ func _ready() -> void:
 		var code := str(JavaScriptBridge.eval("new URLSearchParams(location.search).get('code') || ''", true))
 		if code != "":
 			JavaScriptBridge.eval("history.replaceState({}, '', location.pathname)", true)
-			$Center/VBox/Status.text = "Đang xác thực Google…"
+			$Margin/Center/VBox/Status.text = "Đang xác thực Google…"
 			CloudSync.sign_in_with_auth_code(code)
 
 
@@ -127,7 +157,7 @@ func _apply_style() -> void:
 	art.set_anchors_preset(Control.PRESET_FULL_RECT)
 	($Background as ColorRect).color = DesignTokens.get_color("ground")
 
-	var vbox := $Center/VBox
+	var vbox := $Margin/Center/VBox
 	var title := vbox.get_node("Title") as Label
 	title.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_DISPLAY))
 	title.add_theme_font_size_override("font_size", 46)
@@ -158,6 +188,7 @@ func _apply_style() -> void:
 		auth_notice = Label.new()
 		auth_notice.name = "AuthNotice"
 		auth_notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		auth_notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		vbox.add_child(auth_notice)
 	auth_notice.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_UI))
 	auth_notice.add_theme_font_size_override("font_size", 14)
@@ -166,7 +197,7 @@ func _apply_style() -> void:
 
 
 func _refresh() -> void:
-	var vbox := $Center/VBox
+	var vbox := $Margin/Center/VBox
 	var has_save := GameState.has_usable_save()
 	vbox.get_node("Buttons/ContinueButton").disabled = not has_save
 	vbox.get_node("Buttons/StartButton").visible = not has_save
@@ -213,7 +244,7 @@ func _on_quit() -> void:
 
 func _on_leaderboard() -> void:
 	_notice = ""
-	$Center/VBox/Status.text = "Đang tải bảng xếp hạng…"
+	$Margin/Center/VBox/Status.text = "Đang tải bảng xếp hạng…"
 
 	# CloudSync fetches in the background; results land in
 	# _on_leaderboard_loaded / _on_leaderboard_failed.
@@ -223,7 +254,7 @@ func _on_leaderboard() -> void:
 func _on_leaderboard_loaded(entries: Array) -> void:
 	_notice = ""
 	if entries.is_empty():
-		$Center/VBox/Status.text = "Bảng xếp hạng: chưa có ai đồng bộ"
+		$Margin/Center/VBox/Status.text = "Bảng xếp hạng: chưa có ai đồng bộ"
 		return
 	var lines: Array[String] = []
 	for i in mini(entries.size(), 5):
@@ -237,7 +268,7 @@ func _on_leaderboard_loaded(entries: Array) -> void:
 			int(e.get("punna_total", 0)),
 			int(e.get("lessons_completed", 0)),
 		])
-	$Center/VBox/Status.text = "\n".join(lines)
+	$Margin/Center/VBox/Status.text = "\n".join(lines)
 
 	var my_uid := CloudSync.get_uid()
 	if not my_uid.is_empty():
@@ -252,22 +283,22 @@ func _on_leaderboard_loaded(entries: Array) -> void:
 
 func _on_leaderboard_failed(reason: String) -> void:
 	_notice = ""
-	$Center/VBox/Status.text = "Bảng xếp hạng: chưa tải được (%s)" % reason
+	$Margin/Center/VBox/Status.text = "Bảng xếp hạng: chưa tải được (%s)" % reason
 
 
 func _on_login() -> void:
 	_notice = ""
 	if CloudSync.is_authenticated():
 		var who := _get_authenticated_email()
-		$Center/VBox/Status.text = "Đã đăng nhập: %s" % who
+		$Margin/Center/VBox/Status.text = "Đã đăng nhập: %s" % who
 		_update_auth_ui()
 		return
 	if OS.has_feature("web"):
 		# Top-level OAuth redirect: no iframe, no FedCM, no popup dependency.
-		$Center/VBox/Status.text = "Đang mở trang đăng nhập Google…"
+		$Margin/Center/VBox/Status.text = "Đang mở trang đăng nhập Google…"
 		JavaScriptBridge.eval("window.__pali_start_oauth()", true)
 		return
-	$Center/VBox/Status.text = "Đăng nhập Google: cần cấu hình OAuth trên bản web — xem deploy/README.md"
+	$Margin/Center/VBox/Status.text = "Đăng nhập Google: cần cấu hình OAuth trên bản web — xem deploy/README.md"
 
 
 func _process(_delta: float) -> void:

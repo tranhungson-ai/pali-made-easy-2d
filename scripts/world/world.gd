@@ -302,6 +302,7 @@ func _build_hud() -> void:
 	_prompt = Label.new()
 	_prompt.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_prompt.offset_left = -300.0
 	_prompt.offset_right = 300.0
 	_prompt.offset_top = -54.0
@@ -314,6 +315,7 @@ func _build_hud() -> void:
 	_toast = Label.new()
 	_toast.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_KEEP_SIZE)
 	_toast.size = Vector2(700, 32)
+	_toast.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_toast.offset_left = -350.0
 	_toast.offset_right = 350.0
 	_toast.offset_top = -92.0
@@ -324,8 +326,48 @@ func _build_hud() -> void:
 	_toast.add_theme_font_size_override("font_size", 19)
 	layer.add_child(_toast)
 
+	get_tree().root.size_changed.connect(_update_hud_layout)
+	_update_hud_layout()
+
 	GameState.punna_changed.connect(func(_t, _d, _s): _refresh())
 	_refresh()
+
+
+func _update_hud_layout() -> void:
+	if not is_inside_tree() or get_tree() == null:
+		return
+	var vw := get_viewport().get_visible_rect().size.x if get_viewport() != null else 1280.0
+	var prompt_half := minf(300.0, maxf(120.0, (vw - 32.0) * 0.5))
+	var touch: Node = get_node_or_null("/root/TouchControls")
+	var pad_h: float = 220.0
+	if touch != null and touch.has_method("get_pad_width"):
+		pad_h = touch.get_pad_width(vw)
+	elif touch != null and "PAD_SIZE" in touch:
+		pad_h = touch.PAD_SIZE.y
+
+	var overlap_x: bool = ((vw * 0.5) - prompt_half) < (20.0 + pad_h)
+
+	if _prompt != null:
+		_prompt.offset_left = -prompt_half
+		_prompt.offset_right = prompt_half
+		if overlap_x:
+			_prompt.offset_bottom = -pad_h - 28.0
+			_prompt.offset_top = -pad_h - 58.0
+		else:
+			_prompt.offset_bottom = -24.0
+			_prompt.offset_top = -54.0
+
+	var toast_half := minf(350.0, maxf(140.0, (vw - 32.0) * 0.5))
+	if _toast != null:
+		_toast.offset_left = -toast_half
+		_toast.offset_right = toast_half
+		_toast.size.x = toast_half * 2.0
+		if overlap_x:
+			_toast.offset_bottom = -pad_h - 66.0
+			_toast.offset_top = -pad_h - 98.0
+		else:
+			_toast.offset_bottom = -60.0
+			_toast.offset_top = -92.0
 
 
 

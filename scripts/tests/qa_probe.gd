@@ -1220,8 +1220,8 @@ func qa_lesson_bound() -> Dictionary:
 	if menu_scene_res != null:
 		var m_inst = menu_scene_res.instantiate()
 		add_child(m_inst)
-		var start_btn: Button = m_inst.get_node("Center/VBox/Buttons/StartButton")
-		var continue_btn: Button = m_inst.get_node("Center/VBox/Buttons/ContinueButton")
+		var start_btn: Button = m_inst.get_node("Margin/Center/VBox/Buttons/StartButton")
+		var continue_btn: Button = m_inst.get_node("Margin/Center/VBox/Buttons/ContinueButton")
 		menu_start_hidden = not start_btn.visible
 		menu_continue_enabled = not continue_btn.disabled
 		m_inst._on_start()
@@ -1246,15 +1246,15 @@ func qa_lesson_bound() -> Dictionary:
 	if menu_scene_res != null:
 		var m_corrupt = menu_scene_res.instantiate()
 		add_child(m_corrupt)
-		var start_b: Button = m_corrupt.get_node("Center/VBox/Buttons/StartButton")
-		var continue_b: Button = m_corrupt.get_node("Center/VBox/Buttons/ContinueButton")
+		var start_b: Button = m_corrupt.get_node("Margin/Center/VBox/Buttons/StartButton")
+		var continue_b: Button = m_corrupt.get_node("Margin/Center/VBox/Buttons/ContinueButton")
 		corrupt_allows_start = start_b.visible
 		corrupt_continue_disabled = continue_b.disabled
-		status_before = (m_corrupt.get_node("Center/VBox/Status") as Label).text
+		status_before = (m_corrupt.get_node("Margin/Center/VBox/Status") as Label).text
 		m_corrupt._on_continue()
-		status_after = (m_corrupt.get_node("Center/VBox/Status") as Label).text
+		status_after = (m_corrupt.get_node("Margin/Center/VBox/Status") as Label).text
 		m_corrupt._refresh()
-		status_after_sync = (m_corrupt.get_node("Center/VBox/Status") as Label).text
+		status_after_sync = (m_corrupt.get_node("Margin/Center/VBox/Status") as Label).text
 		var expected_err: String = Strings.t(Strings.ERR_SAVE_LOAD_FAILED)
 		corrupt_recovery_visible = start_b.visible and status_after == expected_err
 		corrupt_notice_survives_refresh = status_after_sync == expected_err
@@ -1274,7 +1274,7 @@ func qa_lesson_bound() -> Dictionary:
 		m_lb._on_leaderboard_failed("network error")
 		var notice_cleared_on_failed: bool = String(m_lb.get("_notice")).is_empty()
 		m_lb._refresh()
-		var status_not_resurrected: bool = (m_lb.get_node("Center/VBox/Status") as Label).text != Strings.t(Strings.ERR_SAVE_LOAD_FAILED)
+		var status_not_resurrected: bool = (m_lb.get_node("Margin/Center/VBox/Status") as Label).text != Strings.t(Strings.ERR_SAVE_LOAD_FAILED)
 		leaderboard_clears_notice = notice_cleared_on_loaded and notice_cleared_on_failed and status_not_resurrected
 		m_lb.queue_free()
 
@@ -1449,6 +1449,156 @@ static func _qa_collect_buttons(root: Node) -> Array[Button]:
 	return result
 
 
+static func _qa_collect_line_edits(root: Node) -> Array[LineEdit]:
+	var result: Array[LineEdit] = []
+	if root is LineEdit:
+		result.append(root as LineEdit)
+	for child in root.get_children():
+		result.append_array(_qa_collect_line_edits(child))
+	return result
+
+
+static func _qa_collect_vboxes(root: Node, out: Array[VBoxContainer]) -> void:
+	if root is VBoxContainer:
+		out.append(root as VBoxContainer)
+	for child in root.get_children():
+		_qa_collect_vboxes(child, out)
+
+
+static func _qa_find_main_content(root: Node) -> Control:
+	if root.scene_file_path.ends_with("MainMenu.tscn"):
+		return root.find_child("VBox", true, false) as Control
+	var candidates: Array[VBoxContainer] = []
+	_qa_collect_vboxes(root, candidates)
+	for vb in candidates:
+		var has_interactive := false
+		for c in vb.get_children():
+			if c is Button or c is LineEdit or (c is HBoxContainer and c.get_child_count() > 0 and c.get_child(0) is Button) or (c is HFlowContainer and c.get_child_count() > 0 and c.get_child(0) is Button):
+				has_interactive = true
+				break
+		if has_interactive:
+			return vb
+	return null
+
+
+static func _qa_find_scroll_container(root: Node) -> ScrollContainer:
+	if root is ScrollContainer:
+		return root as ScrollContainer
+	for child in root.get_children():
+		var sc := _qa_find_scroll_container(child)
+		if sc != null:
+			return sc
+	return null
+
+
+static func _qa_find_margin_container(root: Node) -> MarginContainer:
+	if root is MarginContainer:
+		return root as MarginContainer
+	for child in root.get_children():
+		var mc := _qa_find_margin_container(child)
+		if mc != null:
+			return mc
+	return null
+
+
+## Đo bounding rect của cụm nội dung thực sự vẽ (visual cluster) để assert căn giữa.
+## Bỏ qua các container/control rỗng bị kéo giãn (Control.SIZE_EXPAND) để không che giấu sự lệch tâm thực sự.
+static func _qa_measure_visual_rect(content: Control) -> Rect2:
+	var min_pos := Vector2(INF, INF)
+	var max_pos := Vector2(-INF, -INF)
+	var count := 0
+	for c in content.get_children():
+		var ctrl := c as Control
+		if ctrl != null and ctrl.visible and ctrl.size.x > 0.0 and ctrl.size.y > 0.0:
+			if (ctrl.size_flags_vertical & Control.SIZE_EXPAND) != 0:
+				continue
+			var r: Rect2 = ctrl.get_global_rect()
+			min_pos.x = minf(min_pos.x, r.position.x)
+			min_pos.y = minf(min_pos.y, r.position.y)
+			max_pos.x = maxf(max_pos.x, r.position.x + r.size.x)
+			max_pos.y = maxf(max_pos.y, r.position.y + r.size.y)
+			count += 1
+	if count == 0:
+		return Rect2()
+	return Rect2(min_pos, max_pos - min_pos)
+
+
+## Đo bounding rect của toàn bộ nội dung sau layout (full layout content bounds).
+## Tính TẤT CẢ các control con hiển thị (kể cả có SIZE_EXPAND) để đo chiều cao thật và kiểm tra cuộn đáy.
+static func _qa_measure_full_layout_rect(content: Control) -> Rect2:
+	var min_pos := Vector2(INF, INF)
+	var max_pos := Vector2(-INF, -INF)
+	var count := 0
+	for c in content.get_children():
+		var ctrl := c as Control
+		if ctrl != null and ctrl.visible and ctrl.size.x > 0.0 and ctrl.size.y > 0.0:
+			var r: Rect2 = ctrl.get_global_rect()
+			min_pos.x = minf(min_pos.x, r.position.x)
+			min_pos.y = minf(min_pos.y, r.position.y)
+			max_pos.x = maxf(max_pos.x, r.position.x + r.size.x)
+			max_pos.y = maxf(max_pos.y, r.position.y + r.size.y)
+			count += 1
+	if count == 0:
+		return Rect2()
+	return Rect2(min_pos, max_pos - min_pos)
+
+
+## Lấy chiều cao nội dung thật sau layout để quyết định tràn viewport.
+## Kết hợp chiều cao bao phủ của tất cả các con và combined_minimum_size của content.
+static func _qa_get_content_layout_height(content: Control) -> float:
+	var full_r := _qa_measure_full_layout_rect(content)
+	return maxf(full_r.size.y, content.get_combined_minimum_size().y)
+
+
+## Phát hiện lỗi con trực tiếp dùng SIZE_EXPAND ngang khiến bố cục bị kéo giãn lệch tâm hoặc tràn ngoài cửa sổ cuộn.
+static func _qa_detect_child_size_expand(scroll: ScrollContainer, content: Control, visual_r: Rect2, full_r: Rect2) -> bool:
+	# 1. Visual rect rỗng do mọi con đều mang cờ SIZE_EXPAND dọc
+	if visual_r.size.x <= 0.0:
+		return true
+
+	# 2. Kiểm tra hình học: content hoặc con trực tiếp giãn ngang vượt cửa sổ scroll
+	if scroll != null:
+		var scroll_r := scroll.get_global_rect()
+		var content_r := content.get_global_rect()
+		if content_r.position.x < scroll_r.position.x - 0.5 or (content_r.position.x + content_r.size.x) > (scroll_r.position.x + scroll_r.size.x + 0.5):
+			return true
+		for child in content.get_children():
+			var ctrl := child as Control
+			if ctrl != null and ctrl.visible:
+				var cr := ctrl.get_global_rect()
+				if cr.position.x < scroll_r.position.x - 0.5 or (cr.position.x + cr.size.x) > (scroll_r.position.x + scroll_r.size.x + 0.5):
+					return true
+
+	# 3. Kiểm tra hình học: sự lệch tâm ngang đáng kể giữa visual cluster và full layout bounds (> 2 px)
+	var has_expand_child := false
+	for child in content.get_children():
+		var ctrl := child as Control
+		if ctrl != null and ctrl.visible:
+			if (ctrl.size_flags_horizontal & Control.SIZE_EXPAND) != 0:
+				has_expand_child = true
+				break
+
+	if has_expand_child and full_r.size.x > 0.0 and visual_r.size.x > 0.0:
+		var visual_center_x := visual_r.position.x + visual_r.size.x / 2.0
+		var full_center_x := full_r.position.x + full_r.size.x / 2.0
+		if absf(visual_center_x - full_center_x) > 2.0:
+			return true
+
+	# 4. Fallback sang cờ hiệu khi hình học không nói được lời gì:
+	# Con trực tiếp của ScrollContainer (chính là content) mang SIZE_EXPAND ngang nhưng thiếu SIZE_FILL
+	if (content.size_flags_horizontal & Control.SIZE_EXPAND) != 0 and (content.size_flags_horizontal & Control.SIZE_FILL) == 0:
+		return true
+
+	for child in content.get_children():
+		var ctrl := child as Control
+		if ctrl != null and ctrl.visible and ctrl.size.x > 0.0 and ctrl.size.y > 0.0:
+			var sf := ctrl.size_flags_horizontal
+			if (sf & Control.SIZE_EXPAND) != 0 and (sf & Control.SIZE_FILL) == 0:
+				return true
+
+	return false
+
+
 ## Touch controls and mobile support assertions.
 func qa_touch() -> Dictionary:
 	# -------------------------------------------------- row 1: choke_returns_to_menu_ok
@@ -1592,21 +1742,94 @@ func qa_touch() -> Dictionary:
 		var world_scene_res: PackedScene = load("res://scenes/world/World.tscn")
 		var w_inst: Node = world_scene_res.instantiate() if world_scene_res != null else null
 		var world_hud_ok := false
+		var ui_scale_node: Node = get_node_or_null("/root/UiScale")
 		if w_inst != null:
 			w_inst.set("transition_scenes", false)
 			get_tree().root.add_child(w_inst)
 			get_tree().current_scene = w_inst
 			if touch_node.has_method("update_visibility"):
 				touch_node.update_visibility()
+
+			# 1. Desktop Profile (1280x720, unscaled / factor = 1.0)
+			get_tree().root.size = Vector2i(1280, 720)
+			if ui_scale_node != null and ui_scale_node.has_method("update_scale"):
+				ui_scale_node.update_scale()
 			await get_tree().process_frame
+			await get_tree().process_frame
+
 			var prompt_node: Control = w_inst.get("_prompt") as Control
-			if prompt_node != null:
-				var prompt_rect: Rect2 = prompt_node.get_global_rect()
-				var pad_rect: Rect2 = touch_node.get_pad_rect()
-				var pad_valid := pad_rect.size.x >= 200.0 and pad_rect.size.y >= 200.0
-				var prompt_valid := prompt_rect.size.x > 0.0 and prompt_rect.size.y > 0.0
-				var no_overlap := not prompt_rect.intersects(pad_rect)
-				world_hud_ok = pad_valid and prompt_valid and no_overlap
+			var prompt_rect_desk: Rect2 = prompt_node.get_global_rect() if prompt_node != null else Rect2()
+			var pad_rect_desk: Rect2 = touch_node.get_pad_rect()
+			var pad_valid_desk: bool = pad_rect_desk.size.x >= 200.0 and pad_rect_desk.size.y >= 200.0
+			var prompt_valid_desk: bool = prompt_rect_desk.size.x > 0.0 and prompt_rect_desk.size.y > 0.0
+			var no_overlap_desk: bool = not prompt_rect_desk.intersects(pad_rect_desk)
+
+			if not pad_valid_desk:
+				failed_drills.append("WorldHUD:desk_pad_invalid(%.1f<200)" % pad_rect_desk.size.x)
+			if not prompt_valid_desk:
+				failed_drills.append("WorldHUD:desk_prompt_invalid")
+			if not no_overlap_desk:
+				failed_drills.append("WorldHUD:desk_overlap")
+
+			# 2. Mobile Profile (Pixel 7: window 412x915, content_scale_size=1280x720, scale_factor ~3.495)
+			get_tree().root.size = Vector2i(412, 915)
+			if ui_scale_node != null and ui_scale_node.has_method("update_scale"):
+				ui_scale_node.update_scale()
+			await get_tree().process_frame
+			await get_tree().process_frame
+
+			var prompt_rect_mob: Rect2 = prompt_node.get_global_rect() if prompt_node != null else Rect2()
+			var pad_rect_mob: Rect2 = touch_node.get_pad_rect()
+			var mob_vw: float = get_tree().root.get_visible_rect().size.x
+			var pad_valid_mob: bool = pad_rect_mob.size.x >= 200.0 and pad_rect_mob.size.y >= 200.0
+			var prompt_valid_mob: bool = prompt_rect_mob.size.x > 0.0 and prompt_rect_mob.size.y > 0.0
+			var no_overlap_mob: bool = not prompt_rect_mob.intersects(pad_rect_mob)
+			var pad_ratio_mob: bool = (pad_rect_mob.size.x / mob_vw <= 0.57) if mob_vw > 0.0 else false
+
+			if not pad_valid_mob:
+				failed_drills.append("WorldHUD:mob_pad_invalid(%.1f<200)" % pad_rect_mob.size.x)
+			if not prompt_valid_mob:
+				failed_drills.append("WorldHUD:mob_prompt_invalid")
+			if not no_overlap_mob:
+				failed_drills.append("WorldHUD:mob_overlap")
+			if not pad_ratio_mob:
+				failed_drills.append("WorldHUD:mob_pad_ratio_exceeded(%.4f>0.57)" % (pad_rect_mob.size.x / mob_vw))
+
+			# 3. Floor Profile (css_w <= 400 e.g. 400x800, factor touches cap 3.6, visible width = 355.5556)
+			# Real entry point: root.size triggers UiScale calculation, never forcing content_scale_factor directly.
+			get_tree().root.size = Vector2i(400, 800)
+			if ui_scale_node != null and ui_scale_node.has_method("update_scale"):
+				ui_scale_node.update_scale()
+			await get_tree().process_frame
+			await get_tree().process_frame
+
+			var prompt_rect_floor: Rect2 = prompt_node.get_global_rect() if prompt_node != null else Rect2()
+			var pad_rect_floor: Rect2 = touch_node.get_pad_rect()
+			var floor_vw: float = get_tree().root.get_visible_rect().size.x
+			var pad_valid_floor: bool = pad_rect_floor.size.x >= 200.0 and pad_rect_floor.size.y >= 200.0
+			var prompt_valid_floor: bool = prompt_rect_floor.size.x > 0.0 and prompt_rect_floor.size.y > 0.0
+			var no_overlap_floor: bool = not prompt_rect_floor.intersects(pad_rect_floor)
+			var pad_ratio_floor: bool = (pad_rect_floor.size.x / floor_vw <= 0.57) if floor_vw > 0.0 else false
+
+			if not pad_valid_floor:
+				failed_drills.append("WorldHUD:floor_pad_invalid(%.1f<200)" % pad_rect_floor.size.x)
+			if not prompt_valid_floor:
+				failed_drills.append("WorldHUD:floor_prompt_invalid")
+			if not no_overlap_floor:
+				failed_drills.append("WorldHUD:floor_overlap")
+			if not pad_ratio_floor:
+				failed_drills.append("WorldHUD:floor_pad_ratio_exceeded(%.4f>0.57)" % (pad_rect_floor.size.x / floor_vw))
+
+			# 4. Restore Desktop Profile for subsequent probe tests
+			get_tree().root.size = Vector2i(1280, 720)
+			if ui_scale_node != null and ui_scale_node.has_method("update_scale"):
+				ui_scale_node.update_scale()
+			await get_tree().process_frame
+			await get_tree().process_frame
+
+			world_hud_ok = (pad_valid_desk and prompt_valid_desk and no_overlap_desk
+				and pad_valid_mob and prompt_valid_mob and no_overlap_mob and pad_ratio_mob
+				and pad_valid_floor and prompt_valid_floor and no_overlap_floor and pad_ratio_floor)
 			w_inst.queue_free()
 		get_tree().current_scene = orig_scene
 
@@ -1642,6 +1865,13 @@ func qa_touch() -> Dictionary:
 							or btn.custom_minimum_size.y < DesignTokens.MIN_TOUCH_SIZE.y:
 						failed_drills.append("%s:%s" % [drill_name, btn.name])
 						break
+			var line_edit_expected_drills: Array[String] = ["DrillHost", "VocabRecall", "Table", "Memory"]
+			var line_edits := _qa_collect_line_edits(inst)
+			if line_edit_expected_drills.has(drill_name) and line_edits.is_empty():
+				failed_drills.append("%s:missing_line_edit" % drill_name)
+			for le in line_edits:
+				if le.custom_minimum_size.y < 48.0:
+					failed_drills.append("%s:%s:y=%.0f<48" % [drill_name, le.name, le.custom_minimum_size.y])
 			inst.queue_free()
 
 		# The TouchControls layer is itself a button surface (E + Menu), so it is
@@ -1664,8 +1894,272 @@ func qa_touch() -> Dictionary:
 		if touch_node.has_method("update_visibility"):
 			touch_node.update_visibility()
 
+	# -------------------------------------------------- row 6: margin_responsive_ok
+	# Responsive horizontal margin assertions measured on live scenes:
+	# Both viewports (1280x720 desktop and 366x813 mobile) must match
+	# DesignTokens.get_responsive_horizontal_margin across all 9 screens using MarginContainer.
+	var ui_scale_node: Node = get_node_or_null("/root/UiScale")
+	var failed_margins: Array[String] = []
+	var margin_scene_paths: Dictionary = {
+		"DrillHost": "res://scenes/drills/DrillHost.tscn",
+		"FormChoice": "res://scenes/drills/FormChoice.tscn",
+		"WordOrder": "res://scenes/drills/WordOrder.tscn",
+		"VocabRecall": "res://scenes/drills/VocabRecall.tscn",
+		"VocabMatch": "res://scenes/drills/VocabMatch.tscn",
+		"Memory": "res://scenes/drills/MemoryDrill.tscn",
+		"Table": "res://scenes/drills/TableDrill.tscn",
+		"Journal": "res://scenes/ui/Journal.tscn",
+		"MainMenu": "res://scenes/ui/MainMenu.tscn",
+	}
 
-	var ok := choke_returns_to_menu_ok and pref_persist_ok and pad_actions_ok and interact_pulse_ok and visibility_matrix_ok and renderer_ok and hud_layout_ok
+	var m_wrapper := Control.new()
+	add_child(m_wrapper)
+
+	var margin_viewports: Array[Dictionary] = [
+		{"name": "desk", "size": Vector2i(1280, 720), "expected": DesignTokens.get_responsive_horizontal_margin(1280.0)},
+		{"name": "mobile", "size": Vector2i(366, 813), "expected": DesignTokens.get_responsive_horizontal_margin(366.0)},
+	]
+
+	for vp in margin_viewports:
+		var vp_size: Vector2i = vp["size"]
+		var vp_expected: int = vp["expected"]
+		var vp_name: String = vp["name"]
+
+		get_tree().root.size = vp_size
+		if ui_scale_node != null and ui_scale_node.has_method("update_scale"):
+			ui_scale_node.update_scale()
+		m_wrapper.size = Vector2(vp_size.x, vp_size.y)
+		await get_tree().process_frame
+		await get_tree().process_frame
+
+		for sc_name in margin_scene_paths:
+			var p_res: PackedScene = load(margin_scene_paths[sc_name])
+			if p_res == null:
+				failed_margins.append("%s:%s_load_failed" % [sc_name, vp_name])
+				continue
+			var inst: Control = p_res.instantiate()
+			if "lesson_number" in inst:
+				inst.set("lesson_number", 1)
+			m_wrapper.add_child(inst)
+			inst.set_anchors_preset(Control.PRESET_FULL_RECT)
+			for _f in range(3):
+				await get_tree().process_frame
+
+			var mc := _qa_find_margin_container(inst)
+			if mc == null:
+				failed_margins.append("%s:%s_no_margin_container" % [sc_name, vp_name])
+			else:
+				var m_left := mc.get_theme_constant("margin_left")
+				var m_right := mc.get_theme_constant("margin_right")
+				var sc := _qa_find_scroll_container(inst)
+				var v_bar_w := 0
+				if sc != null and sc.get_parent() == mc:
+					var v_bar := sc.get_v_scroll_bar()
+					if v_bar != null and v_bar.is_visible():
+						v_bar_w = roundi(v_bar.size.x)
+				var expected_left := vp_expected + v_bar_w
+				if m_left != expected_left:
+					failed_margins.append("%s:%s_margin_left(%d!=%d)" % [sc_name, vp_name, m_left, expected_left])
+				elif m_right != vp_expected:
+					failed_margins.append("%s:%s_margin_right(%d!=%d)" % [sc_name, vp_name, m_right, vp_expected])
+			inst.queue_free()
+			await get_tree().process_frame
+
+	m_wrapper.queue_free()
+
+	# Restore Desktop Profile
+	get_tree().root.size = Vector2i(1280, 720)
+	if ui_scale_node != null and ui_scale_node.has_method("update_scale"):
+		ui_scale_node.update_scale()
+	await get_tree().process_frame
+	await get_tree().process_frame
+
+	var margin_1280 := DesignTokens.get_responsive_horizontal_margin(1280.0)
+	var margin_366 := DesignTokens.get_responsive_horizontal_margin(366.0)
+	var margin_responsive_ok := (margin_1280 >= 50 and margin_366 <= 20) and failed_margins.is_empty()
+
+	# D-pad proportion assertion:
+	# D-pad must not exceed 57% of viewport width (tested at 366 mobile viewport and 355.5556 floor)
+	var dpad_ratio_ok := false
+	if touch_node != null:
+		var dpad_w_366: float = touch_node.get_pad_width(366.0) if touch_node.has_method("get_pad_width") else touch_node.PAD_SIZE.x
+		var dpad_ratio := dpad_w_366 / 366.0
+		var dpad_w_floor: float = touch_node.get_pad_width(355.5556) if touch_node.has_method("get_pad_width") else touch_node.PAD_SIZE.x
+		var dpad_floor_ratio := dpad_w_floor / 355.5556
+		dpad_ratio_ok = (dpad_ratio <= 0.57) and (dpad_floor_ratio <= 0.57)
+
+	# -------------------------------------------------- row 8 & 9: centering & scroll
+	# Center content (<= 2px diff on both axes) and scroll on overflow (low viewport height).
+	var failed_centering: Array[String] = []
+	var failed_scroll: Array[String] = []
+
+	var root_wrapper := Control.new()
+	add_child(root_wrapper)
+
+	var center_scroll_targets: Dictionary = {
+		"DrillHost": "res://scenes/drills/DrillHost.tscn",
+		"FormChoice": "res://scenes/drills/FormChoice.tscn",
+		"WordOrder": "res://scenes/drills/WordOrder.tscn",
+		"VocabRecall": "res://scenes/drills/VocabRecall.tscn",
+		"VocabMatch": "res://scenes/drills/VocabMatch.tscn",
+		"Memory": "res://scenes/drills/MemoryDrill.tscn",
+		"Table": "res://scenes/drills/TableDrill.tscn",
+		"MainMenu": "res://scenes/ui/MainMenu.tscn",
+	}
+
+	# 1. Centering test at Desktop (1280x720)
+	root_wrapper.size = Vector2(1280, 720)
+	for sc_name in center_scroll_targets:
+		var sc_res: PackedScene = load(center_scroll_targets[sc_name])
+		if sc_res == null:
+			failed_centering.append("%s:load_failed" % sc_name)
+			continue
+		var inst: Control = sc_res.instantiate()
+		if "lesson_number" in inst:
+			inst.set("lesson_number", 1)
+		root_wrapper.add_child(inst)
+		inst.set_anchors_preset(Control.PRESET_FULL_RECT)
+		for _f in range(3):
+			await get_tree().process_frame
+
+		var content := _qa_find_main_content(inst)
+		if content == null:
+			failed_centering.append("%s:no_content_node" % sc_name)
+		else:
+			var r := _qa_measure_visual_rect(content)
+			var actual_center := r.position + r.size / 2.0
+			var vp_center := root_wrapper.size / 2.0
+			var diff := actual_center - vp_center
+			if absf(diff.x) > 2.0 or absf(diff.y) > 2.0:
+				failed_centering.append("%s:desk_diff(%.1f,%.1f)" % [sc_name, diff.x, diff.y])
+		inst.queue_free()
+		await get_tree().process_frame
+
+	# 2. Centering & horizontal boundary test at Mobile (366x813)
+	root_wrapper.size = Vector2(366, 813)
+	for sc_name in center_scroll_targets:
+		var sc_res: PackedScene = load(center_scroll_targets[sc_name])
+		if sc_res == null:
+			continue
+		var inst: Control = sc_res.instantiate()
+		if "lesson_number" in inst:
+			inst.set("lesson_number", 1)
+		root_wrapper.add_child(inst)
+		inst.set_anchors_preset(Control.PRESET_FULL_RECT)
+		for _f in range(3):
+			await get_tree().process_frame
+
+		var content := _qa_find_main_content(inst)
+		if content != null:
+			var r := _qa_measure_visual_rect(content)
+			var actual_center := r.position + r.size / 2.0
+			var vp_center := root_wrapper.size / 2.0
+			var diff := actual_center - vp_center
+			if absf(diff.x) > 2.0 or absf(diff.y) > 2.0:
+				failed_centering.append("%s:mobile_diff(%.1f,%.1f)" % [sc_name, diff.x, diff.y])
+			var full_r := _qa_measure_full_layout_rect(content)
+			if full_r.position.x < -0.5 or (full_r.position.x + full_r.size.x) > root_wrapper.size.x + 0.5:
+				failed_centering.append("%s:mobile_overflow[%.1f,%.1f]" % [sc_name, full_r.position.x, full_r.position.x + full_r.size.x])
+		inst.queue_free()
+		await get_tree().process_frame
+
+	# 3. Scroll on overflow test at Simulated Low Viewport (366x300)
+	root_wrapper.size = Vector2(366, 300)
+	for sc_name in center_scroll_targets:
+		var sc_res: PackedScene = load(center_scroll_targets[sc_name])
+		if sc_res == null:
+			continue
+		var inst: Control = sc_res.instantiate()
+		if "lesson_number" in inst:
+			inst.set("lesson_number", 1)
+		root_wrapper.add_child(inst)
+		inst.set_anchors_preset(Control.PRESET_FULL_RECT)
+		for _f in range(3):
+			await get_tree().process_frame
+
+		var scroll := _qa_find_scroll_container(inst)
+		var content := _qa_find_main_content(inst)
+		if content == null:
+			failed_centering.append("%s:no_content_node" % sc_name)
+			inst.queue_free()
+			await get_tree().process_frame
+			continue
+
+		var vp_center := root_wrapper.size / 2.0
+		var available_h: float = scroll.size.y if scroll != null else root_wrapper.size.y
+		var content_h := _qa_get_content_layout_height(content)
+		var is_overflow := (content_h > available_h)
+
+		if not is_overflow:
+			# --- NHÁNH 1: Nội dung vừa viewport ---
+			# Tâm lệch cả X và Y <= 2.0 px
+			var r := _qa_measure_visual_rect(content)
+			var full_center := r.position + r.size / 2.0
+			var diff := full_center - vp_center
+			if absf(diff.x) > 2.0 or absf(diff.y) > 2.0:
+				failed_centering.append("%s:low_vp_diff(%.1f,%.1f)" % [sc_name, diff.x, diff.y])
+			var full_r := _qa_measure_full_layout_rect(content)
+			if full_r.position.x < -0.5 or (full_r.position.x + full_r.size.x) > root_wrapper.size.x + 0.5:
+				failed_centering.append("%s:low_vp_overflow[%.1f,%.1f]" % [sc_name, full_r.position.x, full_r.position.x + full_r.size.x])
+		else:
+			# --- NHÁNH 2: Nội dung tràn viewport ---
+			# Trục Y: coi như đạt về căn giữa dọc, KHÔNG assert trục Y của nội dung.
+			# 1. Assert cửa sổ scroll không lệch ngang (<= 2.0 px)
+			if scroll == null:
+				failed_scroll.append("%s:no_scroll_container" % sc_name)
+			else:
+				var v_bar := scroll.get_v_scroll_bar()
+				var v_bar_w: float = v_bar.size.x if (v_bar != null and v_bar.is_visible()) else 0.0
+				var scroll_rect: Rect2 = scroll.get_global_rect()
+				var client_w: float = scroll_rect.size.x - v_bar_w
+				var scroll_client_center_x: float = scroll_rect.position.x + client_w / 2.0
+				var scroll_diff_x: float = scroll_client_center_x - vp_center.x
+				if absf(scroll_diff_x) > 2.0:
+					failed_centering.append("%s:scroll_window_diff_x(%.1f)" % [sc_name, scroll_diff_x])
+				if scroll_rect.position.x < -0.5 or (scroll_rect.position.x + scroll_rect.size.x) > root_wrapper.size.x + 0.5:
+					failed_centering.append("%s:scroll_window_overflow[%.1f,%.1f]" % [sc_name, scroll_rect.position.x, scroll_rect.position.x + scroll_rect.size.x])
+				# Cả nội dung bên trong scroll window cũng không lệch ngang và không tràn ngang
+				var visual_r := _qa_measure_visual_rect(content)
+				var full_r := _qa_measure_full_layout_rect(content)
+				if _qa_detect_child_size_expand(scroll, content, visual_r, full_r):
+					failed_centering.append("%s:child_size_expand" % sc_name)
+				else:
+					var content_diff_x: float = (visual_r.position.x + visual_r.size.x / 2.0) - vp_center.x
+					if absf(content_diff_x) > 2.0:
+						failed_centering.append("%s:content_diff_x(%.1f)" % [sc_name, content_diff_x])
+				if full_r.position.x < -0.5 or (full_r.position.x + full_r.size.x) > root_wrapper.size.x + 0.5:
+					failed_centering.append("%s:low_vp_overflow[%.1f,%.1f]" % [sc_name, full_r.position.x, full_r.position.x + full_r.size.x])
+
+				# 2. Assert nội dung cuộn tới đáy được
+				if scroll.vertical_scroll_mode == ScrollContainer.SCROLL_MODE_DISABLED:
+					failed_scroll.append("%s:v_scroll_disabled" % sc_name)
+				elif v_bar == null or v_bar.max_value <= scroll.size.y:
+					failed_scroll.append("%s:cannot_scroll_to_bottom" % sc_name)
+				else:
+					var max_scroll: float = v_bar.max_value - v_bar.page
+					if max_scroll <= 0.0:
+						failed_scroll.append("%s:cannot_scroll_to_bottom" % sc_name)
+					else:
+						# Kiểm tra cuộn thực sự xuống đáy
+						scroll.scroll_vertical = int(max_scroll)
+						await get_tree().process_frame
+						var bottom_r := _qa_measure_full_layout_rect(content)
+						var bottom_edge: float = bottom_r.position.y + bottom_r.size.y
+						var scroll_bottom: float = scroll_rect.position.y + scroll_rect.size.y
+						if bottom_edge > scroll_bottom + 0.5:
+							failed_scroll.append("%s:bottom_not_reached(%.1f>%.1f)" % [sc_name, bottom_edge, scroll_bottom])
+						scroll.scroll_vertical = 0
+						await get_tree().process_frame
+		inst.queue_free()
+		await get_tree().process_frame
+
+	root_wrapper.queue_free()
+	await get_tree().process_frame
+
+	var center_alignment_ok := failed_centering.is_empty()
+	var scroll_on_overflow_ok := failed_scroll.is_empty()
+
+	var ok := choke_returns_to_menu_ok and pref_persist_ok and pad_actions_ok and interact_pulse_ok and visibility_matrix_ok and renderer_ok and hud_layout_ok and margin_responsive_ok and dpad_ratio_ok and center_alignment_ok and scroll_on_overflow_ok
 	return {
 		"choke_returns_to_menu_ok": choke_returns_to_menu_ok,
 		"pref_persist_ok": pref_persist_ok,
@@ -1674,7 +2168,16 @@ func qa_touch() -> Dictionary:
 		"visibility_matrix_ok": visibility_matrix_ok,
 		"renderer_ok": renderer_ok,
 		"hud_layout_ok": hud_layout_ok,
+		"margin_responsive_ok": margin_responsive_ok,
+		"margin_1280": margin_1280,
+		"margin_366": margin_366,
+		"failed_margins": failed_margins,
+		"dpad_ratio_ok": dpad_ratio_ok,
 		"failed_drills": failed_drills,
+		"center_alignment_ok": center_alignment_ok,
+		"failed_centering": failed_centering,
+		"scroll_on_overflow_ok": scroll_on_overflow_ok,
+		"failed_scroll": failed_scroll,
 		"ok": ok,
 	}
 

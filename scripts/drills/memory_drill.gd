@@ -42,6 +42,34 @@ var _feedback: Label
 var _progress: Label
 var _check: Button
 var _next: Button
+var _margin: MarginContainer
+var _scroll: ScrollContainer
+var _col: VBoxContainer
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_RESIZED:
+		_update_responsive_margins()
+
+
+func _update_responsive_margins() -> void:
+	if _margin == null or not is_inside_tree():
+		return
+	var vp_w := size.x if size.x > 0 else get_viewport_rect().size.x
+	var h_margin := DesignTokens.get_responsive_horizontal_margin(vp_w)
+	var v_margin := roundi(h_margin * 48.0 / 64.0)
+	var v_bar_w := 0
+	if _scroll != null:
+		var v_bar := _scroll.get_v_scroll_bar()
+		if v_bar != null and v_bar.is_visible():
+			v_bar_w = roundi(v_bar.size.x)
+	_margin.add_theme_constant_override("margin_left", h_margin + v_bar_w)
+	_margin.add_theme_constant_override("margin_right", h_margin)
+	_margin.add_theme_constant_override("margin_top", v_margin)
+	_margin.add_theme_constant_override("margin_bottom", v_margin)
+	if _col != null:
+		var col_sep := 12 if vp_w <= 400.0 else 16
+		_col.add_theme_constant_override("separation", col_sep)
 
 
 func _ready() -> void:
@@ -60,17 +88,37 @@ func _build_ui() -> void:
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 
-	var margin := MarginContainer.new()
-	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
-	for side in ["left", "right"]:
-		margin.add_theme_constant_override("margin_" + side, 64)
-	for side in ["top", "bottom"]:
-		margin.add_theme_constant_override("margin_" + side, 48)
-	add_child(margin)
+	_margin = MarginContainer.new()
+	_margin.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var vp_w := size.x if size.x > 0 else (get_viewport_rect().size.x if is_inside_tree() else -1.0)
+	var h_margin := DesignTokens.get_responsive_horizontal_margin(vp_w)
+	var v_margin := roundi(h_margin * 48.0 / 64.0)
+	_margin.add_theme_constant_override("margin_left", h_margin)
+	_margin.add_theme_constant_override("margin_right", h_margin)
+	_margin.add_theme_constant_override("margin_top", v_margin)
+	_margin.add_theme_constant_override("margin_bottom", v_margin)
+	add_child(_margin)
 
-	var col := VBoxContainer.new()
-	col.add_theme_constant_override("separation", 16)
-	margin.add_child(col)
+	_scroll = ScrollContainer.new()
+	_scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_margin.add_child(_scroll)
+
+	var v_bar := _scroll.get_v_scroll_bar()
+	if v_bar != null:
+		v_bar.visibility_changed.connect(_update_responsive_margins)
+
+	_col = VBoxContainer.new()
+	_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_col.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_col.alignment = BoxContainer.ALIGNMENT_CENTER
+	var col_sep := 12 if vp_w <= 400.0 else 16
+	_col.add_theme_constant_override("separation", col_sep)
+	_scroll.add_child(_col)
+
+	var col := _col
 
 	_title = Label.new()
 	_title.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_DISPLAY))
@@ -98,6 +146,8 @@ func _build_ui() -> void:
 	col.add_child(_display)
 
 	_input = LineEdit.new()
+	_input.name = "Input"
+	_input.custom_minimum_size = Vector2(0, 48)
 	_input.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_PALI))
 	_input.add_theme_font_size_override("font_size", 22)
 	_input.add_theme_color_override("font_color", DesignTokens.get_color("ink"))
@@ -110,8 +160,12 @@ func _build_ui() -> void:
 	_input.text_changed.connect(func(t: String): _publish_ime_text(t))
 	col.add_child(_input)
 
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
+	var row := HFlowContainer.new()
+	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.alignment = FlowContainer.ALIGNMENT_CENTER
+	row.last_wrap_alignment = FlowContainer.LAST_WRAP_ALIGNMENT_CENTER
+	row.add_theme_constant_override("h_separation", 12)
+	row.add_theme_constant_override("v_separation", 8)
 	col.add_child(row)
 
 	_check = Button.new()

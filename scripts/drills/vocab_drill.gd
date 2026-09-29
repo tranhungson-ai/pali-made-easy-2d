@@ -43,6 +43,47 @@ var _pairs_left := 0
 var _feedback: Label
 var _progress: Label
 var _title: Label
+var _margin: MarginContainer
+var _scroll: ScrollContainer
+var _col: VBoxContainer
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_RESIZED:
+		_update_responsive_margins()
+
+
+func _update_responsive_margins() -> void:
+	if _margin == null or not is_inside_tree():
+		return
+	var vp_w := size.x if size.x > 0 else get_viewport_rect().size.x
+	var h_margin := DesignTokens.get_responsive_horizontal_margin(vp_w)
+	var v_margin := roundi(h_margin * 48.0 / 64.0)
+	var v_bar_w := 0
+	if _scroll != null:
+		var v_bar := _scroll.get_v_scroll_bar()
+		if v_bar != null and v_bar.is_visible():
+			v_bar_w = roundi(v_bar.size.x)
+	_margin.add_theme_constant_override("margin_left", h_margin + v_bar_w)
+	_margin.add_theme_constant_override("margin_right", h_margin)
+	_margin.add_theme_constant_override("margin_top", v_margin)
+	_margin.add_theme_constant_override("margin_bottom", v_margin)
+	if _col != null:
+		var col_sep := 12 if vp_w <= 400.0 else 16
+		_col.add_theme_constant_override("separation", col_sep)
+	if _match_box != null:
+		var match_sep := 6 if vp_w <= 400.0 else clampi(roundi(h_margin * 20.0 / 58.0), 6, 40)
+		_match_box.add_theme_constant_override("separation", match_sep)
+		var pad_lr: float = 8.0 if vp_w <= 400.0 else 16.0
+		var all_match_btns: Array[Button] = []
+		all_match_btns.append_array(_left_buttons)
+		all_match_btns.append_array(_right_buttons)
+		for b in all_match_btns:
+			for state in ["normal", "hover", "pressed", "focus", "disabled"]:
+				var sb := DesignTokens.get_button_stylebox(state)
+				sb.content_margin_left = pad_lr
+				sb.content_margin_right = pad_lr
+				b.add_theme_stylebox_override(state, sb)
 
 
 func _ready() -> void:
@@ -82,17 +123,37 @@ func _build_ui() -> void:
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 
-	var margin := MarginContainer.new()
-	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
-	for side in ["left", "right"]:
-		margin.add_theme_constant_override("margin_" + side, 64)
-	for side in ["top", "bottom"]:
-		margin.add_theme_constant_override("margin_" + side, 48)
-	add_child(margin)
+	_margin = MarginContainer.new()
+	_margin.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var vp_w := size.x if size.x > 0 else (get_viewport_rect().size.x if is_inside_tree() else -1.0)
+	var h_margin := DesignTokens.get_responsive_horizontal_margin(vp_w)
+	var v_margin := roundi(h_margin * 48.0 / 64.0)
+	_margin.add_theme_constant_override("margin_left", h_margin)
+	_margin.add_theme_constant_override("margin_right", h_margin)
+	_margin.add_theme_constant_override("margin_top", v_margin)
+	_margin.add_theme_constant_override("margin_bottom", v_margin)
+	add_child(_margin)
 
-	var col := VBoxContainer.new()
-	col.add_theme_constant_override("separation", 16)
-	margin.add_child(col)
+	_scroll = ScrollContainer.new()
+	_scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_margin.add_child(_scroll)
+
+	var v_bar := _scroll.get_v_scroll_bar()
+	if v_bar != null:
+		v_bar.visibility_changed.connect(_update_responsive_margins)
+
+	_col = VBoxContainer.new()
+	_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_col.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_col.alignment = BoxContainer.ALIGNMENT_CENTER
+	var col_sep := 12 if vp_w <= 400.0 else 16
+	_col.add_theme_constant_override("separation", col_sep)
+	_scroll.add_child(_col)
+
+	var col := _col
 
 	_title = Label.new()
 	_title.text = ("Từ vựng - nối cặp" if mode == "match" else "Từ vựng - nhớ lại") \
@@ -100,21 +161,26 @@ func _build_ui() -> void:
 	_title.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_DISPLAY))
 	_title.add_theme_font_size_override("font_size", 26)
 	_title.add_theme_color_override("font_color", DesignTokens.get_color("ink"))
+	_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(_title)
 
 	_progress = Label.new()
 	_progress.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_UI))
 	_progress.add_theme_font_size_override("font_size", 15)
 	_progress.add_theme_color_override("font_color", DesignTokens.get_color("ink_soft"))
+	_progress.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(_progress)
 
 	_prompt = Label.new()
 	_prompt.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_PALI))
 	_prompt.add_theme_font_size_override("font_size", 28)
 	_prompt.add_theme_color_override("font_color", DesignTokens.get_color("ink"))
+	_prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(_prompt)
 
 	_input = LineEdit.new()
+	_input.name = "Input"
+	_input.custom_minimum_size = Vector2(0, 48)
 	_input.add_theme_font_override("font", DesignTokens.get_font(DesignTokens.ROLE_PALI))
 	_input.add_theme_font_size_override("font_size", 22)
 	_input.add_theme_color_override("font_color", DesignTokens.get_color("ink"))
@@ -127,11 +193,18 @@ func _build_ui() -> void:
 	col.add_child(_input)
 
 	_match_box = HBoxContainer.new()
-	_match_box.add_theme_constant_override("separation", 80)
+	var match_sep := clampi(roundi(h_margin * 20.0 / 58.0), 6, 40)
+	_match_box.add_theme_constant_override("separation", match_sep)
+	_match_box.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_match_box.alignment = BoxContainer.ALIGNMENT_CENTER
 	col.add_child(_match_box)
 
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
+	var row := HFlowContainer.new()
+	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.alignment = FlowContainer.ALIGNMENT_CENTER
+	row.last_wrap_alignment = FlowContainer.LAST_WRAP_ALIGNMENT_CENTER
+	row.add_theme_constant_override("h_separation", 12)
+	row.add_theme_constant_override("v_separation", 8)
 	col.add_child(row)
 
 	_check = Button.new()
@@ -280,6 +353,7 @@ func _start_match() -> void:
 		_right_buttons.append(b)
 
 	_refresh_progress()
+	_update_responsive_margins()
 
 
 func _on_left_pressed(b: Button) -> void:

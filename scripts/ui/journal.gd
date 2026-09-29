@@ -31,10 +31,12 @@ func _build_ui() -> void:
 
 	var margin := MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
-	for side in ["left", "right"]:
-		margin.add_theme_constant_override("margin_" + side, 56)
-	for side in ["top", "bottom"]:
-		margin.add_theme_constant_override("margin_" + side, 40)
+	var h_margin := DesignTokens.get_responsive_horizontal_margin()
+	var v_margin := roundi(h_margin * 40.0 / 56.0)
+	margin.add_theme_constant_override("margin_left", h_margin)
+	margin.add_theme_constant_override("margin_right", h_margin)
+	margin.add_theme_constant_override("margin_top", v_margin)
+	margin.add_theme_constant_override("margin_bottom", v_margin)
 	add_child(margin)
 
 	var col := VBoxContainer.new()

@@ -449,6 +449,37 @@ UI 100% tiếng Việt. Repo: `D:\Project\Godot-Game` (git `main`, private GitHu
      `input` delete không kèm `beforeinput` và keystroke đó **đang bị bỏ rơi** — lúc
      đó phải đổi thiết kế bridge chứ **không** sửa counter, vì counter đã được chứng
      minh đúng. Không có instrument nào trong repo thay được manual check này.
+19. **UI scale đọc được trên điện thoại (ADR 0005, nhánh `dely/mobile-ui-scale`):**
+   chữ và vùng chạm scale theo bề rộng CSS, desktop giữ nguyên.
+   - **Phán của chủ dự án, giữ nguyên trong code:** `CAP = 3.6` không đổi. Vì
+     `css_per_logic = factor × css_w / 1280`, ngưỡng 44 CSS px chỉ đạt được khi
+     `css_w ≥ 327` (ở `css_w = 320` đo được **43.2**, thấp hơn 1.8%) và chữ ~18 CSS px
+     chỉ đạt khi `css_w ≥ 400` (ở `css_w = 320` là **14.4**, vẫn gấp 2.8× baseline
+     5.1). ADR 0005 mục 3 và Consequences phát biểu đúng ba số này thay vì một
+     ngưỡng tròn.
+   - **Chín màn dùng margin responsive** từ một helper
+     (`DesignTokens.get_responsive_horizontal_margin`, 58 px ở 1280, 18 px ở 366).
+     Assertion `margin_responsive_ok` đo **node `MarginContainer` thật** trên từng
+     scene ở cả hai viewport và so **bằng** với helper — không dùng ngưỡng `≤20 / ≥50`.
+     `MainMenu` là màn thứ chín, thêm ở task 8.
+   - **Bẫy `MarginContainer`:** nó ghi đè `offset_left` của con mỗi lần layout, nên
+     bù scrollbar phải nằm ở `margin_left`, không phải `offset_left`. Nhánh bù đó
+     đo được `v_bar_w=0` ở cả 18 tổ hợp màn × viewport chuẩn; reviewer dựng thêm
+     viewport tổng hợp 366×300 để chứng minh nó chạy đúng khi `v_bar_w = 8`.
+   - **Bài học detector (xem §8):** lượt implementer đầu của task 8 đảo thứ tự
+     detector `_qa_detect_child_size_expand` theo yêu cầu "hình học trước, cờ hiệu
+     fallback" nhưng **xoá hẳn** vòng lặp kiểm con thay vì hạ xuống làm fallback →
+     false-green. Cùng một mutant chạy trên detector cũ đỏ, trên detector mới xanh.
+     Khắc phục ở `0d4c743`. **Bài học chung: yêu cầu "đảo thứ tự" phải kèm ràng buộc
+     "không xoá" — nếu không, cách rẻ nhất để làm xanh là xoá điều kiện.**
+   - **Giới hạn đã ghi, không giấu:** `desk_diff` / `mobile_diff` đo tâm khối chính
+     trên **cả trục y** với ngưỡng 2 px, nên thêm bất kỳ hàng con nào vào một
+     `VBoxContainer` (kể cả `Control` rỗng chỉ `SIZE_EXPAND` ngang, không nội dung)
+     làm dịch cụm 8 px theo chiều dọc và assertion đỏ. Đây là assertion **có sẵn từ
+     trước task 8**, task 8 không đụng tới; reviewer ghi nhận Minor, không mở
+     remediation. Ngoài ra chưa có profile `WebKit`/`iOS Safari`, chưa kiểm trên
+     thiết bị thật, và harness headless không render được ảnh — số geometry đo
+     được không thay cho cảm giác đọc thật.
 
 ## 4. Cấu trúc repo quan trọng
 
