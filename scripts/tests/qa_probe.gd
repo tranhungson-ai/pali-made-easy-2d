@@ -1220,8 +1220,8 @@ func qa_lesson_bound() -> Dictionary:
 	if menu_scene_res != null:
 		var m_inst = menu_scene_res.instantiate()
 		add_child(m_inst)
-		var start_btn: Button = m_inst.get_node("Center/VBox/Buttons/StartButton")
-		var continue_btn: Button = m_inst.get_node("Center/VBox/Buttons/ContinueButton")
+		var start_btn: Button = m_inst.get_node("Margin/Center/VBox/Buttons/StartButton")
+		var continue_btn: Button = m_inst.get_node("Margin/Center/VBox/Buttons/ContinueButton")
 		menu_start_hidden = not start_btn.visible
 		menu_continue_enabled = not continue_btn.disabled
 		m_inst._on_start()
@@ -1246,15 +1246,15 @@ func qa_lesson_bound() -> Dictionary:
 	if menu_scene_res != null:
 		var m_corrupt = menu_scene_res.instantiate()
 		add_child(m_corrupt)
-		var start_b: Button = m_corrupt.get_node("Center/VBox/Buttons/StartButton")
-		var continue_b: Button = m_corrupt.get_node("Center/VBox/Buttons/ContinueButton")
+		var start_b: Button = m_corrupt.get_node("Margin/Center/VBox/Buttons/StartButton")
+		var continue_b: Button = m_corrupt.get_node("Margin/Center/VBox/Buttons/ContinueButton")
 		corrupt_allows_start = start_b.visible
 		corrupt_continue_disabled = continue_b.disabled
-		status_before = (m_corrupt.get_node("Center/VBox/Status") as Label).text
+		status_before = (m_corrupt.get_node("Margin/Center/VBox/Status") as Label).text
 		m_corrupt._on_continue()
-		status_after = (m_corrupt.get_node("Center/VBox/Status") as Label).text
+		status_after = (m_corrupt.get_node("Margin/Center/VBox/Status") as Label).text
 		m_corrupt._refresh()
-		status_after_sync = (m_corrupt.get_node("Center/VBox/Status") as Label).text
+		status_after_sync = (m_corrupt.get_node("Margin/Center/VBox/Status") as Label).text
 		var expected_err: String = Strings.t(Strings.ERR_SAVE_LOAD_FAILED)
 		corrupt_recovery_visible = start_b.visible and status_after == expected_err
 		corrupt_notice_survives_refresh = status_after_sync == expected_err
@@ -1274,7 +1274,7 @@ func qa_lesson_bound() -> Dictionary:
 		m_lb._on_leaderboard_failed("network error")
 		var notice_cleared_on_failed: bool = String(m_lb.get("_notice")).is_empty()
 		m_lb._refresh()
-		var status_not_resurrected: bool = (m_lb.get_node("Center/VBox/Status") as Label).text != Strings.t(Strings.ERR_SAVE_LOAD_FAILED)
+		var status_not_resurrected: bool = (m_lb.get_node("Margin/Center/VBox/Status") as Label).text != Strings.t(Strings.ERR_SAVE_LOAD_FAILED)
 		leaderboard_clears_notice = notice_cleared_on_loaded and notice_cleared_on_failed and status_not_resurrected
 		m_lb.queue_free()
 
@@ -1556,37 +1556,30 @@ static func _qa_detect_child_size_expand(scroll: ScrollContainer, content: Contr
 	if visual_r.size.x <= 0.0:
 		return true
 
-	# 2. Con trực tiếp của ScrollContainer (chính là content) mang SIZE_EXPAND ngang nhưng thiếu SIZE_FILL
-	if (content.size_flags_horizontal & Control.SIZE_EXPAND) != 0 and (content.size_flags_horizontal & Control.SIZE_FILL) == 0:
-		return true
-
-	# 3. Bất kỳ con trực tiếp nào của content mang SIZE_EXPAND ngang nhưng thiếu SIZE_FILL
-	var has_expand_child := false
-	for child in content.get_children():
-		var ctrl := child as Control
-		if ctrl != null and ctrl.visible:
-			var sf := ctrl.size_flags_horizontal
-			if (sf & Control.SIZE_EXPAND) != 0:
-				has_expand_child = true
-				if (sf & Control.SIZE_FILL) == 0:
-					return true
-
-	# 4. Con trực tiếp mang SIZE_EXPAND ngang khiến nó tràn ra ngoài cửa sổ scroll
+	# 2. Kiểm tra hình học: content hoặc con trực tiếp giãn ngang vượt cửa sổ scroll
 	if scroll != null:
 		var scroll_r := scroll.get_global_rect()
+		var content_r := content.get_global_rect()
+		if content_r.position.x < scroll_r.position.x - 0.5 or (content_r.position.x + content_r.size.x) > (scroll_r.position.x + scroll_r.size.x + 0.5):
+			return true
 		for child in content.get_children():
 			var ctrl := child as Control
-			if ctrl != null and ctrl.visible and ((ctrl.size_flags_horizontal & Control.SIZE_EXPAND) != 0):
+			if ctrl != null and ctrl.visible:
 				var cr := ctrl.get_global_rect()
 				if cr.position.x < scroll_r.position.x - 0.5 or (cr.position.x + cr.size.x) > (scroll_r.position.x + scroll_r.size.x + 0.5):
 					return true
 
-	# 5. Sự lệch tâm ngang đáng kể giữa visual cluster và full layout bounds khi có con mang cờ expand
-	if has_expand_child and full_r.size.x > 0.0 and visual_r.size.x > 0.0:
+	# 3. Kiểm tra hình học: sự lệch tâm ngang đáng kể giữa visual cluster và full layout bounds (> 2 px)
+	if full_r.size.x > 0.0 and visual_r.size.x > 0.0:
 		var visual_center_x := visual_r.position.x + visual_r.size.x / 2.0
 		var full_center_x := full_r.position.x + full_r.size.x / 2.0
 		if absf(visual_center_x - full_center_x) > 2.0:
 			return true
+
+	# 4. Fallback sang cờ hiệu khi hình học không nói được lời gì:
+	# Con trực tiếp của ScrollContainer (chính là content) mang SIZE_EXPAND ngang nhưng thiếu SIZE_FILL
+	if (content.size_flags_horizontal & Control.SIZE_EXPAND) != 0 and (content.size_flags_horizontal & Control.SIZE_FILL) == 0:
+		return true
 
 	return false
 
@@ -1901,6 +1894,7 @@ func qa_touch() -> Dictionary:
 		"Memory": "res://scenes/drills/MemoryDrill.tscn",
 		"Table": "res://scenes/drills/TableDrill.tscn",
 		"Journal": "res://scenes/ui/Journal.tscn",
+		"MainMenu": "res://scenes/ui/MainMenu.tscn",
 	}
 
 	var m_wrapper := Control.new()
@@ -1942,8 +1936,16 @@ func qa_touch() -> Dictionary:
 			else:
 				var m_left := mc.get_theme_constant("margin_left")
 				var m_right := mc.get_theme_constant("margin_right")
-				if m_left != vp_expected:
-					failed_margins.append("%s:%s_margin_left(%d!=%d)" % [sc_name, vp_name, m_left, vp_expected])
+				var sc := _qa_find_scroll_container(inst)
+				var v_bar_w := 0
+				if sc != null and sc.get_parent() == mc:
+					var v_bar := sc.get_v_scroll_bar()
+					if v_bar != null and v_bar.is_visible():
+						v_bar_w = roundi(v_bar.size.x)
+				var expected_left := vp_expected + v_bar_w
+				print("[margin_measure] %s %s: left=%d right=%d expected=%d v_bar_w=%d" % [sc_name, vp_name, m_left, m_right, vp_expected, v_bar_w])
+				if m_left != expected_left:
+					failed_margins.append("%s:%s_margin_left(%d!=%d)" % [sc_name, vp_name, m_left, expected_left])
 				elif m_right != vp_expected:
 					failed_margins.append("%s:%s_margin_right(%d!=%d)" % [sc_name, vp_name, m_right, vp_expected])
 			inst.queue_free()

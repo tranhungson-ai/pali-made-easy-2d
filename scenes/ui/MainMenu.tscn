@@ -19,48 +19,53 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.09, 0.086, 0.12, 1)
 
-[node name="Center" type="ScrollContainer" parent="." unique_id=1542800591]
+[node name="Margin" type="MarginContainer" parent="." unique_id=1542800590]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Center" type="ScrollContainer" parent="Margin" unique_id=1542800591]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 horizontal_scroll_mode = 0
 
-[node name="VBox" type="VBoxContainer" parent="Center" unique_id=1476667990]
+[node name="VBox" type="VBoxContainer" parent="Margin/Center" unique_id=1476667990]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 14
 alignment = 1
 
-[node name="Title" type="Label" parent="Center/VBox" unique_id=1590939888]
+[node name="Title" type="Label" parent="Margin/Center/VBox" unique_id=1590939888]
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "Pali Made Easy"
 horizontal_alignment = 1
 
-[node name="Subtitle" type="Label" parent="Center/VBox" unique_id=1722913991]
+[node name="Subtitle" type="Label" parent="Margin/Center/VBox" unique_id=1722913991]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 text = "Hành trình học Pali"
 horizontal_alignment = 1
 
-[node name="PaliSample" type="Label" parent="Center/VBox" unique_id=1293542737]
+[node name="PaliSample" type="Label" parent="Margin/Center/VBox" unique_id=1293542737]
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 text = "Namo tassa Bhagavato Arahato Sammāsambuddhassa"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Status" type="Label" parent="Center/VBox" unique_id=2000340087]
+[node name="Status" type="Label" parent="Margin/Center/VBox" unique_id=2000340087]
 layout_mode = 2
 text = "..."
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Buttons" type="HFlowContainer" parent="Center/VBox" unique_id=1727887224]
+[node name="Buttons" type="HFlowContainer" parent="Margin/Center/VBox" unique_id=1727887224]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/h_separation = 12
@@ -68,23 +73,23 @@ theme_override_constants/v_separation = 10
 alignment = 1
 last_wrap_alignment = 1
 
-[node name="StartButton" type="Button" parent="Center/VBox/Buttons" unique_id=1819772574]
+[node name="StartButton" type="Button" parent="Margin/Center/VBox/Buttons" unique_id=1819772574]
 layout_mode = 2
 text = "Bắt đầu"
 
-[node name="ContinueButton" type="Button" parent="Center/VBox/Buttons" unique_id=1462406343]
+[node name="ContinueButton" type="Button" parent="Margin/Center/VBox/Buttons" unique_id=1462406343]
 layout_mode = 2
 text = "Tiếp tục"
 
-[node name="JournalButton" type="Button" parent="Center/VBox/Buttons" unique_id=1646300673]
+[node name="JournalButton" type="Button" parent="Margin/Center/VBox/Buttons" unique_id=1646300673]
 layout_mode = 2
 text = "Nhật ký"
 
-[node name="LeaderboardButton" type="Button" parent="Center/VBox/Buttons" unique_id=485285369]
+[node name="LeaderboardButton" type="Button" parent="Margin/Center/VBox/Buttons" unique_id=485285369]
 layout_mode = 2
 
-[node name="LoginButton" type="Button" parent="Center/VBox/Buttons" unique_id=1880343776]
+[node name="LoginButton" type="Button" parent="Margin/Center/VBox/Buttons" unique_id=1880343776]
 layout_mode = 2
 
-[node name="QuitButton" type="Button" parent="Center/VBox/Buttons" unique_id=1997892997]
+[node name="QuitButton" type="Button" parent="Margin/Center/VBox/Buttons" unique_id=1997892997]
 layout_mode = 2
