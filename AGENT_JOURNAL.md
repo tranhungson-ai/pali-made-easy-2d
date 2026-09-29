@@ -480,6 +480,17 @@ UI 100% tiếng Việt. Repo: `D:\Project\Godot-Game` (git `main`, private GitHu
      remediation. Ngoài ra chưa có profile `WebKit`/`iOS Safari`, chưa kiểm trên
      thiết bị thật, và harness headless không render được ảnh — số geometry đo
      được không thay cho cảm giác đọc thật.
+   - **Đã merge và deploy (PR #15 → `6b6db87`, 2026-09-29):** boot headless 0 lỗi;
+     export web exit 0; `check_embedded.py` PASS — shim IME embed nguyên vẹn;
+     `index.pck` live **2269468** byte, khớp chính xác bản local; `/`, `index.js`,
+     `index.wasm` đều 200. Review integration **ACCEPT** (codex
+     `oc/mimo-v2.6-flash-free`, effort high), không Blocking, không Important.
+   - **Bẫy Vercel mới (2026-09-29):** `vercel deploy --prod` trả `Not authorized` dù
+     `vercel whoami` ra `tranhungson-ai` và project đã link. Nguyên nhân là
+     `build/web/.env.local` còn `VERCEL_OIDC_TOKEN` **cũ từ 2026-09-15** — CLI ưu
+     tiên token đó hơn phiên đăng nhập. Sửa: `env -u VERCEL_OIDC_TOKEN vercel deploy
+     --prod`. Cần làm lại lần thứ hai dạng `vercel deploy --prod` (không `--yes`) để
+     promote. **Đừng xoá file `.env.local` của dự án khác trong repo.**
 
 ## 4. Cấu trúc repo quan trọng
 
