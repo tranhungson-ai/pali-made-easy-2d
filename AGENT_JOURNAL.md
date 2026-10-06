@@ -502,6 +502,19 @@ UI 100% tiếng Việt. Repo: `D:\Project\Godot-Game` (git `main`, private GitHu
      promote. **Đã xử lý 2026-09-29:** xoá dòng `VERCEL_OIDC_TOKEN`, giữ lại dòng
      `# Created by Vercel CLI`. `vercel ls` chạy sạch sau đó, không cần `env -u`. File
      nằm trong `build/` (đã gitignore) nên thay đổi này chỉ là local.
+20. **World scale unification + yard trees (2026-10-06, PR #16):**
+    - Tất cả công trình có mái (hut, shrine, library, market, hall, gate, grove)
+      giờ đọc `size_hint` và dựng trong hộp `240×190`. Trước đây năm cái hard-
+      code pixel và vẽ giữa 36×32 và 120×190 — đó là nguyên nhân "cái to cái bé".
+    - 20 cây yard, đủ 4 dạng `TREE_FORMS`, clearance ≥ 40px với NPC/structure,
+      đếm trong assertion `yard_trees_ok` và `yard_trees_clearance_ok`.
+    - Phát hiện quan trọng từ review: assertion cũ `hut_size_ok` chỉ đọc biến
+      `size_hint`, không đo rect vẽ thật, nên không phát hiện được vẽ sai.
+      Replaced bằng hai assertion mới: `scenery_sizes_ok` (kiểm biến) và
+      `scenery_rects_ok` (kiểm rect vẽ khớp 240×190 ±2 và position trong khung).
+    - Merge commit `b60ea4f`. Boot headless sạch, `check_embedded.py` PASS.
+      `index.pck` live 2277564 byte, khớp local. Review integration ACCEPT
+      (codex `oc/mimo-v2.6-flash-free`, effort high).
 
 ## 4. Cấu trúc repo quan trọng
 
