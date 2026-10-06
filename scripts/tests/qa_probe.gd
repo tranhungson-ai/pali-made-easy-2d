@@ -761,6 +761,16 @@ func qa_world() -> Dictionary:
 	var yard_trees_count: int = yard_trees.size()
 	var yard_trees_ok: bool = yard_trees_count >= 15 and yard_trees_count <= 25 and yard_tree_forms.size() >= 4
 
+	# 5d-bis. Tree height: drawn rect of every yard canopy tree must be >= 100px tall (~1.25x NPC 80px)
+	var tree_height_ok := true
+	for yt in yard_trees:
+		if yt.kind == "shrub":
+			continue
+		var tree_local: Rect2 = yt.get_rect()
+		if tree_local.size.y < 100.0:
+			tree_height_ok = false
+			break
+
 	# 5e. Yard trees clearance >= 40px against structures and NPCs (measured between bounding rects)
 	var yard_trees_clearance_ok := true
 	var min_yard_tree_clearance := 999999.0
@@ -922,7 +932,7 @@ func qa_world() -> Dictionary:
 			and yard_extent_ok and clamp_agrees_with_yard \
 			and forest_in_bounds and camera_zoom_ok and huts_size_ok and forest_trees_ok \
 			and stations_dest_ok and scenery_sizes_ok and scenery_rects_ok \
-			and yard_trees_ok and yard_trees_clearance_ok
+			and yard_trees_ok and yard_trees_clearance_ok and tree_height_ok
 
 	return {
 		"ok": all_ok,
@@ -960,6 +970,7 @@ func qa_world() -> Dictionary:
 		"scenery_rects_ok": scenery_rects_ok,
 		"yard_trees_count": yard_trees_count,
 		"yard_trees_ok": yard_trees_ok,
+		"tree_height_ok": tree_height_ok,
 		"yard_tree_forms_count": yard_tree_forms.size(),
 		"yard_trees_clearance_ok": yard_trees_clearance_ok,
 		"min_yard_tree_clearance": min_yard_tree_clearance,

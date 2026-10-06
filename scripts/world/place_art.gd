@@ -162,7 +162,7 @@ func get_rect() -> Rect2:
 		"vocab_recall": _library()
 		"vocab_match": _market()
 		"table": _hall()
-		"timber", "palm", "shrub", "bamboo": _tree(Vector2.ZERO, 1.0, kind)
+		"timber", "palm", "shrub", "bamboo": _tree(Vector2.ZERO, 3.1, kind)
 		"npc", "npc_anjali", "npc_bowl", "npc_sit": _person()
 		_: _person()
 	_measuring = false
@@ -182,7 +182,7 @@ func _draw() -> void:
 		"vocab_recall": _library()
 		"vocab_match": _market()
 		"table": _hall()
-		"timber", "palm", "shrub", "bamboo": _tree(Vector2.ZERO, 1.0, kind)
+		"timber", "palm", "shrub", "bamboo": _tree(Vector2.ZERO, 3.1, kind)
 		"npc", "npc_anjali", "npc_bowl", "npc_sit": _person()
 		_: _person()
 
@@ -904,9 +904,9 @@ func _tree_bamboo(base: Vector2, s: float) -> void:
 
 ## A grove marker: combines multiple tree forms in a stand.
 func _forest() -> void:
-	_tree(Vector2(-14.0, 0.0), 0.85, "timber")
-	_tree(Vector2(14.0, 2.0), 0.80, "bamboo")
-	_tree(Vector2(0.0, -3.0), 0.95, "palm")
+	_tree(Vector2(-14.0, 0.0), 0.85 * 3.1, "timber")
+	_tree(Vector2(14.0, 2.0), 0.80 * 3.1, "bamboo")
+	_tree(Vector2(0.0, -3.0), 0.95 * 3.1, "palm")
 
 
 ## Scenery grove filling the collision box with a natural stand.
