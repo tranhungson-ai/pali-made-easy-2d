@@ -924,6 +924,68 @@ func qa_world() -> Dictionary:
 			and cloze_empty_lesson_guarded \
 			and cloze_fallback_opens
 
+	# 5f. Scenery collision: all 7 target scenery kinds must be StaticBody2D with doorway openings (solid grove)
+	var scenery_collision_ok := true
+	var found_scenery_body_kinds: Dictionary = {}
+
+	for child in world.get_children():
+		if child is StaticBody2D:
+			var art_node: Node = null
+			for sub in child.get_children():
+				if sub.get_script() == PlaceArtClass:
+					art_node = sub
+					break
+			if art_node != null:
+				var k: String = art_node.kind
+				# 1. PlaceArt child of StaticBody2D must belong to target 7 kinds
+				if not target_scenery_kinds.has(k):
+					scenery_collision_ok = false
+					break
+				found_scenery_body_kinds[k] = true
+
+				# Collect RectangleShape2D collision shapes
+				var rect_shapes: Array[Dictionary] = []
+				var total_rect_width := 0.0
+				for c in child.get_children():
+					if c is CollisionShape2D and c.shape is RectangleShape2D:
+						var rshape: RectangleShape2D = c.shape
+						rect_shapes.append({"pos": c.position, "size": rshape.size})
+						total_rect_width += rshape.size.x
+
+				# 2. Total width of all RectangleShape2D children equals size_hint.x
+				if not is_equal_approx(total_rect_width, art_node.size_hint.x):
+					scenery_collision_ok = false
+					break
+
+				# 3. Doorway hit-test: every building except grove must have a doorway gap at bottom-center
+				# Point (centre.x, ground_y) in child's local coordinates is (0.0, art_node.size_hint.y * 0.5)
+				var ground_pt := Vector2(0.0, art_node.size_hint.y * 0.5)
+				var hit_ground := false
+				for rs in rect_shapes:
+					var hpos: Vector2 = rs["pos"]
+					var hsz: Vector2 = rs["size"]
+					var half: Vector2 = hsz * 0.5
+					if absf(ground_pt.x - hpos.x) <= half.x and absf(ground_pt.y - hpos.y) <= half.y:
+						hit_ground = true
+						break
+
+				if k == "grove":
+					# Grove is solid (no door), must hit ground point
+					if not hit_ground:
+						scenery_collision_ok = false
+						break
+				else:
+					# Buildings must NOT hit ground_pt (doorway opening)
+					if hit_ground:
+						scenery_collision_ok = false
+						break
+
+	# 1b. Every one of the 7 target scenery kinds must be present on a StaticBody2D
+	for k in target_scenery_kinds:
+		if not found_scenery_body_kinds.has(k):
+			scenery_collision_ok = false
+			break
+
 	world.queue_free()
 
 	var all_ok: bool = places >= 12 and has_player and all_present and stations_exist \
@@ -932,10 +994,12 @@ func qa_world() -> Dictionary:
 			and yard_extent_ok and clamp_agrees_with_yard \
 			and forest_in_bounds and camera_zoom_ok and huts_size_ok and forest_trees_ok \
 			and stations_dest_ok and scenery_sizes_ok and scenery_rects_ok \
-			and yard_trees_ok and yard_trees_clearance_ok and tree_height_ok
+			and yard_trees_ok and yard_trees_clearance_ok and tree_height_ok \
+			and scenery_collision_ok
 
 	return {
 		"ok": all_ok,
+		"scenery_collision_ok": scenery_collision_ok,
 		"places": places,
 		"has_player": has_player,
 		"all_kinds_present": all_present,
