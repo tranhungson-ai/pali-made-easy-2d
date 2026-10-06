@@ -91,6 +91,7 @@ func _wall(centre: Vector2, size: Vector2, art_kind: String = "") -> void:
 	shape.shape = rect
 	body.add_child(shape)
 	if art_kind != "" and art_kind != "wall":
+		body.set_meta("kind", art_kind)
 		var art := PlaceArt.new()
 		art.kind = art_kind
 		art.size_hint = size
@@ -102,6 +103,59 @@ func _wall(centre: Vector2, size: Vector2, art_kind: String = "") -> void:
 		vis.size = size
 		body.add_child(vis)
 	add_child(body)
+
+
+## A scenery building with three collision shapes creating a doorway gap.
+## `door_width` defines the opening along the bottom side (`door_side`).
+func _wall_with_door(centre: Vector2, size: Vector2, art_kind: String, door_width: float = 80.0, door_side: String = "bottom") -> StaticBody2D:
+	var body := StaticBody2D.new()
+	body.position = centre
+	if art_kind != "":
+		body.set_meta("kind", art_kind)
+
+	var door_height := 70.0
+
+	if door_width >= size.x:
+		# Door covers full width -> solid wall blocking doorway (Mutation B trigger)
+		var shape := CollisionShape2D.new()
+		var rect := RectangleShape2D.new()
+		rect.size = size
+		shape.shape = rect
+		body.add_child(shape)
+	else:
+		# 1. Rectangle shape above doorway opening
+		var top_shape := CollisionShape2D.new()
+		var top_rect := RectangleShape2D.new()
+		var top_h := size.y - door_height
+		top_rect.size = Vector2(door_width, top_h)
+		top_shape.shape = top_rect
+		top_shape.position = Vector2(0.0, -size.y * 0.5 + top_h * 0.5)
+		body.add_child(top_shape)
+
+		# 2 & 3. Two rectangle shapes on either side of the doorway
+		var side_w := (size.x - door_width) * 0.5
+		var left_shape := CollisionShape2D.new()
+		var left_rect := RectangleShape2D.new()
+		left_rect.size = Vector2(side_w, size.y)
+		left_shape.shape = left_rect
+		left_shape.position = Vector2(-size.x * 0.5 + side_w * 0.5, 0.0)
+		body.add_child(left_shape)
+
+		var right_shape := CollisionShape2D.new()
+		var right_rect := RectangleShape2D.new()
+		right_rect.size = Vector2(side_w, size.y)
+		right_shape.shape = right_rect
+		right_shape.position = Vector2(size.x * 0.5 - side_w * 0.5, 0.0)
+		body.add_child(right_shape)
+
+	if art_kind != "" and art_kind != "wall":
+		var art := PlaceArt.new()
+		art.kind = art_kind
+		art.size_hint = size
+		body.add_child(art)
+
+	add_child(body)
+	return body
 
 
 func _build_walls() -> void:
@@ -118,8 +172,8 @@ func _build_walls() -> void:
 	_wall(Vector2(1280, 415), Vector2(40, 670), "wall")
 
 	# Scenery structures at human scale: two huts (>= 240 x 190) and a grove.
-	_wall(Vector2(-680, -440), Vector2(240, 190), "hut")
-	_wall(Vector2(-680, 420), Vector2(240, 190), "hut")
+	_wall_with_door(Vector2(-680, -440), Vector2(240, 190), "hut", 80.0, "bottom")
+	_wall_with_door(Vector2(-680, 420), Vector2(240, 190), "hut", 80.0, "bottom")
 	_wall(Vector2(540, -420), Vector2(240, 190), "grove")
 
 
@@ -203,7 +257,36 @@ func _build_player() -> void:
 # ------------------------------------------------------------------ places
 
 ## An interactable marker with a floating label.
-func _place(kind: String, pos: Vector2, caption: String, lesson: int = 0) -> Area2D:
+func _place(kind: String, pos: Vector2, caption: String, lesson: int = 0) -> CollisionObject2D:
+	if kind in ["shrine", "table", "vocab_recall", "vocab_match", "gate"]:
+		var body := _wall_with_door(pos, Vector2(240.0, 190.0), kind, 80.0, "bottom")
+		body.set_meta("caption", caption)
+		body.set_meta("lesson", lesson)
+
+		var label := Label.new()
+		label.text = caption
+		label.add_theme_font_size_override("font_size", 14)
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		body.add_child(label)
+
+		var label_w := maxf(160.0, label.get_minimum_size().x)
+		label.size = Vector2(label_w, 24)
+		label.position = Vector2(-label_w * 0.5, PlaceArt.LABEL_TOP)
+
+		var trigger := Area2D.new()
+		trigger.name = "InteractArea"
+		trigger.set_meta("kind", kind)
+		trigger.set_meta("caption", caption)
+		trigger.set_meta("lesson", lesson)
+		var trigger_shape := CollisionShape2D.new()
+		var circle := CircleShape2D.new()
+		circle.radius = 45.0
+		trigger_shape.shape = circle
+		trigger.position = Vector2(0.0, 30.0)
+		trigger.add_child(trigger_shape)
+		body.add_child(trigger)
+		return body
+
 	var area := Area2D.new()
 	area.position = pos
 	area.set_meta("kind", kind)
