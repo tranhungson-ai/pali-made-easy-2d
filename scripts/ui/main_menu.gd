@@ -106,6 +106,7 @@ func _ready() -> void:
 	vbox.get_node("Buttons/JournalButton").text = "Nhật ký"
 	vbox.get_node("Buttons/LeaderboardButton").text = "Bảng xếp hạng"
 	vbox.get_node("Buttons/LoginButton").text = "Đăng nhập Google"
+	vbox.get_node("Buttons/LlmStatusButton").text = "Trạng thái LLM"
 	vbox.get_node("Buttons/QuitButton").text = Strings.t(Strings.QUIT)
 
 	vbox.get_node("Buttons/StartButton").pressed.connect(_on_start)
@@ -113,6 +114,7 @@ func _ready() -> void:
 	vbox.get_node("Buttons/JournalButton").pressed.connect(_on_journal)
 	vbox.get_node("Buttons/LeaderboardButton").pressed.connect(_on_leaderboard)
 	vbox.get_node("Buttons/LoginButton").pressed.connect(_on_login)
+	vbox.get_node("Buttons/LlmStatusButton").pressed.connect(_on_llm_status)
 	vbox.get_node("Buttons/QuitButton").pressed.connect(_on_quit)
 
 	var touch_btn := Button.new()
@@ -299,6 +301,46 @@ func _on_login() -> void:
 		JavaScriptBridge.eval("window.__pali_start_oauth()", true)
 		return
 	$Margin/Center/VBox/Status.text = "Đăng nhập Google: cần cấu hình OAuth trên bản web — xem deploy/README.md"
+
+
+func _on_llm_status() -> void:
+	_notice = ""
+	$Margin/Center/VBox/Status.text = "Đang kiểm tra LLM…"
+
+	var http := HTTPRequest.new()
+	http.timeout = 15.0
+	add_child(http)
+
+	http.request_completed.connect(
+		func(result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
+			http.queue_free()
+			if result != HTTPRequest.RESULT_SUCCESS:
+				$Margin/Center/VBox/Status.text = "Không kết nối được máy chủ"
+				return
+			if response_code != 200:
+				$Margin/Center/VBox/Status.text = "Máy chủ trả %d" % response_code
+				return
+			var parsed: Variant = JSON.parse_string(body.get_string_from_utf8())
+			if typeof(parsed) != TYPE_DICTIONARY:
+				$Margin/Center/VBox/Status.text = "Không kết nối được máy chủ"
+				return
+			var data: Dictionary = parsed
+			if bool(data.get("ok", false)):
+				var model := String(data.get("model", ""))
+				var ms := int(data.get("ms", 0))
+				$Margin/Center/VBox/Status.text = "LLM hoạt động · %s · %d ms" % [model, ms]
+			else:
+				var reason := String(data.get("reason", ""))
+				if reason == "no_key":
+					$Margin/Center/VBox/Status.text = "LLM lỗi · không có API key"
+				else:
+					$Margin/Center/VBox/Status.text = "LLM lỗi · %s" % reason
+	)
+
+	var err := http.request(CloudSync.api_base() + "/llm-status", PackedStringArray(["Accept: application/json"]), HTTPClient.METHOD_GET)
+	if err != OK:
+		http.queue_free()
+		$Margin/Center/VBox/Status.text = "Không kết nối được máy chủ"
 
 
 func _process(_delta: float) -> void:

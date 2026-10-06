@@ -1381,11 +1381,21 @@ func qa_lesson_bound() -> Dictionary:
 	var menu_start_hidden := false
 	var menu_continue_enabled := false
 	var menu_no_reset := false
+	var menu_llm_status_ok := false
 	if menu_scene_res != null:
 		var m_inst = menu_scene_res.instantiate()
 		add_child(m_inst)
 		var start_btn: Button = m_inst.get_node("Margin/Center/VBox/Buttons/StartButton")
 		var continue_btn: Button = m_inst.get_node("Margin/Center/VBox/Buttons/ContinueButton")
+		var llm_btn: Button = m_inst.get_node_or_null("Margin/Center/VBox/Buttons/LlmStatusButton")
+		var llm_connected := false
+		if llm_btn != null:
+			for conn in llm_btn.pressed.get_connections():
+				var callable: Callable = conn.get("callable", Callable())
+				if callable.get_object() == m_inst and callable.get_method() == &"_on_llm_status":
+					llm_connected = true
+					break
+			menu_llm_status_ok = not llm_btn.text.is_empty() and llm_connected
 		menu_start_hidden = not start_btn.visible
 		menu_continue_enabled = not continue_btn.disabled
 		m_inst._on_start()
@@ -1490,6 +1500,7 @@ func qa_lesson_bound() -> Dictionary:
 		"l12_fresh_opens": l12_fresh_opens,
 		"unready_guarded": unready_guarded,
 		"menu_wipe_prevented": menu_wipe_prevented,
+		"menu_llm_status_ok": menu_llm_status_ok,
 		"corrupt_save_handled": corrupt_save_handled,
 		"corrupt_notice_survives_refresh": corrupt_notice_survives_refresh,
 		"leaderboard_clears_notice": leaderboard_clears_notice,
@@ -2483,6 +2494,7 @@ func qa_run_lesson_bound() -> bool:
 			and bool(lb["l12_fresh_opens"]) \
 			and bool(lb["unready_guarded"]) \
 			and bool(lb["menu_wipe_prevented"]) \
+			and bool(lb.get("menu_llm_status_ok", false)) \
 			and bool(lb["corrupt_save_handled"]) \
 			and bool(lb.get("leaderboard_clears_notice", false)) \
 			and bool(lb["drill_lesson_ready"]) \
