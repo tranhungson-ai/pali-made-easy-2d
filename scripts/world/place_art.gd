@@ -944,8 +944,9 @@ func _gate() -> void:
 	_draw_r(Rect2(w * 0.28, wall_top, post_w, ground_y - wall_top), WOOD, true)
 
 	# Stone bases
-	_draw_r(Rect2(-w * 0.40, ground_y - 8.0, post_w + w * 0.04, 8.0), STONE_DARK, true)
-	_draw_r(Rect2(w * 0.26, ground_y - 8.0, post_w + w * 0.04, 8.0), STONE_DARK, true)
+	var base_h := 8.0 * (h / 190.0)
+	_draw_r(Rect2(-w * 0.40, ground_y - base_h, post_w + w * 0.04, base_h), STONE_DARK, true)
+	_draw_r(Rect2(w * 0.26, ground_y - base_h, post_w + w * 0.04, base_h), STONE_DARK, true)
 	_draw_seg(Vector2(-w * 0.50, ground_y), Vector2(w * 0.50, ground_y), STONE_DARK, 1.0, true)
 
 	# Lintel
@@ -970,13 +971,15 @@ func _library() -> void:
 	var top_y := -h * 0.5
 
 	# Base foundation
-	_draw_r(Rect2(-w * 0.48, ground_y - 12.0, w * 0.96, 12.0), STONE_DARK, true)
+	var base_h := 12.0 * (h / 190.0)
+	var trim_h := 3.0 * (h / 190.0)
+	_draw_r(Rect2(-w * 0.48, ground_y - base_h, w * 0.96, base_h), STONE_DARK, true)
 	_draw_seg(Vector2(-w * 0.50, ground_y), Vector2(w * 0.50, ground_y), STONE_DARK, 1.0, true)
-	_draw_r(Rect2(-w * 0.49, ground_y - 12.0, w * 0.98, 3.0), STONE, true)
+	_draw_r(Rect2(-w * 0.49, ground_y - base_h, w * 0.98, trim_h), STONE, true)
 
 	# Main wall
 	var wall_top := top_y + h * 0.35
-	_draw_r(Rect2(-w * 0.44, wall_top, w * 0.88, ground_y - 12.0 - wall_top), WALL, true)
+	_draw_r(Rect2(-w * 0.44, wall_top, w * 0.88, ground_y - base_h - wall_top), WALL, true)
 
 	# Slate roof
 	var roof := PackedVector2Array([
@@ -998,18 +1001,20 @@ func _library() -> void:
 	var spines := [CLOTH, GOLD_DARK, LEAF_DARK, WOOD_DARK, Color(0.35, 0.45, 0.70)]
 	var spine_idx := 0
 	var shelf_ys: Array[float] = [wall_top + h * 0.16, wall_top + h * 0.32]
+	var book_w := 7.0 * (w / 240.0)
+	var book_h := 12.0 * (h / 190.0)
 	for sy: float in shelf_ys:
 		_draw_seg(Vector2(-w * 0.40, sy), Vector2(w * 0.40, sy), WOOD, 2.0, true)
 		for bi in 14:
 			var bx: float = -w * 0.38 + float(bi) * (w * 0.76 / 13.0)
 			if absf(bx) < w * 0.07 and sy == shelf_ys[1]:
 				continue # leave door space
-			_draw_r(Rect2(bx - 3.5, sy - 12.0, 7.0, 12.0), spines[spine_idx % spines.size()], true)
+			_draw_r(Rect2(bx - book_w * 0.5, sy - book_h, book_w, book_h), spines[spine_idx % spines.size()], true)
 			spine_idx += 1
 
 	# Center doorway
-	_draw_r(Rect2(-w * 0.08, ground_y - 12.0 - h * 0.22, w * 0.16, h * 0.22), WOOD_DARK, true)
-	_draw_r(Rect2(-w * 0.06, ground_y - 12.0 - h * 0.20, w * 0.12, h * 0.20), Color(0.16, 0.12, 0.08), true)
+	_draw_r(Rect2(-w * 0.08, ground_y - base_h - h * 0.22, w * 0.16, h * 0.22), WOOD_DARK, true)
+	_draw_r(Rect2(-w * 0.06, ground_y - base_h - h * 0.20, w * 0.12, h * 0.20), Color(0.16, 0.12, 0.08), true)
 
 
 ## A market stall: two posts, a striped awning, a table with goods on it.
@@ -1042,10 +1047,12 @@ func _market() -> void:
 
 	# Counter table
 	var table_y := ground_y - h * 0.32
-	_draw_r(Rect2(-w * 0.44, table_y, w * 0.88, 14.0), WOOD, true)
-	_draw_r(Rect2(-w * 0.45, table_y, w * 0.90, 3.5), WOOD.lightened(0.15), true)
+	var table_h := 14.0 * (h / 190.0)
+	var table_trim := 3.5 * (h / 190.0)
+	_draw_r(Rect2(-w * 0.44, table_y, w * 0.88, table_h), WOOD, true)
+	_draw_r(Rect2(-w * 0.45, table_y, w * 0.90, table_trim), WOOD.lightened(0.15), true)
 	for tx: float in [-w * 0.35, 0.0, w * 0.35]:
-		_draw_seg(Vector2(tx, table_y + 14.0), Vector2(tx, ground_y), WOOD_DARK, 3.5, true)
+		_draw_seg(Vector2(tx, table_y + table_h), Vector2(tx, ground_y), WOOD_DARK, 3.5, true)
 
 	# Goods on the table
 	var goods_colors := [GOLD, LEAF, CLOTH, BAMBOO_GREEN, POT_TERRACOTTA, Color(0.35, 0.55, 0.75)]
@@ -1064,13 +1071,15 @@ func _hall() -> void:
 	var top_y := -h * 0.5
 
 	# Platform plinth
-	_draw_r(Rect2(-w * 0.48, ground_y - 14.0, w * 0.96, 14.0), WOOD_DARK, true)
+	var plinth_h := 14.0 * (h / 190.0)
+	var plinth_trim := 3.0 * (h / 190.0)
+	_draw_r(Rect2(-w * 0.48, ground_y - plinth_h, w * 0.96, plinth_h), WOOD_DARK, true)
 	_draw_seg(Vector2(-w * 0.50, ground_y), Vector2(w * 0.50, ground_y), WOOD_DARK, 1.0, true)
-	_draw_r(Rect2(-w * 0.49, ground_y - 14.0, w * 0.98, 3.0), WOOD, true)
+	_draw_r(Rect2(-w * 0.49, ground_y - plinth_h, w * 0.98, plinth_trim), WOOD, true)
 
 	# Main wall
 	var wall_top := top_y + h * 0.32
-	_draw_r(Rect2(-w * 0.44, wall_top, w * 0.88, ground_y - 14.0 - wall_top), WALL, true)
+	_draw_r(Rect2(-w * 0.44, wall_top, w * 0.88, ground_y - plinth_h - wall_top), WALL, true)
 
 	# Pitched roof
 	var roof := PackedVector2Array([

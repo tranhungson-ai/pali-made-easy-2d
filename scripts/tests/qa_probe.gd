@@ -420,7 +420,7 @@ func qa_world() -> Dictionary:
 	var yard_tree_forms: Dictionary = {}
 	var memory_pos := Vector2.ZERO
 
-	var target_scenery_kinds := ["hut", "shrine", "vocab_recall", "vocab_match", "table", "grove"]
+	var target_scenery_kinds := ["hut", "shrine", "vocab_recall", "vocab_match", "table", "grove", "gate"]
 	var scenery_size_hints: Dictionary = {}
 	var scenery_drawn_rects: Dictionary = {}
 
@@ -733,30 +733,35 @@ func qa_world() -> Dictionary:
 	var forest_trees_count: int = forest_trees.size()
 	var forest_trees_ok: bool = forest_trees_count >= 30 and tree_forms_found.size() >= 4
 
-	# 5b. Scenery structures size_hint == Vector2(240, 190) for all 6 kinds
+	# 5b. Scenery structures size_hint == Vector2(240, 190) for all 7 kinds
+	var required_scenery_kinds := ["hut", "shrine", "vocab_recall", "vocab_match", "table", "grove", "gate"]
 	var scenery_sizes_ok := true
-	for k in target_scenery_kinds:
+	for k in required_scenery_kinds:
 		if not scenery_size_hints.has(k) or scenery_size_hints[k] != Vector2(240.0, 190.0):
 			scenery_sizes_ok = false
 			break
 
-	# 5c. Scenery structures drawn rect bounds within size_hint +- 2px
+	# 5c. Scenery structures drawn rect bounds within size_hint +- 2px and centered at local origin
 	var scenery_rects_ok := true
-	for k in target_scenery_kinds:
+	for k in required_scenery_kinds:
 		if not scenery_drawn_rects.has(k):
 			scenery_rects_ok = false
 			break
 		var r: Rect2 = scenery_drawn_rects[k]
 		var exp_sz := Vector2(240.0, 190.0)
+		var exp_pos := Vector2(-exp_sz.x * 0.5, -exp_sz.y * 0.5)
 		if absf(r.size.x - exp_sz.x) > 2.0 or absf(r.size.y - exp_sz.y) > 2.0:
 			scenery_rects_ok = false
 			break
+		if absf(r.position.x - exp_pos.x) > 2.0 or absf(r.position.y - exp_pos.y) > 2.0:
+			scenery_rects_ok = false
+			break
 
-	# 5d. Yard trees count >= 15 across 4 forms
+	# 5d. Yard trees count 15..25 across 4 forms
 	var yard_trees_count: int = yard_trees.size()
-	var yard_trees_ok: bool = yard_trees_count >= 15 and yard_tree_forms.size() >= 4
+	var yard_trees_ok: bool = yard_trees_count >= 15 and yard_trees_count <= 25 and yard_tree_forms.size() >= 4
 
-	# 5e. Yard trees clearance >= 40px against structures and NPCs
+	# 5e. Yard trees clearance >= 40px against structures and NPCs (measured between bounding rects)
 	var yard_trees_clearance_ok := true
 	var min_yard_tree_clearance := 999999.0
 	var obstacle_structures: Array[Vector2] = [
@@ -772,16 +777,22 @@ func qa_world() -> Dictionary:
 	]
 
 	for yt in yard_trees:
+		var tree_local: Rect2 = yt.get_rect()
+		var tree_r := Rect2(yt.position + tree_local.position, tree_local.size)
 		for npc in npc_areas:
-			var d_npc: float = yt.position.distance_to(npc.position) - 26.0
+			var npc_r := Rect2(npc.position.x - 26.0, npc.position.y - 26.0, 52.0, 52.0)
+			var dx_npc: float = maxf(0.0, maxf(tree_r.position.x - (npc_r.position.x + npc_r.size.x), npc_r.position.x - (tree_r.position.x + tree_r.size.x)))
+			var dy_npc: float = maxf(0.0, maxf(tree_r.position.y - (npc_r.position.y + npc_r.size.y), npc_r.position.y - (tree_r.position.y + tree_r.size.y)))
+			var d_npc: float = sqrt(dx_npc * dx_npc + dy_npc * dy_npc)
 			if d_npc < min_yard_tree_clearance:
 				min_yard_tree_clearance = d_npc
 			if d_npc < 40.0:
 				yard_trees_clearance_ok = false
 		for spos in obstacle_structures:
-			var dx: float = maxf(0.0, absf(yt.position.x - spos.x) - 120.0)
-			var dy: float = maxf(0.0, absf(yt.position.y - spos.y) - 95.0)
-			var d_struct: float = sqrt(dx * dx + dy * dy)
+			var struct_r := Rect2(spos.x - 120.0, spos.y - 95.0, 240.0, 190.0)
+			var dx_struct: float = maxf(0.0, maxf(tree_r.position.x - (struct_r.position.x + struct_r.size.x), struct_r.position.x - (tree_r.position.x + tree_r.size.x)))
+			var dy_struct: float = maxf(0.0, maxf(tree_r.position.y - (struct_r.position.y + struct_r.size.y), struct_r.position.y - (tree_r.position.y + tree_r.size.y)))
+			var d_struct: float = sqrt(dx_struct * dx_struct + dy_struct * dy_struct)
 			if d_struct < min_yard_tree_clearance:
 				min_yard_tree_clearance = d_struct
 			if d_struct < 40.0:
