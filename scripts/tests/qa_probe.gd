@@ -415,8 +415,16 @@ func qa_world() -> Dictionary:
 	var interaction_areas: Array[Area2D] = []
 	var hut_size_hints: Array[Vector2] = []
 	var forest_trees: Array = []
+	var yard_trees: Array = []
 	var tree_forms_found: Dictionary = {}
+	var yard_tree_forms: Dictionary = {}
 	var memory_pos := Vector2.ZERO
+
+	var target_scenery_kinds := ["hut", "shrine", "vocab_recall", "vocab_match", "table", "grove", "gate"]
+	var scenery_size_hints: Dictionary = {}
+	var scenery_drawn_rects: Dictionary = {}
+
+	var forest_rect_check: Rect2 = world.get("FOREST_RECT") if world.get("FOREST_RECT") != null else Rect2()
 
 	for child in world.get_children():
 		if child is CharacterBody2D:
@@ -432,13 +440,21 @@ func qa_world() -> Dictionary:
 				memory_pos = (child as Area2D).position
 			if ["npc", "cloze", "word_order", "form_choice"].has(k) and child is Area2D:
 				npc_areas.append(child as Area2D)
-		if child is StaticBody2D:
+		if child is StaticBody2D or child is Area2D:
 			for sub in child.get_children():
-				if sub.get_script() == PlaceArtClass and sub.kind == "hut":
-					hut_size_hints.append(sub.size_hint)
+				if sub.get_script() == PlaceArtClass:
+					if sub.kind == "hut":
+						hut_size_hints.append(sub.size_hint)
+					if target_scenery_kinds.has(sub.kind):
+						scenery_size_hints[sub.kind] = sub.size_hint
+						scenery_drawn_rects[sub.kind] = sub.get_rect()
 		if child.get_script() == PlaceArtClass and PlaceArtClass.TREE_FORMS.has(child.kind):
-			forest_trees.append(child)
-			tree_forms_found[child.kind] = true
+			if forest_rect_check.has_point(child.position):
+				forest_trees.append(child)
+				tree_forms_found[child.kind] = true
+			else:
+				yard_trees.append(child)
+				yard_tree_forms[child.kind] = true
 
 	# 1. Required core kinds and three stations exist
 	var required := ["npc", "shrine", "gate", "memory", "vocab_recall",
@@ -717,6 +733,71 @@ func qa_world() -> Dictionary:
 	var forest_trees_count: int = forest_trees.size()
 	var forest_trees_ok: bool = forest_trees_count >= 30 and tree_forms_found.size() >= 4
 
+	# 5b. Scenery structures size_hint == Vector2(240, 190) for all 7 kinds
+	var required_scenery_kinds := ["hut", "shrine", "vocab_recall", "vocab_match", "table", "grove", "gate"]
+	var scenery_sizes_ok := true
+	for k in required_scenery_kinds:
+		if not scenery_size_hints.has(k) or scenery_size_hints[k] != Vector2(240.0, 190.0):
+			scenery_sizes_ok = false
+			break
+
+	# 5c. Scenery structures drawn rect bounds within size_hint +- 2px and centered at local origin
+	var scenery_rects_ok := true
+	for k in required_scenery_kinds:
+		if not scenery_drawn_rects.has(k):
+			scenery_rects_ok = false
+			break
+		var r: Rect2 = scenery_drawn_rects[k]
+		var exp_sz := Vector2(240.0, 190.0)
+		var exp_pos := Vector2(-exp_sz.x * 0.5, -exp_sz.y * 0.5)
+		if absf(r.size.x - exp_sz.x) > 2.0 or absf(r.size.y - exp_sz.y) > 2.0:
+			scenery_rects_ok = false
+			break
+		if absf(r.position.x - exp_pos.x) > 2.0 or absf(r.position.y - exp_pos.y) > 2.0:
+			scenery_rects_ok = false
+			break
+
+	# 5d. Yard trees count 15..25 across 4 forms
+	var yard_trees_count: int = yard_trees.size()
+	var yard_trees_ok: bool = yard_trees_count >= 15 and yard_trees_count <= 25 and yard_tree_forms.size() >= 4
+
+	# 5e. Yard trees clearance >= 40px against structures and NPCs (measured between bounding rects)
+	var yard_trees_clearance_ok := true
+	var min_yard_tree_clearance := 999999.0
+	var obstacle_structures: Array[Vector2] = [
+		Vector2(-680, -440), # hut 1
+		Vector2(-680, 420),  # hut 2
+		Vector2(540, -420),  # grove
+		Vector2(-960, -520), # shrine
+		Vector2(-960, 220),  # table
+		Vector2(-200, 50),   # vocab_recall
+		Vector2(780, -200),  # vocab_match
+		Vector2(1240, 0),    # gate
+		Vector2(0, 520),     # memory
+	]
+
+	for yt in yard_trees:
+		var tree_local: Rect2 = yt.get_rect()
+		var tree_r := Rect2(yt.position + tree_local.position, tree_local.size)
+		for npc in npc_areas:
+			var npc_r := Rect2(npc.position.x - 26.0, npc.position.y - 26.0, 52.0, 52.0)
+			var dx_npc: float = maxf(0.0, maxf(tree_r.position.x - (npc_r.position.x + npc_r.size.x), npc_r.position.x - (tree_r.position.x + tree_r.size.x)))
+			var dy_npc: float = maxf(0.0, maxf(tree_r.position.y - (npc_r.position.y + npc_r.size.y), npc_r.position.y - (tree_r.position.y + tree_r.size.y)))
+			var d_npc: float = sqrt(dx_npc * dx_npc + dy_npc * dy_npc)
+			if d_npc < min_yard_tree_clearance:
+				min_yard_tree_clearance = d_npc
+			if d_npc < 40.0:
+				yard_trees_clearance_ok = false
+		for spos in obstacle_structures:
+			var struct_r := Rect2(spos.x - 120.0, spos.y - 95.0, 240.0, 190.0)
+			var dx_struct: float = maxf(0.0, maxf(tree_r.position.x - (struct_r.position.x + struct_r.size.x), struct_r.position.x - (tree_r.position.x + tree_r.size.x)))
+			var dy_struct: float = maxf(0.0, maxf(tree_r.position.y - (struct_r.position.y + struct_r.size.y), struct_r.position.y - (tree_r.position.y + tree_r.size.y)))
+			var d_struct: float = sqrt(dx_struct * dx_struct + dy_struct * dy_struct)
+			if d_struct < min_yard_tree_clearance:
+				min_yard_tree_clearance = d_struct
+			if d_struct < 40.0:
+				yard_trees_clearance_ok = false
+
 	# 6. Station activation and destination checks
 	var cloze_npc: Area2D = null
 	var wo_npc: Area2D = null
@@ -840,7 +921,8 @@ func qa_world() -> Dictionary:
 			and npc_tints_ok and npc_postures_ok and spawn_clear \
 			and yard_extent_ok and clamp_agrees_with_yard \
 			and forest_in_bounds and camera_zoom_ok and huts_size_ok and forest_trees_ok \
-			and stations_dest_ok
+			and stations_dest_ok and scenery_sizes_ok and scenery_rects_ok \
+			and yard_trees_ok and yard_trees_clearance_ok
 
 	return {
 		"ok": all_ok,
@@ -874,6 +956,13 @@ func qa_world() -> Dictionary:
 		"forest_trees_count": forest_trees_count,
 		"forest_trees_ok": forest_trees_ok,
 		"tree_forms_count": tree_forms_found.size(),
+		"scenery_sizes_ok": scenery_sizes_ok,
+		"scenery_rects_ok": scenery_rects_ok,
+		"yard_trees_count": yard_trees_count,
+		"yard_trees_ok": yard_trees_ok,
+		"yard_tree_forms_count": yard_tree_forms.size(),
+		"yard_trees_clearance_ok": yard_trees_clearance_ok,
+		"min_yard_tree_clearance": min_yard_tree_clearance,
 		"stations_dest_ok": stations_dest_ok,
 		"cloze_dest": cloze_dest,
 		"cloze_fresh_dest": cloze_fresh_dest,

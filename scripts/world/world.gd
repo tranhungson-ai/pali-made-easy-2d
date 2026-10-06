@@ -61,6 +61,7 @@ func _ready() -> void:
 	_build_ground()
 	_build_walls()
 	_build_forest()
+	_build_yard_trees()
 	_build_player()
 	_build_places()
 	_build_hud()
@@ -119,7 +120,7 @@ func _build_walls() -> void:
 	# Scenery structures at human scale: two huts (>= 240 x 190) and a grove.
 	_wall(Vector2(-680, -440), Vector2(240, 190), "hut")
 	_wall(Vector2(-680, 420), Vector2(240, 190), "hut")
-	_wall(Vector2(540, -420), Vector2(160, 120), "grove")
+	_wall(Vector2(540, -420), Vector2(240, 190), "grove")
 
 
 ## Builds a tranquil southern forest (~800 x 500) containing 36 trees across four forms,
@@ -147,6 +148,46 @@ func _build_forest() -> void:
 		var tree := PlaceArt.new()
 		tree.kind = forms[i % forms.size()]
 		tree.position = tree_coords[i]
+		add_child(tree)
+
+
+## Builds scattered trees in the outer yard outside FOREST_RECT, across four forms.
+func _build_yard_trees() -> void:
+	var yard_tree_coords: Array[Vector2] = [
+		# West perimeter (6 trees)
+		Vector2(-1150, -620),
+		Vector2(-1150, -380),
+		Vector2(-1150, -120),
+		Vector2(-1150, 100),
+		Vector2(-1150, 400),
+		Vector2(-1150, 620),
+
+		# North yard (6 trees)
+		Vector2(-480, -620),
+		Vector2(-180, -620),
+		Vector2(180, -620),
+		Vector2(480, -620),
+		Vector2(850, -620),
+		Vector2(1150, -620),
+
+		# East perimeter (4 trees)
+		Vector2(1150, -400),
+		Vector2(1150, -180),
+		Vector2(1150, 180),
+		Vector2(1150, 400),
+
+		# South yard outside forest (4 trees)
+		Vector2(1150, 620),
+		Vector2(520, 620),
+		Vector2(-520, 620),
+		Vector2(-850, 640),
+	]
+
+	var forms := PlaceArt.TREE_FORMS
+	for i in yard_tree_coords.size():
+		var tree := PlaceArt.new()
+		tree.kind = forms[i % forms.size()]
+		tree.position = yard_tree_coords[i]
 		add_child(tree)
 
 

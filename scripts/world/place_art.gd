@@ -107,9 +107,71 @@ func get_character_id() -> String:
 	return "npc"
 
 
+var _measuring: bool = false
+var _bounds: Rect2 = Rect2()
+
+func _include_point(p: Vector2) -> void:
+	if _bounds == Rect2():
+		_bounds = Rect2(p, Vector2.ZERO)
+	else:
+		_bounds = _bounds.expand(p)
+
+func _include_rect(r: Rect2) -> void:
+	_include_point(r.position)
+	_include_point(r.position + r.size)
+
+func _draw_r(r: Rect2, c: Color, filled: bool = true, width: float = -1.0) -> void:
+	_include_rect(r)
+	if not _measuring:
+		draw_rect(r, c, filled, width)
+
+func _draw_poly(pts: PackedVector2Array, c: Color) -> void:
+	for p in pts:
+		_include_point(p)
+	if not _measuring:
+		draw_colored_polygon(pts, c)
+
+func _draw_polyl(pts: PackedVector2Array, c: Color, width: float = -1.0) -> void:
+	for p in pts:
+		_include_point(p)
+	if not _measuring:
+		draw_polyline(pts, c, width)
+
+func _draw_seg(from: Vector2, to: Vector2, c: Color, width: float = 1.0, antialiased: bool = false) -> void:
+	_include_point(from)
+	_include_point(to)
+	if not _measuring:
+		draw_line(from, to, c, width, antialiased)
+
+func _draw_circ(center: Vector2, radius: float, c: Color) -> void:
+	_include_rect(Rect2(center.x - radius, center.y - radius, radius * 2.0, radius * 2.0))
+	if not _measuring:
+		draw_circle(center, radius, c)
+
+
+## Measures the true drawn bounding box of this scenery piece.
+func get_rect() -> Rect2:
+	_measuring = true
+	_bounds = Rect2()
+	match kind:
+		"shrine": _stupa()
+		"gate": _gate()
+		"memory": _forest()
+		"hut": _hut()
+		"grove": _grove()
+		"vocab_recall": _library()
+		"vocab_match": _market()
+		"table": _hall()
+		"timber", "palm", "shrub", "bamboo": _tree(Vector2.ZERO, 1.0, kind)
+		"npc", "npc_anjali", "npc_bowl", "npc_sit": _person()
+		_: _person()
+	_measuring = false
+	return _bounds
+
+
 func _draw() -> void:
 	# Box scenery fills its rectangle and needs no ground shadow.
-	if kind != "hut" and kind != "grove":
+	if not ["hut", "grove", "shrine", "vocab_recall", "vocab_match", "table", "gate"].has(kind):
 		_shadow()
 	match kind:
 		"shrine": _stupa()
@@ -528,125 +590,110 @@ func _draw_npc_face(head: Vector2, char_id: String) -> void:
 ##   - Spire (chattrāvalī) carrying 7 parasol rings
 ##   - Finial (kalasa / lotus bud) reaching y = -STUPA_HEIGHT px
 func _stupa() -> void:
-	var terrace_w := STUPA_BASE_WIDTH + 20.0
-	var platform1_w := STUPA_BASE_WIDTH - 4.0
-	var lamp_offset := STUPA_BASE_WIDTH * 0.5 + 2.0
+	var w := size_hint.x
+	var h := size_hint.y
+	var ground_y := h * 0.5
+	var top_y := -h * 0.5
+	var terrace_w := w
+	var lamp_offset := w * 0.44
 
-	# 1. Stone terrace (sân đá) at base (y = 0 to -6, terrace_w wide).
-	draw_rect(Rect2(-terrace_w * 0.5, -6.0, terrace_w, 6.0), STONE, true)
-	draw_rect(Rect2(-terrace_w * 0.5 - 1.0, -6.0, terrace_w + 2.0, 1.6), STONE_LIGHT, true)
-	draw_line(Vector2(-terrace_w * 0.5, 0.0), Vector2(terrace_w * 0.5, 0.0), STONE_DARK, 1.6, true)
-	var terrace_xs: Array[float] = [-50.0, -25.0, 0.0, 25.0, 50.0]
-	for x: float in terrace_xs:
-		draw_line(Vector2(x, -6.0), Vector2(x, 0.0), STONE_DARK, 1.0, true)
+	# 1. Stone terrace at base (y = ground_y - 6 to ground_y, width w).
+	_draw_r(Rect2(-terrace_w * 0.5, ground_y - 6.0, terrace_w, 6.0), STONE, true)
+	_draw_r(Rect2(-terrace_w * 0.5, ground_y - 6.0, terrace_w, 1.6), STONE_LIGHT, true)
+	_draw_seg(Vector2(-terrace_w * 0.5, ground_y), Vector2(terrace_w * 0.5, ground_y), STONE_DARK, 1.6, true)
+	for x: float in [-w * 0.35, -w * 0.18, 0.0, w * 0.18, w * 0.35]:
+		_draw_seg(Vector2(x, ground_y - 6.0), Vector2(x, ground_y), STONE_DARK, 1.0, true)
 
 	# 2. Two lamp posts on the terrace.
-	var lamp_xs: Array[float] = [-lamp_offset, lamp_offset]
-	for lx: float in lamp_xs:
-		# Post pillar (y = -6 up to -34).
-		draw_rect(Rect2(lx - 1.8, -34.0, 3.6, 28.0), STONE_DARK, true)
-		draw_rect(Rect2(lx - 3.5, -8.0, 7.0, 2.5), STONE, true)
-		# Oil lamp basin & bowl.
-		draw_rect(Rect2(lx - 4.5, -36.0, 9.0, 2.5), GOLD_DARK, true)
-		draw_circle(Vector2(lx, -38.0), 3.0, GOLD)
-		# Warm glow flame dot.
-		draw_circle(Vector2(lx, -38.5), 1.6, Color(1.0, 0.95, 0.70))
+	for lx: float in [-lamp_offset, lamp_offset]:
+		_draw_r(Rect2(lx - 2.0, ground_y - 34.0, 4.0, 28.0), STONE_DARK, true)
+		_draw_r(Rect2(lx - 4.0, ground_y - 8.0, 8.0, 2.5), STONE, true)
+		_draw_r(Rect2(lx - 5.0, ground_y - 36.0, 10.0, 2.5), GOLD_DARK, true)
+		_draw_circ(Vector2(lx, ground_y - 38.0), 3.0, GOLD)
+		_draw_circ(Vector2(lx, ground_y - 38.5), 1.6, Color(1.0, 0.95, 0.70))
 
-	# 3. Three stepped platforms (Medhi) narrowing upward:
-	# Platform 1: y = -6 to -18 (height 12, width platform1_w).
-	draw_rect(Rect2(-platform1_w * 0.5, -18.0, platform1_w, 12.0), GOLD_DARK, true)
-	draw_rect(Rect2(-platform1_w * 0.5 - 1.5, -19.5, platform1_w + 3.0, 2.5), GOLD, true)
-	draw_line(Vector2(-platform1_w * 0.5, -12.0), Vector2(platform1_w * 0.5, -12.0), WOOD_DARK, 1.2, true)
+	# 3. Three stepped platforms (Medhi) narrowing upward.
+	var p1_w := w * 0.76
+	var p1_y := ground_y - 18.0
+	_draw_r(Rect2(-p1_w * 0.5, p1_y, p1_w, 12.0), GOLD_DARK, true)
+	_draw_r(Rect2(-p1_w * 0.5 - 1.5, p1_y - 1.5, p1_w + 3.0, 2.5), GOLD, true)
+	_draw_seg(Vector2(-p1_w * 0.5, p1_y + 6.0), Vector2(p1_w * 0.5, p1_y + 6.0), WOOD_DARK, 1.2, true)
 
-	# Platform 2: y = -18 to -29 (height 11, width 102, x: -51 to 51).
-	draw_rect(Rect2(-51.0, -29.0, 102.0, 11.0), GOLD_DARK, true)
-	draw_rect(Rect2(-52.5, -30.5, 105.0, 2.5), GOLD, true)
-	draw_line(Vector2(-51.0, -23.5), Vector2(51.0, -23.5), WOOD_DARK, 1.2, true)
+	var p2_w := w * 0.62
+	var p2_y := ground_y - 29.0
+	_draw_r(Rect2(-p2_w * 0.5, p2_y, p2_w, 11.0), GOLD_DARK, true)
+	_draw_r(Rect2(-p2_w * 0.5 - 1.5, p2_y - 1.5, p2_w + 3.0, 2.5), GOLD, true)
+	_draw_seg(Vector2(-p2_w * 0.5, p2_y + 5.5), Vector2(p2_w * 0.5, p2_y + 5.5), WOOD_DARK, 1.2, true)
 
-	# Platform 3: y = -29 to -40 (height 11, width 88, x: -44 to 44).
-	draw_rect(Rect2(-44.0, -40.0, 88.0, 11.0), GOLD_DARK, true)
-	draw_rect(Rect2(-45.5, -41.5, 91.0, 2.5), GOLD, true)
-	draw_line(Vector2(-44.0, -34.5), Vector2(44.0, -34.5), WOOD_DARK, 1.2, true)
+	var p3_w := w * 0.50
+	var p3_y := ground_y - 40.0
+	_draw_r(Rect2(-p3_w * 0.5, p3_y, p3_w, 11.0), GOLD_DARK, true)
+	_draw_r(Rect2(-p3_w * 0.5 - 1.5, p3_y - 1.5, p3_w + 3.0, 2.5), GOLD, true)
+	_draw_seg(Vector2(-p3_w * 0.5, p3_y + 5.5), Vector2(p3_w * 0.5, p3_y + 5.5), WOOD_DARK, 1.2, true)
 
-	# 4. Intermediate drum: y = -40 to -54 (height 14, width 76, x: -38 to 38).
-	draw_rect(Rect2(-38.0, -54.0, 76.0, 14.0), GOLD, true)
-	draw_rect(Rect2(-39.0, -55.5, 78.0, 2.0), GOLD_DARK, true)
-	# Drum decorative floral moulding line.
-	draw_line(Vector2(-38.0, -47.0), Vector2(38.0, -47.0), GOLD_DARK, 1.8, true)
-	var drum_xs: Array[float] = [-26.0, -13.0, 0.0, 13.0, 26.0]
-	for dx: float in drum_xs:
-		draw_circle(Vector2(dx, -47.0), 2.0, GOLD_DARK)
+	# 4. Intermediate drum.
+	var drum_w := w * 0.40
+	var drum_y := ground_y - 54.0
+	_draw_r(Rect2(-drum_w * 0.5, drum_y, drum_w, 14.0), GOLD, true)
+	_draw_r(Rect2(-drum_w * 0.5 - 1.0, drum_y - 1.5, drum_w + 2.0, 2.0), GOLD_DARK, true)
+	_draw_seg(Vector2(-drum_w * 0.5, drum_y + 7.0), Vector2(drum_w * 0.5, drum_y + 7.0), GOLD_DARK, 1.8, true)
+	for dx: float in [-drum_w * 0.35, -drum_w * 0.17, 0.0, drum_w * 0.17, drum_w * 0.35]:
+		_draw_circ(Vector2(dx, drum_y + 7.0), 2.0, GOLD_DARK)
 
-	# 5. Hemispherical aṇḍa (dome): radius 36 px, center (0, -54), crown at y = -90.
+	# 5. Hemispherical anda (dome).
+	var anda_r := w * 0.20
 	var anda := PackedVector2Array()
 	var anda_shadow := PackedVector2Array()
 	for i in 25:
 		var a := PI * float(i) / 24.0
-		var pt := Vector2(-36.0 * cos(a), -54.0 - 36.0 * sin(a))
+		var pt := Vector2(-anda_r * cos(a), drum_y - anda_r * sin(a))
 		anda.append(pt)
 		if i <= 12:
 			anda_shadow.append(pt)
-	draw_colored_polygon(anda, GOLD)
+	_draw_poly(anda, GOLD)
+	anda_shadow.append(Vector2(0.0, drum_y))
+	_draw_poly(anda_shadow, Color(0.85, 0.72, 0.28, 0.40))
+	_draw_polyl(anda, GOLD_DARK, 1.6)
 
-	# 3D shading on the right side of the dome.
-	anda_shadow.append(Vector2(0.0, -54.0))
-	draw_colored_polygon(anda_shadow, Color(0.85, 0.72, 0.28, 0.40))
-	draw_polyline(anda, GOLD_DARK, 1.6)
+	# 6. Small square harmika.
+	var harmika_base := drum_y - anda_r
+	var harmika_w := w * 0.13
+	var harmika_h := 14.0
+	var harmika_y := harmika_base - harmika_h
+	_draw_r(Rect2(-harmika_w * 0.5, harmika_y, harmika_w, harmika_h), GOLD_DARK, true)
+	for hx: float in [-harmika_w * 0.35, -harmika_w * 0.12, harmika_w * 0.12, harmika_w * 0.35]:
+		_draw_seg(Vector2(hx, harmika_y + 1.0), Vector2(hx, harmika_y + harmika_h - 1.0), WOOD_DARK, 1.2, true)
+	_draw_seg(Vector2(-harmika_w * 0.5, harmika_y + harmika_h * 0.5), Vector2(harmika_w * 0.5, harmika_y + harmika_h * 0.5), WOOD_DARK, 1.2, true)
+	_draw_r(Rect2(-harmika_w * 0.5 - 2.0, harmika_y - 2.5, harmika_w + 4.0, 2.5), GOLD, true)
 
-	# 6. Small square harmikā: y = -90 to -104 (height 14, width 22, x: -11 to 11).
-	draw_rect(Rect2(-11.0, -104.0, 22.0, 14.0), GOLD_DARK, true)
-	# Vedika railing pattern on harmikā.
-	var harmika_xs: Array[float] = [-8.0, -4.0, 0.0, 4.0, 8.0]
-	for hx: float in harmika_xs:
-		draw_line(Vector2(hx, -103.0), Vector2(hx, -91.0), WOOD_DARK, 1.2, true)
-	draw_line(Vector2(-11.0, -97.0), Vector2(11.0, -97.0), WOOD_DARK, 1.2, true)
-	# Harmikā cornice / roof line (width 26, y = -104 to -106).
-	draw_rect(Rect2(-13.0, -106.0, 26.0, 2.5), GOLD, true)
+	# 7. Spire (chattravali) with 7 umbrella rings.
+	var spire_base := harmika_y - 2.5
+	var finial_tip_y := top_y
+	var finial_base_y := top_y + 14.0
+	_draw_seg(Vector2(0.0, spire_base), Vector2(0.0, finial_base_y), GOLD_DARK, 3.2, true)
 
-	# 7. Spire (chattrāvalī) with 7 umbrella rings:
-	# Central spire shaft from y = -106 to -176.
-	draw_line(Vector2(0.0, -106.0), Vector2(0.0, -176.0), GOLD_DARK, 3.2, true)
+	var ring_span := spire_base - finial_base_y
+	for i in 7:
+		var t := float(i + 1) / 8.0
+		var ry := spire_base - t * ring_span
+		var rw := (w * 0.09) * (1.0 - float(i) * 0.10)
+		_draw_r(Rect2(-rw, ry - 1.2, rw * 2.0, 2.4), GOLD, true)
+		_draw_seg(Vector2(-rw, ry), Vector2(rw, ry), GOLD_DARK, 1.0, true)
 
-	# 7 parasol rings diminishing upward.
-	var rings := [
-		[-112.0, 16.0],
-		[-121.0, 14.0],
-		[-130.0, 12.0],
-		[-139.0, 10.0],
-		[-148.0, 8.2],
-		[-157.0, 6.5],
-		[-166.0, 5.0],
-	]
-	for r in rings:
-		var ry: float = r[0]
-		var rw: float = r[1]
-		draw_rect(Rect2(-rw, ry - 1.2, rw * 2.0, 2.4), GOLD, true)
-		draw_line(Vector2(-rw, ry), Vector2(rw, ry), GOLD_DARK, 1.0, true)
-
-	# 8. Finial (kalasa / lotus bud) reaching exact -STUPA_HEIGHT px.
-	var finial_base_y := -176.0
-	var finial_tip_y := -STUPA_HEIGHT
+	# 8. Finial reaching exact top_y = -h * 0.5.
 	var finial := PackedVector2Array([
-		Vector2(-3.5, finial_base_y),
-		Vector2(3.5, finial_base_y),
-		Vector2(2.5, finial_base_y - 8.0),
+		Vector2(-4.0, finial_base_y),
+		Vector2(4.0, finial_base_y),
+		Vector2(3.0, finial_base_y - 8.0),
 		Vector2(0.0, finial_tip_y),
-		Vector2(-2.5, finial_base_y - 8.0),
+		Vector2(-3.0, finial_base_y - 8.0),
 	])
-	draw_colored_polygon(finial, GOLD)
-	draw_circle(Vector2(0.0, finial_tip_y + 1.5), 1.8, Color(1.0, 0.95, 0.65))
+	_draw_poly(finial, GOLD)
+	_draw_circ(Vector2(0.0, finial_tip_y + 1.5), 1.8, Color(1.0, 0.95, 0.65))
 
 
 # ------------------------------------------------------------- House / Hut
 ## A traditional monastery / vihara dwelling rebuilt to fill size_hint (default 240 x 190 px).
-## Architectural elements:
-##   - Raised floor on stone foundation
-##   - Front steps leading up to porch
-##   - Two windows with vertical wooden bars
-##   - Framed doorway with depth
-##   - Four porch posts supporting the lower roof
-##   - Two-layer roof with fascia line
-##   - Water jar (pot) and broom resting beside the wall
 ## Fills `size_hint` collision box (centered at 0, 0).
 func _hut() -> void:
 	var w := size_hint.x
@@ -657,23 +704,21 @@ func _hut() -> void:
 	var roof_lower_y := -h * 0.18
 	var roof_peak_y := -h * 0.50
 
-	# 1. Foundation plinth (stone base) below raised floor.
-	draw_rect(Rect2(-w * 0.46, floor_y, w * 0.92, ground_y - floor_y), STONE_DARK, true)
-	draw_rect(Rect2(-w * 0.47, floor_y, w * 0.94, 3.5), STONE, true)
+	# 1. Foundation plinth below raised floor.
+	_draw_r(Rect2(-w * 0.46, floor_y, w * 0.92, ground_y - floor_y), STONE_DARK, true)
+	_draw_r(Rect2(-w * 0.47, floor_y, w * 0.94, 3.5), STONE, true)
+	_draw_seg(Vector2(-w * 0.50, ground_y), Vector2(w * 0.50, ground_y), STONE_DARK, 1.0, true)
 
 	# 2. Main walls: from raised floor up to roof eaves.
-	draw_rect(Rect2(-w * 0.44, wall_top_y, w * 0.88, floor_y - wall_top_y), WALL, true)
+	_draw_r(Rect2(-w * 0.44, wall_top_y, w * 0.88, floor_y - wall_top_y), WALL, true)
 
 	# 3. Framed doorway in center.
 	var door_w := w * 0.14
 	var door_h := h * 0.38
 	var door_top := floor_y - door_h
-	# Outer door frame.
-	draw_rect(Rect2(-door_w * 0.5 - 2.5, door_top - 3.0, door_w + 5.0, door_h + 3.0), WOOD_DARK, true)
-	# Door interior opening.
-	draw_rect(Rect2(-door_w * 0.5, door_top, door_w, door_h), Color(0.16, 0.12, 0.08), true)
-	# Wooden door panel (partially ajar).
-	draw_rect(Rect2(-door_w * 0.45, door_top + 2.0, door_w * 0.38, door_h - 2.0), WOOD, true)
+	_draw_r(Rect2(-door_w * 0.5 - 2.5, door_top - 3.0, door_w + 5.0, door_h + 3.0), WOOD_DARK, true)
+	_draw_r(Rect2(-door_w * 0.5, door_top, door_w, door_h), Color(0.16, 0.12, 0.08), true)
+	_draw_r(Rect2(-door_w * 0.45, door_top + 2.0, door_w * 0.38, door_h - 2.0), WOOD, true)
 
 	# 4. Two windows with vertical bars.
 	var win_w := w * 0.13
@@ -681,60 +726,51 @@ func _hut() -> void:
 	var win_y := floor_y - h * 0.32
 	var win_xs: Array[float] = [-w * 0.28, w * 0.28]
 	for wx: float in win_xs:
-		# Window frame.
-		draw_rect(Rect2(wx - win_w * 0.5 - 2.0, win_y - 2.0, win_w + 4.0, win_h + 4.0), WOOD_DARK, true)
-		# Window opening.
-		draw_rect(Rect2(wx - win_w * 0.5, win_y, win_w, win_h), Color(0.20, 0.16, 0.12), true)
-		# 3 vertical wooden bars.
+		_draw_r(Rect2(wx - win_w * 0.5 - 2.0, win_y - 2.0, win_w + 4.0, win_h + 4.0), WOOD_DARK, true)
+		_draw_r(Rect2(wx - win_w * 0.5, win_y, win_w, win_h), Color(0.20, 0.16, 0.12), true)
 		for bi in 3:
 			var bx: float = wx - win_w * 0.30 + float(bi) * (win_w * 0.30)
-			draw_line(Vector2(bx, win_y), Vector2(bx, win_y + win_h), WOOD, 2.0, true)
+			_draw_seg(Vector2(bx, win_y), Vector2(bx, win_y + win_h), WOOD, 2.0, true)
 
-	# 5. Front steps (bậc tam cấp) leading to the doorway.
+	# 5. Front steps leading to the doorway.
 	var step_w := w * 0.22
 	var step_count := 3
 	var step_h := (ground_y - floor_y) / float(step_count)
 	for si in step_count:
 		var sy := floor_y + float(si) * step_h
 		var cur_w := step_w + float(si) * 6.0
-		draw_rect(Rect2(-cur_w * 0.5, sy, cur_w, step_h + 0.5), STONE, true)
-		draw_line(Vector2(-cur_w * 0.5, sy), Vector2(cur_w * 0.5, sy), STONE_LIGHT, 1.4, true)
+		_draw_r(Rect2(-cur_w * 0.5, sy, cur_w, step_h + 0.5), STONE, true)
+		_draw_seg(Vector2(-cur_w * 0.5, sy), Vector2(cur_w * 0.5, sy), STONE_LIGHT, 1.4, true)
 
 	# 6. Four porch posts supporting the porch eaves.
 	var post_xs: Array[float] = [-w * 0.41, -w * 0.15, w * 0.15, w * 0.41]
 	for px: float in post_xs:
-		draw_rect(Rect2(px - 2.5, roof_lower_y, 5.0, floor_y - roof_lower_y), WOOD, true)
-		# Post base block.
-		draw_rect(Rect2(px - 4.0, floor_y - 3.5, 8.0, 3.5), STONE_DARK, true)
-		# Post capital / bracket.
-		draw_rect(Rect2(px - 5.0, roof_lower_y, 10.0, 3.5), WOOD_DARK, true)
+		_draw_r(Rect2(px - 2.5, roof_lower_y, 5.0, floor_y - roof_lower_y), WOOD, true)
+		_draw_r(Rect2(px - 4.0, floor_y - 3.5, 8.0, 3.5), STONE_DARK, true)
+		_draw_r(Rect2(px - 5.0, roof_lower_y, 10.0, 3.5), WOOD_DARK, true)
 
 	# 7. Two-layer roof with fascia line:
-	# Lower porch roof layer (mái hiên).
 	var lower_roof := PackedVector2Array([
-		Vector2(-w * 0.52, roof_lower_y + 4.0),
-		Vector2(w * 0.52, roof_lower_y + 4.0),
+		Vector2(-w * 0.50, roof_lower_y + 4.0),
+		Vector2(w * 0.50, roof_lower_y + 4.0),
 		Vector2(w * 0.44, roof_lower_y - 12.0),
 		Vector2(-w * 0.44, roof_lower_y - 12.0),
 	])
-	draw_colored_polygon(lower_roof, ROOF)
-	# Fascia line on lower roof.
-	draw_line(Vector2(-w * 0.52, roof_lower_y + 4.0), Vector2(w * 0.52, roof_lower_y + 4.0), WOOD_DARK, 3.0, true)
+	_draw_poly(lower_roof, ROOF)
+	_draw_seg(Vector2(-w * 0.50, roof_lower_y + 4.0), Vector2(w * 0.50, roof_lower_y + 4.0), WOOD_DARK, 3.0, true)
 
-	# Upper main roof layer (mái chính hai mái dốc).
 	var upper_roof := PackedVector2Array([
-		Vector2(-w * 0.50, roof_lower_y - 8.0),
-		Vector2(w * 0.50, roof_lower_y - 8.0),
+		Vector2(-w * 0.48, roof_lower_y - 8.0),
+		Vector2(w * 0.48, roof_lower_y - 8.0),
 		Vector2(0.0, roof_peak_y),
 	])
-	draw_colored_polygon(upper_roof, ROOF)
-	# Ridge line & fascia eaves.
-	draw_line(Vector2(-w * 0.50, roof_lower_y - 8.0), Vector2(0.0, roof_peak_y), ROOF.darkened(0.25), 2.2, true)
-	draw_line(Vector2(w * 0.50, roof_lower_y - 8.0), Vector2(0.0, roof_peak_y), ROOF.lightened(0.15), 2.2, true)
-	draw_line(Vector2(-w * 0.50, roof_lower_y - 8.0), Vector2(w * 0.50, roof_lower_y - 8.0), WOOD_DARK, 2.5, true)
+	_draw_poly(upper_roof, ROOF)
+	_draw_seg(Vector2(-w * 0.48, roof_lower_y - 8.0), Vector2(0.0, roof_peak_y), ROOF.darkened(0.25), 2.2, true)
+	_draw_seg(Vector2(w * 0.48, roof_lower_y - 8.0), Vector2(0.0, roof_peak_y), ROOF.lightened(0.15), 2.2, true)
+	_draw_seg(Vector2(-w * 0.48, roof_lower_y - 8.0), Vector2(w * 0.48, roof_lower_y - 8.0), WOOD_DARK, 2.5, true)
 
-	# 8. Water jar (terracotta pot) beside wall on right side.
-	var pot_x := w * 0.44 + 8.0
+	# 8. Water jar beside wall on right side.
+	var pot_x := w * 0.38
 	var pot_y := ground_y - 1.0
 	var pot_poly := PackedVector2Array([
 		Vector2(pot_x - 4.5, pot_y),
@@ -744,22 +780,20 @@ func _hut() -> void:
 		Vector2(pot_x - 4.0, pot_y - 15.0),
 		Vector2(pot_x - 7.5, pot_y - 8.0),
 	])
-	draw_colored_polygon(pot_poly, POT_TERRACOTTA)
-	draw_rect(Rect2(pot_x - 5.0, pot_y - 17.0, 10.0, 2.5), POT_TERRACOTTA.darkened(0.2), true)
+	_draw_poly(pot_poly, POT_TERRACOTTA)
+	_draw_r(Rect2(pot_x - 5.0, pot_y - 17.0, 10.0, 2.5), POT_TERRACOTTA.darkened(0.2), true)
 
 	# 9. Broom leaning against wall beside the jar.
 	var broom_base := Vector2(pot_x + 12.0, pot_y)
-	var broom_top := Vector2(w * 0.43, floor_y - 14.0)
-	# Broom handle (bamboo pole).
-	draw_line(broom_base, broom_top, BAMBOO_DARK, 2.0, true)
-	# Broom straw head (chổi rơm).
+	var broom_top := Vector2(w * 0.37, floor_y - 14.0)
+	_draw_seg(broom_base, broom_top, BAMBOO_DARK, 2.0, true)
 	var broom_head := PackedVector2Array([
 		broom_base + Vector2(-3.5, 0.0),
 		broom_base + Vector2(3.5, 0.0),
 		broom_base + Vector2(1.5, -9.0),
 		broom_base + Vector2(-1.5, -9.0),
 	])
-	draw_colored_polygon(broom_head, BROOM_STRAW)
+	_draw_poly(broom_head, BROOM_STRAW)
 
 
 # ------------------------------------------------------------- Trees (4 forms)
@@ -786,17 +820,17 @@ func _tree_timber(base: Vector2, s: float) -> void:
 		base + Vector2(2.2 * s, -18.0 * s),
 		base + Vector2(-2.2 * s, -18.0 * s),
 	])
-	draw_colored_polygon(trunk, WOOD_DARK)
-	draw_line(base + Vector2(-1.0 * s, -18.0 * s), base + Vector2(-5.0 * s, -26.0 * s), WOOD, 2.0 * s, true)
-	draw_line(base + Vector2(1.0 * s, -18.0 * s), base + Vector2(5.0 * s, -25.0 * s), WOOD, 2.0 * s, true)
+	_draw_poly(trunk, WOOD_DARK)
+	_draw_seg(base + Vector2(-1.0 * s, -18.0 * s), base + Vector2(-5.0 * s, -26.0 * s), WOOD, 2.0 * s, true)
+	_draw_seg(base + Vector2(1.0 * s, -18.0 * s), base + Vector2(5.0 * s, -25.0 * s), WOOD, 2.0 * s, true)
 
 	# Layered foliage canopy.
-	draw_circle(base + Vector2(0.0, -32.0 * s), 15.0 * s, LEAF_DARK)
-	draw_circle(base + Vector2(-8.0 * s, -28.0 * s), 11.0 * s, LEAF_DARK)
-	draw_circle(base + Vector2(8.0 * s, -28.0 * s), 11.0 * s, LEAF_DARK)
-	draw_circle(base + Vector2(-4.0 * s, -36.0 * s), 12.0 * s, LEAF)
-	draw_circle(base + Vector2(5.0 * s, -35.0 * s), 11.5 * s, LEAF)
-	draw_circle(base + Vector2(0.0, -42.0 * s), 9.0 * s, LEAF.lightened(0.12))
+	_draw_circ(base + Vector2(0.0, -32.0 * s), 15.0 * s, LEAF_DARK)
+	_draw_circ(base + Vector2(-8.0 * s, -28.0 * s), 11.0 * s, LEAF_DARK)
+	_draw_circ(base + Vector2(8.0 * s, -28.0 * s), 11.0 * s, LEAF_DARK)
+	_draw_circ(base + Vector2(-4.0 * s, -36.0 * s), 12.0 * s, LEAF)
+	_draw_circ(base + Vector2(5.0 * s, -35.0 * s), 11.5 * s, LEAF)
+	_draw_circ(base + Vector2(0.0, -42.0 * s), 9.0 * s, LEAF.lightened(0.12))
 
 
 ## 2. Palm tree: slender tall curved trunk with ringed segments and radiant fronds.
@@ -806,25 +840,25 @@ func _tree_palm(base: Vector2, s: float) -> void:
 	var mid := base + Vector2(-2.0 * s, -24.0 * s)
 
 	# Trunk segments.
-	draw_line(base, mid, WOOD_DARK, 3.8 * s, true)
-	draw_line(mid, crown, WOOD_DARK, 3.0 * s, true)
+	_draw_seg(base, mid, WOOD_DARK, 3.8 * s, true)
+	_draw_seg(mid, crown, WOOD_DARK, 3.0 * s, true)
 	# Ringed palm rings.
 	for i in 6:
 		var t := float(i + 1) / 7.0
 		var r_pos := base.lerp(crown, t)
-		draw_line(r_pos + Vector2(-2.2 * s, 0.0), r_pos + Vector2(2.2 * s, 0.0), WOOD, 1.4 * s, true)
+		_draw_seg(r_pos + Vector2(-2.2 * s, 0.0), r_pos + Vector2(2.2 * s, 0.0), WOOD, 1.4 * s, true)
 
 	# Palm fronds radiating from crown.
 	var frond_angles: Array[float] = [-2.4, -1.8, -1.2, -0.6, 0.0, 0.6, 1.2, 1.8]
 	for fa: float in frond_angles:
 		var frond_tip := crown + Vector2(cos(fa) * 22.0 * s, sin(fa) * 14.0 * s + 6.0 * s)
-		draw_line(crown, frond_tip, LEAF_DARK, 2.2 * s, true)
+		_draw_seg(crown, frond_tip, LEAF_DARK, 2.2 * s, true)
 		# Leaflets along the frond.
-		draw_circle(frond_tip, 2.2 * s, LEAF)
+		_draw_circ(frond_tip, 2.2 * s, LEAF)
 
 	# Fruit cluster (toddy palm / coconuts).
-	draw_circle(crown + Vector2(-1.5 * s, 2.5 * s), 2.2 * s, GOLD_DARK)
-	draw_circle(crown + Vector2(1.5 * s, 2.5 * s), 2.2 * s, GOLD_DARK)
+	_draw_circ(crown + Vector2(-1.5 * s, 2.5 * s), 2.2 * s, GOLD_DARK)
+	_draw_circ(crown + Vector2(1.5 * s, 2.5 * s), 2.2 * s, GOLD_DARK)
 
 
 ## 3. Shrub: dense multi-stemmed low rounded bush.
@@ -832,15 +866,15 @@ func _tree_shrub(base: Vector2, s: float) -> void:
 	# Low branches.
 	var branch_xs: Array[float] = [-6.0, -2.0, 3.0, 6.0]
 	for bx: float in branch_xs:
-		draw_line(base, base + Vector2(bx * s, -8.0 * s), WOOD_DARK, 1.8 * s, true)
+		_draw_seg(base, base + Vector2(bx * s, -8.0 * s), WOOD_DARK, 1.8 * s, true)
 
 	# Mounded foliage clusters.
-	draw_circle(base + Vector2(-10.0 * s, -9.0 * s), 8.5 * s, LEAF_DARK)
-	draw_circle(base + Vector2(10.0 * s, -9.0 * s), 8.5 * s, LEAF_DARK)
-	draw_circle(base + Vector2(0.0, -11.0 * s), 10.5 * s, LEAF_DARK)
-	draw_circle(base + Vector2(-5.0 * s, -14.0 * s), 8.0 * s, LEAF)
-	draw_circle(base + Vector2(5.0 * s, -14.0 * s), 8.0 * s, LEAF)
-	draw_circle(base + Vector2(0.0, -17.0 * s), 6.5 * s, LEAF.lightened(0.10))
+	_draw_circ(base + Vector2(-10.0 * s, -9.0 * s), 8.5 * s, LEAF_DARK)
+	_draw_circ(base + Vector2(10.0 * s, -9.0 * s), 8.5 * s, LEAF_DARK)
+	_draw_circ(base + Vector2(0.0, -11.0 * s), 10.5 * s, LEAF_DARK)
+	_draw_circ(base + Vector2(-5.0 * s, -14.0 * s), 8.0 * s, LEAF)
+	_draw_circ(base + Vector2(5.0 * s, -14.0 * s), 8.0 * s, LEAF)
+	_draw_circ(base + Vector2(0.0, -17.0 * s), 6.5 * s, LEAF.lightened(0.10))
 
 
 ## 4. Bamboo clump: cluster of jointed vertical culms with slender lanceolate leaves.
@@ -853,19 +887,19 @@ func _tree_bamboo(base: Vector2, s: float) -> void:
 		var ch: float = heights[ci] * s
 		var culm_top := base + Vector2(cx, -ch)
 		# Jointed bamboo culm.
-		draw_line(base + Vector2(cx * 0.4, 0.0), culm_top, BAMBOO_GREEN, 2.2 * s, true)
+		_draw_seg(base + Vector2(cx * 0.4, 0.0), culm_top, BAMBOO_GREEN, 2.2 * s, true)
 		# Nodes / joints every 8 px.
 		var node_count := int(ch / (8.0 * s))
 		for ni in node_count:
 			var ny := base.y - float(ni + 1) * 8.0 * s
-			draw_line(Vector2(cx - 1.8 * s, ny), Vector2(cx + 1.8 * s, ny), BAMBOO_DARK, 1.4 * s, true)
+			_draw_seg(Vector2(cx - 1.8 * s, ny), Vector2(cx + 1.8 * s, ny), BAMBOO_DARK, 1.4 * s, true)
 
 		# Feathery foliage tufts.
 		for fi in 3:
 			var fy := culm_top.y + float(fi) * 9.0 * s
 			var dir := -1.0 if ci % 2 == 0 else 1.0
-			draw_line(Vector2(cx, fy), Vector2(cx + dir * 8.0 * s, fy - 4.0 * s), LEAF, 1.4 * s, true)
-			draw_line(Vector2(cx, fy), Vector2(cx - dir * 6.0 * s, fy - 3.0 * s), LEAF_DARK, 1.2 * s, true)
+			_draw_seg(Vector2(cx, fy), Vector2(cx + dir * 8.0 * s, fy - 4.0 * s), LEAF, 1.4 * s, true)
+			_draw_seg(Vector2(cx, fy), Vector2(cx - dir * 6.0 * s, fy - 3.0 * s), LEAF_DARK, 1.2 * s, true)
 
 
 ## A grove marker: combines multiple tree forms in a stand.
@@ -879,71 +913,197 @@ func _forest() -> void:
 func _grove() -> void:
 	var w := size_hint.x
 	var h := size_hint.y
-	_tree(Vector2(-w * 0.30, h * 0.48), 0.05 * h + 0.45, "timber")
-	_tree(Vector2(w * 0.28, h * 0.48), 0.045 * h + 0.40, "bamboo")
-	_tree(Vector2(0.0, h * 0.46), 0.06 * h + 0.50, "palm")
+	var ground_y := h * 0.5
+
+	_draw_seg(Vector2(-w * 0.50, ground_y), Vector2(w * 0.50, ground_y), LEAF_DARK, 1.0, true)
+
+	var s_palm: float = h / 55.85
+	_tree_palm(Vector2(0.0, ground_y), s_palm)
+
+	var s_timber: float = (w / 240.0) * 3.0
+	var tx: float = -w * 0.5 + 19.0 * s_timber
+	_tree_timber(Vector2(tx, ground_y), s_timber)
+
+	var s_bamboo: float = (w / 240.0) * 3.2
+	var bx: float = w * 0.5 - 14.5 * s_bamboo
+	_tree_bamboo(Vector2(bx, ground_y), s_bamboo)
 
 
 # ------------------------------------------------------------- Existing Architecture
 ## A gate: two posts carrying a lintel under a small pitched roof.
 func _gate() -> void:
-	draw_rect(Rect2(-17.0, -27.0, 4.0, 27.0), WOOD, true)
-	draw_rect(Rect2(13.0, -27.0, 4.0, 27.0), WOOD, true)
-	draw_rect(Rect2(-21.0, -33.0, 42.0, 6.0), WOOD_DARK, true)
+	var w := size_hint.x
+	var h := size_hint.y
+	var ground_y := h * 0.5
+	var top_y := -h * 0.5
+
+	# Posts
+	var post_w := w * 0.10
+	var wall_top := top_y + h * 0.28
+	_draw_r(Rect2(-w * 0.38, wall_top, post_w, ground_y - wall_top), WOOD, true)
+	_draw_r(Rect2(w * 0.28, wall_top, post_w, ground_y - wall_top), WOOD, true)
+
+	# Stone bases
+	var base_h := 8.0 * (h / 190.0)
+	_draw_r(Rect2(-w * 0.40, ground_y - base_h, post_w + w * 0.04, base_h), STONE_DARK, true)
+	_draw_r(Rect2(w * 0.26, ground_y - base_h, post_w + w * 0.04, base_h), STONE_DARK, true)
+	_draw_seg(Vector2(-w * 0.50, ground_y), Vector2(w * 0.50, ground_y), STONE_DARK, 1.0, true)
+
+	# Lintel
+	_draw_r(Rect2(-w * 0.44, wall_top - h * 0.06, w * 0.88, h * 0.08), WOOD_DARK, true)
+	_draw_seg(Vector2(-w * 0.34, wall_top + h * 0.20), Vector2(w * 0.34, wall_top + h * 0.20), WOOD, 2.5, true)
+
+	# Roof
 	var roof := PackedVector2Array([
-		Vector2(-25.0, -33.0), Vector2(25.0, -33.0), Vector2(0.0, -43.0)])
-	draw_colored_polygon(roof, ROOF)
-	draw_line(Vector2(-15.0, -18.0), Vector2(15.0, -18.0), WOOD, 1.8, true)
+		Vector2(-w * 0.50, wall_top - h * 0.04),
+		Vector2(w * 0.50, wall_top - h * 0.04),
+		Vector2(0.0, top_y),
+	])
+	_draw_poly(roof, ROOF)
+	_draw_seg(Vector2(-w * 0.50, wall_top - h * 0.04), Vector2(w * 0.50, wall_top - h * 0.04), WOOD_DARK, 3.0, true)
 
 
 ## A library: walls under a slate roof, with columns and shelves of books.
 func _library() -> void:
-	draw_rect(Rect2(-19.0, -30.0, 38.0, 30.0), WALL, true)
+	var w := size_hint.x
+	var h := size_hint.y
+	var ground_y := h * 0.5
+	var top_y := -h * 0.5
+
+	# Base foundation
+	var base_h := 12.0 * (h / 190.0)
+	var trim_h := 3.0 * (h / 190.0)
+	_draw_r(Rect2(-w * 0.48, ground_y - base_h, w * 0.96, base_h), STONE_DARK, true)
+	_draw_seg(Vector2(-w * 0.50, ground_y), Vector2(w * 0.50, ground_y), STONE_DARK, 1.0, true)
+	_draw_r(Rect2(-w * 0.49, ground_y - base_h, w * 0.98, trim_h), STONE, true)
+
+	# Main wall
+	var wall_top := top_y + h * 0.35
+	_draw_r(Rect2(-w * 0.44, wall_top, w * 0.88, ground_y - base_h - wall_top), WALL, true)
+
+	# Slate roof
 	var roof := PackedVector2Array([
-		Vector2(-24.0, -30.0), Vector2(24.0, -30.0), Vector2(0.0, -43.0)])
-	draw_colored_polygon(roof, SLATE)
-	for x in [-14.0, -7.0, 0.0, 7.0, 14.0]:
-		draw_line(Vector2(x, -27.0), Vector2(x, -8.0), WOOD_DARK, 1.6, true)
+		Vector2(-w * 0.50, wall_top),
+		Vector2(w * 0.50, wall_top),
+		Vector2(0.0, top_y),
+	])
+	_draw_poly(roof, SLATE)
+	_draw_seg(Vector2(-w * 0.50, wall_top), Vector2(w * 0.50, wall_top), WOOD_DARK, 3.0, true)
+	_draw_seg(Vector2(-w * 0.50, wall_top), Vector2(0.0, top_y), SLATE.darkened(0.2), 2.2, true)
+	_draw_seg(Vector2(w * 0.50, wall_top), Vector2(0.0, top_y), SLATE.lightened(0.2), 2.2, true)
+
+	# Columns dividing book alcoves
+	var col_xs: Array[float] = [-w * 0.35, -w * 0.18, 0.0, w * 0.18, w * 0.35]
+	for cx: float in col_xs:
+		_draw_seg(Vector2(cx, wall_top + 6.0), Vector2(cx, ground_y - 14.0), WOOD_DARK, 3.0, true)
+
+	# Books on shelves
 	var spines := [CLOTH, GOLD_DARK, LEAF_DARK, WOOD_DARK, Color(0.35, 0.45, 0.70)]
-	var i := 0
-	for x in [-10.5, -3.5, 3.5, 10.5]:
-		draw_rect(Rect2(x - 2.0, -16.0, 4.0, 8.0), spines[i % spines.size()], true)
-		i += 1
-	draw_rect(Rect2(-3.0, -7.0, 6.0, 7.0), WOOD_DARK, true)
+	var spine_idx := 0
+	var shelf_ys: Array[float] = [wall_top + h * 0.16, wall_top + h * 0.32]
+	var book_w := 7.0 * (w / 240.0)
+	var book_h := 12.0 * (h / 190.0)
+	for sy: float in shelf_ys:
+		_draw_seg(Vector2(-w * 0.40, sy), Vector2(w * 0.40, sy), WOOD, 2.0, true)
+		for bi in 14:
+			var bx: float = -w * 0.38 + float(bi) * (w * 0.76 / 13.0)
+			if absf(bx) < w * 0.07 and sy == shelf_ys[1]:
+				continue # leave door space
+			_draw_r(Rect2(bx - book_w * 0.5, sy - book_h, book_w, book_h), spines[spine_idx % spines.size()], true)
+			spine_idx += 1
+
+	# Center doorway
+	_draw_r(Rect2(-w * 0.08, ground_y - base_h - h * 0.22, w * 0.16, h * 0.22), WOOD_DARK, true)
+	_draw_r(Rect2(-w * 0.06, ground_y - base_h - h * 0.20, w * 0.12, h * 0.20), Color(0.16, 0.12, 0.08), true)
 
 
 ## A market stall: two posts, a striped awning, a table with goods on it.
 func _market() -> void:
-	draw_line(Vector2(-15.0, -26.0), Vector2(-15.0, 0.0), WOOD, 2.4, true)
-	draw_line(Vector2(15.0, -26.0), Vector2(15.0, 0.0), WOOD, 2.4, true)
-	for i in 4:
-		var x0 := -18.0 + float(i) * 9.0
+	var w := size_hint.x
+	var h := size_hint.y
+	var ground_y := h * 0.5
+	var top_y := -h * 0.5
+
+	# Posts
+	_draw_seg(Vector2(-w * 0.44, top_y + h * 0.26), Vector2(-w * 0.44, ground_y), WOOD, 4.0, true)
+	_draw_seg(Vector2(w * 0.44, top_y + h * 0.26), Vector2(w * 0.44, ground_y), WOOD, 4.0, true)
+	_draw_seg(Vector2(-w * 0.50, ground_y), Vector2(w * 0.50, ground_y), WOOD_DARK, 1.0, true)
+
+	# Awning stripes (6 stripes)
+	var aw_count := 6
+	var aw_step := w / float(aw_count)
+	for i in aw_count:
+		var x0 := -w * 0.50 + float(i) * aw_step
 		var col := CLOTH if i % 2 == 0 else WALL
-		draw_colored_polygon(PackedVector2Array([
-			Vector2(x0, -32.0), Vector2(x0 + 9.0, -32.0),
-			Vector2(x0 + 9.0, -25.0), Vector2(x0, -25.0)]), col)
-	draw_rect(Rect2(-15.0, -17.0, 30.0, 4.0), WOOD, true)
-	draw_line(Vector2(-12.0, -13.0), Vector2(-12.0, 0.0), WOOD_DARK, 1.8, true)
-	draw_line(Vector2(12.0, -13.0), Vector2(12.0, 0.0), WOOD_DARK, 1.8, true)
-	draw_circle(Vector2(-7.0, -20.0), 2.8, GOLD)
-	draw_circle(Vector2(0.0, -20.0), 2.8, LEAF)
-	draw_circle(Vector2(7.0, -20.0), 2.8, CLOTH)
+		var awning_pts := PackedVector2Array([
+			Vector2(x0, top_y),
+			Vector2(x0 + aw_step, top_y),
+			Vector2(x0 + aw_step, top_y + h * 0.30),
+			Vector2(x0, top_y + h * 0.30),
+		])
+		_draw_poly(awning_pts, col)
+		_draw_seg(Vector2(x0, top_y + h * 0.30), Vector2(x0 + aw_step * 0.5, top_y + h * 0.34), col.darkened(0.18), 2.2, true)
+		_draw_seg(Vector2(x0 + aw_step * 0.5, top_y + h * 0.34), Vector2(x0 + aw_step, top_y + h * 0.30), col.darkened(0.18), 2.2, true)
+
+	# Counter table
+	var table_y := ground_y - h * 0.32
+	var table_h := 14.0 * (h / 190.0)
+	var table_trim := 3.5 * (h / 190.0)
+	_draw_r(Rect2(-w * 0.44, table_y, w * 0.88, table_h), WOOD, true)
+	_draw_r(Rect2(-w * 0.45, table_y, w * 0.90, table_trim), WOOD.lightened(0.15), true)
+	for tx: float in [-w * 0.35, 0.0, w * 0.35]:
+		_draw_seg(Vector2(tx, table_y + table_h), Vector2(tx, ground_y), WOOD_DARK, 3.5, true)
+
+	# Goods on the table
+	var goods_colors := [GOLD, LEAF, CLOTH, BAMBOO_GREEN, POT_TERRACOTTA, Color(0.35, 0.55, 0.75)]
+	for gi in 6:
+		var gx := -w * 0.35 + float(gi) * (w * 0.70 / 5.0)
+		_draw_circ(Vector2(gx, table_y - 9.0), 9.0, goods_colors[gi % goods_colors.size()])
+		_draw_circ(Vector2(gx, table_y - 12.0), 4.5, goods_colors[gi % goods_colors.size()].lightened(0.2))
 
 
 ## A lecture hall: a raised hall whose whole front is the teaching board, chalked
 ## with the kind of grid the lesson's paradigm tables use.
 func _hall() -> void:
-	draw_rect(Rect2(-23.0, -5.0, 46.0, 5.0), WOOD_DARK, true)
-	draw_rect(Rect2(-20.0, -30.0, 40.0, 25.0), WALL, true)
-	var roof := PackedVector2Array([
-		Vector2(-25.0, -30.0), Vector2(25.0, -30.0), Vector2(0.0, -43.0)])
-	draw_colored_polygon(roof, ROOF)
+	var w := size_hint.x
+	var h := size_hint.y
+	var ground_y := h * 0.5
+	var top_y := -h * 0.5
 
-	draw_rect(Rect2(-14.0, -27.0, 28.0, 18.0), BOARD, true)
-	for i in 4:
-		var y := -25.0 + float(i) * 4.5
-		draw_line(Vector2(-12.0, y), Vector2(12.0, y), CHALK, 1.0, true)
-	for i in 4:
-		var x := -7.0 + float(i) * 4.7
-		draw_line(Vector2(x, -26.0), Vector2(x, -10.0), CHALK, 1.0, true)
-	draw_line(Vector2(-11.0, -26.5), Vector2(4.0, -26.5), CHALK, 2.0, true)
+	# Platform plinth
+	var plinth_h := 14.0 * (h / 190.0)
+	var plinth_trim := 3.0 * (h / 190.0)
+	_draw_r(Rect2(-w * 0.48, ground_y - plinth_h, w * 0.96, plinth_h), WOOD_DARK, true)
+	_draw_seg(Vector2(-w * 0.50, ground_y), Vector2(w * 0.50, ground_y), WOOD_DARK, 1.0, true)
+	_draw_r(Rect2(-w * 0.49, ground_y - plinth_h, w * 0.98, plinth_trim), WOOD, true)
+
+	# Main wall
+	var wall_top := top_y + h * 0.32
+	_draw_r(Rect2(-w * 0.44, wall_top, w * 0.88, ground_y - plinth_h - wall_top), WALL, true)
+
+	# Pitched roof
+	var roof := PackedVector2Array([
+		Vector2(-w * 0.50, wall_top),
+		Vector2(w * 0.50, wall_top),
+		Vector2(0.0, top_y),
+	])
+	_draw_poly(roof, ROOF)
+	_draw_seg(Vector2(-w * 0.50, wall_top), Vector2(w * 0.50, wall_top), WOOD_DARK, 3.0, true)
+	_draw_seg(Vector2(-w * 0.50, wall_top), Vector2(0.0, top_y), ROOF.darkened(0.25), 2.2, true)
+	_draw_seg(Vector2(w * 0.50, wall_top), Vector2(0.0, top_y), ROOF.lightened(0.15), 2.2, true)
+
+	# Teaching board with chalk grid
+	var board_w := w * 0.72
+	var board_h := h * 0.42
+	var board_y := wall_top + h * 0.06
+	_draw_r(Rect2(-board_w * 0.5 - 2.5, board_y - 2.5, board_w + 5.0, board_h + 5.0), WOOD_DARK, true)
+	_draw_r(Rect2(-board_w * 0.5, board_y, board_w, board_h), BOARD, true)
+
+	# Chalk grid lines
+	for row in 5:
+		var ly := board_y + float(row + 1) * (board_h / 6.0)
+		_draw_seg(Vector2(-board_w * 0.46, ly), Vector2(board_w * 0.46, ly), CHALK, 1.2, true)
+	for col in 4:
+		var lx := -board_w * 0.5 + float(col + 1) * (board_w / 5.0)
+		_draw_seg(Vector2(lx, board_y + 4.0), Vector2(lx, board_y + board_h - 4.0), CHALK, 1.2, true)
+	_draw_seg(Vector2(-board_w * 0.44, board_y + 6.0), Vector2(board_w * 0.20, board_y + 6.0), CHALK, 2.2, true)
