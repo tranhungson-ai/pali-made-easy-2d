@@ -526,6 +526,20 @@ UI 100% tiếng Việt. Repo: `D:\Project\Godot-Game` (git `main`, private GitHu
       100.0`, shrub vẫn được đo ở chuẩn riêng.
     - `min_yard_tree_clearance` tăng từ 40.6px lên 61.3px sau khi dời 7 tọa độ
       yard tree. Merge commit `acdbe6a`. Boot sạch, `index.pck` live 2277836 byte.
+22. **Collision nhà cửa (2026-10-06, PR #18):**
+    - Trước đây shrine, table, library, market, gate dùng `Area2D` với vòng kích
+      hoạt 26px — người chơi đi xuyên qua được. Hai hut và grove dùng
+      `StaticBody2D` nhưng với `RectangleShape2D` đặc nên cửa cũng bị bịt.
+    - Sửa: mọi công trình trừ grove giờ có `StaticBody2D` tạo thành từ các
+      `RectangleShape2D` đoạn tường, chừa khe cửa 80px ở mặt dưới (gate chừa khe
+      80px theo trục ngang). Grove giữ đặc, không có cửa.
+    - Assertion mới `scenery_collision_ok`: tổng chiều rộng shape con bằng
+      `size_hint.x`, và hit-test tại giữa mặt dưới phải **trống** (cửa mở thật).
+    - Merge commit `6c4fd9f`. Boot sạch, `index.pck` live 2281068 byte.
+    - Đổi LLM chấm câu trả lời: `GRADE_LLM_API_BASE` trỏ `https://9router.
+      tranhungson.id.vn/v1`, `GRADE_LLM_MODEL=cline-free5`. Hai tier cũ (OpenRouter,
+      Qwen fallback) bị tắt bằng cách làm rỗng key/model. Cloud Run revision
+      `pali-api-00014-wq4`.
 
 ## 4. Cấu trúc repo quan trọng
 
