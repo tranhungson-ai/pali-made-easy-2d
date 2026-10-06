@@ -761,13 +761,13 @@ func qa_world() -> Dictionary:
 	var yard_trees_count: int = yard_trees.size()
 	var yard_trees_ok: bool = yard_trees_count >= 15 and yard_trees_count <= 25 and yard_tree_forms.size() >= 4
 
-	# 5d-bis. Tree height: drawn rect of every yard canopy tree must be >= 100px tall (~1.25x NPC 80px)
+	# 5d-bis. Tree height: drawn rect of yard canopy trees must be >= 100px tall (~1.25x NPC 80px),
+	# while shrubs (low spreading bushes) must be >= 60px tall.
 	var tree_height_ok := true
 	for yt in yard_trees:
-		if yt.kind == "shrub":
-			continue
 		var tree_local: Rect2 = yt.get_rect()
-		if tree_local.size.y < 100.0:
+		var min_height := 60.0 if yt.kind == "shrub" else 100.0
+		if tree_local.size.y < min_height:
 			tree_height_ok = false
 			break
 

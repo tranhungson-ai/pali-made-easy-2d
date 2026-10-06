@@ -156,10 +156,10 @@ func _build_yard_trees() -> void:
 	var yard_tree_coords: Array[Vector2] = [
 		# West perimeter (6 trees)
 		Vector2(-1200, -620),
-		Vector2(-1210, -380),
+		Vector2(-1230, -380),
 		Vector2(-1150, -120),
-		Vector2(-1160, 100),
-		Vector2(-1180, 400),
+		Vector2(-1200, 100),
+		Vector2(-1210, 400),
 		Vector2(-1150, 620),
 
 		# North yard (6 trees)
@@ -172,15 +172,15 @@ func _build_yard_trees() -> void:
 
 		# East perimeter (4 trees)
 		Vector2(1150, -400),
-		Vector2(1160, -180),
-		Vector2(1170, 240),
-		Vector2(1150, 400),
+		Vector2(1180, -180),
+		Vector2(1190, 240),
+		Vector2(1180, 400),
 
 		# South yard outside forest (4 trees)
-		Vector2(1150, 620),
-		Vector2(520, 620),
-		Vector2(-520, 630),
-		Vector2(-890, 640),
+		Vector2(1180, 620),
+		Vector2(500, 620),
+		Vector2(-520, 650),
+		Vector2(-910, 640),
 	]
 
 	var forms := PlaceArt.TREE_FORMS
