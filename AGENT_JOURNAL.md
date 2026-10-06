@@ -515,6 +515,17 @@ UI 100% tiếng Việt. Repo: `D:\Project\Godot-Game` (git `main`, private GitHu
     - Merge commit `b60ea4f`. Boot headless sạch, `check_embedded.py` PASS.
       `index.pck` live 2277564 byte, khớp local. Review integration ACCEPT
       (codex `oc/mimo-v2.6-flash-free`, effort high).
+21. **Cây lớn gấp đôi NPC (2026-10-06, PR #17):**
+    - Cây năm ở `s = 1.0` (`place_art.gd:165,185`) nên timber ~51px, palm ~60px,
+      bamboo ~42px, shrub ~26px — tất cả nhỏ hơn người ~80px. Tăng `s = 3.1`:
+      timber ~160px, palm ~186px, bamboo ~130px, shrub ~81px.
+    - Phát hiện qua review: assertion `tree_height_ok` đầu tiên có
+      `if yt.kind == "shrub": continue`, nên khi xoá skip đó thì probe đỏ ngay —
+      shrub ~73px không qua ngưỡng 100px. Skip che lỗ hổng. Khắc phục ở
+      `5072832`: assertion dùng `min_height := 60.0 if yt.kind == "shrub" else
+      100.0`, shrub vẫn được đo ở chuẩn riêng.
+    - `min_yard_tree_clearance` tăng từ 40.6px lên 61.3px sau khi dời 7 tọa độ
+      yard tree. Merge commit `acdbe6a`. Boot sạch, `index.pck` live 2277836 byte.
 
 ## 4. Cấu trúc repo quan trọng
 
