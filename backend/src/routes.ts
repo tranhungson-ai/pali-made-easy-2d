@@ -27,16 +27,21 @@ router.get('/llm-status', (_req: Request, res: Response) => {
       max_tokens: 16,
       messages: [{ role: 'user', content: 'ping' }],
     }),
+    signal: AbortSignal.timeout(10_000),
   })
     .then(async (r) => {
       const ok = r.ok;
       const ms = Date.now() - started;
       res.json({ ok, model, ms });
     })
-    .catch((e) => {
-      res.json({ ok: false, model, reason: String(e), ms: Date.now() - started });
+    .catch((e: unknown) => {
+      const err = e as { name?: string };
+      const isTimeout = err?.name === 'AbortError' || err?.name === 'TimeoutError';
+      const reason = isTimeout ? 'timeout' : String(e);
+      res.json({ ok: false, model, reason, ms: Date.now() - started });
     });
 });
+
 
 router.all('/auth/verify', requireAuth, (req: AuthRequest, res: Response) => {
   res.json({
