@@ -540,6 +540,25 @@ UI 100% tiếng Việt. Repo: `D:\Project\Godot-Game` (git `main`, private GitHu
       tranhungson.id.vn/v1`, `GRADE_LLM_MODEL=cline-free5`. Hai tier cũ (OpenRouter,
       Qwen fallback) bị tắt bằng cách làm rỗng key/model. Cloud Run revision
       `pali-api-00014-wq4`.
+23. **Nút trạng thái LLM ở Menu chính (2026-10-07, PR #19):**
+    - `MainMenu` có thêm nút "Trạng thái LLM". Bấm vào → `GET /llm-status` →
+      hiện `LLM hoạt động · cline-free5 · <ms> ms` hoặc `LLM lỗi · <reason>` trong
+      dòng Status. Handler có hai bọc: `http.timeout = 15.0` và `AbortSignal.timeout(10_000)`
+      phía server.
+    - Route `/llm-status` không cần auth, gọi thử model với `max_tokens: 16`, đo
+      độ trễ, và **không bao giờ** trả API key (kiểm bằng `String(e)` trên lỗi
+      fetch chỉ ra `TypeError: fetch failed`, không chứa header).
+    - Reviewer yêu cầu hai sửa: timeout cho `fetch` (đã thêm `AbortSignal`), và
+      assertion tự động không đo được hành vi handler (đã mở rộng: đọc source qua
+      `FileAccess.get_file_as_string`, kiểm endpoint, `CloudSync.api_base()`,
+      `Status.text`, và cả hai nhánh chuỗi).
+    - Assersion `menu_llm_status_ok`: node tồn tại + text + signal + kiểm tĩnh
+      handler + `cloud_sync.gd` có `api_base()`. Mutation D/E/A/B đều đỏ.
+    - Pin reviewer đổi sang `cline-free5` trong cùng delivery vì 9router 429 cho
+      `oc/mimo-v2.6-flash-free`. AGENTS.md ghi rõ.
+    - Merge commit `a6adf36`. Boot sạch, `index.pck` live 2283932 byte. Cloud Run
+      revision đang phục vụ 100% traffic, `/llm-status` phản hồi
+      `{ok:true, model:"cline-free5", ms:2394}`.
 
 ## 4. Cấu trúc repo quan trọng
 
