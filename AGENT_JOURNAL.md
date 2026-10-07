@@ -559,6 +559,19 @@ UI 100% tiếng Việt. Repo: `D:\Project\Godot-Game` (git `main`, private GitHu
     - Merge commit `a6adf36`. Boot sạch, `index.pck` live 2283932 byte. Cloud Run
       revision đang phục vụ 100% traffic, `/llm-status` phản hồi
       `{ok:true, model:"cline-free5", ms:2394}`.
+24. **YSort cho nhà cửa (2026-10-07, PR #20):**
+    - Bug: hut, shrine, table, library, market, gate được vẽ **sau** player trong
+      thứ tự `add_child`, nên artwork của landmarks luôn che mất người chơi. Godot
+      vẽ node con thứ tự thêm vào, sau đè lên trước.
+    - Sửa: thêm node `YSort` (set `y_sort_enabled = true`) vào World, đưa player,
+      mọi `PlaceArt` của landmark, NPC và cây vào YSort. `PlaceArt` giờ là
+      sibling của body collision — body giữ `CollisionShape2D` để chặn, art vẽ
+      riêng ở đúng `art.position = centre`.
+    - Assertion mới `ysort_covers_landmarks_and_player`: mọi con có meta "art"
+      phải thuộc YSort, và YSort có cả player lẫn landing art. Mutation A/B/C
+      (đưa art ra khỏi YSort, đưa player ra khỏi YSort, bỏ hẳn node YSort) đều
+      đỏ.
+    - Merge commit `2bb11a8`. Boot sạch, `index.pck` live 2286688 byte.
 
 ## 4. Cấu trúc repo quan trọng
 
