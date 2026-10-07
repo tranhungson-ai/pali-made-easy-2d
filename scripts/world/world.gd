@@ -21,6 +21,7 @@ const TableScene := "res://scenes/drills/TableDrill.tscn"
 const WordOrderScene := "res://scenes/drills/WordOrder.tscn"
 const FormChoiceScene := "res://scenes/drills/FormChoice.tscn"
 const PlaceArt := preload("res://scripts/world/place_art.gd")
+const YSort := preload("res://scripts/world/ysort.gd")
 
 const GROUND := Color(0.16, 0.20, 0.14)
 const WALL := Color(0.28, 0.24, 0.18)
@@ -47,6 +48,7 @@ const GATE_COST := 40
 ## Probe sets this to false to inspect destinations without unloading the test runner.
 var transition_scenes: bool = true
 
+var ysort: YSort
 var _player: CharacterBody2D
 var _prompt: Label
 var _punna_label: Label
@@ -59,6 +61,8 @@ var _focus: Node = null
 func _ready() -> void:
 	print("[world] build start")
 	_build_ground()
+	ysort = YSort.new()
+	add_child(ysort)
 	_build_walls()
 	_build_forest()
 	_build_yard_trees()
@@ -95,7 +99,9 @@ func _wall(centre: Vector2, size: Vector2, art_kind: String = "") -> void:
 		var art := PlaceArt.new()
 		art.kind = art_kind
 		art.size_hint = size
-		body.add_child(art)
+		art.position = centre
+		ysort.add_child(art)
+		body.set_meta("art", art)
 	else:
 		var vis := ColorRect.new()
 		vis.color = WALL
@@ -152,7 +158,9 @@ func _wall_with_door(centre: Vector2, size: Vector2, art_kind: String, door_widt
 		var art := PlaceArt.new()
 		art.kind = art_kind
 		art.size_hint = size
-		body.add_child(art)
+		art.position = centre
+		ysort.add_child(art)
+		body.set_meta("art", art)
 
 	add_child(body)
 	return body
@@ -202,7 +210,7 @@ func _build_forest() -> void:
 		var tree := PlaceArt.new()
 		tree.kind = forms[i % forms.size()]
 		tree.position = tree_coords[i]
-		add_child(tree)
+		ysort.add_child(tree)
 
 
 ## Builds scattered trees in the outer yard outside FOREST_RECT, across four forms.
@@ -242,7 +250,7 @@ func _build_yard_trees() -> void:
 		var tree := PlaceArt.new()
 		tree.kind = forms[i % forms.size()]
 		tree.position = yard_tree_coords[i]
-		add_child(tree)
+		ysort.add_child(tree)
 
 
 # ------------------------------------------------------------------- actor
@@ -251,7 +259,7 @@ func _build_player() -> void:
 	_player = CharacterBody2D.new()
 	_player.set_script(PlayerScript)
 	_player.position = Vector2(0, 0)
-	add_child(_player)
+	ysort.add_child(_player)
 
 
 # ------------------------------------------------------------------ places
@@ -301,7 +309,9 @@ func _place(kind: String, pos: Vector2, caption: String, lesson: int = 0) -> Col
 
 	var art := PlaceArt.new()
 	art.kind = kind
-	area.add_child(art)
+	art.position = pos
+	ysort.add_child(art)
+	area.set_meta("art", art)
 
 	var label := Label.new()
 	label.text = caption
@@ -339,7 +349,9 @@ func _place_npc(meta_kind: String, posture: String, robe_color: Color, pos: Vect
 	art.tint = robe_color
 	art.is_lay = is_lay
 	art.character_id = character_id
-	area.add_child(art)
+	art.position = pos
+	ysort.add_child(art)
+	area.set_meta("art", art)
 
 	var label := Label.new()
 	label.text = caption

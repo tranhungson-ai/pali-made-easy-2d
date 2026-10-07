@@ -43,6 +43,8 @@ var qa_ok_pool := false
 var qa_ok_lesson_bound := false
 var qa_ok_art := false
 var qa_ok_touch := false
+var qa_ok_ysort := false
+var qa_ysort_covers_landmarks_and_player := false
 var qa_summary := ""
 var qa_font_roles_report := ""
 var qa_palettes_report := ""
@@ -52,6 +54,7 @@ var qa_pool_report := ""
 var qa_lesson_bound_report := ""
 var qa_art_report := ""
 var qa_touch_report := ""
+var qa_ysort_report := ""
 
 
 
@@ -426,11 +429,22 @@ func qa_world() -> Dictionary:
 
 	var forest_rect_check: Rect2 = world.get("FOREST_RECT") if world.get("FOREST_RECT") != null else Rect2()
 
+	var ysort_node: Node = null
 	for child in world.get_children():
+		if child.name == "YSort" or (child is Node2D and child.y_sort_enabled and child != world):
+			ysort_node = child
+			break
+
+	var candidate_nodes: Array[Node] = []
+	candidate_nodes.append_array(world.get_children())
+	if ysort_node != null:
+		candidate_nodes.append_array(ysort_node.get_children())
+
+	for child in candidate_nodes:
 		if child is CharacterBody2D:
 			has_player = true
 			player_node = child
-		if child.has_meta("kind"):
+		if child.has_meta("kind") and (child is StaticBody2D or child is Area2D):
 			places += 1
 			var k := String(child.get_meta("kind"))
 			kinds[k] = true
@@ -440,6 +454,19 @@ func qa_world() -> Dictionary:
 				memory_pos = (child as Area2D).position
 			if ["npc", "cloze", "word_order", "form_choice"].has(k) and child is Area2D:
 				npc_areas.append(child as Area2D)
+		if child.get_script() == PlaceArtClass:
+			if child.kind == "hut":
+				hut_size_hints.append(child.size_hint)
+			if target_scenery_kinds.has(child.kind):
+				scenery_size_hints[child.kind] = child.size_hint
+				scenery_drawn_rects[child.kind] = child.get_rect()
+			if PlaceArtClass.TREE_FORMS.has(child.kind):
+				if forest_rect_check.has_point(child.position):
+					forest_trees.append(child)
+					tree_forms_found[child.kind] = true
+				else:
+					yard_trees.append(child)
+					yard_tree_forms[child.kind] = true
 		if child is StaticBody2D or child is Area2D:
 			for sub in child.get_children():
 				if sub.get_script() == PlaceArtClass:
@@ -448,13 +475,6 @@ func qa_world() -> Dictionary:
 					if target_scenery_kinds.has(sub.kind):
 						scenery_size_hints[sub.kind] = sub.size_hint
 						scenery_drawn_rects[sub.kind] = sub.get_rect()
-		if child.get_script() == PlaceArtClass and PlaceArtClass.TREE_FORMS.has(child.kind):
-			if forest_rect_check.has_point(child.position):
-				forest_trees.append(child)
-				tree_forms_found[child.kind] = true
-			else:
-				yard_trees.append(child)
-				yard_tree_forms[child.kind] = true
 
 	# 1. Required core kinds and three stations exist
 	var required := ["npc", "shrine", "gate", "memory", "vocab_recall",
@@ -585,6 +605,12 @@ func qa_world() -> Dictionary:
 	var npc_tints: Dictionary = {}
 	var npc_postures: Dictionary = {}
 	for npc in npc_areas:
+		var art_sub: Node = npc.get_meta("art", null)
+		if art_sub != null and art_sub.get_script() == PlaceArtClass:
+			var t: Color = art_sub.tint
+			npc_tints[t] = true
+			var p: String = art_sub.kind
+			npc_postures[p] = true
 		for sub in npc.get_children():
 			if sub.get_script() == PlaceArtClass:
 				var t: Color = sub.tint
@@ -930,11 +956,12 @@ func qa_world() -> Dictionary:
 
 	for child in world.get_children():
 		if child is StaticBody2D:
-			var art_node: Node = null
-			for sub in child.get_children():
-				if sub.get_script() == PlaceArtClass:
-					art_node = sub
-					break
+			var art_node: Node = child.get_meta("art", null)
+			if art_node == null:
+				for sub in child.get_children():
+					if sub.get_script() == PlaceArtClass:
+						art_node = sub
+						break
 			if art_node != null:
 				var k: String = art_node.kind
 				# 1. PlaceArt child of StaticBody2D must belong to target 7 kinds
@@ -986,6 +1013,52 @@ func qa_world() -> Dictionary:
 			scenery_collision_ok = false
 			break
 
+	# 7. YSort covers landmarks and player assertion
+	var ysort_has_player := false
+	var ysort_place_arts: Array[Node] = []
+	if ysort_node != null:
+		for c in ysort_node.get_children():
+			if c is CharacterBody2D:
+				ysort_has_player = true
+			if c.get_script() == PlaceArtClass:
+				ysort_place_arts.append(c)
+
+	# Scan entire world tree to ensure NO PlaceArt is outside ysort_node
+	var stray_place_arts: Array[Node] = []
+	var all_world_place_arts: Array[Node] = []
+	var scan_stack: Array[Node] = [world]
+	while not scan_stack.is_empty():
+		var curr: Node = scan_stack.pop_back()
+		for c in curr.get_children():
+			scan_stack.append(c)
+			if c.get_script() == PlaceArtClass:
+				all_world_place_arts.append(c)
+				if ysort_node == null or c.get_parent() != ysort_node:
+					stray_place_arts.append(c)
+
+	var hut_art_count := 0
+	for a in ysort_place_arts:
+		if a.kind == "hut":
+			hut_art_count += 1
+
+	var ysort_covers_landmarks_and_player: bool = ysort_node != null \
+			and ysort_has_player \
+			and stray_place_arts.is_empty() \
+			and ysort_place_arts.size() > 0 \
+			and ysort_place_arts.size() == all_world_place_arts.size() \
+			and hut_art_count >= 2
+
+	qa_ysort_covers_landmarks_and_player = ysort_covers_landmarks_and_player
+	qa_ok_ysort = ysort_covers_landmarks_and_player
+	qa_ysort_report = "ok=%s (has_ysort=%s, has_player=%s, arts=%d, strays=%d, huts=%d)" % [
+		ysort_covers_landmarks_and_player,
+		ysort_node != null,
+		ysort_has_player,
+		ysort_place_arts.size(),
+		stray_place_arts.size(),
+		hut_art_count
+	]
+
 	world.queue_free()
 
 	var all_ok: bool = places >= 12 and has_player and all_present and stations_exist \
@@ -995,10 +1068,13 @@ func qa_world() -> Dictionary:
 			and forest_in_bounds and camera_zoom_ok and huts_size_ok and forest_trees_ok \
 			and stations_dest_ok and scenery_sizes_ok and scenery_rects_ok \
 			and yard_trees_ok and yard_trees_clearance_ok and tree_height_ok \
-			and scenery_collision_ok
+			and scenery_collision_ok and ysort_covers_landmarks_and_player
 
 	return {
 		"ok": all_ok,
+		"ysort_covers_landmarks_and_player": ysort_covers_landmarks_and_player,
+		"ysort_place_arts_count": ysort_place_arts.size(),
+		"stray_place_arts_count": stray_place_arts.size(),
 		"scenery_collision_ok": scenery_collision_ok,
 		"places": places,
 		"has_player": has_player,
@@ -1601,10 +1677,19 @@ func qa_art() -> Dictionary:
 			if child is Area2D and child.has_meta("kind"):
 				var k := String(child.get_meta("kind"))
 				if ["npc", "cloze", "word_order", "form_choice"].has(k):
+					var art_node: Node = child.get_meta("art", null)
+					if art_node != null and art_node.get_script() == PlaceArtClass:
+						var cid: String = art_node.get_character_id()
+						char_ids_seen[cid] = true
 					for sub in child.get_children():
 						if sub.get_script() == PlaceArtClass:
 							var cid: String = sub.get_character_id()
 							char_ids_seen[cid] = true
+		var ysort_inst: Node = world_inst.get_node_or_null("YSort")
+		if ysort_inst != null:
+			for yc in ysort_inst.get_children():
+				if yc.get_script() == PlaceArtClass and not String(yc.get("character_id")).is_empty():
+					char_ids_seen[yc.get_character_id()] = true
 		world_inst.queue_free()
 	var npc_identities_distinct_ok: bool = char_ids_seen.size() == 6
 
