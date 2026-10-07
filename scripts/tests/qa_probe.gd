@@ -1381,11 +1381,41 @@ func qa_lesson_bound() -> Dictionary:
 	var menu_start_hidden := false
 	var menu_continue_enabled := false
 	var menu_no_reset := false
+	var menu_llm_status_ok := false
 	if menu_scene_res != null:
 		var m_inst = menu_scene_res.instantiate()
 		add_child(m_inst)
 		var start_btn: Button = m_inst.get_node("Margin/Center/VBox/Buttons/StartButton")
 		var continue_btn: Button = m_inst.get_node("Margin/Center/VBox/Buttons/ContinueButton")
+		var llm_btn: Button = m_inst.get_node_or_null("Margin/Center/VBox/Buttons/LlmStatusButton")
+		var llm_connected := false
+		if llm_btn != null:
+			for conn in llm_btn.pressed.get_connections():
+				var callable: Callable = conn.get("callable", Callable())
+				if callable.get_object() == m_inst and callable.get_method() == &"_on_llm_status":
+					llm_connected = true
+					break
+			var menu_source := FileAccess.get_file_as_string("res://scripts/ui/main_menu.gd")
+			var cs_source := FileAccess.get_file_as_string("res://scripts/autoload/cloud_sync.gd")
+			var handler_static_ok := false
+			var fn_idx := menu_source.find("func _on_llm_status")
+			if fn_idx != -1:
+				var next_fn := menu_source.find("\nfunc ", fn_idx + 1)
+				var fn_body := menu_source.substr(fn_idx, next_fn - fn_idx) if next_fn != -1 else menu_source.substr(fn_idx)
+				var has_endpoint := fn_body.contains("\"/llm-status\"")
+				var has_api_base := fn_body.contains("CloudSync.api_base()")
+				var has_status_text := fn_body.contains("Status.text")
+				var has_branches := fn_body.contains("LLM hoạt động") and fn_body.contains("LLM lỗi")
+				handler_static_ok = has_endpoint and has_api_base and has_status_text and has_branches
+
+			var cs_static_ok := false
+			var cs_fn_idx := cs_source.find("func api_base")
+			if cs_fn_idx != -1:
+				var cs_next_fn := cs_source.find("\nfunc ", cs_fn_idx + 1)
+				var cs_body := cs_source.substr(cs_fn_idx, cs_next_fn - cs_fn_idx) if cs_next_fn != -1 else cs_source.substr(cs_fn_idx)
+				cs_static_ok = cs_body.contains("return _api_base")
+
+			menu_llm_status_ok = not llm_btn.text.is_empty() and llm_connected and handler_static_ok and cs_static_ok
 		menu_start_hidden = not start_btn.visible
 		menu_continue_enabled = not continue_btn.disabled
 		m_inst._on_start()
@@ -1490,6 +1520,7 @@ func qa_lesson_bound() -> Dictionary:
 		"l12_fresh_opens": l12_fresh_opens,
 		"unready_guarded": unready_guarded,
 		"menu_wipe_prevented": menu_wipe_prevented,
+		"menu_llm_status_ok": menu_llm_status_ok,
 		"corrupt_save_handled": corrupt_save_handled,
 		"corrupt_notice_survives_refresh": corrupt_notice_survives_refresh,
 		"leaderboard_clears_notice": leaderboard_clears_notice,
@@ -2483,6 +2514,7 @@ func qa_run_lesson_bound() -> bool:
 			and bool(lb["l12_fresh_opens"]) \
 			and bool(lb["unready_guarded"]) \
 			and bool(lb["menu_wipe_prevented"]) \
+			and bool(lb.get("menu_llm_status_ok", false)) \
 			and bool(lb["corrupt_save_handled"]) \
 			and bool(lb.get("leaderboard_clears_notice", false)) \
 			and bool(lb["drill_lesson_ready"]) \

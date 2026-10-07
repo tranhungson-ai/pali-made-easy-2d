@@ -9,6 +9,40 @@ router.get('/health', (_req: Request, res: Response) => {
   res.json({ status: 'ok' });
 });
 
+router.get('/llm-status', (_req: Request, res: Response) => {
+  const key = process.env.GRADE_LLM_API_KEY || '';
+  const base = process.env.GRADE_LLM_API_BASE || '';
+  const model = process.env.GRADE_LLM_MODEL || '';
+  if (!key) {
+    res.json({ ok: false, reason: 'no_key' });
+    return;
+  }
+  // gọi thử model với prompt tối thiểu, đo độ trễ
+  const started = Date.now();
+  fetch(`${base}/chat/completions`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
+    body: JSON.stringify({
+      model,
+      max_tokens: 16,
+      messages: [{ role: 'user', content: 'ping' }],
+    }),
+    signal: AbortSignal.timeout(10_000),
+  })
+    .then(async (r) => {
+      const ok = r.ok;
+      const ms = Date.now() - started;
+      res.json({ ok, model, ms });
+    })
+    .catch((e: unknown) => {
+      const err = e as { name?: string };
+      const isTimeout = err?.name === 'AbortError' || err?.name === 'TimeoutError';
+      const reason = isTimeout ? 'timeout' : String(e);
+      res.json({ ok: false, model, reason, ms: Date.now() - started });
+    });
+});
+
+
 router.all('/auth/verify', requireAuth, (req: AuthRequest, res: Response) => {
   res.json({
     uid: req.user!.uid,

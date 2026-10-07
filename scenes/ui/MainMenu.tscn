@@ -91,5 +91,8 @@ layout_mode = 2
 [node name="LoginButton" type="Button" parent="Margin/Center/VBox/Buttons" unique_id=1880343776]
 layout_mode = 2
 
+[node name="LlmStatusButton" type="Button" parent="Margin/Center/VBox/Buttons" unique_id=2049182371]
+layout_mode = 2
+
 [node name="QuitButton" type="Button" parent="Margin/Center/VBox/Buttons" unique_id=1997892997]
 layout_mode = 2
