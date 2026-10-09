@@ -16,3 +16,6 @@ tools/pali_extract/source/*.pdf
 # QA run output (regenerate: python tools/qa/ui_scale.py)
 tools/qa/ui_scale_result.txt
 __pycache__/
+
+# Vercel project link (machine-local)
+.vercel/
