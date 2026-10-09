@@ -4,7 +4,9 @@ This is the **2D** game: the original flat presentation, no 3D wrapper.
 
 - Repo: `tranhungson-ai/pali-made-easy-2d`
 - Deployed at: https://pali-made-easy.vercel.app
-- Backend: Cloud Run `pali-api`, Firestore collection `saves`
+- Backend: Cloud Run `pali-api`
+  (`https://pali-api-742310641350.asia-southeast1.run.app`),
+  Firestore collection `saves` (the code default; no env override)
 
 The **3D** game is maintained separately in `tranhungson-ai/pali-made-easy`
 (working copy at `/home/orca/pali-made-easy`), deployed at
