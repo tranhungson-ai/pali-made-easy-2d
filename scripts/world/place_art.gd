@@ -325,14 +325,19 @@ func _person_sit() -> void:
 	draw_line(Vector2(-8.0, shoulder_y + 2.0), Vector2(-10.5, -30.0), robe_color, 3.2, true)
 	draw_line(Vector2(-10.5, -30.0), Vector2(-3.5, waist_y - 0.5), robe_color, 2.8, true)
 
-	# Right arm: bare skin for monastic, robed for lay.
+	# Right arm: bare skin for monastic, robed for lay. Cased so it separates from
+	# the bare chest beneath it.
 	var r_arm_col := robe_color if is_lay_person else SKIN
-	if not is_lay_person:
-		draw_circle(Vector2(7.5, shoulder_y + 2.0), 2.2, SKIN)
-	draw_line(Vector2(7.5, shoulder_y + 2.0), Vector2(10.0, -30.0), r_arm_col, 2.8, true)
-	if not is_lay_person:
-		draw_circle(Vector2(10.0, -30.0), 2.0, SKIN)
-	draw_line(Vector2(10.0, -30.0), Vector2(3.0, waist_y - 0.5), r_arm_col, 2.6, true)
+	var s_casing := robe_shadow if is_lay_person else SKIN_SHADOW
+	var s_core := robe_line if is_lay_person else SKIN
+	draw_circle(Vector2(7.5, shoulder_y + 2.0), 2.6, s_casing)
+	draw_circle(Vector2(7.5, shoulder_y + 2.0), 2.2, r_arm_col)
+	draw_line(Vector2(7.5, shoulder_y + 2.0), Vector2(10.0, -30.0), s_casing, 4.0, true)
+	draw_line(Vector2(7.5, shoulder_y + 2.0), Vector2(10.0, -30.0), s_core, 2.0, true)
+	draw_circle(Vector2(10.0, -30.0), 2.4, s_casing)
+	draw_circle(Vector2(10.0, -30.0), 2.0, s_core)
+	draw_line(Vector2(10.0, -30.0), Vector2(3.0, waist_y - 0.5), s_casing, 3.8, true)
+	draw_line(Vector2(10.0, -30.0), Vector2(3.0, waist_y - 0.5), s_core, 2.0, true)
 
 	# Hands folded in lap in Dhyāna Mudrā (palms upward, thumbs lightly touching).
 	draw_circle(Vector2(-1.5, waist_y + 0.5), 2.5, SKIN)
@@ -430,11 +435,17 @@ func _person_stand() -> void:
 	match kind:
 		"npc_anjali":
 			# Palms pressed together in front of the chest.
-			# Left arm (robed).
+			# Left arm (robed) angles inward, clear of the robe edge, so it needs no casing.
 			draw_line(Vector2(-7.5, shoulder_y + 2.0), Vector2(-2.5, -50.0), robe_color, 3.2, true)
-			# Right arm.
+			# Right arm: for a monastic this is SKIN over the SKIN chest, so it needs
+			# a casing to separate.
+			var a_r_from := Vector2(7.0, shoulder_y + 2.0)
+			var a_r_to := Vector2(2.5, -50.0)
 			var r_arm_col := robe_color if is_lay_person else SKIN
-			draw_line(Vector2(7.0, shoulder_y + 2.0), Vector2(2.5, -50.0), r_arm_col, 2.8, true)
+			var a_casing := robe_shadow if is_lay_person else SKIN_SHADOW
+			var a_core := robe_line if is_lay_person else SKIN
+			draw_line(a_r_from, a_r_to, a_casing, 4.0, true)
+			draw_line(a_r_from, a_r_to, a_core, 2.0, true)
 			# Hands joined in Añjali Mudrā.
 			draw_circle(Vector2(0.0, -51.0), 3.0, SKIN)
 			draw_line(Vector2(0.0, -54.0), Vector2(0.0, -48.0), SKIN_SHADOW, 1.6, true)
@@ -442,10 +453,19 @@ func _person_stand() -> void:
 		"npc_bowl":
 			# Both hands holding an alms bowl in front of stomach.
 			var bowl_center := Vector2(0.0, -42.0)
-			# Arms reaching to bowl.
-			draw_line(Vector2(-7.5, shoulder_y + 2.0), bowl_center + Vector2(-4.0, 2.0), robe_color, 3.2, true)
+			# Arms reaching to bowl, cased so they read against the robe behind them.
+			var b_l_from := Vector2(-7.5, shoulder_y + 2.0)
+			var b_l_to := bowl_center + Vector2(-4.0, 2.0)
+			draw_line(b_l_from, b_l_to, robe_shadow, 4.4, true)
+			draw_line(b_l_from, b_l_to, robe_line, 2.0, true)
+
+			var b_r_from := Vector2(7.0, shoulder_y + 2.0)
+			var b_r_to := bowl_center + Vector2(4.0, 2.0)
 			var r_col := robe_color if is_lay_person else SKIN
-			draw_line(Vector2(7.0, shoulder_y + 2.0), bowl_center + Vector2(4.0, 2.0), r_col, 2.8, true)
+			var r_col_casing := robe_shadow if is_lay_person else SKIN_SHADOW
+			var r_col_core := robe_line if is_lay_person else SKIN
+			draw_line(b_r_from, b_r_to, r_col_casing, 4.0, true)
+			draw_line(b_r_from, b_r_to, r_col_core, 2.0, true)
 			# Hands.
 			draw_circle(bowl_center + Vector2(-3.5, 2.0), 2.2, SKIN)
 			draw_circle(bowl_center + Vector2(3.5, 2.0), 2.2, SKIN)
@@ -458,13 +478,26 @@ func _person_stand() -> void:
 			draw_line(bowl_center + Vector2(-5.8, 0.0), bowl_center + Vector2(5.8, 0.0), BOWL_RIM_COLOR, 1.8, true)
 
 		_: # "npc" or default: standing, arms at sides
-			# Left arm hanging (robed).
-			draw_line(Vector2(-7.5, shoulder_y + 2.0), Vector2(-8.5, -42.0), robe_color, 3.2, true)
-			draw_circle(Vector2(-8.5, -42.0), 2.2, SKIN)
+			# Arms are stroked with a darker casing under a lighter core. A flat
+			# robe_color (or SKIN-on-SKIN) stroke is invisible here: the arm lies
+			# entirely inside the upper/lower robe polygons painted just above, so
+			# same-colour-on-same-colour disappears. Same tint.darkened() convention
+			# the robe folds already use.
+			var l_arm_from := Vector2(-7.5, shoulder_y + 2.0)
+			var l_arm_to := Vector2(-8.5, -42.0)
+			draw_line(l_arm_from, l_arm_to, robe_shadow, 4.4, true)
+			draw_line(l_arm_from, l_arm_to, robe_line, 2.0, true)
+			draw_circle(l_arm_to, 2.2, SKIN)
+
 			# Right arm hanging (bare for monastic).
+			var r_arm_from := Vector2(7.0, shoulder_y + 2.0)
+			var r_arm_to := Vector2(8.0, -42.0)
 			var r_arm_color := robe_color if is_lay_person else SKIN
-			draw_line(Vector2(7.0, shoulder_y + 2.0), Vector2(8.0, -42.0), r_arm_color, 2.8, true)
-			draw_circle(Vector2(8.0, -42.0), 2.2, SKIN)
+			var r_arm_casing := robe_shadow if is_lay_person else SKIN_SHADOW
+			var r_arm_core := robe_line if is_lay_person else SKIN
+			draw_line(r_arm_from, r_arm_to, r_arm_casing, 4.0, true)
+			draw_line(r_arm_from, r_arm_to, r_arm_core, 2.0, true)
+			draw_circle(r_arm_to, 2.2, SKIN)
 
 	# 6. Head (~14 px diameter, center at -73).
 	draw_circle(head_pos, HEAD_RADIUS, SKIN)
